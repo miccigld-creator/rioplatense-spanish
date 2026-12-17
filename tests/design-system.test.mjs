@@ -77,6 +77,7 @@ test('secondary vocabulary cards and lesson counters use semantic surfaces', () 
 test('lesson highlighting is driven by lesson vocabulary and conjugation targets', () => {
   assert.match(appSource, /splitLessonCopy/)
   assert.match(appSource, /getLessonTargetTerms/)
+  assert.match(appSource, /getLessonAnswerTargetTerms/)
   assert.match(highlighting, /item\.spanish/)
   assert.match(highlighting, /row\.form/)
   assert.match(highlighting, /p\{L\}/)
