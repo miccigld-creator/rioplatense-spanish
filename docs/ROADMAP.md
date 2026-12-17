@@ -9,9 +9,9 @@ This roadmap is intentionally staged. Do not start AI, accounts, or backend work
 - [x] Add local progress storage.
 - [x] Add PWA manifest and precache generation.
 - [x] Document the architecture and handoff process.
-- [ ] Create and push the GitHub repository on `main`.
-- [ ] Generate and commit `package-lock.json`.
-- [ ] Pass a clean production build and CI.
+- [x] Create and maintain the GitHub repository on `main`.
+- [x] Generate and commit `package-lock.json`.
+- [ ] Run the full test suite and production build locally with `npm.cmd run check`.
 - [ ] Verify installed PWA and offline behavior on desktop and mobile.
 
 ## Phase 1 — Improve the offline learning loop
@@ -19,12 +19,12 @@ This roadmap is intentionally staged. Do not start AI, accounts, or backend work
 - [x] Replace the dense lesson page with a guided Rule → Words → Practice sequence.
 - [x] Simplify the home screen around the next lesson and course progress.
 - [x] Increase the type scale and primary control sizes.
-- [x] Replace accumulated legacy CSS with a unified, responsive light visual system.
-- [x] Use accessible high-contrast text and action colors with restrained accent surfaces.
-- [x] Apply dark charcoal surfaces, light text, and mint accents consistently across all app views.
+- [x] Add an app-wide semantic design-token system for the graphite/blue interface.
+- [x] Define high-contrast text/action tokens and restrained semantic state colors.
+- [x] Apply graphite surfaces, cool-grey text, and blue interactive accents across all app views.
 - [x] Define responsive vocabulary-card aspect ratios and minimum heights.
 - [x] Keep typography local/system-based so the UI does not depend on a font CDN.
-- [ ] Visually QA the refreshed UI at desktop, tablet, and mobile widths.
+- [ ] Visually QA all app screens at desktop, tablet, and mobile widths.
 - [ ] Let students mark individual vocabulary cards as known/learning.
 - [x] Add objective-based lesson units with short explanations and examples.
 - [x] Mix recognition, typed recall, contextual application, and a separate no-hint mixed test.
@@ -32,7 +32,7 @@ This roadmap is intentionally staged. Do not start AI, accounts, or backend work
 - [x] Add local spaced repetition with 1, 3, 7, 14, 30, and 60-day intervals; reset to one day after a miss.
 - [ ] Add item-level mastery reporting and calibration from actual learner performance.
 - [ ] Add export/import of local progress as a JSON backup.
-- [ ] Improve accessibility and keyboard navigation.
+- [ ] Complete rendered-page accessibility and keyboard QA.
 - [ ] Add UI-level regression coverage for lesson stage progression.
 
 ## Phase 2 — Content expansion
