@@ -71,8 +71,8 @@ export function splitLessonCopy(copy: string, targetTerms: readonly string[] = [
 
   const output: HighlightPart[] = []
 
-  for (const part of copy.split(/(\\[\\[[^\\]]+\\]\\])/gu)) {
-    const explicit = /^\\[\\[([^\\]]+)\\]\\]$/u.exec(part)
+  for (const part of copy.split(/(\[\[[^\]]+\]\])/gu)) {
+    const explicit = /^\[\[([^\]]+)\]\]$/u.exec(part)
     if (explicit) {
       output.push({ text: explicit[1], highlighted: true })
       continue
