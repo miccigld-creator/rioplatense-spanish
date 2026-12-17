@@ -298,7 +298,7 @@ function LessonPage({ lesson, completed, onComplete, onRecord, onBack, onNext }:
           <p className="lesson-rule-copy">{lesson.rule}</p>
           {lesson.table && (
             <div className="lesson-conjugation">
-              <div className="lesson-table-heading"><span>PERSON</span><span>SPANISH</span></div>
+              <div className="lesson-table-heading"><span>{lesson.tableHeaders?.left ?? 'SUBJECT PRONOUN'}</span><span>{lesson.tableHeaders?.right ?? `${lesson.title} FORM`}</span></div>
               {lesson.table.map((row) => (
                 <div className="lesson-table-row" key={row.person + row.form}>
                   <span>{row.person}</span>
