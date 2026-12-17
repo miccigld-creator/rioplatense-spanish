@@ -31,8 +31,9 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 ## Current UI
 
-- The interface uses a neutral graphite dark theme with near-white text, cool grey secondary text, and restrained blue active/progress accents.
-- Green is reserved for genuine success and completion states rather than acting as the brand color.
+- The interface uses a monochrome neutral graphite theme: charcoal canvas, graphite navigation and cards, near-white text, and grey secondary text.
+- Backgrounds and vocabulary cards are neutral; large surfaces are not tinted green or blue.
+- Blue is limited to interactive accents, selection, and progress. Green and warm colors are reserved for genuine success, warning, or error states.
 - The main canvas, navigation, top bar, lesson stages, vocabulary cards, progress panels, and form controls use a consistent neutral dark-surface hierarchy.
 - The Rule → Words → Practice lesson path and all existing lesson interactions remain in place.
 - Desktop uses a centered content column beside a dark navigation rail; mobile uses a dismissible navigation drawer.
