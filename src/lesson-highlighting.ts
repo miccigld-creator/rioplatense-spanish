@@ -48,6 +48,7 @@ function collectExplicitTerms(value: unknown, terms: Set<string>) {
  */
 export function getLessonTargetTerms(lesson: Lesson): string[] {
   const terms = new Set<string>()
+  const lessonText = JSON.stringify(lesson)
   collectExplicitTerms(lesson, terms)
 
   for (const row of lesson.table ?? []) {
@@ -61,10 +62,12 @@ export function getLessonTargetTerms(lesson: Lesson): string[] {
       const bare = variant.replace(/^(?:el|la|los|las|un|una|unos|unas)\s+/iu, '')
       if (bare !== variant) addTerm(terms, bare)
 
-      // Generate the regular singular/plural counterpart for one-word
-      // vocabulary items, while avoiding articles and multiword phrases.
+      // Include regular plural forms only when that form is actually used
+      // somewhere in this lesson. This avoids treating unrelated words such
+      // as "bienes" or artificial verb plurals as vocabulary targets.
       if (/^\p{L}+$/u.test(bare) && !/^(?:el|la|los|las|un|una|unos|unas)$/iu.test(bare)) {
-        addTerm(terms, pluralize(bare))
+        const plural = pluralize(bare)
+        if (containsWholeTerm(lessonText, plural)) addTerm(terms, plural)
       }
     }
   }
@@ -76,7 +79,15 @@ export function getLessonTargetTerms(lesson: Lesson): string[] {
 }
 
 function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+')
+}
+
+function containsWholeTerm(copy: string, term: string) {
+  const matcher = new RegExp(`(?<![\\p{L}\\p{N}_])${escapeRegExp(term)}(?![\\p{L}\\p{N}_])`, 'iu')
+  return matcher.test(copy)
 }
 
 /**
