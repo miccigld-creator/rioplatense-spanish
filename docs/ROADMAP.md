@@ -19,7 +19,11 @@ This roadmap is intentionally staged. Do not start AI, accounts, or backend work
 - [x] Replace the dense lesson page with a guided Rule → Words → Practice sequence.
 - [x] Simplify the home screen around the next lesson and course progress.
 - [x] Increase the type scale and primary control sizes.
-- [ ] Visually QA the refreshed UI at desktop and mobile widths.
+- [x] Replace accumulated legacy CSS with a unified, responsive light visual system.
+- [x] Use accessible high-contrast text and action colors with restrained accent surfaces.
+- [x] Define responsive vocabulary-card aspect ratios and minimum heights.
+- [x] Keep typography local/system-based so the UI does not depend on a font CDN.
+- [ ] Visually QA the refreshed UI at desktop, tablet, and mobile widths.
 - [ ] Let students mark individual vocabulary cards as known/learning.
 - [ ] Add a dedicated review queue for mistakes.
 - [ ] Add spaced repetition for vocabulary and grammar forms.
