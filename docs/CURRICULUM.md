@@ -25,7 +25,7 @@ Each lesson follows this sequence:
    - Recall: produce a form or phrase without seeing the answer.
    - Application: use the target language in a short, meaningful context.
 4. **Mixed test:** a separate no-hint checkpoint mixes the lesson objectives. Lesson 5 also retrieves previously taught SER, ESTAR, and IR material.
-5. **Spaced review:** after lesson completion, practice and test prompts enter a local review queue. The first review is due after one day. Correct reviews progress through 3, 7, 14, 30, and 60-day intervals. An incorrect review resets the next interval to one day.
+5. **Spaced review:** after lesson completion, vocabulary, practice, and test prompts enter a local review queue. The first review is due after one day. Correct reviews progress through 3, 7, 14, 30, and 60-day intervals. An incorrect review resets the next interval to one day.
 
 Do not present an exercise before its required grammar and vocabulary. Do not assume a word is known merely because it is common. Learners may reopen completed stages; review must not lock past content.
 
