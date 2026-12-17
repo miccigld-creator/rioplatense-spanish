@@ -859,7 +859,7 @@ function ReviewPage({ items, onResult }: {
             {!feedback.correct && <div className="practice-correct-answer"><span>Expected answer</span><strong>{feedback.expected}</strong></div>}
             <p>{feedback.explanation}</p>
             <p className="review-interval-note">
-              {feedback.correct ? 'Next review: in ' + (item.repetitions < 1 ? 3 : item.repetitions === 1 ? 7 : item.repetitions === 2 ? 14 : item.repetitions === 3 ? 30 : 60) + ' days.' : 'This item has been reset to a one-day interval.'}
+              {feedback.correct ? 'Next review: in ' + item.intervalDays + ' days.' : 'This item has been reset to a one-day interval.'}
             </p>
           </div>
           <div className="lesson-stage-actions">
