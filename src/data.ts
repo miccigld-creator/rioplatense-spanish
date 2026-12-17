@@ -60,7 +60,7 @@ export const lessons: Lesson[] = [
         title: 'Refer to one person',
         explanation: [
           'Use él for a man and ella for a woman.',
-          'Usted is the formal or respectful singular form of you. Use [[vos]] for informal conversation in Buenos Aires.',
+          'Usted is the formal or respectful singular form of [[you]]. Use [[vos]] for informal conversation in Buenos Aires.',
         ],
         tableRows: [2, 3, 4],
         
@@ -93,9 +93,9 @@ export const lessons: Lesson[] = [
       { person: '[[you]] (informal, singular)', form: '[[vos]]' },
       { person: 'he', form: 'él' },
       { person: 'she', form: 'ella' },
-      { person: 'you (formal, singular)', form: 'usted' },
+      { person: '[[you]] (formal, singular)', form: 'usted' }, 
       { person: 'we', form: 'nosotros / nosotras' },
-      { person: 'you (plural)', form: 'ustedes' },
+      { person: '[[you]] (plural)', form: 'ustedes' }, 
       { person: 'they', form: 'ellos / ellas' },
     ],
     examples: [
@@ -221,7 +221,7 @@ export const lessons: Lesson[] = [
           'Use ESTAR for location and many feelings or temporary states.',
           'Compare Soy argentino (identity) with Estoy en Buenos Aires (location).',
         ],
-        examples: [{ spanish: 'Estoy en casa.', english: 'I am at home.' }, { spanish: 'Vos estás cansado.', english: 'You are tired.' }, { spanish: 'Estamos en Buenos Aires.', english: 'We are in Buenos Aires.' }],
+        examples: [{ spanish: 'Estoy en casa.', english: 'I am at home.' }, { spanish: '[[Vos]] estás cansado.', english: '[[You]] are tired.' }, { spanish: 'Estamos en Buenos Aires.', english: 'We are in Buenos Aires.' }],
       },
     ],
     testExercises: [
@@ -295,7 +295,7 @@ export const lessons: Lesson[] = [
           'For a destination, use IR + a + place: voy a casa, vas a Argentina.',
           'Before a masculine noun with el, a + el contracts to al: al trabajo.',
         ],
-        examples: [{ spanish: 'Voy a Buenos Aires.', english: 'I am going to Buenos Aires.' }, { spanish: '¿Vos vas a casa?', english: 'Are you going home?' }, { spanish: 'Ellos van al trabajo.', english: 'They are going to work.' }],
+        examples: [{ spanish: 'Voy a Buenos Aires.', english: 'I am going to Buenos Aires.' }, { spanish: '¿[[Vos]] vas a casa?', english: 'Are [[you]] going home?' }, { spanish: 'Ellos van al trabajo.', english: 'They are going to work.' }],
       },
     ],
     testExercises: [
@@ -371,7 +371,7 @@ export const lessons: Lesson[] = [
           'Use TENER for possession and everyday expressions such as tener hambre, tener sed, and tener sueño.',
           'Spanish says have hunger; English says I am hungry. Learn the Spanish expression rather than translating it word for word.',
         ],
-        examples: [{ spanish: 'Tengo hambre.', english: 'I am hungry.' }, { spanish: 'Tenés sed.', english: 'You are thirsty.' }, { spanish: 'Tenemos tiempo.', english: 'We have time.' }],
+        examples: [{ spanish: 'Tengo hambre.', english: 'I am hungry.' }, { spanish: 'Tenés sed.', english: '[[You]] are thirsty.' }, { spanish: 'Tenemos tiempo.', english: 'We have time.' }],
       },
     ],
     testExercises: [
