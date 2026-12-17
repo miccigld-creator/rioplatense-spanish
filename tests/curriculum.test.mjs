@@ -32,3 +32,16 @@ test('IR lesson teaches the natural destination phrase “a casa”', () => {
   const ir = lessons.find((lesson) => lesson.title === 'IR')
   assert.ok(ir?.vocabulary.some((word) => word.spanish === 'a casa'))
 })
+
+test('lesson tables use semantic headers instead of ambiguous PERSON / SPANISH labels', () => {
+  const ser = lessons.find((lesson) => lesson.title === 'SER')
+  assert.deepEqual(ser?.tableHeaders, { left: 'SUBJECT PRONOUN', right: 'SER FORM' })
+
+  const pronouns = lessons.find((lesson) => lesson.title === 'Personal pronouns')
+  assert.deepEqual(pronouns?.tableHeaders, { left: 'MEANING', right: 'PRONOUN' })
+
+  for (const title of ['ESTAR', 'IR', 'TENER']) {
+    const lesson = lessons.find((item) => item.title === title)
+    assert.deepEqual(lesson?.tableHeaders, { left: 'SUBJECT PRONOUN', right: `${title} FORM` })
+  }
+})
