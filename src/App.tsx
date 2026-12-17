@@ -22,10 +22,12 @@ function renderLessonCopy(copy: string) {
   })
 }
 
-function renderLessonTermOrCopy(copy: string) {
-  return /^(yo|vos|i|you|tú)$/i.test(copy.trim())
-    ? <span className="lesson-term-chip">{copy}</span>
-    : renderLessonCopy(copy)
+function renderSpanishAnswer(copy: string) {
+  const parts = copy.split(/(\\b(?:yo|vos|tú)\\b)/giu)
+  return parts.map((part, index) => /^(yo|vos|tú)$/i.test(part)
+    ? <span className="lesson-term-chip" key={index}>{part}</span>
+    : part
+  )
 }
 
 function App() {
@@ -158,7 +160,7 @@ function App() {
             const isComplete = progress.completedLessons.includes(lesson.id)
             return <button key={lesson.id} className={`lesson-nav-item ${page === 'lesson' && activeLessonId === lesson.id ? 'selected' : ''}`} onClick={() => openLesson(lesson.id)}>
               <span className={`lesson-number ${isComplete ? 'done' : ''}`}>{isComplete ? <Check size={12} /> : String(lesson.id).padStart(2, '0')}</span>
-              <span className="lesson-nav-text">{lesson.title}</span>
+              <span className="lesson-nav-text">{renderLessonCopy(lesson.title)}</span>
               {isComplete && <span className="lesson-done-dot" />}
             </button>
           })}
@@ -173,7 +175,7 @@ function App() {
         <header className="topbar">
           <div className="topbar-left">
             <button className="icon-button menu-mobile" onClick={() => setMobileNav(true)} aria-label="Open navigation"><Menu size={19} /></button>
-            <div className="breadcrumb"><strong>{page === 'home' ? 'Overview' : page === 'lesson' ? activeLesson.title : page === 'vocabulary' ? 'Vocabulary' : 'Your progress'}</strong></div>
+            <div className="breadcrumb"><strong>{page === 'home' ? 'Overview' : page === 'lesson' ? activeLesson.title : page === 'vocabulary' ? 'Vocabulary' : page === 'review' ? 'Spaced review' : 'Your progress'}</strong></div>
           </div>
           <div className="topbar-right">
             <div className={`connection-pill ${online ? 'online' : 'offline'}`}>{online ? <Wifi size={13} /> : <WifiOff size={13} />}<span>{online ? 'Online' : 'Offline mode'}</span></div>
@@ -256,8 +258,8 @@ function HomePage({ progress, progressPercent, dueReviewCount, onOpenLesson, onN
                   {done ? <Check size={18} /> : String(lesson.id).padStart(2, '0')}
                 </span>
                 <span className="home-lesson-copy">
-                  <strong>{lesson.title}</strong>
-                  <small>{lesson.subtitle}</small>
+                  <strong>{renderLessonCopy(lesson.title)}</strong>
+                  <small>{renderLessonCopy(lesson.subtitle)}</small>
                 </span>
                 <span className="home-lesson-duration">{lesson.duration}</span>
                 <span className="home-lesson-status">{done ? 'Done' : active ? 'Next' : 'Start'}</span>
@@ -424,7 +426,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
       {stage === 'learn' && objective && (
         <section className="lesson-stage-card">
           <div className="lesson-stage-kicker"><BookOpen size={17} /> OBJECTIVE {String(objectiveIndex + 1).padStart(2, '0')} / {String(lesson.objectives.length).padStart(2, '0')}</div>
-          <h1>{lesson.title}</h1>
+          <h1>{renderLessonCopy(lesson.title)}</h1>
           <h2>{objective.title}</h2>
           <div className="lesson-rule-copy">
             {objective.explanation.map((paragraph, index) => (
@@ -505,7 +507,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                       aria-pressed={answer === choice}
                       onClick={() => setAnswer(choice)}
                     >
-                      <span>{String.fromCharCode(65 + index)}</span>{renderLessonTermOrCopy(choice)}
+                      <span>{String.fromCharCode(65 + index)}</span>{renderLessonCopy(choice)}
                     </button>
                   ))}
                 </div>
@@ -540,7 +542,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               {!feedback.correct && (
                 <div className="practice-correct-answer">
                   <span>Correct answer</span>
-                  <strong>{renderLessonTermOrCopy(feedback.expected)}</strong>
+                  <strong>{renderSpanishAnswer(feedback.expected)}</strong>
                 </div>
               )}
               <p>{renderLessonCopy(feedback.explanation)}</p>
@@ -713,15 +715,15 @@ function VocabularyDeck({ vocabulary, title, description, onComplete, lessonId, 
           <span className="word-card-inner">
             <span className="word-card-face word-card-front">
               <span className="word-card-symbol" aria-hidden="true">{currentWord.symbol}</span>
-              {currentWord.context && <span className="word-card-context">{currentWord.context}</span>}
+              {currentWord.context && <span className="word-card-context">{renderLessonCopy(currentWord.context)}</span>}
               <span className="word-card-side-label">ENGLISH MEANING</span>
-              <span className="word-card-primary">{currentWord.english}</span>
+              <span className="word-card-primary">{renderLessonCopy(currentWord.english)}</span>
               <span className="word-card-flip-prompt">Press Space to flip · Spanish on the back</span>
             </span>
             <span className="word-card-face word-card-back">
               <span className="word-card-side-label">SPANISH</span>
-              <span className="word-card-spanish">{currentWord.spanish}</span>
-              <span className="word-card-english">{currentWord.english}</span>
+              <span className="word-card-spanish">{renderLessonCopy(currentWord.spanish)}</span>
+              <span className="word-card-english">{renderLessonCopy(currentWord.english)}</span>
               <span className="word-card-flip-prompt">Press Space to return to the prompt</span>
             </span>
           </span>
@@ -825,8 +827,8 @@ function ProgressPage({ progress, accuracy, onReset, onOpenLesson }: { progress:
   return <>
     <div className="page-heading-row"><div><div className="eyebrow"><span className="eyebrow-line" /> YOUR LEARNING DATA</div><h1>Progress <em>report.</em></h1><p>Your progress is stored locally in this browser. No account is required.</p></div><button className="quiet-button" onClick={onReset}><RotateCcw size={14} /> Reset progress</button></div>
     <div className="progress-summary-grid"><div className="progress-summary-card"><div className="eyebrow">LESSONS COMPLETED</div><div className="big-stat">{completed}<span> / {lessons.length}</span></div><div className="progress-line"><span style={{ width: `${(completed / lessons.length) * 100}%` }} /></div></div><div className="progress-summary-card"><div className="eyebrow">ANSWER ACCURACY</div><div className="big-stat">{accuracy}<span>%</span></div><p>{progress.attempts} total attempts</p></div><div className="progress-summary-card"><div className="eyebrow">ITEMS TO REVIEW</div><div className="big-stat">{progress.mistakes.length}<span></span></div><p>Recent incorrect answers saved</p></div></div>
-    <section className="content-panel progress-course-panel"><div className="panel-heading"><span className="panel-number">01</span><div><div className="eyebrow">COURSE STATUS</div><h2>Lesson completion</h2></div></div>{lessons.map((lesson) => { const done = progress.completedLessons.includes(lesson.id); return <button className="progress-lesson-row" key={lesson.id} onClick={() => onOpenLesson(lesson.id)}><span className={`progress-check ${done ? 'done' : ''}`}>{done && <Check size={13} />}</span><span>{lesson.title}<small>{lesson.subtitle}</small></span><strong>{done ? 'Completed' : 'Not completed'}</strong><ArrowRight size={15} /></button> })}</section>
-    <section className="content-panel mistakes-panel"><div className="panel-heading"><span className="panel-number">02</span><div><div className="eyebrow">REVIEW MATERIAL</div><h2>Recent mistakes</h2></div></div>{recentMistakes.length ? <div className="mistake-list">{recentMistakes.map((mistake, index) => <div className="mistake-row" key={`${mistake.at}-${index}`}><div className="mistake-mark"><X size={14} /></div><div className="mistake-copy"><strong>{mistake.prompt}</strong><span>Your answer: {mistake.given || '—'}</span></div><div className="mistake-expected"><small>EXPECTED</small><strong>{mistake.expected}</strong></div></div>)}</div> : <div className="empty-state"><div className="empty-state-icon"><CheckCircle2 size={22} /></div><strong>No recorded mistakes yet</strong><span>Incorrect exercise answers will appear here for review.</span></div>}</section>
+    <section className="content-panel progress-course-panel"><div className="panel-heading"><span className="panel-number">01</span><div><div className="eyebrow">COURSE STATUS</div><h2>Lesson completion</h2></div></div>{lessons.map((lesson) => { const done = progress.completedLessons.includes(lesson.id); return <button className="progress-lesson-row" key={lesson.id} onClick={() => onOpenLesson(lesson.id)}><span className={`progress-check ${done ? 'done' : ''}`}>{done && <Check size={13} />}</span><span>{renderLessonCopy(lesson.title)}<small>{renderLessonCopy(lesson.subtitle)}</small></span><strong>{done ? 'Completed' : 'Not completed'}</strong><ArrowRight size={15} /></button> })}</section>
+    <section className="content-panel mistakes-panel"><div className="panel-heading"><span className="panel-number">02</span><div><div className="eyebrow">REVIEW MATERIAL</div><h2>Recent mistakes</h2></div></div>{recentMistakes.length ? <div className="mistake-list">{recentMistakes.map((mistake, index) => <div className="mistake-row" key={`${mistake.at}-${index}`}><div className="mistake-mark"><X size={14} /></div><div className="mistake-copy"><strong>{renderLessonCopy(mistake.prompt)}</strong><span>Your answer: {mistake.given ? renderSpanishAnswer(mistake.given) : '—'}</span></div><div className="mistake-expected"><small>EXPECTED</small><strong>{renderSpanishAnswer(mistake.expected)}</strong></div></div>)}</div> : <div className="empty-state"><div className="empty-state-icon"><CheckCircle2 size={22} /></div><strong>No recorded mistakes yet</strong><span>Incorrect exercise answers will appear here for review.</span></div>}</section>
   </>
 }
 
@@ -892,7 +894,7 @@ function ReviewPage({ items, onResult }: {
             <div className="practice-feedback-title">
               {feedback.correct ? <><CheckCircle2 size={23} /> Correct</> : <><CircleHelp size={23} /> Not quite</>}
             </div>
-            {!feedback.correct && <div className="practice-correct-answer"><span>Expected answer</span><strong>{renderLessonTermOrCopy(feedback.expected)}</strong></div>}
+            {!feedback.correct && <div className="practice-correct-answer"><span>Expected answer</span><strong>{renderSpanishAnswer(feedback.expected)}</strong></div>}
             <p>{renderLessonCopy(feedback.explanation)}</p>
             <p className="review-interval-note">
               {feedback.correct ? 'Next review: in ' + item.intervalDays + ' days.' : 'This item has been reset to a one-day interval.'}
