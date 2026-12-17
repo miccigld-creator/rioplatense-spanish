@@ -31,20 +31,19 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 ## Current UI
 
-- Rebuilt `src/styles.css` as one visual system instead of layering overrides over legacy styles.
-- Bright, restrained palette: very light green-grey canvas, white surfaces, dark readable text, deep green primary actions, and pale green/blue/sand/clay supporting tints.
-- Simplified navigation markup: removed redundant breadcrumb text, placeholder profile avatar, and footer marketing copy.
-- Desktop uses a centered content column beside a light navigation rail; mobile uses a dismissible navigation drawer.
+- The interface uses a dark charcoal/green study workspace with near-white text, muted grey-green supporting text, and mint-green active/progress accents.
+- The main canvas, navigation, top bar, lesson stages, vocabulary cards, progress panels, and form controls use a consistent dark-surface hierarchy.
 - The Rule → Words → Practice lesson path and all existing lesson interactions remain in place.
-- Vocabulary cards use responsive aspect ratios with minimum heights: 1.28:1 desktop, 1.18:1 tablet, and 1.08:1 narrow mobile.
-- Typography uses only local system fonts. No external font/CDN request was added, preserving offline rendering.
-- Representative palette contrast pairs were checked against the 4.5:1 WCAG AA normal-text threshold; rendered-page accessibility still requires browser QA.
+- Desktop uses a centered content column beside a dark navigation rail; mobile uses a dismissible navigation drawer.
+- Vocabulary cards retain responsive aspect ratios with minimum heights: 1.28:1 desktop, 1.18:1 tablet, and 1.08:1 narrow mobile.
+- Typography uses only local system fonts. No external font/CDN request is required, preserving offline rendering.
+- Representative text and control contrast pairs were checked against the 4.5:1 WCAG AA normal-text threshold; full rendered-page accessibility still requires browser QA.
 - Design decisions and acceptance checks are documented in `docs/UI_RESEARCH.md` and `docs/ARCHITECTURE.md`.
 
 ## Verification status
 
-- The prior code baseline passed `npm.cmd test` (8 tests) and `npm.cmd run build` before this visual rebuild.
-- The current UI rebuild has not yet been tested in the owner's local environment or visually inspected in a browser.
+- The previous light-theme baseline passed CI with 8 tests and a successful production build.
+- The current dark-theme update has not yet been tested in the owner's local environment or visually inspected in a browser.
 - GitHub Actions CI is configured to run `npm run check` on pushes to `main`; inspect the run for the current head before claiming test success.
 - No production deployment has been performed.
 
