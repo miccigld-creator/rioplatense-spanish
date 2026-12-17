@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, CircleHelp, GraduationCap, Home, Layers3, Lightbulb, Menu, RotateCcw, Target, Wifi, WifiOff, X } from 'lucide-react'
 import { lessons, type Exercise, type Lesson, type Vocab } from './data'
-import { checkAnswer } from './answer-check'
+import { checkAnswer, checkVocabularyAnswer } from './answer-check'
 import { emptyProgress, loadProgress, saveProgress, type Progress } from './storage'
 
 type Page = 'home' | 'lesson' | 'vocabulary' | 'progress'
@@ -20,7 +20,6 @@ function App() {
   const [mobileNav, setMobileNav] = useState(false)
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null)
   const [installAvailable, setInstallAvailable] = useState(false)
-  const [vocabRevealed, setVocabRevealed] = useState<string[]>([])
 
   useEffect(() => {
     loadProgress().then((saved) => {
@@ -144,7 +143,7 @@ function App() {
             correct: current.correct + (correct ? 1 : 0),
             mistakes: correct ? current.mistakes : [{ lessonId: activeLesson.id, prompt: exercise.prompt, expected: bestAnswer(exercise), given: answer, at: Date.now() }, ...current.mistakes].slice(0, 30),
           }))} onBack={() => navigate('home')} onNext={() => activeLesson.id < lessons.length ? openLesson(activeLesson.id + 1) : navigate('home')} />}
-          {page === 'vocabulary' && <VocabularyPage revealed={vocabRevealed} onToggle={(key) => setVocabRevealed((current) => current.includes(key) ? current.filter((item) => item !== key) : [...current, key])} />}
+          {page === 'vocabulary' && <VocabularyPage />}
           {page === 'progress' && <ProgressPage progress={progress} accuracy={accuracy} onReset={resetProgress} onOpenLesson={openLesson} />}
         </div>
       </main>
@@ -325,25 +324,12 @@ function LessonPage({ lesson, completed, onComplete, onRecord, onBack, onNext }:
       )}
 
       {stage === 'words' && (
-        <section className="lesson-stage-card">
-          <div className="lesson-stage-kicker"><Layers3 size={17} /> VOCABULARY</div>
-          <div className="lesson-stage-heading">
-            <div>
-              <h1>Words to know</h1>
-              <p>Tap a card to reveal its meaning.</p>
-            </div>
-            <strong>{lesson.vocabulary.length}</strong>
-          </div>
-          <div className="lesson-vocabulary-grid">
-            {lesson.vocabulary.map((word, index) => (
-              <VocabCard key={word.spanish + index} vocab={word} />
-            ))}
-          </div>
-          <div className="lesson-stage-actions">
-            <button className="secondary-button" onClick={() => setStage('learn')}><ArrowLeft size={17} /> Back</button>
-            <button className="primary-button" onClick={() => setStage('practice')}>Start practice <ArrowRight size={19} /></button>
-          </div>
-        </section>
+        <VocabularyDeck
+          vocabulary={lesson.vocabulary}
+          title="One word at a time"
+          description="Read the English meaning, type the Spanish word you remember, then flip the card to check."
+          onComplete={() => setStage('practice')}
+        />
       )}
 
       {stage === 'practice' && (
@@ -408,19 +394,199 @@ function LessonPage({ lesson, completed, onComplete, onRecord, onBack, onNext }:
   )
 }
 
-function VocabCard({ vocab }: { vocab: Vocab }) {
-  const [revealed, setRevealed] = useState(false)
-  return <button className={`vocab-card vocab-${vocab.color} ${revealed ? 'revealed' : ''}`} onClick={() => setRevealed((value) => !value)} aria-label={`${vocab.spanish}, reveal translation`}>
-    <div className="vocab-symbol">{vocab.symbol}</div><div className="vocab-word">{vocab.spanish}</div><div className="vocab-meaning">{revealed ? vocab.english : 'Tap to reveal meaning'}</div><div className="vocab-tap">{revealed ? 'HIDE' : 'REVEAL'} <ArrowRight size={11} /></div>
-  </button>
+type DeckVocab = Vocab & { context?: string }
+
+function VocabularyDeck({ vocabulary, title, description, onComplete }: {
+  vocabulary: DeckVocab[]
+  title: string
+  description: string
+  onComplete?: () => void
+}) {
+  const [wordIndex, setWordIndex] = useState(0)
+  const [flipped, setFlipped] = useState(false)
+  const [typedWord, setTypedWord] = useState('')
+  const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null)
+  const [reviewed, setReviewed] = useState<number[]>([])
+  const [finished, setFinished] = useState(false)
+  const currentWord = vocabulary[wordIndex]
+
+  if (!currentWord) return null
+
+  const reviewedCurrent = reviewed.includes(wordIndex)
+  const isLastWord = wordIndex === vocabulary.length - 1
+  const reviewPercent = Math.round((reviewed.length / vocabulary.length) * 100)
+
+  const markReviewed = () => {
+    setReviewed((current) => current.includes(wordIndex) ? current : [...current, wordIndex])
+  }
+
+  const showAnswer = () => {
+    setFlipped(true)
+    setFeedback(null)
+    markReviewed()
+  }
+
+  const flipCard = () => {
+    const revealing = !flipped
+    setFlipped(revealing)
+    if (revealing) {
+      setFeedback((current) => current === 'correct' ? current : null)
+      markReviewed()
+    }
+  }
+
+  const submitWord = () => {
+    if (!typedWord.trim() || feedback === 'correct') return
+    const correct = checkVocabularyAnswer(typedWord, currentWord.spanish)
+    if (correct) {
+      setFeedback('correct')
+      setFlipped(true)
+      markReviewed()
+    } else {
+      setFeedback('incorrect')
+    }
+  }
+
+  const moveToWord = (nextIndex: number) => {
+    setWordIndex(nextIndex)
+    setFlipped(false)
+    setTypedWord('')
+    setFeedback(null)
+  }
+
+  const nextWord = () => {
+    if (!reviewedCurrent) return
+    if (isLastWord) {
+      if (onComplete) onComplete()
+      else setFinished(true)
+      return
+    }
+    moveToWord(wordIndex + 1)
+  }
+
+  const restart = () => {
+    setWordIndex(0)
+    setFlipped(false)
+    setTypedWord('')
+    setFeedback(null)
+    setReviewed([])
+    setFinished(false)
+  }
+
+  if (finished) {
+    return (
+      <section className="lesson-stage-card word-deck-card word-deck-complete">
+        <div className="lesson-complete-mark"><CheckCircle2 size={42} /></div>
+        <div className="lesson-stage-kicker">VOCABULARY REVIEW COMPLETE</div>
+        <h1>Every word, reviewed.</h1>
+        <p>You worked through all {vocabulary.length} words one at a time.</p>
+        <div className="lesson-stage-actions">
+          <button className="secondary-button" onClick={restart}><RotateCcw size={17} /> Review again</button>
+        </div>
+      </section>
+    )
+  }
+
+  return (
+    <section className="lesson-stage-card word-deck-card">
+      <div className="lesson-stage-kicker"><Layers3 size={17} /> ACTIVE RECALL · VOCABULARY</div>
+      <div className="lesson-stage-heading word-deck-heading">
+        <div>
+          <h1>{title}</h1>
+          <p>{description}</p>
+        </div>
+        <strong>{String(wordIndex + 1).padStart(2, '0')} / {String(vocabulary.length).padStart(2, '0')}</strong>
+      </div>
+
+      <div className="word-deck-progress-meta">
+        <span>WORD {String(wordIndex + 1).padStart(2, '0')} OF {String(vocabulary.length).padStart(2, '0')}</span>
+        <span>{reviewed.length} REVIEWED</span>
+      </div>
+      <div className="word-deck-progress-track"><span style={{ width: reviewPercent + '%' }} /></div>
+
+      <p className="word-card-instruction">Try to recall the Spanish before turning the card over.</p>
+      <div className="word-card-viewport">
+        <button
+          type="button"
+          className={'word-flip-card' + (flipped ? ' is-flipped' : '')}
+          onClick={flipCard}
+          aria-pressed={flipped}
+          aria-label={flipped ? 'Show the English meaning' : 'Reveal the Spanish word'}
+        >
+          <span className="word-card-inner">
+            <span className="word-card-face word-card-front">
+              <span className="word-card-symbol" aria-hidden="true">{currentWord.symbol}</span>
+              {currentWord.context && <span className="word-card-context">{currentWord.context}</span>}
+              <span className="word-card-side-label">ENGLISH MEANING</span>
+              <span className="word-card-primary">{currentWord.english}</span>
+              <span className="word-card-flip-prompt">Click to flip · Spanish on the back</span>
+            </span>
+            <span className="word-card-face word-card-back">
+              <span className="word-card-side-label">SPANISH</span>
+              <span className="word-card-spanish">{currentWord.spanish}</span>
+              <span className="word-card-english">{currentWord.english}</span>
+              <span className="word-card-flip-prompt">Click to return to the prompt</span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <div className="word-recall-panel">
+        <label htmlFor="word-recall-input">TYPE THE SPANISH WORD YOU REMEMBER</label>
+        <div className="word-answer-row">
+          <input
+            id="word-recall-input"
+            className="word-answer-input"
+            type="text"
+            value={typedWord}
+            onChange={(event) => {
+              setTypedWord(event.target.value)
+              if (feedback === 'incorrect') setFeedback(null)
+            }}
+            onKeyDown={(event) => { if (event.key === 'Enter') submitWord() }}
+            placeholder="Type in Spanish…"
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            disabled={feedback === 'correct'}
+          />
+          <button className="primary-button word-check-button" onClick={submitWord} disabled={!typedWord.trim() || feedback === 'correct'}>
+            Check word <ArrowRight size={18} />
+          </button>
+        </div>
+        {feedback === 'correct' && <p className="word-recall-feedback is-correct" role="status"><CheckCircle2 size={17} /> Correct. The Spanish side is now revealed.</p>}
+        {feedback === 'incorrect' && <p className="word-recall-feedback is-incorrect" role="status"><CircleHelp size={17} /> Not quite. Try again, or reveal the answer.</p>}
+        <button className="text-button word-reveal-button" onClick={showAnswer}>I don't know yet — reveal answer</button>
+      </div>
+
+      <div className="word-deck-actions">
+        <button className="secondary-button" onClick={() => moveToWord(wordIndex - 1)} disabled={wordIndex === 0}>
+          <ArrowLeft size={17} /> Previous
+        </button>
+        <span>{reviewedCurrent ? 'Word reviewed' : 'Type it or reveal it to continue'}</span>
+        <button className="primary-button" onClick={nextWord} disabled={!reviewedCurrent}>
+          {isLastWord ? (onComplete ? 'Start practice' : 'Finish review') : 'Next word'} <ArrowRight size={18} />
+        </button>
+      </div>
+    </section>
+  )
 }
 
-function VocabularyPage({ revealed, onToggle }: { revealed: string[]; onToggle: (key: string) => void }) {
-  const groups = lessons.map((lesson) => ({ lesson, words: lesson.vocabulary }))
-  return <>
-    <div className="page-heading-row"><div><div className="eyebrow"><span className="eyebrow-line" /> BUILD YOUR WORD BANK</div><h1>Vocabulary <em>cards.</em></h1><p>Words are introduced inside lessons first. Review them here whenever you need.</p></div><div className="vocab-count-bubble"><strong>{groups.reduce((total, group) => total + group.words.length, 0)}</strong><span>WORDS</span></div></div>
-    {groups.map(({ lesson, words }) => <section className="vocab-group" key={lesson.id}><div className="vocab-group-heading"><div><span className="eyebrow">LESSON {String(lesson.id).padStart(2, '0')}</span><h2>{lesson.title}</h2></div><span>{words.length} words</span></div><div className="vocab-grid page-vocab-grid">{words.map((word, index) => { const key = `${lesson.id}-${index}`; const isRevealed = revealed.includes(key); return <button className={`vocab-card vocab-${word.color} ${isRevealed ? 'revealed' : ''}`} key={key} onClick={() => onToggle(key)}><div className="vocab-symbol">{word.symbol}</div><div className="vocab-word">{word.spanish}</div><div className="vocab-meaning">{isRevealed ? word.english : 'Tap to reveal meaning'}</div><div className="vocab-tap">{isRevealed ? 'HIDE' : 'REVEAL'} <ArrowRight size={11} /></div></button> })}</div></section>)}
-  </>
+function VocabularyPage() {
+  const vocabulary = lessons.flatMap((lesson) => lesson.vocabulary.map((word) => ({ ...word, context: lesson.title })))
+  return (
+    <>
+      <div className="page-heading-row">
+        <div>
+          <div className="eyebrow"><span className="eyebrow-line" /> BUILD YOUR WORD BANK</div>
+          <h1>Vocabulary <em>practice.</em></h1>
+          <p>Work through the words one by one. Recall the Spanish, type it, and turn the card to check.</p>
+        </div>
+        <div className="vocab-count-bubble"><strong>{vocabulary.length}</strong><span>WORDS</span></div>
+      </div>
+      <VocabularyDeck vocabulary={vocabulary} title="One word at a time" description="Read the English meaning and type the Spanish word you remember before revealing the answer." />
+    </>
+  )
 }
 
 function ProgressPage({ progress, accuracy, onReset, onOpenLesson }: { progress: Progress; accuracy: number; onReset: () => void; onOpenLesson: (id: number) => void }) {
