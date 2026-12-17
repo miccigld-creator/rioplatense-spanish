@@ -23,7 +23,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 - React + TypeScript + Vite single-page PWA.
 - Five lessons: personal pronouns, SER, ESTAR, IR, TENER.
-- English explanations, Argentine voseo examples, conjugation tables, vocabulary cards, translation exercises, deterministic answer checking, and correction explanations.
+- English explanations, Argentine voseo examples, conjugation tables, sequential 3D vocabulary flashcards, typed word recall, translation exercises, deterministic answer checking, and correction explanations.
 - Progress and recent mistakes stored locally in IndexedDB, with localStorage fallback.
 - PWA manifest and custom service worker with generated precache manifest.
 - Cloudflare Wrangler configuration for an isolated Worker named rioplatense-spanish, without custom-domain routes.
@@ -35,8 +35,9 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Backgrounds and vocabulary cards are neutral; large surfaces are not tinted green or blue.
 - Blue is limited to interactive accents, selection, and progress. Green and warm colors are reserved for genuine success, warning, or error states.
 - The main canvas, navigation, top bar, lesson stages, vocabulary cards, progress panels, and form controls use a consistent neutral dark-surface hierarchy.
-- The Rule → Words → Practice lesson path and all existing lesson interactions remain in place.
-- Desktop uses a centered content column beside a dark navigation rail; mobile uses a dismissible navigation drawer.
+- The Rule → Words → Practice lesson path remains. Words now advances one vocabulary item at a time: English cue, typed Spanish recall, 3D card flip to reveal the Spanish, then next word.
+- The standalone Vocabulary page uses the same sequential deck rather than displaying all words in a grid.
+- Desktop uses a wider centered content canvas beside a dark navigation rail; lesson flow supports up to approximately 1,160 px while reading copy remains constrained. Mobile uses a dismissible navigation drawer.
 - Vocabulary cards retain responsive aspect ratios with minimum heights: 1.28:1 desktop, 1.18:1 tablet, and 1.08:1 narrow mobile.
 - Typography uses only local system fonts. No external font/CDN request is required, preserving offline rendering.
 - Representative text and control contrast pairs were checked against the 4.5:1 WCAG AA normal-text threshold; full rendered-page accessibility still requires browser QA.
@@ -52,7 +53,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 ## Known limitations
 
 - No AI tutor or Gemini integration.
-- No generated illustrations or audio.
+- Vocabulary currently uses its authored emoji symbols; generated illustration assets and audio have not yet been added.
 - No accounts, cloud database, or cross-device synchronization.
 - Offline behavior still needs testing against the production preview on desktop and mobile.
 - Full rendered accessibility and layout checks remain outstanding.
