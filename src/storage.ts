@@ -6,10 +6,11 @@ export type Mistake = {
   at: number
 }
 
-export type LessonStageCheckpoint = 'learn' | 'words' | 'practice' | 'complete'
+export type LessonStageCheckpoint = 'learn' | 'words' | 'practice' | 'test' | 'complete'
 
 export type LessonCheckpoint = {
   stage?: LessonStageCheckpoint
+  objectiveIndex?: number
   exerciseIndex?: number
   answer?: string
   exerciseFeedback?: { correct: boolean; explanation: string; expected: string } | null
