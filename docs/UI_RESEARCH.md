@@ -42,27 +42,28 @@ References:
 
 ## Current visual system
 
-The app uses a dark charcoal/green study workspace with near-white text and a restrained mint-green accent.
+The app uses a neutral graphite dark theme. Green is not the brand color. The interface uses off-white text, slate surfaces, and a restrained blue accent. Green is reserved for genuine success feedback and completed states.
 
-- Canvas: deep charcoal-green (#0d1511).
-- Navigation and top bar: dark forest-charcoal surfaces (#111b15).
-- Main cards and panels: elevated dark green-charcoal (#16221b / #17241c).
-- Primary action: medium green (#28794f) with white text.
-- Main text: near-white (#f2f7f3).
-- Body text: soft off-white (#d0ddd4).
-- Secondary text: muted grey-green (#b2c2b8).
-- Accent and progress: light mint (#a6e4b5 / #82cf94).
-- Supporting surfaces: dark green, blue, sand, and clay tints for vocabulary categories and feedback.
+- Canvas: deep charcoal (#0e1116).
+- Navigation and top bar: near-black graphite (#11161e).
+- Main cards and panels: elevated graphite/slate (#171d26 / #171e28).
+- Primary action: restrained blue (#4169a8) with white text.
+- Main text: near-white (#f3f5f8).
+- Body text: cool off-white (#d1d8e2).
+- Secondary text: cool grey (#aeb8c7).
+- Active navigation and focus: slate blue (#243248) and light blue (#a9c6ff).
+- Supporting surfaces: dark slate, muted clay, and muted sand for vocabulary categories and feedback.
+- Success green appears only in completion and correct-answer states.
 
-The color hierarchy is intentional: near-white is reserved for important content; muted grey-green supports secondary content; mint is reserved for active navigation, links, and progress; bright green is reserved for primary buttons. Avoid pure black, grey-on-grey low contrast, large saturated accent areas, and pure-white cards that break the dark surface system.
+The visual hierarchy should be mostly neutral: dark surfaces and light text do most of the work; blue is used for navigation, the primary CTA, and progress. Avoid green-tinted panels, green progress bars, mint-colored links, or multiple competing accent colors.
 
 Contrast pairs were checked against WCAG AA's 4.5:1 normal-text target:
-- Primary text #f2f7f3 on card #16221b: 15.15:1.
-- Body text #d0ddd4 on card #16221b: 11.71:1.
-- Secondary text #b2c2b8 on canvas #0d1511: 9.98:1.
-- White button text on primary #28794f: 5.33:1.
-- Mint accent #a6e4b5 on dark green #1d3024: 9.59:1.
-- Hint text #f1dfb4 on sand panel #352e1f: 10.21:1.
+- Primary text #f3f5f8 on card #171d26: 15.50:1.
+- Body text #d1d8e2 on card #171d26: 11.80:1.
+- Secondary text #aeb8c7 on canvas #0e1116: 9.44:1.
+- White button text on primary #4169a8: 5.51:1.
+- Light blue #a9c6ff on active slate #243248: 7.51:1.
+- Hint text #f4deb0 on sand panel #352f24: 10.06:1.
 
 These are representative token pairs, not a substitute for a complete rendered-page accessibility audit.
 
