@@ -40,56 +40,90 @@ References:
 - https://help.busuu.com/hc/en-us/articles/16941990776593-How-can-I-review-my-vocabulary
 - https://www.busuu.com/en/it-works/courses
 
-## Current visual system
+## Implemented visual system
 
-The implemented interface uses a restrained light sage theme: a pale neutral canvas, white content surfaces, dark green text, and a muted green primary action. The design is intentionally quiet; color indicates navigation, interaction, or feedback rather than decorating each lesson.
+The app uses a dark graphite interface with a restrained blue interaction accent. Green is reserved for successful completion, amber for caution, and muted red for incorrect states. The interface is intentionally low-noise: color communicates hierarchy or state rather than decorating unrelated content.
 
-- Canvas: pale neutral green-grey (#f4f7f4).
-- Navigation and top bar: near-white (#fbfcfb / white).
-- Main cards and panels: white (#ffffff).
-- Secondary surfaces: pale sage (#edf4ef / #f8fbf8).
-- Borders: muted grey-green (#dfe8e1 / #cbd9cf).
-- Primary action: dark green (#17634f), with deep green hover (#124b3c).
-- Main text: dark green-grey (#1d342b).
-- Body text: dark muted green (#344b40).
-- Secondary text: muted green-grey (#52685d / #596b61).
-- Focus: a visible green outline and soft focus ring.
-- Vocabulary cards use a shared neutral surface; category colors are not used as large backgrounds.
-- Correct and incorrect feedback use distinct restrained state colors.
+The source of truth for visual values is src/design-tokens.css. It is imported after src/styles.css, so semantic token values and component skins are applied consistently across every app screen.
 
-Representative contrast ratios against implemented surfaces:
-- Main text #1d342b on white #ffffff: 13.31:1.
-- Body text #344b40 on white #ffffff: 9.43:1.
-- Secondary text #52685d on canvas #f4f7f4: 5.56:1.
-- White button text on primary #17634f: 7.16:1.
-- White button text on hover #124b3c: 10.01:1.
+### Core semantic palette
 
-These are representative token pairs, not a substitute for a complete rendered-page accessibility audit.
+- Canvas: #0d1014.
+- Sidebar: #11151a.
+- Primary surface: #151a20.
+- Raised surface: #1a2028 / #202833.
+- Subtle and strong borders: #2b333d / #4a5868.
+- Primary text: #f3f6f9.
+- Body text: #c8d0d9.
+- Secondary text: #a9b3bf.
+- Muted text: #8995a3.
+- Primary action: #426ea9; hover: #7199d5.
+- Success, warning, and danger states each have their own foreground, surface, and border tokens.
 
-Typography uses the system UI font stack only. Do not add an external font request to the offline-first core unless the font files are bundled locally and covered by the service-worker precache.
+### Token groups
 
-## Layout and proportion rules
+src/design-tokens.css defines:
 
-- Desktop uses a fixed navigation rail and a wider centered content canvas. Lesson flow can use up to approximately 1,160 px, while reading-heavy copy keeps a narrower maximum line length; content should not stretch edge-to-edge on wide displays.
-- Main panels use consistent rounded corners, borders, and subtle shadows. Avoid nesting cards inside cards unless it clarifies hierarchy.
-- Vocabulary instruction is sequential, not a grid dump: one flashcard is shown at a time. The front presents the English meaning, the back presents the Spanish form, and the card flips in 3D on click/tap. A typed recall field is available before revealing the answer; each word requires an attempt or explicit reveal before moving forward. Enter checks, Ctrl+Enter reveals, Enter or ArrowRight advances after checking/revealing, ArrowLeft goes back, and Space flips the card when focused. Keep keyboard focus in the answer field across word changes.
-- The standalone Vocabulary page uses the same sequential deck. Keep the card legible and proportionate on desktop and mobile.
-- The lesson stage is a single focused surface. Rule, Words, and Practice do not appear simultaneously.
-- Once a lesson is completed, its Rule, Words, and Practice steps remain directly accessible from the stepper; review must not force the learner to replay earlier stages.
-- On mobile, the sidebar becomes a dismissible drawer, the welcome panel and stage content become single-column, and action buttons remain touch-friendly.
-- At 520px and below, metadata becomes secondary and may be hidden, but exercise prompts, answer fields, translations, and primary actions remain visible and readable.
-- Respect reduced-motion preferences.
+- Neutral, blue, and semantic state palettes.
+- Semantic surface, text, border, accent, focus, and status aliases.
+- Typography family, scale, line-height, weight, and tracking.
+- A 4px-based spacing scale.
+- Radius, shadow, and motion scales.
+- Sidebar, content, lesson, reading, and control dimensions.
+- Responsive adjustments and reduced-motion behavior.
 
-## Learning flow decisions
+Use semantic tokens in component styles. Do not introduce one-off hex colors, arbitrary spacing values, or component-specific font stacks for new work. If a new state or surface is needed, add a named token and use it consistently.
 
-1. One stage at a time: each lesson is Rule → Words → Practice.
-2. Persistent progress: a compact progress bar and three-step indicator stay visible.
-3. One primary action per stage.
-4. Short screen copy; no redundant brand slogans, version labels, or status marketing copy in the navigation rail.
-5. Context before drilling: grammar and examples precede vocabulary; vocabulary precedes exercises.
-6. Immediate feedback appears in the same focused practice card, with the accepted answer shown when incorrect.
-7. The home screen focuses on the next lesson, total progress, and the course list.
-8. Vocabulary and progress remain separate review destinations.
+### Typography and content hierarchy
+
+- Use the local system font stack. Do not add a remote font dependency to the offline-first shell.
+- Reserve the largest type for page and exercise titles.
+- Keep objective headings clearly subordinate to lesson titles.
+- Use 16–18px body copy with a readable line height and a constrained reading width.
+- Use uppercase labels sparingly for metadata, progress, and stage identifiers; never use them as a substitute for a useful heading.
+- Split teaching explanations at changes of idea. Do not create one long paragraph where two short paragraphs teach separate rules.
+- A table should carry the mapping information. Examples should add a new context or sentence; do not repeat a table row under a second heading merely to fill space.
+
+### Inline teaching-term chips
+
+Curriculum text uses explicit [[term]] annotations. The renderer turns only those marked spans into rounded rectangular chips.
+
+Examples:
+- [[yo]] and [[I]] when teaching their mapping.
+- [[vos]] and [[you]] when teaching informal singular address.
+- [[tú]] when contrasting the local form with a form learners may encounter elsewhere.
+
+Do not highlight ordinary instructional words such as “you” in “Use yo when you speak about yourself.” Do not run automatic word-matching over prose. Exercise answers and recognition choices remain unmarked in the curriculum data so deterministic answer checking receives the exact authored strings. Spanish answers are styled at render time without changing their values.
+
+### Layout and component rules
+
+- Desktop uses a fixed navigation rail and a wider centered content canvas.
+- Lesson content has a maximum width; reading-heavy copy stays narrower than tables and cards.
+- Main content surfaces use a shared border, radius, and restrained shadow.
+- Avoid cards nested inside cards unless the hierarchy needs them.
+- One active task is presented at a time.
+- The lesson flow is Learn → Words → Practice → Test. A separate Review destination handles spaced retrieval.
+- Keep the sequential vocabulary deck: English cue on the front, Spanish answer on the back, with typed recall before reveal.
+- Keep feedback in the same focused card as the question.
+- Keep completed lesson stages accessible.
+- On mobile, navigation becomes a dismissible drawer; tables, examples, cards, and actions must stack without horizontal scrolling.
+- Respect prefers-reduced-motion.
+
+## Accessibility checks
+
+The following token pairs have been calculated from the implemented hex values:
+
+| Foreground | Background | Contrast |
+|---|---|---:|
+| Primary text #f3f6f9 | Canvas #0d1014 | 17.58:1 |
+| Body text #c8d0d9 | Canvas #0d1014 | 12.24:1 |
+| Secondary text #a9b3bf | Canvas #0d1014 | 8.98:1 |
+| Muted text #8995a3 | Canvas #0d1014 | 6.26:1 |
+| Primary button text #f3f6f9 | Primary #426ea9 | 4.80:1 |
+| Hover button text #0d1014 | Hover #7199d5 | 6.56:1 |
+| Chip text #eaf1fb | Chip surface #182438 | 13.70:1 |
+
+These values cover representative token pairs, not every component state. Browser QA is still required for focus indicators, disabled controls, selected states, overlays, and actual text sizes.
 
 ## Explicitly not copied
 
@@ -100,16 +134,16 @@ Typography uses the system UI font stack only. Do not add an external font reque
 
 ## Acceptance checks
 
-- At 1280px desktop width, lesson content remains centered and comfortably readable without browser zoom.
-- At 390px mobile width, lesson stages stack without horizontal scrolling.
-- At desktop, tablet, and mobile widths, vocabulary cards maintain consistent proportions and do not clip their content.
-- Normal text and controls use foreground/background combinations with sufficient contrast; verify the rendered page as well as token pairs.
-- A learner sees only the active stage, not grammar, vocabulary, and exercise panels all at once.
-- Lesson vocabulary is presented one item at a time; the card flips to reveal the Spanish side, typed answers are checked deterministically, keyboard controls handle checking/revealing/navigation, focus stays in the answer field between words, and a learner cannot skip forward without attempting or revealing the current word.
-- The lesson canvas uses its wider desktop allowance without making grammar and example paragraphs excessively long.
-- Refreshing during a lesson restores the last active lesson, stage, vocabulary card, and practice question/answer rather than restarting the lesson.
-- Practice cannot be entered before the vocabulary stage.
-- Practice answers can be submitted with Enter; Shift+Enter inserts a newline. After feedback, Enter activates Continue.
-- Existing curriculum order, accepted answers, mistake tracking, and local progress storage remain intact.
-- No external resources are required for the core UI to render offline.
-- Automated tests and production build must pass after the change.
+- At 1280px desktop width, content remains centered and readable.
+- At tablet widths, the navigation and content do not collide.
+- At 390px mobile width, no screen has horizontal overflow.
+- Vocabulary cards maintain consistent proportions and do not clip their content.
+- Normal text and controls use sufficient foreground/background contrast.
+- Keyboard focus remains visible and useful.
+- A learner sees only the active lesson stage.
+- Explanation paragraphs have intentional breaks; table content is not duplicated as examples.
+- Inline chips appear only around explicitly marked target terms.
+- Recognition choices and accepted answers remain plain values for deterministic matching.
+- Reduced-motion preferences are respected.
+- Core UI assets and fonts do not require external network access.
+- Automated tests and production build pass after changes; browser QA is recorded separately.
