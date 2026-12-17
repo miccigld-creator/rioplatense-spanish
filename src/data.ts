@@ -59,7 +59,7 @@ export const lessons: Lesson[] = [
       {
         title: 'Refer to one person',
         explanation: [
-          'Use él for a man and ella for a woman.',
+          'Use él for a man and [[ella]] for a woman.',
           'Usted is the formal or respectful singular form of [[you]]. Use [[vos]] for informal conversation in Buenos Aires.',
         ],
         tableRows: [2, 3, 4],
@@ -92,7 +92,7 @@ export const lessons: Lesson[] = [
       { person: '[[I]]', form: '[[yo]]' },
       { person: '[[you]] (informal, singular)', form: '[[vos]]' },
       { person: 'he', form: 'él' },
-      { person: 'she', form: 'ella' },
+      { person: 'she', form: '[[ella]]' },
       { person: '[[you]] (formal, singular)', form: 'usted' },
       { person: 'we', form: 'nosotros / nosotras' },
       { person: '[[you]] (plural)', form: 'ustedes' },
@@ -126,10 +126,10 @@ export const lessons: Lesson[] = [
         title: 'Learn the singular forms',
         explanation: [
           'SER changes according to the subject.',
-          'Learn these singular forms together: [[yo]] soy, [[vos]] sos, and él / ella / usted es.',
+          'Learn these singular forms together: [[yo]] soy, [[vos]] sos, and él / [[ella]] / usted es.',
         ],
         tableRows: [0, 1, 2],
-        examples: [{ spanish: '[[Yo]] soy', english: '[[I]] am' }, { spanish: '[[Vos]] sos', english: '[[You]] are (informal)' }, { spanish: 'Ella es', english: 'She is' }],
+        examples: [{ spanish: '[[Yo]] soy', english: '[[I]] am' }, { spanish: '[[Vos]] sos', english: '[[You]] are (informal)' }, { spanish: '[[Ella]] es', english: 'She is' }],
       },
       {
         title: 'Learn the plural forms',
@@ -146,7 +146,7 @@ export const lessons: Lesson[] = [
           'Use SER to identify a person or say what their profession is.',
           'A profession usually appears without an article: Soy diseñador means I am a designer, not I am the designer.',
         ],
-        examples: [{ spanish: 'Soy diseñador.', english: 'I am a designer.' }, { spanish: 'Ella es artista.', english: 'She is an artist.' }, { spanish: 'Somos amigos.', english: 'We are friends.' }],
+        examples: [{ spanish: 'Soy diseñador.', english: 'I am a designer.' }, { spanish: '[[Ella]] es artista.', english: 'She is an artist.' }, { spanish: 'Somos amigos.', english: 'We are friends.' }],
       },
     ],
     testExercises: [
@@ -165,7 +165,7 @@ export const lessons: Lesson[] = [
     table: [
       { person: '[[yo]]', form: 'soy' },
       { person: '[[vos]]', form: 'sos' },
-      { person: 'él / ella / usted', form: 'es' },
+      { person: 'él / [[ella]] / usted', form: 'es' },
       { person: 'nosotros / nosotras', form: 'somos' },
       { person: 'ustedes', form: 'son' },
       { person: 'ellos / ellas', form: 'son' },
@@ -174,7 +174,7 @@ export const lessons: Lesson[] = [
       { spanish: 'Soy diseñador.', english: 'I am a designer.', note: 'The subject pronoun [[yo]] is optional.' },
       { spanish: '[[Vos]] sos argentino.', english: '[[You]] are Argentine. (to a man)' },
       { spanish: 'Somos amigos.', english: 'We are friends.' },
-      { spanish: 'Ella es artista.', english: 'She is an artist.' },
+      { spanish: '[[Ella]] es artista.', english: 'She is an artist.' },
     ],
     vocabulary: [
       { spanish: 'el diseñador / la diseñadora', english: 'the designer', symbol: '✏️', color: 'gold' },
@@ -190,7 +190,7 @@ export const lessons: Lesson[] = [
             { prompt: 'Translate: “I am a designer.”', hint: 'A profession after SER normally has no article.', answers: ['soy diseñador', 'yo soy diseñador', 'soy diseñadora', 'yo soy diseñadora'], explanation: 'Soy is the [[yo]] form of SER. Use diseñador for a man and diseñadora for a woman.' },
       { prompt: 'Translate: “You are Argentine.”', hint: 'Use [[vos]] and the Argentine form of SER.', answers: ['vos sos argentino', 'sos argentino', 'vos sos argentina', 'sos argentina'], explanation: '[[Vos]] takes sos. Argentine nationality changes with the person: argentino or argentina.' },
       { prompt: 'Translate: “We are friends.”', answers: ['somos amigos', 'nosotros somos amigos', 'somos amigas', 'nosotras somos amigas'], explanation: 'Nosotros takes somos. Use amigos for a masculine or mixed group, amigas for an all-feminine group.' },
-      { prompt: 'Translate: “She is an artist.”', answers: ['ella es artista', 'es artista'], explanation: 'Ella takes es. Artista has the same form for men and women.' },
+      { prompt: 'Translate: “She is an artist.”', answers: ['ella es artista', 'es artista'], explanation: '[[Ella]] takes es. Artista has the same form for men and women.' },
     ],
     takeaway: 'SER = identity, profession, origin and defining characteristics. Remember: [[yo]] soy, [[vos]] sos, nosotros somos.',
   },
@@ -201,10 +201,10 @@ export const lessons: Lesson[] = [
         title: 'Learn the singular forms',
         explanation: [
           'ESTAR changes according to the subject.',
-          'Match estoy with [[yo]], estás with [[vos]], and está with él / ella / usted. Keep the written accents in estás and está.',
+          'Match estoy with [[yo]], estás with [[vos]], and está with él / [[ella]] / usted. Keep the written accents in estás and está.',
         ],
         tableRows: [0, 1, 2],
-        examples: [{ spanish: '[[Yo]] estoy', english: '[[I]] am' }, { spanish: '[[Vos]] estás', english: '[[You]] are (informal)' }, { spanish: 'Ella está', english: 'She is' }],
+        examples: [{ spanish: '[[Yo]] estoy', english: '[[I]] am' }, { spanish: '[[Vos]] estás', english: '[[You]] are (informal)' }, { spanish: '[[Ella]] está', english: 'She is' }],
       },
       {
         title: 'Learn the plural forms',
@@ -240,7 +240,7 @@ export const lessons: Lesson[] = [
     table: [
       { person: '[[yo]]', form: 'estoy' },
       { person: '[[vos]]', form: 'estás' },
-      { person: 'él / ella / usted', form: 'está' },
+      { person: 'él / [[ella]] / usted', form: 'está' },
       { person: 'nosotros / nosotras', form: 'estamos' },
       { person: 'ustedes', form: 'están' },
       { person: 'ellos / ellas', form: 'están' },
@@ -249,7 +249,7 @@ export const lessons: Lesson[] = [
       { spanish: 'Estoy en casa.', english: 'I am at home.', note: 'The usual expression is en casa, without la.' },
       { spanish: '[[Vos]] estás cansado.', english: '[[You]] are tired. (to a man)' },
       { spanish: 'Estamos en Buenos Aires.', english: 'We are in Buenos Aires.' },
-      { spanish: 'Ella está feliz.', english: 'She is happy.' },
+      { spanish: '[[Ella]] está feliz.', english: 'She is happy.' },
     ],
     vocabulary: [
       { spanish: 'cansado / cansada', english: 'tired', symbol: '😴', color: 'blue' },
@@ -262,7 +262,7 @@ export const lessons: Lesson[] = [
 { mode: 'recognize', prompt: 'Complete: “[[Vos]] ___ en casa.”', choices: ['estás', 'estoy', 'está', 'están'], answers: ['estás'], explanation: 'The [[vos]] form of ESTAR is estás.' },
       { mode: 'recall', prompt: 'Write the [[vos]] form of ESTAR.', answers: ['estás'], explanation: '[[Vos]] takes estás, with an accent on the á.' },
             { prompt: 'Translate: “I am tired.”', answers: ['estoy cansado', 'yo estoy cansado', 'estoy cansada', 'yo estoy cansada'], explanation: 'Use estoy for [[yo]] + ESTAR. Cansado/cansada agrees with the person speaking.' },
-      { prompt: 'Translate: “She is at home.”', answers: ['ella está en casa', 'está en casa'], explanation: 'Ella takes está. The natural expression is en casa, without an article.' },
+      { prompt: 'Translate: “She is at home.”', answers: ['ella está en casa', 'está en casa'], explanation: '[[Ella]] takes está. The natural expression is en casa, without an article.' },
       { prompt: 'Translate: “We are in Buenos Aires.”', answers: ['estamos en buenos aires', 'nosotros estamos en buenos aires', 'nosotras estamos en buenos aires'], explanation: 'Nosotros takes estamos. Use estar for location.' },
       { prompt: 'Translate: “You are happy.” ([[vos]])', answers: ['vos estás feliz', 'estás feliz'], explanation: '[[Vos]] takes estás. Feliz has the same form for masculine and feminine.' },
     ],
@@ -275,10 +275,10 @@ export const lessons: Lesson[] = [
         title: 'Learn the singular forms',
         explanation: [
           'IR is irregular. Learn its singular forms as a set: voy, vas, va.',
-          'They match [[yo]], [[vos]], and él / ella / usted.',
+          'They match [[yo]], [[vos]], and él / [[ella]] / usted.',
         ],
         tableRows: [0, 1, 2],
-        examples: [{ spanish: '[[Yo]] voy', english: '[[I]] go / I am going' }, { spanish: '[[Vos]] vas', english: '[[You]] go / You are going' }, { spanish: 'Ella va', english: 'She goes / She is going' }],
+        examples: [{ spanish: '[[Yo]] voy', english: '[[I]] go / I am going' }, { spanish: '[[Vos]] vas', english: '[[You]] go / You are going' }, { spanish: '[[Ella]] va', english: 'She goes / She is going' }],
       },
       {
         title: 'Learn the plural forms',
@@ -314,7 +314,7 @@ export const lessons: Lesson[] = [
     table: [
       { person: '[[yo]]', form: 'voy' },
       { person: '[[vos]]', form: 'vas' },
-      { person: 'él / ella / usted', form: 'va' },
+      { person: 'él / [[ella]] / usted', form: 'va' },
       { person: 'nosotros / nosotras', form: 'vamos' },
       { person: 'ustedes', form: 'van' },
       { person: 'ellos / ellas', form: 'van' },
@@ -351,10 +351,10 @@ export const lessons: Lesson[] = [
         title: 'Learn the singular forms',
         explanation: [
           'TENER means to have.',
-          'Learn its singular forms together: [[yo]] tengo, [[vos]] tenés, and él / ella / usted tiene.',
+          'Learn its singular forms together: [[yo]] tengo, [[vos]] tenés, and él / [[ella]] / usted tiene.',
         ],
         tableRows: [0, 1, 2],
-        examples: [{ spanish: '[[Yo]] tengo', english: '[[I]] have' }, { spanish: '[[Vos]] tenés', english: '[[You]] have' }, { spanish: 'Ella tiene', english: 'She has' }],
+        examples: [{ spanish: '[[Yo]] tengo', english: '[[I]] have' }, { spanish: '[[Vos]] tenés', english: '[[You]] have' }, { spanish: '[[Ella]] tiene', english: 'She has' }],
       },
       {
         title: 'Learn the plural forms',
@@ -392,7 +392,7 @@ export const lessons: Lesson[] = [
     table: [
       { person: '[[yo]]', form: 'tengo' },
       { person: '[[vos]]', form: 'tenés' },
-      { person: 'él / ella / usted', form: 'tiene' },
+      { person: 'él / [[ella]] / usted', form: 'tiene' },
       { person: 'nosotros / nosotras', form: 'tenemos' },
       { person: 'ustedes', form: 'tienen' },
       { person: 'ellos / ellas', form: 'tienen' },
@@ -401,7 +401,7 @@ export const lessons: Lesson[] = [
       { spanish: 'Tengo hambre.', english: 'I am hungry.', note: 'Literally: I have hunger.' },
       { spanish: 'Tenés sed.', english: '[[You]] are thirsty.' },
       { spanish: 'Tenemos tiempo.', english: 'We have time.' },
-      { spanish: 'Ella tiene una hermana.', english: 'She has a sister.' },
+      { spanish: '[[Ella]] tiene una hermana.', english: 'She has a sister.' },
     ],
     vocabulary: [
       { spanish: 'hambre', english: 'hunger', symbol: '🍽️', color: 'gold' },
@@ -417,7 +417,7 @@ export const lessons: Lesson[] = [
             { prompt: 'Translate: “I am hungry.”', answers: ['tengo hambre', 'yo tengo hambre'], explanation: 'Spanish uses tener hambre, literally “to have hunger”. Tengo is the [[yo]] form.' },
       { prompt: 'Translate: “You are thirsty.” ([[vos]])', answers: ['tenés sed', 'vos tenés sed'], explanation: '[[Vos]] takes tenés. The natural expression is tener sed.' },
       { prompt: 'Translate: “We have time.”', answers: ['tenemos tiempo', 'nosotros tenemos tiempo', 'nosotras tenemos tiempo'], explanation: 'Nosotros takes tenemos.' },
-      { prompt: 'Translate: “She has a sister.”', answers: ['ella tiene una hermana', 'tiene una hermana'], explanation: 'Ella takes tiene. Una hermana means a sister.' },
+      { prompt: 'Translate: “She has a sister.”', answers: ['ella tiene una hermana', 'tiene una hermana'], explanation: '[[Ella]] takes tiene. Una hermana means a sister.' },
     ],
     takeaway: 'TENER = to have. Learn the everyday expressions: tengo hambre, tenés sed, tenemos sueño.',
   },
