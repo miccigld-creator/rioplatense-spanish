@@ -22,7 +22,7 @@ The MVP is a client-side React single-page application built with Vite and TypeS
 3. The student reads grammar notes and examples, then works through vocabulary one item at a time. Each card presents the English meaning first; the learner types a Spanish answer or explicitly reveals the answer with a 3D flip.
 4. Vocabulary guesses are normalized and checked against authored slash-separated alternatives. Correct answers flip to the Spanish side; incorrect answers can be retried or revealed. The answer field remains editable after a reveal; typing again hides the answer and resets the current word for a fresh attempt. Keyboard flow: Enter checks, Ctrl+Enter reveals, Enter or ArrowRight advances after an answer/reveal, ArrowLeft returns to the previous word, and Space flips the card when it has focus. Focus stays in the answer field between words. Lesson exercises use the same deterministic normalization and exact matching against authored accepted answers.
 5. In lesson Practice, Enter submits the translation, Shift+Enter inserts a newline, and focus moves to Continue after feedback so Enter can advance. Focus returns to the answer field for the next exercise or after retry.
-6. Attempts, correct count, completed lesson IDs, and recent mistakes are written locally.
+6. The current lesson ID and a separate checkpoint per lesson are written locally. A checkpoint includes the active stage, current vocabulary card and recall state, current practice question, typed answer, and feedback. Refreshing restores the last active lesson and its exact checkpoint. Completed lessons unlock direct navigation to Rule, Words, and Practice.
 
 No student answer is sent to a server in this version.
 
@@ -42,7 +42,7 @@ IndexedDB database: `rioplatense-learning`
 Object store: `app-state`  
 Key: `progress`
 
-The fallback key in localStorage is also `progress`. Data is device- and browser-specific. There is no migration/sync service yet.
+The recovery mirror in localStorage uses the same `progress` key and is written synchronously before the queued IndexedDB write. A monotonic `savedAt` value lets startup select the newest copy if a refresh interrupts an IndexedDB transaction. Older progress records are normalized with empty checkpoint defaults. Data is device- and browser-specific. There is no cross-device sync service.
 
 ## Hosting boundary
 
