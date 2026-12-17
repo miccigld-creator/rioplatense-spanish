@@ -1,0 +1,140 @@
+# Rioplatense Spanish
+
+An installable, offline-capable beginner Spanish learning app for everyday Buenos Aires Spanish. The teaching language is English; the target language is Rioplatense Spanish with consistent **voseo**.
+
+> **Project status:** MVP foundation. Five lessons are authored. The app has local progress storage, deterministic answer checking, PWA installation metadata, and a generated offline precache manifest. AI tutoring, accounts, cloud synchronization, audio, and production deployment are not included.
+
+## Learning approach
+
+Every lesson follows the same sequence:
+
+1. Grammar explanation.
+2. Conjugation or structure table, when relevant.
+3. Short contextual examples.
+4. Vocabulary introduced before it is tested.
+5. Translation practice with accepted answer variants and explanations.
+6. A short takeaway.
+
+The course currently contains:
+
+1. Personal pronouns — including `vos` and `ustedes`.
+2. `SER` — identity, profession, origin, and characteristics.
+3. `ESTAR` — location and temporary states.
+4. `IR` — movement and destinations (`ir + a`).
+5. `TENER` — possession and common expressions such as `tener hambre`.
+
+## Requirements
+
+- Node.js **22.12.0 or newer** (Node 22 LTS recommended).
+- npm 10 or newer.
+- Internet access for the initial dependency installation. The learning experience itself does not require an internet connection after the PWA has been installed and its first successful online load has completed.
+
+## Run locally — Windows PowerShell
+
+```powershell
+Set-Location .\rioplatense-spanish
+npm install
+npm test
+npm run build
+npm run dev
+```
+
+Open the local URL printed by Vite. `npm run dev` is the hot-reload development server. Service-worker/offline behavior should be checked against the production build, not the Vite development server.
+
+To preview the production build locally:
+
+```powershell
+npm run build
+npm run preview
+```
+
+The first successful `npm install` creates `package-lock.json`. **Commit that file to GitHub.** From then on, use `npm ci` for clean, reproducible installs; the CI workflow currently uses `npm install` so the bootstrap commit can run before the lockfile exists.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start local Vite development server |
+| `npm test` | Run Node.js unit and curriculum tests |
+| `npm run build` | Type-check and create the production build in `dist/` |
+| `npm run check` | Run tests, then the production build |
+| `npm run preview` | Serve the production build locally |
+| `npm run deploy` | Build and deploy the configured Worker with Wrangler |
+
+## Offline behavior
+
+The production build generates `precache-manifest.json` containing the built HTML, JavaScript, CSS, manifest, and icon assets. The service worker downloads those files during installation and serves them from Cache Storage when offline. Progress is stored locally using IndexedDB, with localStorage as a fallback.
+
+Limitations:
+
+- Progress is local to the browser and device. There is no account or cross-device synchronization.
+- Clearing site data removes local progress.
+- AI features, remote audio, and any future network-backed functions will require connectivity unless they are explicitly designed for offline use.
+- Test offline support using a production preview or deployed Worker after the service worker has installed successfully.
+
+## Technology
+
+- React 19 + TypeScript
+- Vite 8
+- Lucide React icons
+- Node's built-in test runner
+- PWA manifest + custom service worker + Cache Storage
+- IndexedDB with localStorage fallback
+- Cloudflare Workers Static Assets via Wrangler
+
+## Project structure
+
+```text
+.
+├── .github/workflows/ci.yml  # Continuous integration
+├── docs/                     # Architecture, curriculum, state, roadmap
+├── public/                   # PWA icon, manifest, service worker
+├── src/
+│   ├── App.tsx               # Application UI and learning flow
+│   ├── answer-check.ts       # Deterministic answer normalization/checking
+│   ├── data.ts               # Curriculum, lesson content, vocabulary, exercises
+│   ├── main.tsx              # Application entry point and SW registration
+│   ├── storage.ts            # Local progress persistence
+│   └── styles.css            # Responsive application styles
+├── tests/                    # Unit and curriculum tests
+├── AGENTS.md                 # Instructions for future coding sessions
+├── CONTRIBUTING.md
+├── package.json
+└── wrangler.jsonc            # Isolated Worker configuration
+```
+
+## Source of truth and branch policy
+
+GitHub is the intended source of truth. The canonical branch is **`main`**. This project is deliberately maintained on one branch; do not create `develop`, feature, or release branches unless the owner explicitly changes this rule.
+
+Before changing code in a new conversation:
+
+1. Read `AGENTS.md` and `docs/PROJECT_STATE.md`.
+2. Fetch the GitHub repository and confirm the working tree and branch.
+3. Treat committed GitHub files as authoritative. Do not reconstruct the project from old chat messages or generated ZIP files.
+4. Run `npm test` and `npm run build` before and after material changes where the environment permits.
+5. Update `docs/PROJECT_STATE.md`, `docs/ROADMAP.md`, and relevant technical/content documentation when behavior or scope changes.
+6. Commit directly to `main`; never silently discard user changes.
+
+The repository must be created in the connected GitHub account before it can become the live remote source of truth. See `docs/PROJECT_STATE.md` for the current handoff status.
+
+## Cloudflare deployment
+
+The Wrangler configuration names a **separate Worker**: `rioplatense-spanish`. It has no custom-domain route configured. Deploying it will not be a deployment to the user's existing website or its domain.
+
+```powershell
+npx wrangler login
+npm run deploy
+```
+
+Review `docs/DEPLOYMENT.md` before deployment. Do not add a custom domain, DNS record, route, or Pages project for this app unless specifically requested.
+
+## Documentation index
+
+- [`AGENTS.md`](./AGENTS.md) — rules for future AI coding sessions.
+- [`docs/PROJECT_STATE.md`](./docs/PROJECT_STATE.md) — canonical new-conversation handoff and verified status.
+- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — application structure and offline/data flow.
+- [`docs/CURRICULUM.md`](./docs/CURRICULUM.md) — lesson sequencing and content standards.
+- [`docs/ROADMAP.md`](./docs/ROADMAP.md) — staged development plan.
+- [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) — isolated Cloudflare Worker deployment.
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — development and commit workflow.

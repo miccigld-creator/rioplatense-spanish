@@ -1,0 +1,59 @@
+# Roadmap
+
+This roadmap is intentionally staged. Do not start AI, accounts, or backend work before the core lesson experience is verified.
+
+## Phase 0 — Stabilize the foundation
+
+- [x] Build the five-lesson beginner course.
+- [x] Add answer-check and curriculum tests.
+- [x] Add local progress storage.
+- [x] Add PWA manifest and precache generation.
+- [x] Document the architecture and handoff process.
+- [ ] Create and push the GitHub repository on `main`.
+- [ ] Generate and commit `package-lock.json`.
+- [ ] Pass a clean production build and CI.
+- [ ] Verify installed PWA and offline behavior on desktop and mobile.
+
+## Phase 1 — Improve the offline learning loop
+
+- [ ] Let students mark individual vocabulary cards as known/learning.
+- [ ] Add a dedicated review queue for mistakes.
+- [ ] Add spaced repetition for vocabulary and grammar forms.
+- [ ] Add lesson-level mastery checks and prevent accidental completion without reviewing incorrect items.
+- [ ] Add export/import of local progress as a JSON backup.
+- [ ] Improve accessibility and keyboard navigation.
+
+## Phase 2 — Content expansion
+
+- [ ] Complete the rest of A1 in a coherent sequence.
+- [ ] Add question formation, negation, articles, adjective agreement, present tense regular verbs, common irregular verbs, and everyday interactions.
+- [ ] Add practical Buenos Aires contexts: shops, transport, work, housing, appointments, and social conversation.
+- [ ] Have each lesson reviewed for grammatical correctness and dialect naturalness before release.
+
+## Phase 3 — Audio and visuals
+
+- [ ] Add short pronunciation recordings with a documented source/licence.
+- [ ] Add optional listening discrimination exercises.
+- [ ] Add a coherent set of generated/custom vocabulary illustrations.
+- [ ] Keep all required lesson content available offline.
+
+## Phase 4 — Optional online tutor
+
+- [ ] Define a separate Worker API boundary.
+- [ ] Add Gemini or another provider through server-side secrets only.
+- [ ] Keep AI suggestions separate from deterministic answer checking.
+- [ ] Add usage limits, error handling, privacy disclosures, and a no-AI fallback.
+- [ ] Avoid making the online model necessary to complete the course.
+
+## Phase 5 — Optional synchronization
+
+- [ ] Define an account requirement and privacy model first.
+- [ ] Add remote persistence only if multi-device access is needed.
+- [ ] Implement schema migrations, conflict handling, export, and account deletion.
+
+## Out of scope until explicitly approved
+
+- Paid subscriptions or monetization.
+- Public social profiles, leaderboards, or chat.
+- Automatically generated curriculum without review.
+- A native mobile application.
