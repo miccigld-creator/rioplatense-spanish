@@ -59,6 +59,10 @@ Use the named dimensions for sidebar, content, lesson, reading, and card padding
 - Vocabulary: preserve the sequential flip-card interaction and keyboard behavior.
 - Responsive layouts: stack content and actions at narrow widths without hiding essential prompts or answers.
 
+## Pronoun table hierarchy
+
+The personal-pronoun mapping table places the Spanish target **PRONOUN** first and the English **MEANING** second. Highlight the target term in both columns, but leave qualifiers and descriptions (for example, “informal, singular”) as ordinary text.
+
 ## Curriculum term chips
 
 The active lesson supplies the target-term set. The renderer collects Spanish terms from that lesson's vocabulary deck and conjugation table, plus explicitly marked Spanish targets. It highlights matching whole words and phrases across the lesson's explanations, examples, exercises, choices, expected answers, and feedback. Accented characters use Unicode-aware word boundaries.
