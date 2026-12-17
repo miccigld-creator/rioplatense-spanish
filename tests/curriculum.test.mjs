@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { lessons } from '../src/data.ts'
+import { emptyProgress, normalizeProgress } from '../src/storage.ts'
 
 test('has the expected five beginner foundation lessons in order', () => {
   assert.deepEqual(lessons.map((lesson) => lesson.id), [1, 2, 3, 4, 5])
@@ -44,4 +45,44 @@ test('lesson tables use semantic headers instead of ambiguous PERSON / SPANISH l
     const lesson = lessons.find((item) => item.title === title)
     assert.deepEqual(lesson?.tableHeaders, { left: 'SUBJECT PRONOUN', right: `${title} FORM` })
   }
+})
+
+test('legacy saved progress receives current resume-state defaults', () => {
+  const legacy = normalizeProgress({
+    completedLessons: [1],
+    attempts: 4,
+    correct: 3,
+    mistakes: [],
+  })
+
+  assert.equal(legacy.currentLessonId, null)
+  assert.deepEqual(legacy.lessonCheckpoints, {})
+  assert.deepEqual(legacy.completedLessons, [1])
+  assert.equal(legacy.attempts, 4)
+})
+
+test('saved lesson checkpoints preserve vocabulary and practice position', () => {
+  const progress = normalizeProgress({
+    ...emptyProgress(),
+    currentLessonId: 2,
+    lessonCheckpoints: {
+      2: {
+        stage: 'practice',
+        exerciseIndex: 2,
+        answer: 'vos sos',
+        exerciseFeedback: null,
+        wordIndex: 4,
+        wordTypedAnswer: 'diseñador',
+        reviewedWords: [0, 1, 2, 3],
+      },
+    },
+  })
+
+  assert.equal(progress.currentLessonId, 2)
+  assert.equal(progress.lessonCheckpoints[2].stage, 'practice')
+  assert.equal(progress.lessonCheckpoints[2].exerciseIndex, 2)
+  assert.equal(progress.lessonCheckpoints[2].answer, 'vos sos')
+  assert.equal(progress.lessonCheckpoints[2].wordIndex, 4)
+  assert.equal(progress.lessonCheckpoints[2].wordTypedAnswer, 'diseñador')
+  assert.deepEqual(progress.lessonCheckpoints[2].reviewedWords, [0, 1, 2, 3])
 })
