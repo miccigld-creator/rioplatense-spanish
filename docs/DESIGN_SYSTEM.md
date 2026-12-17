@@ -61,17 +61,16 @@ Use the named dimensions for sidebar, content, lesson, reading, and card padding
 
 ## Curriculum term chips
 
-The curriculum uses an explicit marker syntax: [[term]]. The renderer displays those exact spans as rounded rectangular chips.
+The active lesson supplies the target-term set. The renderer collects Spanish terms from that lesson's vocabulary deck and conjugation table, plus explicitly marked Spanish targets. It highlights matching whole words and phrases across the lesson's explanations, examples, exercises, choices, expected answers, and feedback. Accented characters use Unicode-aware word boundaries.
 
-Use markers when a term is explicitly being taught, named, or contrasted:
-- [[yo]] / [[I]]
-- [[vos]] / [[you]]
-- [[él]] / [[ella]] for third-person singular
-- [[tú]] when comparing regional usage
+Use explicit markers when a term cannot be inferred from the vocabulary deck or table:
+- [[I]] and [[you]] for English cue words where those exact mappings are being taught.
+- [[a]] for the single-letter Spanish destination preposition; it must not be inferred globally because English uses the same character as an article.
+- Other Spanish targets introduced outside the vocabulary deck or table.
 
 Do not mark ordinary instructional language. For example, in “Use yo when you speak about yourself,” only yo is a term; you remains ordinary copy.
 
-Do not insert markers into answers or choices. Those values participate in deterministic answer checking. Their display renderers add chips without modifying the underlying strings.
+Do not insert markers into answers or choices. Those values participate in deterministic answer checking. The renderer derives lesson targets separately and adds chips without modifying the authored strings.
 
 For explanation copy:
 - One paragraph should teach one idea.
