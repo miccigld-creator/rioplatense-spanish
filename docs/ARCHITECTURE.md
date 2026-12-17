@@ -20,7 +20,7 @@ The MVP is a client-side React single-page application built with Vite and TypeS
 1. App startup reads saved progress from IndexedDB.
 2. The curriculum is loaded from the bundled `lessons` array.
 3. The student reads grammar notes and examples, then works through vocabulary one item at a time. Each card presents the English meaning first; the learner types a Spanish answer or explicitly reveals the answer with a 3D flip.
-4. Vocabulary guesses are normalized and checked against authored slash-separated alternatives. Correct answers flip to the Spanish side; incorrect answers can be retried or revealed. The learner must attempt or reveal each word before advancing. Lesson exercises use the same deterministic normalization and exact matching against authored accepted answers.
+4. Vocabulary guesses are normalized and checked against authored slash-separated alternatives. Correct answers flip to the Spanish side; incorrect answers can be retried or revealed. Keyboard flow: Enter checks, Ctrl+Enter reveals, Enter or ArrowRight advances after an answer/reveal, ArrowLeft returns to the previous word, and Space flips the card when it has focus. Focus stays in the answer field between words. Lesson exercises use the same deterministic normalization and exact matching against authored accepted answers.
 5. Attempts, correct count, completed lesson IDs, and recent mistakes are written locally.
 
 No student answer is sent to a server in this version.
@@ -60,6 +60,6 @@ The fallback key in localStorage is also `progress`. Data is device- and browser
 - Contrast targets are documented in `docs/UI_RESEARCH.md`; verify the rendered interface, not only individual token pairs.
 - The app uses local system fonts only; the offline-first shell must not depend on a font CDN.
 - Lesson content uses a wider desktop canvas while reading-heavy copy remains line-length constrained.
-- Vocabulary is taught as a sequential deck rather than a grid dump. Cards use perspective and a 3D Y-axis flip, show English on the front and Spanish on the back, support typed active recall, and require an attempt or explicit reveal before moving forward.
+- Vocabulary is taught as a sequential deck rather than a grid dump. Cards use perspective and a 3D Y-axis flip, show English on the front and Spanish on the back, support typed active recall, keyboard-first Enter/Ctrl+Enter/arrow-key navigation, and require an attempt or explicit reveal before moving forward.
 - The standalone Vocabulary page reuses the same sequential deck. Cards remain keyboard-focusable, touch-friendly, responsive, and respect reduced-motion preferences.
 - Layout changes must preserve focus visibility, touch target sizes, reduced-motion preferences, and readable foreground/background contrast.
