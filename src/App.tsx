@@ -435,7 +435,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
           lessonId={lesson.id}
           checkpoint={checkpoint}
           onCheckpointChange={onCheckpointChange}
-          onComplete={() => setStage('practice')}
+          onComplete={() => { clearExercise(); setStage('practice') }}
         />
       )}
 
