@@ -85,7 +85,7 @@ export const lessons: Lesson[] = [
     subtitle: 'Who are we talking about?',
     category: 'Foundations',
     duration: '8 min',
-    intro: 'Spanish pronouns identify who performs an action. In Buenos Aires, the everyday informal “[[you]]” is [[vos]], not tú. The plural “[[you]]” is ustedes.',
+    intro: 'Spanish pronouns identify who performs an action. In Buenos Aires, the everyday informal “[[you]]” is [[vos]], not [[tú]]. The plural “[[you]]” is ustedes.',
     ruleTitle: 'The pronouns you need',
     rule: 'Use [[vos]] with one person you know or speak to informally. Use ustedes when speaking to two or more people. Vosotros is not used in everyday Argentine Spanish.',
     table: [
@@ -113,7 +113,7 @@ export const lessons: Lesson[] = [
     exercises: [
 { mode: 'recognize', prompt: 'Which pronoun is the everyday informal singular “[[you]]” in Buenos Aires?', choices: ['vos', 'tú', 'ustedes', 'vosotros'], answers: ['vos'], explanation: 'Use [[vos]] when speaking informally to one person in Buenos Aires.' },
       { mode: 'recall', prompt: 'Write the Argentine pronoun for plural “[[you]]”.', answers: ['ustedes'], explanation: 'Ustedes is used for plural “[[you]]” in Argentina.' },
-            { prompt: 'Choose the Argentine informal pronoun for “[[you]]” (one person).', hint: 'Not tú.', answers: ['vos'], explanation: '[[Vos]] is the normal informal singular “[[you]]” in everyday Rioplatense Spanish.' },
+            { prompt: 'Choose the Argentine informal pronoun for “[[you]]” (one person).', hint: 'Not [[tú]].', answers: ['vos'], explanation: '[[Vos]] is the normal informal singular “[[you]]” in everyday Rioplatense Spanish.' },
       { prompt: 'Choose the pronoun for “[[you]]” when speaking to a group.', answers: ['ustedes'], explanation: 'Argentina uses ustedes for plural “[[you]]”; vosotros is not used in everyday speech.' },
       { prompt: 'Translate: “We”.', answers: ['nosotros', 'nosotras'], explanation: 'Nosotros is masculine or mixed; nosotras is an all-feminine group.' },
     ],
