@@ -14,7 +14,7 @@ test('lesson completion schedules every practice and test item one day later', (
   assert.equal(scheduled.length, lesson.vocabulary.length + lesson.exercises.length + lesson.testExercises.length)
   assert.equal(scheduled.filter((item) => item.id.includes(':vocab:')).length, lesson.vocabulary.length)
   const firstVocabularyReview = scheduled.find((item) => item.id === lesson.id + ':vocab:0')
-  assert.deepEqual(firstVocabularyReview?.answers, lesson.vocabulary[0].spanish.split(/\\s*\\/\\s*/).filter(Boolean))
+  assert.deepEqual(firstVocabularyReview?.answers, lesson.vocabulary[0].spanish.split(/\s*\/\s*/).filter(Boolean))
   assert.ok(scheduled.every((item) => item.dueAt === now + DAY))
   assert.ok(scheduled.every((item) => item.repetitions === 0))
   assert.equal(getDueReviewItems(scheduled, now).length, 0)
