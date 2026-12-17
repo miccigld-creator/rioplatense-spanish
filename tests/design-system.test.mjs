@@ -66,3 +66,8 @@ test('design system keeps responsive and reduced-motion rules local and offline-
   assert.match(tokens, /prefers-reduced-motion: reduce/)
   assert.doesNotMatch(tokens, /https?:\/\//i, 'the core visual system must not fetch external assets')
 })
+
+test('secondary vocabulary cards and lesson counters use semantic surfaces', () => {
+  assert.match(tokens, /\.vocab-card,\s*\n\.vocab-sage,\s*\n\.vocab-clay,\s*\n\.vocab-gold,\s*\n\.vocab-blue\s*\{[\s\S]*?background: var\(--ds-surface-2\)/)
+  assert.match(tokens, /\.lesson-stage-heading > strong\s*\{[\s\S]*?background: var\(--ds-surface-3\)/)
+})
