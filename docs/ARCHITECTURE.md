@@ -11,7 +11,9 @@ The MVP is a client-side React single-page application built with Vite and TypeS
 - `src/answer-check.ts` — deterministic normalization and exact matching against authored acceptable answers.
 - `src/storage.ts` — IndexedDB persistence with localStorage fallback, per-objective lesson checkpoints, and spaced-review items.
 - `src/review.ts` — deterministic review scheduling and interval progression.
-- `src/main.tsx` — app bootstrap and production-only service-worker registration.
+- `src/main.tsx` — app bootstrap, stylesheet order, and production-only service-worker registration.
+- `src/design-tokens.css` — semantic color, typography, spacing, radius, shadow, motion, and layout tokens plus the app-wide component theme.
+- `src/styles.css` — structural component layout and responsive behavior; visual skins consume the design-token layer.
 - `public/manifest.webmanifest` — install metadata.
 - `public/sw.js` — cache-first offline app shell and assets.
 - `vite.config.ts` — creates `precache-manifest.json` from the final Vite output.
@@ -57,8 +59,10 @@ The recovery mirror in localStorage uses the same `progress` key and is written 
 
 ## Visual system
 
-- `src/styles.css` owns the visual tokens, typography, responsive layouts, and component styles.
-- The current theme uses a monochrome neutral charcoal/graphite canvas and surfaces, near-white main text, and grey secondary text. Large backgrounds and vocabulary cards are not green- or blue-tinted. Blue is reserved for interactive accents; green is reserved for success/completion states.
+- `src/design-tokens.css` is the source of truth for semantic visual values. It is imported after `src/styles.css` so token-driven component skins override legacy declarations consistently.
+- The theme uses a graphite canvas and surfaces, near-white main text, and cool grey secondary text. Blue is reserved for interactive accents; green indicates success/completion; amber and muted red indicate caution and incorrect states.
+- Tokens cover semantic colors, typography, spacing, radii, shadows, motion, focus, and responsive layout dimensions. New components must use named tokens rather than adding one-off colors or component-specific font stacks.
+- Curriculum copy uses explicit `[[term]]` markers. The renderer never guesses from ordinary words in prose; generic instructional “you” remains plain. Exercise choices and accepted answers stay unmarked so deterministic answer checking receives exact authored values.
 - Contrast targets are documented in `docs/UI_RESEARCH.md`; verify the rendered interface, not only individual token pairs.
 - The app uses local system fonts only; the offline-first shell must not depend on a font CDN.
 - Lesson content uses a wider desktop canvas while reading-heavy copy remains line-length constrained.
