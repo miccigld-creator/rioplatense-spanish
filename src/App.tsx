@@ -4,6 +4,7 @@ import { lessons, type Exercise, type Lesson, type Vocab } from './data'
 import { checkAnswer, checkVocabularyAnswer } from './answer-check'
 import { emptyProgress, loadProgress, saveProgress, type LessonCheckpoint, type Progress, type ReviewItem } from './storage'
 import { getDueReviewItems, recordReviewResult, scheduleLessonReview } from './review'
+import { getLessonTargetTerms, splitLessonCopy } from './lesson-highlighting'
 
 type Page = 'home' | 'lesson' | 'vocabulary' | 'progress' | 'review'
 type Feedback = { correct: boolean; explanation: string; expected: string }
@@ -12,22 +13,17 @@ function bestAnswer(exercise: Exercise) {
   return exercise.answers[0]
 }
 
-function renderLessonCopy(copy: string) {
-  const parts = copy.split(/(\[\[[^\]]+\]\])/g)
-  return parts.map((part, index) => {
-    const term = /^\[\[([^\]]+)\]\]$/.exec(part)
-    return term
-      ? <span className="lesson-term-chip" key={index}>{term[1]}</span>
-      : part
-  })
+function renderLessonCopy(copy: string, lesson?: Lesson) {
+  const targetTerms = lesson ? getLessonTargetTerms(lesson) : []
+  return splitLessonCopy(copy, targetTerms).map((part, index) => (
+    part.highlighted
+      ? <span className="lesson-term-chip" key={index}>{part.text}</span>
+      : part.text
+  ))
 }
 
-function renderSpanishAnswer(copy: string) {
-  const parts = copy.split(/((?<![\p{L}\p{N}_])(?:yo|vos|tú|él|ella)(?![\p{L}\p{N}_]))/giu)
-  return parts.map((part, index) => /^(yo|vos|tú|él|ella)$/iu.test(part)
-    ? <span className="lesson-term-chip" key={index}>{part}</span>
-    : part
-  )
+function renderSpanishAnswer(copy: string, lesson?: Lesson) {
+  return renderLessonCopy(copy, lesson)
 }
 
 function App() {
@@ -426,11 +422,11 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
       {stage === 'learn' && objective && (
         <section className="lesson-stage-card">
           <div className="lesson-stage-kicker"><BookOpen size={17} /> OBJECTIVE {String(objectiveIndex + 1).padStart(2, '0')} / {String(lesson.objectives.length).padStart(2, '0')}</div>
-          <h1>{renderLessonCopy(lesson.title)}</h1>
-          <h2>{objective.title}</h2>
+          <h1>{renderLessonCopy(lesson.title, lesson)}</h1>
+          <h2>{renderLessonCopy(objective.title, lesson)}</h2>
           <div className="lesson-rule-copy">
             {objective.explanation.map((paragraph, index) => (
-              <p key={index}>{renderLessonCopy(paragraph)}</p>
+              <p key={index}>{renderLessonCopy(paragraph, lesson)}</p>
             ))}
           </div>
           {objective.tableRows && lesson.table && (
@@ -438,8 +434,8 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               <div className="lesson-table-heading"><span>{lesson.tableHeaders?.left ?? 'SUBJECT PRONOUN'}</span><span>{lesson.tableHeaders?.right ?? lesson.title + ' FORM'}</span></div>
               {lesson.table.filter((_, index) => objective.tableRows?.includes(index)).map((row) => (
                 <div className="lesson-table-row" key={row.person + row.form}>
-                  <span>{renderLessonCopy(row.person)}</span>
-                  <strong>{renderLessonCopy(row.form)}</strong>
+                  <span>{renderLessonCopy(row.person, lesson)}</span>
+                  <strong>{renderLessonCopy(row.form, lesson)}</strong>
                 </div>
               ))}
             </div>
@@ -449,8 +445,8 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               <div className="lesson-examples-title">EXAMPLES</div>
               {objective.examples.map((example, index) => (
                 <div className="lesson-example" key={example.spanish + index}>
-                  <strong>{renderLessonCopy(example.spanish)}</strong>
-                  <span>{renderLessonCopy(example.english)}</span>
+                  <strong>{renderLessonCopy(example.spanish, lesson)}</strong>
+                  <span>{renderLessonCopy(example.english, lesson)}</span>
                 </div>
               ))}
             </div>
@@ -485,13 +481,13 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
           </div>
           <div className="practice-stage-track"><span style={{ width: exerciseProgress + '%' }} /></div>
           <div className="lesson-stage-kicker">{isTest ? 'NO HINTS · CHECK WHAT YOU REMEMBER' : exercise.mode === 'recognize' ? 'RECOGNIZE THE CORRECT FORM' : exercise.mode === 'recall' ? 'RECALL WITHOUT LOOKING' : 'USE IT IN CONTEXT'}</div>
-          <h1 className="practice-question">{renderLessonCopy(exercise.prompt)}</h1>
+          <h1 className="practice-question">{renderLessonCopy(exercise.prompt, lesson)}</h1>
           {exercise.hint && !isTest && exercise.mode !== 'recognize' && (
             <div className="practice-hint-wrap">
               <button className="hint-toggle" onClick={() => setHintOpen((value) => !value)}>
                 <Lightbulb size={17} /> {hintOpen ? 'Hide hint' : 'Show hint'}
               </button>
-              {hintOpen && <p className="practice-hint">{renderLessonCopy(exercise.hint)}</p>}
+              {hintOpen && <p className="practice-hint">{renderLessonCopy(exercise.hint, lesson)}</p>}
             </div>
           )}
           {!feedback ? (
@@ -507,7 +503,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                       aria-pressed={answer === choice}
                       onClick={() => setAnswer(choice)}
                     >
-                      <span>{String.fromCharCode(65 + index)}</span>{renderSpanishAnswer(choice)}
+                      <span>{String.fromCharCode(65 + index)}</span>{renderSpanishAnswer(choice, lesson)}
                     </button>
                   ))}
                 </div>
@@ -542,10 +538,10 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               {!feedback.correct && (
                 <div className="practice-correct-answer">
                   <span>Correct answer</span>
-                  <strong>{renderSpanishAnswer(feedback.expected)}</strong>
+                  <strong>{renderSpanishAnswer(feedback.expected, lesson)}</strong>
                 </div>
               )}
-              <p>{renderLessonCopy(feedback.explanation)}</p>
+              <p>{renderLessonCopy(feedback.explanation, lesson)}</p>
               <div className="practice-feedback-actions">
                 {!feedback.correct && !isTest && <button className="secondary-button" onClick={retry}><RotateCcw size={17} /> Try again</button>}
                 <button ref={practiceContinueRef} className="primary-button" onClick={next}>{isLast ? (isTest ? 'Finish test' : 'Start mixed test') : 'Continue'} <ArrowRight size={19} /></button>
@@ -562,7 +558,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
         <section className="lesson-stage-card lesson-complete-card">
           <div className="lesson-complete-mark"><CheckCircle2 size={42} /></div>
           <div className="lesson-stage-kicker">LESSON COMPLETE</div>
-          <h1>{renderLessonCopy(lesson.title)}</h1>
+          <h1>{renderLessonCopy(lesson.title, lesson)}</h1>
           <p>Practice and the mixed test are finished. A review set is now scheduled for tomorrow.</p>
           <div className="lesson-stage-actions">
             <button className="secondary-button" onClick={onBack}>Course overview</button>
@@ -843,6 +839,7 @@ function ReviewPage({ items, onResult }: {
   const [reviewedCount, setReviewedCount] = useState(0)
   const answerRef = useRef<HTMLTextAreaElement>(null)
   const item = items.find((candidate) => candidate.id === activeId) ?? null
+  const itemLesson = item ? lessons.find((lesson) => lesson.id === item.lessonId) : undefined
 
   useEffect(() => {
     if (!activeId && dueItems.length > 0) setActiveId(dueItems[0].id)
@@ -889,13 +886,13 @@ function ReviewPage({ items, onResult }: {
       {item && feedback ? (
         <section className="lesson-stage-card review-session-card">
           <div className="lesson-stage-kicker">REVIEW FEEDBACK · {lessons.find((lesson) => lesson.id === item.lessonId)?.title ?? 'COURSE'}</div>
-          <h2>{renderLessonCopy(item.prompt)}</h2>
+          <h2>{renderLessonCopy(item.prompt, itemLesson)}</h2>
           <div className={'practice-feedback ' + (feedback.correct ? 'is-correct' : 'is-incorrect')} role="status">
             <div className="practice-feedback-title">
               {feedback.correct ? <><CheckCircle2 size={23} /> Correct</> : <><CircleHelp size={23} /> Not quite</>}
             </div>
-            {!feedback.correct && <div className="practice-correct-answer"><span>Expected answer</span><strong>{renderSpanishAnswer(feedback.expected)}</strong></div>}
-            <p>{renderLessonCopy(feedback.explanation)}</p>
+            {!feedback.correct && <div className="practice-correct-answer"><span>Expected answer</span><strong>{renderSpanishAnswer(feedback.expected, itemLesson)}</strong></div>}
+            <p>{renderLessonCopy(feedback.explanation, itemLesson)}</p>
             <p className="review-interval-note">
               {feedback.correct ? 'Next review: in ' + item.intervalDays + ' days.' : 'This item has been reset to a one-day interval.'}
             </p>
@@ -912,7 +909,7 @@ function ReviewPage({ items, onResult }: {
             <span>{dueItems.length} DUE</span>
           </div>
           <div className="lesson-stage-kicker">RECALL WITHOUT HINTS</div>
-          <h1 className="practice-question">{renderLessonCopy(item.prompt)}</h1>
+          <h1 className="practice-question">{renderLessonCopy(item.prompt, itemLesson)}</h1>
           <textarea
             ref={answerRef}
             className="practice-answer-input"
