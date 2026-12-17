@@ -41,7 +41,7 @@ Examples:
 - Mark informal singular address as `[[vos]]` and `[[you]]`.
 - Mark third-person singular forms as `[[él]]` and `[[ella]]`.
 - Mark `[[tú]]` when contrasting it with local usage.
-- Mark the Spanish destination preposition as `[[a]]`; do not automatically highlight every English article “a”.
+- Mark the Spanish destination preposition as `[[a]]` in mixed English teaching copy; do not automatically highlight every English article “a”. Spanish-only answer displays can highlight one-letter vocabulary entries directly.
 
 Do not mark every occurrence of the English word “you” or “I”. Ordinary instructional language stays plain: “Use yo when you speak about yourself.” In that sentence, yo is the target term; you is simply part of the instruction.
 
