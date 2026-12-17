@@ -386,7 +386,7 @@ p { color: var(--muted); }
 }
 .lesson-flow-track { margin: 10px 0 20px; }
 .lesson-flow-track span, .practice-stage-track span { display: block; height: 100%; border-radius: inherit; background: #4c966b; transition: width .25s ease; }
-.lesson-stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+.lesson-stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
 .lesson-step {
   display: flex;
   min-height: 54px;
@@ -1254,6 +1254,7 @@ button:focus-visible, textarea:focus-visible { outline-color: rgba(126, 162, 223
 
 @media (max-width: 640px) {
   .exercise-choice-list { grid-template-columns: 1fr; }
+  .lesson-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lesson-stage-actions { flex-wrap: wrap; }
   .lesson-stage-actions > span { order: 3; width: 100%; text-align: center; }
 }
