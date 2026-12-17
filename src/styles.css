@@ -629,3 +629,15 @@ h2 { font-size:28px; letter-spacing:-.8px; }
   .page-vocab-grid .vocab-meaning { font-size:12px; }
   .progress-summary-grid { grid-template-columns:1fr; }
 }
+
+
+/* Minimal sidebar: keep navigation, remove decorative branding and status blocks. */
+.brand-lockup { display: none; }
+.course-switcher { margin: 0 2px 28px; }
+.loading-mark { display: none; }
+
+@media (max-width: 700px) {
+  .brand-lockup { display: flex; justify-content: flex-end; align-items: center; min-height: 36px; margin: 0 0 14px; padding: 0; }
+  .course-switcher { margin-top: 0; }
+  .close-mobile { display: inline-flex !important; }
+}
