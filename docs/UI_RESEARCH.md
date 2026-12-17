@@ -74,7 +74,7 @@ Typography uses the system UI font stack only. Do not add an external font reque
 
 - Desktop uses a fixed navigation rail and a wider centered content canvas. Lesson flow can use up to approximately 1,160 px, while reading-heavy copy keeps a narrower maximum line length; content should not stretch edge-to-edge on wide displays.
 - Main panels use consistent rounded corners, borders, and subtle shadows. Avoid nesting cards inside cards unless it clarifies hierarchy.
-- Vocabulary instruction is sequential, not a grid dump: one flashcard is shown at a time. The front presents the English meaning, the back presents the Spanish form, and the card flips in 3D on click/tap. A typed recall field is available before revealing the answer; each word requires an attempt or explicit reveal before moving forward.
+- Vocabulary instruction is sequential, not a grid dump: one flashcard is shown at a time. The front presents the English meaning, the back presents the Spanish form, and the card flips in 3D on click/tap. A typed recall field is available before revealing the answer; each word requires an attempt or explicit reveal before moving forward. Enter checks, Ctrl+Enter reveals, Enter or ArrowRight advances after checking/revealing, ArrowLeft goes back, and Space flips the card when focused. Keep keyboard focus in the answer field across word changes.
 - The standalone Vocabulary page uses the same sequential deck. Keep the card legible and proportionate on desktop and mobile.
 - The lesson stage is a single focused surface. Rule, Words, and Practice do not appear simultaneously.
 - On mobile, the sidebar becomes a dismissible drawer, the welcome panel and stage content become single-column, and action buttons remain touch-friendly.
@@ -106,7 +106,7 @@ Typography uses the system UI font stack only. Do not add an external font reque
 - At desktop, tablet, and mobile widths, vocabulary cards maintain consistent proportions and do not clip their content.
 - Normal text and controls use foreground/background combinations with sufficient contrast; verify the rendered page as well as token pairs.
 - A learner sees only the active stage, not grammar, vocabulary, and exercise panels all at once.
-- Lesson vocabulary is presented one item at a time; the card flips to reveal the Spanish side, typed answers are checked deterministically, and a learner cannot skip forward without attempting or revealing the current word.
+- Lesson vocabulary is presented one item at a time; the card flips to reveal the Spanish side, typed answers are checked deterministically, keyboard controls handle checking/revealing/navigation, focus stays in the answer field between words, and a learner cannot skip forward without attempting or revealing the current word.
 - The lesson canvas uses its wider desktop allowance without making grammar and example paragraphs excessively long.
 - Practice cannot be entered before the vocabulary stage.
 - Existing curriculum order, accepted answers, mistake tracking, and local progress storage remain intact.
