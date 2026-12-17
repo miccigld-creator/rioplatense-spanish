@@ -11,7 +11,7 @@ export type ExerciseMode = 'recognize' | 'recall' | 'apply'
 export type LessonObjective = {
   title: string
   explanation: string[]
-  examples: { spanish: string; english: string }[]
+  examples?: { spanish: string; english: string }[]
   tableRows?: number[]
 }
 
@@ -50,20 +50,20 @@ export const lessons: Lesson[] = [
       {
         title: 'Identify yourself and one other person',
         explanation: [
-          'Use yo when you speak about yourself. It means I.',
-          'Use vos when speaking informally to one person. In Buenos Aires, vos is the normal informal choice; tú is not the local default.',
+          'Use [[yo]] when you speak about yourself. It means [[I]].',
+          'Use [[vos]] when speaking informally to one person. In Buenos Aires, [[vos]] is the normal informal choice; [[tú]] is not the local default.',
         ],
         tableRows: [0, 1],
-        examples: [{ spanish: 'Yo', english: 'I' }, { spanish: 'Vos', english: 'You (one person, informal)' }],
+        
       },
       {
         title: 'Refer to one person',
         explanation: [
           'Use él for a man and ella for a woman.',
-          'Usted is the formal or respectful singular form of you. Use vos for informal conversation in Buenos Aires.',
+          'Usted is the formal or respectful singular form of you. Use [[vos]] for informal conversation in Buenos Aires.',
         ],
-        tableRows: [2, 3],
-        examples: [{ spanish: 'Él', english: 'He' }, { spanish: 'Ella', english: 'She' }],
+        tableRows: [2, 3, 4],
+        
       },
       {
         title: 'Talk about groups',
@@ -71,8 +71,8 @@ export const lessons: Lesson[] = [
           'Use nosotros or nosotras for we. The form depends on the group.',
           'Use ustedes when speaking to two or more people. Use ellos or ellas for they. In Argentina, ustedes is standard; vosotros is not used in everyday speech.',
         ],
-        tableRows: [4, 5, 6],
-        examples: [{ spanish: 'Nosotros / nosotras', english: 'We' }, { spanish: 'Ustedes', english: 'You (two or more people)' }, { spanish: 'Ellos / ellas', english: 'They' }],
+        tableRows: [5, 6, 7],
+        
       },
     ],
     testExercises: [
@@ -89,10 +89,11 @@ export const lessons: Lesson[] = [
     ruleTitle: 'The pronouns you need',
     rule: 'Use vos with one person you know or speak to informally. Use ustedes when speaking to two or more people. Vosotros is not used in everyday Argentine Spanish.',
     table: [
-      { person: 'I', form: 'yo' },
-      { person: 'you (informal, singular)', form: 'vos' },
+      { person: '[[I]]', form: '[[yo]]' },
+      { person: '[[you]] (informal, singular)', form: '[[vos]]' },
       { person: 'he', form: 'él' },
       { person: 'she', form: 'ella' },
+      { person: 'you (formal, singular)', form: 'usted' },
       { person: 'we', form: 'nosotros / nosotras' },
       { person: 'you (plural)', form: 'ustedes' },
       { person: 'they', form: 'ellos / ellas' },
@@ -125,10 +126,10 @@ export const lessons: Lesson[] = [
         title: 'Learn the singular forms',
         explanation: [
           'SER changes according to the subject.',
-          'Learn these singular forms together: yo soy, vos sos, and él / ella / usted es.',
+          'Learn these singular forms together: [[yo]] soy, [[vos]] sos, and él / ella / usted es.',
         ],
         tableRows: [0, 1, 2],
-        examples: [{ spanish: 'Yo soy', english: 'I am' }, { spanish: 'Vos sos', english: 'You are (informal)' }, { spanish: 'Ella es', english: 'She is' }],
+        examples: [{ spanish: '[[Yo]] soy', english: '[[I]] am' }, { spanish: '[[Vos]] sos', english: '[[You]] are (informal)' }, { spanish: 'Ella es', english: 'She is' }],
       },
       {
         title: 'Learn the plural forms',
@@ -162,8 +163,8 @@ export const lessons: Lesson[] = [
     ruleTitle: 'SER conjugation',
     rule: 'Use SER for what someone or something is. Professions normally do not take an article after SER: Soy diseñador, not Soy el diseñador, when you simply mean “I am a designer”. For many nouns ending in a vowel, add -s to make the plural: amigo → amigos.',
     table: [
-      { person: 'yo', form: 'soy' },
-      { person: 'vos', form: 'sos' },
+      { person: '[[yo]]', form: 'soy' },
+      { person: '[[vos]]', form: 'sos' },
       { person: 'él / ella / usted', form: 'es' },
       { person: 'nosotros / nosotras', form: 'somos' },
       { person: 'ustedes', form: 'son' },
@@ -200,10 +201,10 @@ export const lessons: Lesson[] = [
         title: 'Learn the singular forms',
         explanation: [
           'ESTAR changes according to the subject.',
-          'Match estoy with yo, estás with vos, and está with él / ella / usted. Keep the written accents in estás and está.',
+          'Match estoy with [[yo]], estás with [[vos]], and está with él / ella / usted. Keep the written accents in estás and está.',
         ],
         tableRows: [0, 1, 2],
-        examples: [{ spanish: 'Yo estoy', english: 'I am' }, { spanish: 'Vos estás', english: 'You are (informal)' }, { spanish: 'Ella está', english: 'She is' }],
+        examples: [{ spanish: '[[Yo]] estoy', english: '[[I]] am' }, { spanish: '[[Vos]] estás', english: '[[You]] are (informal)' }, { spanish: 'Ella está', english: 'She is' }],
       },
       {
         title: 'Learn the plural forms',
@@ -237,8 +238,8 @@ export const lessons: Lesson[] = [
     ruleTitle: 'ESTAR conjugation',
     rule: 'Use ESTAR to say where someone is or how someone feels. A useful contrast: Soy argentino (identity) but Estoy en Buenos Aires (location).',
     table: [
-      { person: 'yo', form: 'estoy' },
-      { person: 'vos', form: 'estás' },
+      { person: '[[yo]]', form: 'estoy' },
+      { person: '[[vos]]', form: 'estás' },
       { person: 'él / ella / usted', form: 'está' },
       { person: 'nosotros / nosotras', form: 'estamos' },
       { person: 'ustedes', form: 'están' },
@@ -274,10 +275,10 @@ export const lessons: Lesson[] = [
         title: 'Learn the singular forms',
         explanation: [
           'IR is irregular. Learn its singular forms as a set: voy, vas, va.',
-          'They match yo, vos, and él / ella / usted.',
+          'They match [[yo]], [[vos]], and él / ella / usted.',
         ],
         tableRows: [0, 1, 2],
-        examples: [{ spanish: 'Yo voy', english: 'I go / I am going' }, { spanish: 'Vos vas', english: 'You go / You are going' }, { spanish: 'Ella va', english: 'She goes / She is going' }],
+        examples: [{ spanish: '[[Yo]] voy', english: '[[I]] go / I am going' }, { spanish: '[[Vos]] vas', english: '[[You]] go / You are going' }, { spanish: 'Ella va', english: 'She goes / She is going' }],
       },
       {
         title: 'Learn the plural forms',
@@ -311,8 +312,8 @@ export const lessons: Lesson[] = [
     ruleTitle: 'IR conjugation',
     rule: 'The preposition a means “to” when giving a destination. Say Voy a Argentina and Vamos a Buenos Aires. Do not omit the a.',
     table: [
-      { person: 'yo', form: 'voy' },
-      { person: 'vos', form: 'vas' },
+      { person: '[[yo]]', form: 'voy' },
+      { person: '[[vos]]', form: 'vas' },
       { person: 'él / ella / usted', form: 'va' },
       { person: 'nosotros / nosotras', form: 'vamos' },
       { person: 'ustedes', form: 'van' },
@@ -350,10 +351,10 @@ export const lessons: Lesson[] = [
         title: 'Learn the singular forms',
         explanation: [
           'TENER means to have.',
-          'Learn its singular forms together: yo tengo, vos tenés, and él / ella / usted tiene.',
+          'Learn its singular forms together: [[yo]] tengo, [[vos]] tenés, and él / ella / usted tiene.',
         ],
         tableRows: [0, 1, 2],
-        examples: [{ spanish: 'Yo tengo', english: 'I have' }, { spanish: 'Vos tenés', english: 'You have' }, { spanish: 'Ella tiene', english: 'She has' }],
+        examples: [{ spanish: '[[Yo]] tengo', english: '[[I]] have' }, { spanish: '[[Vos]] tenés', english: '[[You]] have' }, { spanish: 'Ella tiene', english: 'She has' }],
       },
       {
         title: 'Learn the plural forms',
@@ -389,8 +390,8 @@ export const lessons: Lesson[] = [
     ruleTitle: 'TENER conjugation',
     rule: 'Use TENER for possession, age, and common expressions such as hunger, thirst and sleepiness. Do not translate these expressions word for word from English.',
     table: [
-      { person: 'yo', form: 'tengo' },
-      { person: 'vos', form: 'tenés' },
+      { person: '[[yo]]', form: 'tengo' },
+      { person: '[[vos]]', form: 'tenés' },
       { person: 'él / ella / usted', form: 'tiene' },
       { person: 'nosotros / nosotras', form: 'tenemos' },
       { person: 'ustedes', form: 'tienen' },
