@@ -37,7 +37,7 @@ test('ordinary English articles remain plain while explicit single-letter Spanis
   const terms = getLessonTargetTerms(ser)
   const parts = splitLessonCopy('Use a short example with soy. IR + [[a]] + place.', terms)
 
-  assert.equal(parts.find((part) => part.text === 'a')?.highlighted, false)
+  assert.ok(parts.some((part) => !part.highlighted && part.text.includes('Use a short example')))
   assert.ok(parts.some((part) => part.text === 'soy' && part.highlighted))
   assert.ok(parts.some((part) => part.text === 'a' && part.highlighted))
 })
@@ -47,6 +47,8 @@ test('target terms are matched as whole Unicode words, not substrings', () => {
   assert.ok(lesson)
   const parts = splitLessonCopy('We say ir, but not their.', getLessonTargetTerms(lesson))
 
-  assert.ok(parts.some((part) => part.text === 'ir' && part.highlighted))
-  assert.ok(!parts.some((part) => part.text === 'ir' && part.highlighted && parts.some((other) => other.text === 'their')))
+  assert.deepEqual(
+    parts.filter((part) => part.highlighted).map((part) => part.text),
+    ['ir'],
+  )
 })
