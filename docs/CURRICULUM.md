@@ -37,6 +37,7 @@ Use explicit double-bracket annotations for target-language terms and their Engl
 Examples:
 - Mark the mapping as `[[yo]]` and `[[I]]`.
 - Mark informal singular address as `[[vos]]` and `[[you]]`.
+- Mark third-person singular forms as `[[él]]` and `[[ella]]`.
 - Mark `[[tú]]` when contrasting it with local usage.
 
 Do not mark every occurrence of the English word “you” or “I”. Ordinary instructional language stays plain: “Use yo when you speak about yourself.” In that sentence, yo is the target term; you is simply part of the instruction.
