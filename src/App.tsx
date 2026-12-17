@@ -23,7 +23,7 @@ function renderLessonCopy(copy: string) {
 }
 
 function renderSpanishAnswer(copy: string) {
-  const parts = copy.split(/(\b(?:yo|vos|tú|él|ella)\b)/giu)
+  const parts = copy.split(/((?<![\p{L}\p{N}_])(?:yo|vos|tú|él|ella)(?![\p{L}\p{N}_]))/giu)
   return parts.map((part, index) => /^(yo|vos|tú|él|ella)$/iu.test(part)
     ? <span className="lesson-term-chip" key={index}>{part}</span>
     : part
