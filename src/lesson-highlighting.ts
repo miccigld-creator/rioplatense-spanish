@@ -80,6 +80,19 @@ export function getLessonTargetTerms(lesson: Lesson): string[] {
   return [...terms].sort((a, b) => b.length - a.length)
 }
 
+/**
+ * Spanish answer strings contain no English instructional copy, so a one-letter
+ * vocabulary item such as "a" can be matched safely in answer choices/results.
+ */
+export function getLessonAnswerTargetTerms(lesson: Lesson): string[] {
+  const terms = getLessonTargetTerms(lesson)
+  for (const item of lesson.vocabulary) {
+    const term = item.spanish.trim()
+    if (/^\p{L}$/u.test(term) && !terms.includes(term)) terms.push(term)
+  }
+  return terms.sort((a, b) => b.length - a.length)
+}
+
 function escapeRegExp(value: string) {
   let output = ''
   for (const character of value) {
@@ -100,7 +113,7 @@ function containsWholeTerm(copy: string, term: string) {
  * targets such as the Spanish destination preposition "a".
  */
 export function splitLessonCopy(copy: string, targetTerms: readonly string[] = []): HighlightPart[] {
-  const terms = [...new Set(targetTerms.filter((term) => term.trim().length > 1))]
+  const terms = [...new Set(targetTerms.filter((term) => term.trim().length > 0))]
   const targetSet = new Set(terms.map((term) => term.toLowerCase()))
   const matcherSource = '(?<![\\p{L}\\p{N}_])(' + terms.map(escapeRegExp).join('|') + ')(?![\\p{L}\\p{N}_])'
   const matcher = terms.length ? new RegExp(matcherSource, 'giu') : null
