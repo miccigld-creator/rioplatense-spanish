@@ -16,12 +16,17 @@ This roadmap is intentionally staged. Do not start AI, accounts, or backend work
 
 ## Phase 1 — Improve the offline learning loop
 
+- [x] Replace the dense lesson page with a guided Rule → Words → Practice sequence.
+- [x] Simplify the home screen around the next lesson and course progress.
+- [x] Increase the type scale and primary control sizes.
+- [ ] Visually QA the refreshed UI at desktop and mobile widths.
 - [ ] Let students mark individual vocabulary cards as known/learning.
 - [ ] Add a dedicated review queue for mistakes.
 - [ ] Add spaced repetition for vocabulary and grammar forms.
 - [ ] Add lesson-level mastery checks and prevent accidental completion without reviewing incorrect items.
 - [ ] Add export/import of local progress as a JSON backup.
 - [ ] Improve accessibility and keyboard navigation.
+- [ ] Add UI-level regression coverage for lesson stage progression.
 
 ## Phase 2 — Content expansion
 

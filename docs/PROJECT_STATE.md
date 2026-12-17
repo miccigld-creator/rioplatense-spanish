@@ -1,59 +1,64 @@
 # Project state and new-conversation handoff
 
-**Updated:** 2026-12-17  
-**Application version:** 0.1.0  
-**Canonical branch:** `main` (single-branch policy)  
-**Repository status:** local Git repository initialized on `main` with one root commit and two commits total; GitHub remote not yet created/connected.
+Updated: 2026-12-17
+Application version: 0.1.0
+Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
+Canonical branch: main (single-branch policy)
 
 ## Start here in a new conversation
 
-The project is a beginner English-to-Rioplatense-Spanish PWA. Treat this Git repository as the sole source of truth. Read this file, `AGENTS.md`, `README.md`, and the relevant docs before proposing or applying changes. Do not use old chat history as a substitute for inspecting the current code.
+Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README.md, docs/ARCHITECTURE.md, docs/CURRICULUM.md, docs/ROADMAP.md, and docs/UI_RESEARCH.md before changing code. Inspect the current remote head and local git status; never assume a past chat accurately represents the repository.
 
-User's project constraints:
+## Product requirements
 
 - Target dialect: everyday Buenos Aires / Rioplatense Spanish.
-- Use voseo: `vos`, `sos`, `tenés`, `estás`, `podés`, `decime`.
-- Teaching instructions and grammar explanations: English.
-- Learning sequence: grammar first, then complete vocabulary, examples, then exercises. Never test an unintroduced word or grammar concept.
-- GitHub is intended to be the source of truth.
-- Maintain one branch only: `main`.
-- Do not attach this app to the user's existing Cloudflare website, domain, DNS, or routes. The app's isolated Worker name is `rioplatense-spanish`.
+- Use voseo: vos, sos, tenés, estás, podés, and natural voseo imperatives.
+- Teaching instructions and grammar explanations are in English.
+- Course sequence: rule and examples, then complete vocabulary, then exercises. Never test an unintroduced word or grammar concept.
+- Default interface copy should be concise. Prefer a clear task and action over descriptive marketing copy.
+- Maintain one branch only: main, unless the owner explicitly changes this rule.
+- Do not attach the app to the user's existing Cloudflare website, domain, DNS, routes, or deployment pipeline.
 
 ## Current implemented scope
 
-- React + TypeScript + Vite single-page app.
+- React + TypeScript + Vite single-page PWA.
 - Five lessons: personal pronouns, SER, ESTAR, IR, TENER.
-- English explanations, Argentine voseo examples, conjugation tables, vocabulary cards, translation exercises, authored accepted answers, and feedback explanations.
-- Answer normalization ignores capitalization, punctuation, and accent differences; it does not ignore word order or conjugation.
+- English explanations, Argentine voseo examples, conjugation tables, vocabulary cards, translation exercises, deterministic answer checking, and correction explanations.
 - Progress and recent mistakes stored locally in IndexedDB, with localStorage fallback.
-- PWA manifest and custom service worker.
-- Vite build plugin emits a precache manifest so the built JavaScript and CSS can be cached during service-worker installation.
-- Automated tests for answer checking and curriculum structure.
-- Cloudflare Wrangler config for a separate Worker without custom-domain routes.
+- PWA manifest and custom service worker with generated precache manifest.
+- Cloudflare Wrangler configuration for an isolated Worker named rioplatense-spanish, without custom-domain routes.
+- Exact dependency versions and npm install-script approvals for esbuild and workerd are recorded in package files.
 
-## Verified in this work session
+## Baseline verified by the owner on 2026-12-17
 
-- `npm test`: **8 tests passed, 0 failed**.
-- `npm install`: **not completed**. The package registry request failed with DNS `EAI_AGAIN` and the command timed out in this environment. No `package-lock.json` was generated.
-- `npm run build`: **not run successfully** because dependencies could not be installed. Do not describe the production build as verified.
-- GitHub: connected account identified as `miccigld-creator`. The available GitHub connection can list repositories and read/write repository contents, but it does not expose a create-repository operation. No repository named `rioplatense-spanish` was present in the accessible repository list.
+- npm.cmd ci: succeeded.
+- npm.cmd test: 8 passed, 0 failed.
+- npm.cmd run build: succeeded; TypeScript and Vite production build passed.
+- npx.cmd wrangler --version: Wrangler 4.173.1.
+- GitHub main is synchronized and the local working tree was clean after the dependency lockfile commit.
 
-## Bootstrap tasks still required
+## UI redesign in this commit
 
-1. Follow [`GITHUB_BOOTSTRAP.md`](./GITHUB_BOOTSTRAP.md): create a new **private, empty** GitHub repository named `rioplatense-spanish` under `miccigld-creator`, then push the prepared local `main` bundle. Do not add a README, license, or `.gitignore` on GitHub.
-2. On a machine with npm registry access, run `npm install`, verify `npm test` and `npm run build`, then commit the generated `package-lock.json` to `main`.
-3. Check the GitHub Actions CI run. It currently uses `npm install` because the bootstrap lockfile does not exist yet; after `package-lock.json` is committed, change CI and setup docs to use `npm ci`.
-4. Only after build and CI pass, test PWA install/offline behavior against `npm run preview`.
+- Reworked the home screen around the next lesson, a single progress indicator, and the course list.
+- Replaced the dense multi-column lesson page with Rule → Words → Practice stages.
+- Added a persistent three-step indicator and lesson progress bar.
+- Practice hints are collapsed until requested.
+- Increased global typography, form size, buttons, navigation, and vocabulary card readability.
+- Added docs/UI_RESEARCH.md with competitor references and design decisions.
 
-## Known limitations / not implemented
+## Known limitations
 
 - No AI tutor or Gemini integration.
-- No audio, speech recognition, generated illustrations, accounts, cloud database, or cross-device synchronization.
+- No generated illustrations or audio.
+- No accounts, cloud database, or cross-device synchronization.
 - No production deployment has been performed.
-- No custom domain or subdomain is configured.
-- The production build has not yet been verified in this environment because npm dependency installation was blocked.
-- Vocabulary uses small symbols/emojis; generated image assets are not yet included.
+- Offline behavior still needs testing against the production preview on desktop and mobile.
+- This UI redesign has not yet been visually inspected by the owner at desktop and mobile widths. Request screenshots and fix concrete issues rather than assuming visual quality from code alone.
 
-## Immediate next task
+## Immediate next steps
 
-Complete GitHub repository bootstrap and commit the package lockfile. Then run the first clean build, fix any compiler/runtime issues, and validate installation plus offline mode. Do not add new lessons until the foundation build and PWA behavior are verified.
+1. Pull the latest main and run npm.cmd ci, npm.cmd test, and npm.cmd run build.
+2. Inspect the redesigned home and all three lesson stages at desktop and mobile widths.
+3. Fix any real layout, typography, accessibility, or interaction defects reported from the browser.
+4. Test PWA installation and offline behavior using npm.cmd run preview.
+5. Only after the core experience is validated, proceed with review scheduling, audio, and A1 curriculum expansion.

@@ -1,9 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react'
-import {
-  ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronDown, CircleHelp,
-  Clock3, GraduationCap, Home, Layers3, Lightbulb, Menu, RotateCcw,
-  Sparkles, Target, Wifi, WifiOff, X, Zap,
-} from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronDown, CircleHelp, GraduationCap, Home, Layers3, Lightbulb, Menu, RotateCcw, Target, Wifi, WifiOff, X } from 'lucide-react'
 import { lessons, type Exercise, type Lesson, type Vocab } from './data'
 import { checkAnswer } from './answer-check'
 import { emptyProgress, loadProgress, saveProgress, type Progress } from './storage'
@@ -170,66 +166,86 @@ function ArrowDownIcon() { return <ArrowRight size={14} /> }
 
 function HomePage({ progress, progressPercent, onOpenLesson, onNavigate }: { progress: Progress; progressPercent: number; onOpenLesson: (id: number) => void; onNavigate: (page: Page) => void }) {
   const nextLesson = lessons.find((lesson) => !progress.completedLessons.includes(lesson.id)) ?? lessons[lessons.length - 1]
-  const totalWords = lessons.reduce((n, lesson) => n + lesson.vocabulary.length, 0)
-  return <>
-    <section className="welcome-row">
-      <div>
-        <div className="eyebrow"><span className="eyebrow-line" /> YOUR LEARNING SPACE</div>
-        <h1>Spanish that sounds<br /><em>like Buenos Aires.</em></h1>
-        <p className="welcome-copy">A structured path to everyday Argentine Spanish. Learn the rule, meet the words, then use them.</p>
-        <div className="welcome-actions"><button className="primary-button" onClick={() => onOpenLesson(nextLesson.id)}>{progress.completedLessons.length ? 'Continue learning' : 'Start learning'} <ArrowRight size={16} /></button><button className="text-button" onClick={() => onNavigate('vocabulary')}>Browse vocabulary <ArrowRight size={14} /></button></div>
-      </div>
-      <div className="hero-art" aria-label="Abstract illustration of Buenos Aires architecture">
-        <div className="sun-disc" /><div className="hero-cloud cloud-one" /><div className="hero-cloud cloud-two" />
-        <div className="building building-back"><i /><i /><i /><i /></div>
-        <div className="building building-front"><i /><i /><i /><i /><i /></div>
-        <div className="hero-balcony" /><div className="hero-caption"><span>01 / 05</span><span>BUENOS AIRES, ARGENTINA</span></div>
-      </div>
-    </section>
+  const completedCount = progress.completedLessons.length
+  const allComplete = completedCount === lessons.length
 
-    <section className="stats-grid">
-      <StatCard icon={<BookOpen size={17} />} label="Lessons completed" value={`${progress.completedLessons.length} / ${lessons.length}`} sub={`${progressPercent}% of foundations`} tone="sage" />
-      <StatCard icon={<Layers3 size={17} />} label="Words introduced" value={String(totalWords)} sub="Across 5 lessons" tone="clay" />
-      <StatCard icon={<Zap size={17} />} label="Practice attempts" value={String(progress.attempts)} sub="Keep building accuracy" tone="gold" />
-    </section>
-
-    <section className="section-block course-section">
-      <div className="section-heading"><div><div className="eyebrow">THE CURRICULUM</div><h2>Your learning path</h2></div><span className="section-side-note">5 foundations · beginner</span></div>
-      <div className="course-progress"><div className="progress-line"><span style={{ width: `${progressPercent}%` }} /></div><span>{progressPercent}% complete</span></div>
-      <div className="lesson-list">
-        {lessons.map((lesson) => {
-          const done = progress.completedLessons.includes(lesson.id)
-          const active = lesson.id === nextLesson.id && !done
-          return <button className={`lesson-row ${active ? 'lesson-row-active' : ''}`} key={lesson.id} onClick={() => onOpenLesson(lesson.id)}>
-            <div className={`row-index ${done ? 'row-index-done' : ''}`}>{done ? <Check size={16} /> : String(lesson.id).padStart(2, '0')}</div>
-            <div className="row-main"><div className="row-title">{lesson.title}<span>{lesson.category}</span></div><p>{lesson.subtitle}</p></div>
-            <div className="row-time"><Clock3 size={13} /> {lesson.duration}</div>
-            <div className={`row-status ${done ? 'status-done' : active ? 'status-next' : ''}`}>{done ? 'Completed' : active ? 'Next up' : 'Start'}<ArrowRight size={15} /></div>
+  return (
+    <div className="home-dashboard">
+      <section className="home-welcome">
+        <div className="home-welcome-copy">
+          <div className="eyebrow">RIOPLATENSE SPANISH · BEGINNER</div>
+          <h1>Spanish for <em>Buenos Aires.</em></h1>
+          <p>Learn the Spanish people actually speak here.</p>
+        </div>
+        <div className="home-resume-card">
+          <div className="home-resume-meta">
+            <span>{allComplete ? 'REVIEW' : 'UP NEXT'}</span>
+            <span>{nextLesson.duration}</span>
+          </div>
+          <h2>{nextLesson.title}</h2>
+          <p>{nextLesson.subtitle}</p>
+          <button className="primary-button" onClick={() => onOpenLesson(nextLesson.id)}>
+            {allComplete ? 'Review lesson' : completedCount ? 'Continue' : 'Start lesson'}
+            <ArrowRight size={18} />
           </button>
-        })}
-      </div>
-    </section>
-
-    <section className="bottom-pair">
-      <div className="tip-card"><div className="tip-icon"><Lightbulb size={18} /></div><div><div className="eyebrow">A USEFUL RULE</div><h3>In Argentina, use <em>vos</em>.</h3><p>Vos sos, vos tenés, vos podés. These are the everyday forms you will hear in Buenos Aires.</p></div></div>
-      <button className="vocab-promo" onClick={() => onNavigate('vocabulary')}><div className="promo-top"><span className="eyebrow">QUICK REVIEW</span><Layers3 size={18} /></div><div className="promo-word">¿Cómo estás?</div><div className="promo-translation">How are you?</div><div className="promo-bottom">Open vocabulary cards <ArrowRight size={14} /></div></button>
-    </section>
-  </>
+          <div className="home-progress-row">
+            <div className="home-progress-track"><span style={{ width: progressPercent + '%' }} /></div>
+            <strong>{completedCount}/{lessons.length}</strong>
+          </div>
+        </div>
+      </section>
+      <section className="home-course">
+        <div className="home-section-heading">
+          <h2>Your course</h2>
+          <span>{completedCount} of {lessons.length} complete</span>
+        </div>
+        <div className="home-lesson-list">
+          {lessons.map((lesson) => {
+            const done = progress.completedLessons.includes(lesson.id)
+            const active = lesson.id === nextLesson.id && !allComplete
+            return (
+              <button className={'home-lesson-row' + (active ? ' is-next' : '')} key={lesson.id} onClick={() => onOpenLesson(lesson.id)}>
+                <span className={'home-lesson-number' + (done ? ' is-done' : '')}>
+                  {done ? <Check size={18} /> : String(lesson.id).padStart(2, '0')}
+                </span>
+                <span className="home-lesson-copy">
+                  <strong>{lesson.title}</strong>
+                  <small>{lesson.subtitle}</small>
+                </span>
+                <span className="home-lesson-duration">{lesson.duration}</span>
+                <span className="home-lesson-status">{done ? 'Done' : active ? 'Next' : 'Start'}</span>
+                <ArrowRight className="home-lesson-arrow" size={19} />
+              </button>
+            )
+          })}
+        </div>
+        <button className="home-review-link" onClick={() => onNavigate('vocabulary')}>
+          Review vocabulary <ArrowRight size={16} />
+        </button>
+      </section>
+    </div>
+  )
 }
 
-function StatCard({ icon, label, value, sub, tone }: { icon: ReactNode; label: string; value: string; sub: string; tone: string }) {
-  return <div className="stat-card"><div className={`stat-icon ${tone}`}>{icon}</div><div className="stat-label">{label}</div><div className="stat-value">{value}</div><div className="stat-sub">{sub}</div></div>
-}
+type LessonStage = 'learn' | 'words' | 'practice' | 'complete'
 
 function LessonPage({ lesson, completed, onComplete, onRecord, onBack, onNext }: { lesson: Lesson; completed: boolean; onComplete: () => void; onRecord: (exercise: Exercise, answer: string, correct: boolean) => void; onBack: () => void; onNext: () => void }) {
+  const [stage, setStage] = useState<LessonStage>('learn')
   const [exerciseIndex, setExerciseIndex] = useState(0)
   const [answer, setAnswer] = useState('')
   const [feedback, setFeedback] = useState<Feedback | null>(null)
-  const [showAllExamples, setShowAllExamples] = useState(false)
+  const [hintOpen, setHintOpen] = useState(false)
   const exercise = lesson.exercises[exerciseIndex]
   const isLast = exerciseIndex === lesson.exercises.length - 1
   const answeredCount = exerciseIndex + (feedback ? 1 : 0)
-  const practicePercent = Math.round((answeredCount / lesson.exercises.length) * 100)
+  const practiceProgress = Math.round((answeredCount / lesson.exercises.length) * 100)
+  const flowProgress = stage === 'learn' ? 33 : stage === 'words' ? 66 : stage === 'practice' ? 66 + practiceProgress * 0.34 : 100
+
+  const openStage = (nextStage: LessonStage) => {
+    if (nextStage === 'words' && stage !== 'learn') setStage(nextStage)
+    if (nextStage === 'practice' && (stage === 'practice' || stage === 'complete')) setStage(nextStage)
+    if (nextStage === 'learn') setStage(nextStage)
+  }
 
   const submit = () => {
     if (!answer.trim() || feedback) return
@@ -238,50 +254,168 @@ function LessonPage({ lesson, completed, onComplete, onRecord, onBack, onNext }:
     onRecord(exercise, answer.trim(), correct)
   }
 
+  const retry = () => {
+    setAnswer('')
+    setFeedback(null)
+    setHintOpen(false)
+  }
+
   const next = () => {
     if (!feedback) return
     if (isLast) {
       onComplete()
+      setStage('complete')
       return
     }
     setExerciseIndex((current) => current + 1)
     setAnswer('')
     setFeedback(null)
+    setHintOpen(false)
   }
 
-  const retry = () => {
-    setAnswer('')
-    setFeedback(null)
-  }
+  const stepItems: { key: LessonStage; label: string; number: string; enabled: boolean }[] = [
+    { key: 'learn', label: 'Rule', number: '01', enabled: true },
+    { key: 'words', label: 'Words', number: '02', enabled: stage !== 'learn' },
+    { key: 'practice', label: 'Practice', number: '03', enabled: stage === 'practice' || stage === 'complete' },
+  ]
 
-  return <>
-    <div className="lesson-topline"><button className="back-link" onClick={onBack}><ArrowLeft size={15} /> Course overview</button><div className="lesson-breadcrumb">LESSON {String(lesson.id).padStart(2, '0')} <span>·</span> {lesson.category.toUpperCase()}</div></div>
-    <section className="lesson-hero"><div className="lesson-hero-copy"><div className="eyebrow"><span className="eyebrow-line" /> {lesson.duration} LEARNING TIME</div><h1>{lesson.title === 'Personal pronouns' ? <>Personal<br /><em>pronouns.</em></> : <>{lesson.title}<span className="title-period">.</span></>}</h1><p>{lesson.subtitle}</p><div className="lesson-tags"><span><BookOpen size={13} /> Grammar</span><span><Layers3 size={13} /> {lesson.vocabulary.length} words</span><span><Target size={13} /> {lesson.exercises.length} exercises</span></div></div><div className={`lesson-number-art art-${lesson.id}`}><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><span>{lesson.id === 1 ? 'yo' : lesson.id === 2 ? 'soy' : lesson.id === 3 ? 'estoy' : lesson.id === 4 ? 'voy' : 'tengo'}</span><small>ARGENTINE SPANISH</small></div></section>
-
-    <div className="lesson-layout">
-      <div className="lesson-main-column">
-        <section className="content-panel intro-panel"><div className="panel-heading"><span className="panel-number">01</span><div><div className="eyebrow">START HERE</div><h2>What this means</h2></div></div><p className="intro-text">{lesson.intro}</p></section>
-
-        <section className="content-panel"><div className="panel-heading"><span className="panel-number">02</span><div><div className="eyebrow">THE GRAMMAR</div><h2>{lesson.ruleTitle}</h2></div></div><p className="panel-body-copy">{lesson.rule}</p>
-          {lesson.table && <div className="conjugation-table"><div className="table-head"><span>PERSON</span><span>SPANISH</span></div>{lesson.table.map((row) => <div className="table-row" key={`${row.person}-${row.form}`}><span>{row.person}</span><strong>{row.form}</strong></div>)}</div>}
-        </section>
-
-        <section className="content-panel"><div className="panel-heading"><span className="panel-number">03</span><div><div className="eyebrow">IN CONTEXT</div><h2>Examples</h2></div></div><div className="example-list">{lesson.examples.slice(0, showAllExamples ? lesson.examples.length : 3).map((example, index) => <div className="example-row" key={`${example.spanish}-${index}`}><div className="example-quote">“</div><div className="example-content"><strong>{example.spanish}</strong><span>{example.english}</span>{example.note && <small>{example.note}</small>}</div></div>)}</div>{lesson.examples.length > 3 && <button className="expand-link" onClick={() => setShowAllExamples((value) => !value)}>{showAllExamples ? 'Show fewer examples' : 'Show all examples'} <ChevronDown size={14} className={showAllExamples ? 'rotate-up' : ''} /></button>}</section>
-
-        <section className="content-panel vocabulary-panel"><div className="panel-heading"><span className="panel-number">04</span><div><div className="eyebrow">WORDS TO KNOW</div><h2>Vocabulary first</h2></div><span className="panel-count">{lesson.vocabulary.length} WORDS</span></div><p className="panel-body-copy small-copy">Study these words before attempting the exercises. Tap a card to reveal the English meaning.</p><div className="vocab-grid">{lesson.vocabulary.map((word, index) => <VocabCard key={`${word.spanish}-${index}`} vocab={word} />)}</div></section>
+  return (
+    <div className="lesson-flow">
+      <div className="lesson-flow-top">
+        <button className="back-link" onClick={onBack}><ArrowLeft size={18} /> Course</button>
+        <span>LESSON {String(lesson.id).padStart(2, '0')} / {String(lessons.length).padStart(2, '0')}</span>
+        {completed && <span className="lesson-completed-pill"><Check size={14} /> Completed</span>}
       </div>
+      <div className="lesson-flow-track"><span style={{ width: flowProgress + '%' }} /></div>
+      <nav className="lesson-stepper" aria-label="Lesson steps">
+        {stepItems.map((step) => (
+          <button
+            key={step.key}
+            className={'lesson-step' + (stage === step.key ? ' is-active' : '') + (step.enabled && stage !== step.key ? ' is-available' : '')}
+            disabled={!step.enabled}
+            onClick={() => openStage(step.key)}
+          >
+            <span className="lesson-step-number">{stage === 'complete' || (stage !== 'learn' && step.key === 'learn') || (stage === 'practice' && step.key === 'words') ? <Check size={16} /> : step.number}</span>
+            <span>{step.label}</span>
+          </button>
+        ))}
+      </nav>
 
-      <aside className="lesson-side-column">
-        <div className="practice-card"><div className="practice-top"><div><div className="eyebrow">PUT IT TO USE</div><h2>Practice</h2></div><div className="practice-badge"><Target size={16} /></div></div><div className="practice-progress-meta"><span>QUESTION {String(exerciseIndex + 1).padStart(2, '0')} / {String(lesson.exercises.length).padStart(2, '0')}</span><span>{practicePercent}%</span></div><div className="practice-progress"><span style={{ width: `${practicePercent}%` }} /></div>
-          {!feedback ? <><div className="question-label">TRANSLATE INTO SPANISH</div><div className="question-text">{exercise.prompt}</div>{exercise.hint && <div className="question-hint"><Lightbulb size={14} /> {exercise.hint}</div>}<textarea className="answer-input" value={answer} onChange={(event) => setAnswer(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) submit() }} placeholder="Write your answer here…" rows={3} aria-label="Your Spanish answer" /><div className="answer-shortcut">Tip: Ctrl + Enter to check</div><button className="primary-button full-button" disabled={!answer.trim()} onClick={submit}>Check answer <ArrowRight size={15} /></button></> : <div className={`feedback-panel ${feedback.correct ? 'feedback-correct' : 'feedback-incorrect'}`}><div className="feedback-title">{feedback.correct ? <><CheckCircle2 size={19} /> Correct</> : <><CircleHelp size={19} /> Not quite</>}</div><p>{feedback.correct ? 'That answer is accepted.' : <>A correct answer is <strong>{feedback.expected}</strong>.</>}</p><div className="feedback-explanation">{feedback.explanation}</div><div className="feedback-actions">{!feedback.correct && <button className="secondary-button" onClick={retry}><RotateCcw size={14} /> Try again</button>}<button className="primary-button full-button" onClick={next}>{isLast ? 'Finish lesson' : 'Next question'} <ArrowRight size={15} /></button></div></div>}
-          <div className="practice-footnote"><Check size={13} /> Only vocabulary introduced in this lesson is tested.</div>
-        </div>
-        <div className="takeaway-card"><div className="takeaway-icon"><Sparkles size={16} /></div><div className="eyebrow">REMEMBER THIS</div><p>{lesson.takeaway}</p></div>
-        {completed && <div className="completed-note"><CheckCircle2 size={17} /><div><strong>Lesson completed</strong><span>Your progress is saved on this device.</span></div></div>}
-      </aside>
+      {stage === 'learn' && (
+        <section className="lesson-stage-card">
+          <div className="lesson-stage-kicker"><BookOpen size={17} /> THE RULE</div>
+          <h1>{lesson.title}</h1>
+          <h2>{lesson.ruleTitle}</h2>
+          <p className="lesson-rule-copy">{lesson.rule}</p>
+          {lesson.table && (
+            <div className="lesson-conjugation">
+              <div className="lesson-table-heading"><span>PERSON</span><span>SPANISH</span></div>
+              {lesson.table.map((row) => (
+                <div className="lesson-table-row" key={row.person + row.form}>
+                  <span>{row.person}</span>
+                  <strong>{row.form}</strong>
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="lesson-examples">
+            <div className="lesson-examples-title">IN USE</div>
+            {lesson.examples.slice(0, 2).map((example, index) => (
+              <div className="lesson-example" key={example.spanish + index}>
+                <strong>{example.spanish}</strong>
+                <span>{example.english}</span>
+              </div>
+            ))}
+          </div>
+          <div className="lesson-stage-actions">
+            <span>Step 1 of 3</span>
+            <button className="primary-button" onClick={() => setStage('words')}>Next: words <ArrowRight size={19} /></button>
+          </div>
+        </section>
+      )}
+
+      {stage === 'words' && (
+        <section className="lesson-stage-card">
+          <div className="lesson-stage-kicker"><Layers3 size={17} /> VOCABULARY</div>
+          <div className="lesson-stage-heading">
+            <div>
+              <h1>Words to know</h1>
+              <p>Tap a card to reveal its meaning.</p>
+            </div>
+            <strong>{lesson.vocabulary.length}</strong>
+          </div>
+          <div className="lesson-vocabulary-grid">
+            {lesson.vocabulary.map((word, index) => (
+              <VocabCard key={word.spanish + index} vocab={word} />
+            ))}
+          </div>
+          <div className="lesson-stage-actions">
+            <button className="secondary-button" onClick={() => setStage('learn')}><ArrowLeft size={17} /> Back</button>
+            <button className="primary-button" onClick={() => setStage('practice')}>Start practice <ArrowRight size={19} /></button>
+          </div>
+        </section>
+      )}
+
+      {stage === 'practice' && (
+        <section className="lesson-stage-card practice-stage-card">
+          <div className="practice-stage-meta">
+            <span>QUESTION {String(exerciseIndex + 1).padStart(2, '0')} / {String(lesson.exercises.length).padStart(2, '0')}</span>
+            <span>{practiceProgress}%</span>
+          </div>
+          <div className="practice-stage-track"><span style={{ width: practiceProgress + '%' }} /></div>
+          <div className="lesson-stage-kicker">TRANSLATE INTO SPANISH</div>
+          <h1 className="practice-question">{exercise.prompt}</h1>
+          {exercise.hint && (
+            <div className="practice-hint-wrap">
+              <button className="hint-toggle" onClick={() => setHintOpen((value) => !value)}>
+                <Lightbulb size={17} /> {hintOpen ? 'Hide hint' : 'Show hint'}
+              </button>
+              {hintOpen && <p className="practice-hint">{exercise.hint}</p>}
+            </div>
+          )}
+          {!feedback ? (
+            <>
+              <textarea className="practice-answer-input" value={answer} onChange={(event) => setAnswer(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) submit() }} placeholder="Type your answer…" rows={2} aria-label="Your Spanish answer" />
+              <button className="primary-button practice-submit" disabled={!answer.trim()} onClick={submit}>Check answer <ArrowRight size={19} /></button>
+            </>
+          ) : (
+            <div className={'practice-feedback ' + (feedback.correct ? 'is-correct' : 'is-incorrect')} role="status">
+              <div className="practice-feedback-title">
+                {feedback.correct ? <><CheckCircle2 size={23} /> Correct</> : <><CircleHelp size={23} /> Not quite</>}
+              </div>
+              {!feedback.correct && (
+                <div className="practice-correct-answer">
+                  <span>Correct answer</span>
+                  <strong>{feedback.expected}</strong>
+                </div>
+              )}
+              <p>{feedback.explanation}</p>
+              <div className="practice-feedback-actions">
+                {!feedback.correct && <button className="secondary-button" onClick={retry}><RotateCcw size={17} /> Try again</button>}
+                <button className="primary-button" onClick={next}>{isLast ? 'Finish lesson' : 'Continue'} <ArrowRight size={19} /></button>
+              </div>
+            </div>
+          )}
+          <div className="practice-stage-footer">
+            <button className="text-button" onClick={() => setStage('words')}><ArrowLeft size={15} /> Review words</button>
+          </div>
+        </section>
+      )}
+
+      {stage === 'complete' && (
+        <section className="lesson-stage-card lesson-complete-card">
+          <div className="lesson-complete-mark"><CheckCircle2 size={42} /></div>
+          <div className="lesson-stage-kicker">LESSON COMPLETE</div>
+          <h1>{lesson.title}</h1>
+          <p>All practice questions finished.</p>
+          <div className="lesson-stage-actions">
+            <button className="secondary-button" onClick={onBack}>Course overview</button>
+            <button className="primary-button" onClick={onNext}>{lesson.id < lessons.length ? 'Next lesson' : 'Finish course'} <ArrowRight size={19} /></button>
+          </div>
+        </section>
+      )}
     </div>
-    {completed && <div className="next-lesson-row"><div><div className="eyebrow">NICE WORK</div><h3>Lesson {lesson.id} is complete.</h3><p>You can revisit it anytime. Your progress stays on this device.</p></div><button className="primary-button" onClick={onNext}>{lesson.id < lessons.length ? 'Next lesson' : 'Course overview'} <ArrowRight size={15} /></button></div>}
-  </>
+  )
 }
 
 function VocabCard({ vocab }: { vocab: Vocab }) {
