@@ -4,6 +4,7 @@ Updated: 2026-12-17
 Application version: 0.1.0
 Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
 Canonical branch: main (single-branch policy)
+Last verified learning-flow code commit: 0a8200c6d8d3ba843f3b31a315971709903cc5b3
 
 ## Start here in a new conversation
 
@@ -14,57 +15,63 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Target dialect: everyday Buenos Aires / Rioplatense Spanish.
 - Use voseo: vos, sos, tenés, estás, podés, and natural voseo imperatives.
 - Teaching instructions and grammar explanations are in English.
-- Course sequence: rule and examples, then complete vocabulary, then exercises. Never test an unintroduced word or grammar concept.
-- Default interface copy should be concise. Prefer a clear task and action over descriptive marketing copy.
+- Introduce grammar and all vocabulary before using them in exercises.
+- Keep completed lessons and stages directly accessible. Do not lock past material after completion.
+- Default interface copy should be concise and task-focused.
 - Maintain one branch only: main, unless the owner explicitly changes this rule.
 - Do not attach the app to the user's existing Cloudflare website, domain, DNS, routes, or deployment pipeline.
 
 ## Current implemented scope
 
-- React + TypeScript + Vite single-page PWA.
-- Five lessons: personal pronouns, SER, ESTAR, IR, TENER.
-- English explanations, Argentine voseo examples, conjugation tables, sequential 3D vocabulary flashcards, typed word recall, translation exercises, deterministic answer checking, and correction explanations.
-- Progress, recent mistakes, current lesson, and per-lesson learning checkpoints are stored locally in IndexedDB with a synchronous localStorage recovery mirror. Refresh restores the latest saved lesson position.
+- React + TypeScript + Vite single-page PWA; five topics remain: personal pronouns, SER, ESTAR, IR, TENER.
+- Every topic is divided into three focused objectives. Each objective has a short explanation, contextual examples, and relevant conjugation rows where applicable.
+- Each lesson follows Learn → Words → Practice → Test. The mixed Test is separate and has no hints.
+- Practice combines three types of retrieval: multiple-choice recognition, typed recall, and contextual application. Existing deterministic answer checking remains offline-capable.
+- TENER includes cumulative application prompts that retrieve earlier SER, ESTAR, and IR material.
+- Vocabulary is introduced before exercises using the sequential flashcard deck; accepted gender/article variants are checked against the authored alternatives.
+- A local spaced-review queue now includes lesson vocabulary, Practice prompts, and Test prompts. The first review is due after one day. Successful reviews advance through 3, 7, 14, 30, and 60-day intervals; a missed answer resets the interval to one day.
+- The Review page displays due items as typed-recall prompts. Review due count is visible in the sidebar and the course overview.
+- Progress, recent mistakes, current lesson, per-lesson objective/stage checkpoints, and review intervals are stored locally in IndexedDB with a synchronous localStorage recovery mirror. Refresh restores the current lesson checkpoint.
+- Completed lessons can be reopened at Learn, Words, Practice, or Test. Reopening Learn starts at the first objective; reopening Words starts the vocabulary deck from the first card.
 - PWA manifest and custom service worker with generated precache manifest.
 - Cloudflare Wrangler configuration for an isolated Worker named rioplatense-spanish, without custom-domain routes.
 - Exact dependency versions and npm install-script approvals for esbuild and workerd are recorded in package files.
 
 ## Current UI
 
-- The interface uses a monochrome neutral graphite theme: charcoal canvas, graphite navigation and cards, near-white text, and grey secondary text.
-- Backgrounds and vocabulary cards are neutral; large surfaces are not tinted green or blue.
-- Blue is limited to interactive accents, selection, and progress. Green and warm colors are reserved for genuine success, warning, or error states.
-- The main canvas, navigation, top bar, lesson stages, vocabulary cards, progress panels, and form controls use a consistent neutral dark-surface hierarchy.
-- Completed lessons can be reopened directly at Rule, Words, or Practice through the stepper; they are not forced to replay the lesson from the beginning.
-- The current lesson and per-lesson checkpoints are persisted locally. Refresh resumes the last active lesson at its saved stage, vocabulary card/answer, and practice question/typed answer/feedback. Words advances one vocabulary item at a time: English cue, typed Spanish recall, 3D card flip to reveal the Spanish, then next word. Keyboard controls: Enter checks; Ctrl+Enter reveals; Enter or ArrowRight advances after check/reveal; ArrowLeft goes back; Space flips the focused card. Focus stays in the answer field between words.
-- Practice keyboard controls: Enter submits the translation; Shift+Enter inserts a newline. After feedback, Continue receives focus so Enter advances; focus returns to the answer field on the next question or after retry.
-- Grammar/conjugation table headers are semantic: SUBJECT PRONOUN / SER FORM (and the corresponding verb form labels for ESTAR, IR, and TENER); the pronoun lesson uses MEANING / PRONOUN.
-- The standalone Vocabulary page uses the same sequential deck rather than displaying all words in a grid.
-- Desktop uses a wider centered content canvas beside a dark navigation rail; lesson flow supports up to approximately 1,160 px while reading copy remains constrained. Mobile uses a dismissible navigation drawer.
-- Vocabulary uses a single responsive 3D flashcard at a time, with English on the front, Spanish on the back, a typed-recall field, and explicit reveal/next controls. The input remains editable after reveal; typing again hides the answer and resets the word for another attempt.
-- Typography uses only local system fonts. No external font/CDN request is required, preserving offline rendering.
-- Representative text and control contrast pairs were checked against the 4.5:1 WCAG AA normal-text threshold; full rendered-page accessibility still requires browser QA.
-- Design decisions and acceptance checks are documented in `docs/UI_RESEARCH.md` and `docs/ARCHITECTURE.md`.
+- The implemented interface uses a restrained light sage theme: pale neutral canvas, white content surfaces, dark green text, and muted green primary actions. The source tokens and representative contrast ratios are documented in docs/UI_RESEARCH.md.
+- Desktop uses a wider centered content canvas beside navigation; mobile uses a dismissible navigation drawer.
+- Lesson stepper has four stages and changes to two columns on narrow screens.
+- Recognition choices, typed answer fields, feedback, and review cards use the existing form and lesson card components.
+- Vocabulary cards use the sequential 3D deck, with English meaning on the front and Spanish on the back; the answer field remains editable after reveal. Keyboard controls: Enter checks; Ctrl+Enter reveals; Enter or ArrowRight advances after check/reveal; ArrowLeft goes back; Space flips the focused card.
+- Practice and Review text fields use Enter to submit and Shift+Enter for a new line. Feedback places focus on Continue where applicable.
+- Typography uses local system fonts only. No external font/CDN request is required for the core app.
+- Representative text/control contrast pairs meet WCAG AA's 4.5:1 normal-text target; full rendered-page accessibility still requires browser QA.
 
 ## Verification status
 
-- The lesson navigation, resume checkpoints, and current documentation head passed GitHub Actions CI on 2026-12-17: 12 tests passed, 0 failed; TypeScript compilation and Vite production build succeeded.
-- CI run: https://github.com/miccigld-creator/rioplatense-spanish/actions/runs/50136277495
+- GitHub Actions CI passed for learning-flow commit 0a8200c6d8d3ba843f3b31a315971709903cc5b3 on 2026-12-17.
+- Result: 20 tests passed, 0 failed; TypeScript compilation and Vite production build succeeded.
+- CI run: https://github.com/miccigld-creator/rioplatense-spanish/actions/runs/50139549162
+- The subsequent commits update documentation only; no source-code changes were made after the verified learning-flow commit at the time of this handoff.
 - The owner still needs to pull the update and visually inspect the rendered app at desktop, tablet, and mobile widths.
 - No production deployment has been performed.
 
 ## Known limitations
 
-- No AI tutor or Gemini integration.
-- Vocabulary currently uses its authored emoji symbols; generated illustration assets and audio have not yet been added.
+- No video-based virtual teacher, recorded explanations, or live tutor. This adopts the instructional sequence and retrieval architecture, not Puzzle English's media or tutoring products.
+- The first spaced-review interval is a fixed one-day delay; no learner-performance calibration or adaptive difficulty model is implemented.
+- Review prompts are authored vocabulary and exercise questions, not automatic AI-generated dialogue.
+- Vocabulary currently uses authored emoji symbols; generated illustration assets and audio have not yet been added.
 - No accounts, cloud database, or cross-device synchronization.
 - Offline behavior still needs testing against the production preview on desktop and mobile.
-- Full rendered accessibility and layout checks remain outstanding.
+- Full rendered accessibility, focus, and layout checks remain outstanding.
 
 ## Immediate next steps
 
 1. Pull the latest main and run `npm.cmd ci` followed by `npm.cmd run check`.
-2. Inspect the home screen, Rule, Words, Practice, Vocabulary, and Progress views at 1280px desktop, tablet, and 390px mobile widths.
-3. Check for clipping, horizontal scrolling, focus states, contrast, and consistent vocabulary-card proportions.
-4. Test PWA installation and offline behavior using `npm.cmd run preview`.
-5. Only after the core experience is validated, proceed with review scheduling, audio, and A1 curriculum expansion.
+2. Inspect Learn, Words, Practice, Test, Review, Vocabulary, and Progress at 1280px desktop, tablet, and 390px mobile widths.
+3. Check clipping, horizontal scrolling, choice selection, keyboard focus, lesson checkpoint restoration, and stage navigation.
+4. Test a full lesson completion, then verify review due dates by adjusting test data or using the scheduler unit tests; do not wait for a real day-long interval during QA.
+5. Test PWA installation and offline behavior using `npm.cmd run preview`.
+6. Expand the curriculum only after validating the learning loop and checking the grammar/examples for natural Buenos Aires usage.
