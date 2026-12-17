@@ -7,19 +7,20 @@ This is a single-maintainer project with one maintained branch: `main`.
 ```bash
 git status --short --branch
 git pull --ff-only origin main
-npm install
+npm ci
 ```
 
-On first setup, `npm install` creates `package-lock.json`; commit it. After the lockfile exists, prefer `npm ci` for clean installs.
+The lockfile is committed. Use `npm ci` for clean, reproducible installs.
 
 ## Validate changes
 
 ```bash
-npm test
-npm run build
+npm run check
 ```
 
 For changes to the PWA/offline behavior, also run a production preview, install the app in a browser, reload once online, then use DevTools Network > Offline and reload again. Confirm that lessons open and progress remains available.
+
+Do not add GitHub Actions, CI workflows, or paid Git automation. Run validation locally; the owner decides when to commit and push.
 
 ## Commit policy
 
