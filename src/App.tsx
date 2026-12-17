@@ -507,7 +507,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
       </div>
       <div className="word-deck-progress-track"><span style={{ width: reviewPercent + '%' }} /></div>
 
-      <p className="word-card-instruction">Type your answer and press Enter to check. Press Enter again to continue.</p>
+      <p className="word-card-instruction">Type + Enter: check · Enter or →: next word · ←: previous word</p>
       <div className="word-card-viewport">
         <button
           type="button"
@@ -542,7 +542,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
             id="word-recall-input"
             ref={answerInputRef}
             className="word-answer-input"
-            aria-keyshortcuts="Enter"
+            aria-keyshortcuts="Enter ArrowLeft ArrowRight"
             type="text"
             value={typedWord}
             onChange={(event) => {
@@ -550,10 +550,23 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
               if (feedback === 'incorrect') setFeedback(null)
             }}
             onKeyDown={(event) => {
-              if (event.key !== 'Enter' || event.repeat) return
-              event.preventDefault()
-              if (feedback === 'correct' || feedback === 'revealed') nextWord()
-              else submitWord()
+              if (event.repeat) return
+              const answerChecked = feedback === 'correct' || feedback === 'revealed'
+              if (answerChecked && event.key === 'ArrowLeft' && wordIndex > 0) {
+                event.preventDefault()
+                moveToWord(wordIndex - 1)
+                answerInputRef.current?.focus()
+                return
+              }
+              if (answerChecked && (event.key === 'Enter' || event.key === 'ArrowRight')) {
+                event.preventDefault()
+                nextWord()
+                return
+              }
+              if (event.key === 'Enter') {
+                event.preventDefault()
+                submitWord()
+              }
             }}
             placeholder="Type in Spanish…"
             autoComplete="off"
@@ -561,13 +574,17 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
             spellCheck={false}
             readOnly={feedback === 'correct' || feedback === 'revealed'}
           />
-          <button className="primary-button word-check-button" onClick={submitWord} disabled={!typedWord.trim() || feedback === 'correct'}>
-            Check word <ArrowRight size={18} />
+          <button
+            className="primary-button word-check-button"
+            onClick={() => feedback === 'correct' || feedback === 'revealed' ? nextWord() : submitWord()}
+            disabled={feedback === 'incorrect' ? !typedWord.trim() : feedback === 'correct' || feedback === 'revealed' ? false : !typedWord.trim()}
+          >
+            {feedback === 'correct' || feedback === 'revealed' ? 'Next word' : 'Check word'} <ArrowRight size={18} />
           </button>
         </div>
-        {feedback === 'correct' && <p className="word-recall-feedback is-correct" role="status"><CheckCircle2 size={17} /> Correct. The Spanish side is now revealed.</p>}
+        {feedback === 'correct' && <p className="word-recall-feedback is-correct" role="status"><CheckCircle2 size={17} /> Correct. Press Enter or → for the next word.</p>}
         {feedback === 'incorrect' && <p className="word-recall-feedback is-incorrect" role="status"><CircleHelp size={17} /> Not quite. Correct your answer and press Enter, or reveal it.</p>}
-        {feedback === 'revealed' && <p className="word-recall-feedback" role="status">Answer revealed. Press Enter for the next word.</p>}
+        {feedback === 'revealed' && <p className="word-recall-feedback" role="status">Answer revealed. Press Enter or → for the next word.</p>}
         <button className="text-button word-reveal-button" onClick={showAnswer}>I don't know yet — reveal answer</button>
       </div>
 
@@ -575,7 +592,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
         <button className="secondary-button" onClick={() => moveToWord(wordIndex - 1)} disabled={wordIndex === 0}>
           <ArrowLeft size={17} /> Previous
         </button>
-        <span>{reviewedCurrent ? 'Enter ↵ to continue' : 'Enter ↵ to check your answer'}</span>
+        <span>{reviewedCurrent ? 'Enter ↵ or → to continue' : 'Enter ↵ to check your answer'}</span>
         <button className="primary-button" onClick={nextWord} disabled={!reviewedCurrent}>
           {isLastWord ? (onComplete ? 'Start practice' : 'Finish review') : 'Next word'} <ArrowRight size={18} />
         </button>
