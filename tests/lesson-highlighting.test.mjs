@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { lessons } from '../src/data.ts'
-import { getLessonTargetTerms, splitLessonCopy } from '../src/lesson-highlighting.ts'
+import { getLessonAnswerTargetTerms, getLessonTargetTerms, splitLessonCopy } from '../src/lesson-highlighting.ts'
 
 test('lesson target terms come from vocabulary entries and conjugation tables', () => {
   const ser = lessons.find((lesson) => lesson.title === 'SER')
@@ -54,6 +54,14 @@ test('explicit Spanish targets are reused in plain answer choices and feedback',
   assert.deepEqual(
     parts.filter((part) => part.highlighted).map((part) => part.text),
     ['al', 'trabajo'],
+  )
+
+  const answerTerms = getLessonAnswerTargetTerms(ir)
+  assert.ok(answerTerms.includes('a'))
+  const answerParts = splitLessonCopy('vamos a Argentina', answerTerms)
+  assert.deepEqual(
+    answerParts.filter((part) => part.highlighted).map((part) => part.text),
+    ['vamos', 'a', 'Argentina'],
   )
 })
 
