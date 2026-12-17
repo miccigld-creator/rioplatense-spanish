@@ -139,8 +139,8 @@ test('pronoun lesson marks only explicit vocabulary terms and does not repeat it
   const secondObjective = pronouns.objectives[1]
   assert.ok(secondObjective.explanation[0].includes('[[él]]'))
   assert.ok(secondObjective.explanation[0].includes('[[ella]]'))
-  assert.ok(pronouns.table?.some((row) => row.person === 'he' && row.form === '[[él]]'))
-  assert.ok(pronouns.table?.some((row) => row.person === 'she' && row.form === '[[ella]]'))
+  assert.ok(pronouns.table?.some((row) => row.person === '[[he]]' && row.form === '[[él]]'))
+  assert.ok(pronouns.table?.some((row) => row.person === '[[she]]' && row.form === '[[ella]]'))
 })
 
 test('personal pronoun table highlights each meaning term but not its descriptions', () => {
