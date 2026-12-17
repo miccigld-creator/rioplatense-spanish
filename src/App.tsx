@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, CircleHelp, GraduationCap, Home, Layers3, Lightbulb, Menu, RotateCcw, Target, Wifi, WifiOff, X } from 'lucide-react'
 import { lessons, type Exercise, type Lesson, type Vocab } from './data'
 import { checkAnswer, checkVocabularyAnswer } from './answer-check'
@@ -405,8 +405,9 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
   const [wordIndex, setWordIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
   const [typedWord, setTypedWord] = useState('')
-  const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null)
+  const [feedback, setFeedback] = useState<'correct' | 'incorrect' | 'revealed' | null>(null)
   const [reviewed, setReviewed] = useState<number[]>([])
+  const answerInputRef = useRef<HTMLInputElement>(null)
   const [finished, setFinished] = useState(false)
   const currentWord = vocabulary[wordIndex]
 
@@ -422,16 +423,18 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
 
   const showAnswer = () => {
     setFlipped(true)
-    setFeedback(null)
+    setFeedback('revealed')
     markReviewed()
+    answerInputRef.current?.focus()
   }
 
   const flipCard = () => {
     const revealing = !flipped
     setFlipped(revealing)
     if (revealing) {
-      setFeedback((current) => current === 'correct' ? current : null)
+      setFeedback((current) => current === 'correct' ? current : 'revealed')
       markReviewed()
+      answerInputRef.current?.focus()
     }
   }
 
@@ -504,7 +507,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
       </div>
       <div className="word-deck-progress-track"><span style={{ width: reviewPercent + '%' }} /></div>
 
-      <p className="word-card-instruction">Try to recall the Spanish before turning the card over.</p>
+      <p className="word-card-instruction">Type your answer and press Enter to check. Press Enter again to continue.</p>
       <div className="word-card-viewport">
         <button
           type="button"
@@ -536,6 +539,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
         <div className="word-answer-row">
           <input
             id="word-recall-input"
+            ref={answerInputRef}
             className="word-answer-input"
             type="text"
             value={typedWord}
@@ -543,19 +547,25 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
               setTypedWord(event.target.value)
               if (feedback === 'incorrect') setFeedback(null)
             }}
-            onKeyDown={(event) => { if (event.key === 'Enter') submitWord() }}
+            onKeyDown={(event) => {
+              if (event.key !== 'Enter' || event.repeat) return
+              event.preventDefault()
+              if (feedback === 'correct' || feedback === 'revealed') nextWord()
+              else submitWord()
+            }}
             placeholder="Type in Spanish…"
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
-            disabled={feedback === 'correct'}
+            readOnly={feedback === 'correct' || feedback === 'revealed'}
           />
           <button className="primary-button word-check-button" onClick={submitWord} disabled={!typedWord.trim() || feedback === 'correct'}>
             Check word <ArrowRight size={18} />
           </button>
         </div>
         {feedback === 'correct' && <p className="word-recall-feedback is-correct" role="status"><CheckCircle2 size={17} /> Correct. The Spanish side is now revealed.</p>}
-        {feedback === 'incorrect' && <p className="word-recall-feedback is-incorrect" role="status"><CircleHelp size={17} /> Not quite. Try again, or reveal the answer.</p>}
+        {feedback === 'incorrect' && <p className="word-recall-feedback is-incorrect" role="status"><CircleHelp size={17} /> Not quite. Correct your answer and press Enter, or reveal it.</p>}
+        {feedback === 'revealed' && <p className="word-recall-feedback" role="status">Answer revealed. Press Enter for the next word.</p>}
         <button className="text-button word-reveal-button" onClick={showAnswer}>I don't know yet — reveal answer</button>
       </div>
 
@@ -563,7 +573,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
         <button className="secondary-button" onClick={() => moveToWord(wordIndex - 1)} disabled={wordIndex === 0}>
           <ArrowLeft size={17} /> Previous
         </button>
-        <span>{reviewedCurrent ? 'Word reviewed' : 'Type it or reveal it to continue'}</span>
+        <span>{reviewedCurrent ? 'Enter ↵ to continue' : 'Enter ↵ to check your answer'}</span>
         <button className="primary-button" onClick={nextWord} disabled={!reviewedCurrent}>
           {isLastWord ? (onComplete ? 'Start practice' : 'Finish review') : 'Next word'} <ArrowRight size={18} />
         </button>
