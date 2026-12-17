@@ -508,7 +508,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
       </div>
       <div className="word-deck-progress-track"><span style={{ width: reviewPercent + '%' }} /></div>
 
-      <p className="word-card-instruction">Type + Enter: check · Enter or →: next word · ←: previous word</p>
+      <p className="word-card-instruction">Enter: check · Ctrl+Enter: reveal · Enter or →: next · ←: previous</p>
       <div className="word-card-viewport">
         <button
           type="button"
@@ -543,7 +543,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
             id="word-recall-input"
             ref={answerInputRef}
             className="word-answer-input"
-            aria-keyshortcuts="Enter ArrowLeft ArrowRight"
+            aria-keyshortcuts="Enter Control+Enter ArrowLeft ArrowRight"
             type="text"
             value={typedWord}
             onChange={(event) => {
@@ -553,6 +553,11 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
             onKeyDown={(event) => {
               if (event.repeat) return
               const answerChecked = feedback === 'correct' || feedback === 'revealed'
+              if (event.key === 'Enter' && event.ctrlKey && !answerChecked) {
+                event.preventDefault()
+                showAnswer()
+                return
+              }
               if (answerChecked && event.key === 'ArrowLeft' && wordIndex > 0) {
                 event.preventDefault()
                 moveToWord(wordIndex - 1)
