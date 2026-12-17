@@ -455,6 +455,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
     setFlipped(false)
     setTypedWord('')
     setFeedback(null)
+    answerInputRef.current?.focus()
   }
 
   const nextWord = () => {
@@ -577,7 +578,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
           <button
             className="primary-button word-check-button"
             onClick={() => feedback === 'correct' || feedback === 'revealed' ? nextWord() : submitWord()}
-            disabled={feedback === 'incorrect' ? !typedWord.trim() : feedback === 'correct' || feedback === 'revealed' ? false : !typedWord.trim()}
+            disabled={!typedWord.trim() && feedback !== 'correct' && feedback !== 'revealed'}
           >
             {feedback === 'correct' || feedback === 'revealed' ? 'Next word' : 'Check word'} <ArrowRight size={18} />
           </button>
