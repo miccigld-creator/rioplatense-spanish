@@ -6,11 +6,28 @@ export type Mistake = {
   at: number
 }
 
+export type LessonStageCheckpoint = 'learn' | 'words' | 'practice' | 'complete'
+
+export type LessonCheckpoint = {
+  stage?: LessonStageCheckpoint
+  exerciseIndex?: number
+  answer?: string
+  exerciseFeedback?: { correct: boolean; explanation: string; expected: string } | null
+  hintOpen?: boolean
+  wordIndex?: number
+  wordFlipped?: boolean
+  wordTypedAnswer?: string
+  wordFeedback?: 'correct' | 'incorrect' | 'revealed' | null
+  reviewedWords?: number[]
+}
+
 export type Progress = {
   completedLessons: number[]
   attempts: number
   correct: number
   mistakes: Mistake[]
+  currentLessonId: number | null
+  lessonCheckpoints: Record<number, LessonCheckpoint>
 }
 
 const DB_NAME = 'rioplatense-learning'
@@ -22,7 +39,18 @@ export const emptyProgress = (): Progress => ({
   attempts: 0,
   correct: 0,
   mistakes: [],
+  currentLessonId: null,
+  lessonCheckpoints: {},
 })
+
+/** Add defaults when reading progress written by older app versions. */
+export function normalizeProgress(value?: Partial<Progress> | null): Progress {
+  return {
+    ...emptyProgress(),
+    ...value,
+    lessonCheckpoints: value?.lessonCheckpoints ?? {},
+  }
+}
 
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -50,11 +78,11 @@ export async function loadProgress(): Promise<Progress> {
       request.onerror = () => reject(request.error)
     })
     db.close()
-    return value ?? emptyProgress()
+    return normalizeProgress(value)
   } catch {
     try {
       const stored = localStorage.getItem(PROGRESS_KEY)
-      return stored ? { ...emptyProgress(), ...(JSON.parse(stored) as Partial<Progress>) } : emptyProgress()
+      return stored ? normalizeProgress(JSON.parse(stored) as Partial<Progress>) : emptyProgress()
     } catch {
       return emptyProgress()
     }
