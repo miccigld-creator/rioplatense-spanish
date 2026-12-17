@@ -44,7 +44,7 @@ function collectExplicitTerms(value: unknown, terms: Set<string>) {
 /**
  * Collects the Spanish terms taught by a lesson.
  * Vocabulary entries supply lexical items; conjugation table forms supply
- * grammar targets. Explicit [[term]] markup remains available for other cases.
+ * grammar targets. Explicit [[term]] markup adds other targets to the set.
  */
 export function getLessonTargetTerms(lesson: Lesson): string[] {
   const terms = new Set<string>()
@@ -79,15 +79,17 @@ export function getLessonTargetTerms(lesson: Lesson): string[] {
 }
 
 function escapeRegExp(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\function escapeRegExp(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-}
-')
+  let output = ''
+  for (const character of value) {
+    if ('\\^$.*+?()[]{}|'.includes(character)) output += '\\'
+    output += character
+  }
+  return output
 }
 
 function containsWholeTerm(copy: string, term: string) {
-  const matcher = new RegExp(`(?<![\\p{L}\\p{N}_])${escapeRegExp(term)}(?![\\p{L}\\p{N}_])`, 'iu')
-  return matcher.test(copy)
+  const matcherSource = '(?<![\\p{L}\\p{N}_])' + escapeRegExp(term) + '(?![\\p{L}\\p{N}_])'
+  return new RegExp(matcherSource, 'iu').test(copy)
 }
 
 /**
@@ -98,9 +100,8 @@ function containsWholeTerm(copy: string, term: string) {
 export function splitLessonCopy(copy: string, targetTerms: readonly string[] = []): HighlightPart[] {
   const terms = [...new Set(targetTerms.filter((term) => term.trim().length > 1))]
   const targetSet = new Set(terms.map((term) => term.toLowerCase()))
-  const matcher = terms.length
-    ? new RegExp(`(?<![\\p{L}\\p{N}_])(${terms.map(escapeRegExp).join('|')})(?![\\p{L}\\p{N}_])`, 'giu')
-    : null
+  const matcherSource = '(?<![\\p{L}\\p{N}_])(' + terms.map(escapeRegExp).join('|') + ')(?![\\p{L}\\p{N}_])'
+  const matcher = terms.length ? new RegExp(matcherSource, 'giu') : null
 
   const output: HighlightPart[] = []
 
