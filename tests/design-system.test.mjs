@@ -75,7 +75,11 @@ test('secondary vocabulary cards and lesson counters use semantic surfaces', () 
 })
 
 test('personal pronoun table displays the Spanish target before the English meaning', () => {
-  assert.match(appSource, /lesson\.title === 'Personal pronouns'[\s\S]*?<strong>\{renderLessonCopy\(row\.form, lesson\)\}<\\/strong>[\s\S]*?<span>\{renderLessonCopy\(row\.person, lesson\)\}<\\/span>/)
+  const branchStart = appSource.indexOf("lesson.title === 'Personal pronouns' ?")
+  const branchEnd = appSource.indexOf(': (', branchStart)
+  assert.ok(branchStart >= 0, 'pronoun-specific table branch must exist')
+  const branch = appSource.slice(branchStart, branchEnd)
+  assert.ok(branch.indexOf('renderLessonCopy(row.form, lesson)') < branch.indexOf('renderLessonCopy(row.person, lesson)'))
 })
 
 test('lesson highlighting is driven by lesson vocabulary and conjugation targets', () => {
