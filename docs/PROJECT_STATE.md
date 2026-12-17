@@ -29,36 +29,37 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Cloudflare Wrangler configuration for an isolated Worker named rioplatense-spanish, without custom-domain routes.
 - Exact dependency versions and npm install-script approvals for esbuild and workerd are recorded in package files.
 
-## Baseline verified by the owner on 2026-12-17
+## Current UI
 
-- npm.cmd ci: succeeded.
-- npm.cmd test: 8 passed, 0 failed.
-- npm.cmd run build: succeeded; TypeScript and Vite production build passed.
-- npx.cmd wrangler --version: Wrangler 4.173.1.
-- GitHub main is synchronized and the local working tree was clean after the dependency lockfile commit.
+- Rebuilt `src/styles.css` as one visual system instead of layering overrides over legacy styles.
+- Bright, restrained palette: very light green-grey canvas, white surfaces, dark readable text, deep green primary actions, and pale green/blue/sand/clay supporting tints.
+- Simplified navigation markup: removed redundant breadcrumb text, placeholder profile avatar, and footer marketing copy.
+- Desktop uses a centered content column beside a light navigation rail; mobile uses a dismissible navigation drawer.
+- The Rule → Words → Practice lesson path and all existing lesson interactions remain in place.
+- Vocabulary cards use responsive aspect ratios with minimum heights: 1.28:1 desktop, 1.18:1 tablet, and 1.08:1 narrow mobile.
+- Typography uses only local system fonts. No external font/CDN request was added, preserving offline rendering.
+- Representative palette contrast pairs were checked against the 4.5:1 WCAG AA normal-text threshold; rendered-page accessibility still requires browser QA.
+- Design decisions and acceptance checks are documented in `docs/UI_RESEARCH.md` and `docs/ARCHITECTURE.md`.
 
-## UI redesign in this commit
+## Verification status
 
-- Reworked the home screen around the next lesson, a single progress indicator, and the course list.
-- Replaced the dense multi-column lesson page with Rule → Words → Practice stages.
-- Added a persistent three-step indicator and lesson progress bar.
-- Practice hints are collapsed until requested.
-- Increased global typography, form size, buttons, navigation, and vocabulary card readability.
-- Added docs/UI_RESEARCH.md with competitor references and design decisions.
+- The prior code baseline passed `npm.cmd test` (8 tests) and `npm.cmd run build` before this visual rebuild.
+- The current UI rebuild has not yet been tested in the owner's local environment or visually inspected in a browser.
+- GitHub Actions CI is configured to run `npm run check` on pushes to `main`; inspect the run for the current head before claiming test success.
+- No production deployment has been performed.
 
 ## Known limitations
 
 - No AI tutor or Gemini integration.
 - No generated illustrations or audio.
 - No accounts, cloud database, or cross-device synchronization.
-- No production deployment has been performed.
 - Offline behavior still needs testing against the production preview on desktop and mobile.
-- This UI redesign has not yet been visually inspected by the owner at desktop and mobile widths. Request screenshots and fix concrete issues rather than assuming visual quality from code alone.
+- Full rendered accessibility and layout checks remain outstanding.
 
 ## Immediate next steps
 
-1. Pull the latest main and run npm.cmd ci, npm.cmd test, and npm.cmd run build.
-2. Inspect the redesigned home and all three lesson stages at desktop and mobile widths.
-3. Fix any real layout, typography, accessibility, or interaction defects reported from the browser.
-4. Test PWA installation and offline behavior using npm.cmd run preview.
+1. Pull the latest main and run `npm.cmd ci` followed by `npm.cmd check`.
+2. Inspect the home screen, Rule, Words, Practice, Vocabulary, and Progress views at 1280px desktop, tablet, and 390px mobile widths.
+3. Check for clipping, horizontal scrolling, focus states, contrast, and consistent vocabulary-card proportions.
+4. Test PWA installation and offline behavior using `npm.cmd run preview`.
 5. Only after the core experience is validated, proceed with review scheduling, audio, and A1 curriculum expansion.
