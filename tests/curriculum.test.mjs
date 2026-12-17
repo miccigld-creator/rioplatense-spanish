@@ -68,7 +68,7 @@ test('lesson tables use semantic headers instead of ambiguous PERSON / SPANISH l
   assert.deepEqual(ser?.tableHeaders, { left: 'SUBJECT PRONOUN', right: 'SER FORM' })
 
   const pronouns = lessons.find((lesson) => lesson.title === 'Personal pronouns')
-  assert.deepEqual(pronouns?.tableHeaders, { left: 'MEANING', right: 'PRONOUN' })
+  assert.deepEqual(pronouns?.tableHeaders, { left: 'PRONOUN', right: 'MEANING' })
 
   for (const title of ['ESTAR', 'IR', 'TENER']) {
     const lesson = lessons.find((item) => item.title === title)
@@ -141,6 +141,26 @@ test('pronoun lesson marks only explicit vocabulary terms and does not repeat it
   assert.ok(secondObjective.explanation[0].includes('[[ella]]'))
   assert.ok(pronouns.table?.some((row) => row.person === 'he' && row.form === '[[él]]'))
   assert.ok(pronouns.table?.some((row) => row.person === 'she' && row.form === '[[ella]]'))
+})
+
+test('personal pronoun table highlights each meaning term but not its descriptions', () => {
+  const pronouns = lessons.find((lesson) => lesson.title === 'Personal pronouns')
+  assert.ok(pronouns)
+
+  assert.deepEqual(
+    pronouns.table?.map((row) => row.person),
+    [
+      '[[I]]',
+      '[[you]] (informal, singular)',
+      '[[he]]',
+      '[[she]]',
+      '[[you]] (formal, singular)',
+      '[[we]]',
+      '[[you]] (plural)',
+      '[[they]]',
+    ],
+  )
+  assert.ok(pronouns.table?.every((row) => !/\\[\\[(?:informal|formal|singular|plural)\\]\\]/iu.test(row.person)))
 })
 
 test('personal pronoun table includes formal singular usted', () => {
