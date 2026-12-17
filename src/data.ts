@@ -299,7 +299,7 @@ export const lessons: Lesson[] = [
       },
     ],
     testExercises: [
-      { mode: 'recognize', prompt: 'Which phrase is correct for “to the workplace”?', choices: ['al trabajo', 'a el trabajo', 'a la trabajo', 'el trabajo a'], answers: ['al trabajo'], explanation: 'The preposition a and masculine article el contract to al.' },
+      { mode: 'recognize', prompt: 'Which phrase is correct for “to the workplace”?', choices: ['al trabajo', 'a el trabajo', 'a la trabajo', 'el trabajo a'], answers: ['al trabajo'], explanation: 'The preposition [[a]] and masculine article el contract to [[al]].' },
       { mode: 'recall', prompt: 'Write the [[vos]] form of IR.', answers: ['vas'], explanation: 'The [[vos]] form of IR is vas.' },
       { mode: 'apply', prompt: 'Translate: “We are going to Argentina.”', answers: ['vamos a argentina', 'nosotros vamos a argentina', 'nosotras vamos a argentina'], explanation: 'Use vamos for nosotros / nosotras and keep a before the destination.' },
     ],
@@ -310,7 +310,7 @@ export const lessons: Lesson[] = [
     duration: '8 min',
     intro: 'IR means “to go”. It is irregular, so learn its forms as a set. To name a destination, use IR + [[A]] + place.',
     ruleTitle: 'IR conjugation',
-    rule: 'The preposition a means “to” when giving a destination. Say Voy a Argentina and Vamos a Buenos Aires. Do not omit the a.',
+    rule: 'The preposition [[a]] means “to” when giving a destination. Say Voy [[a]] Argentina and Vamos [[a]] Buenos Aires. Do not omit the [[a]].',
     table: [
       { person: '[[yo]]', form: 'voy' },
       { person: '[[vos]]', form: 'vas' },
@@ -320,8 +320,8 @@ export const lessons: Lesson[] = [
       { person: 'ellos / ellas', form: 'van' },
     ],
     examples: [
-      { spanish: 'Voy a Buenos Aires.', english: 'I am going to Buenos Aires.' },
-      { spanish: '¿[[Vos]] vas a casa?', english: 'Are [[you]] going home?' },
+      { spanish: 'Voy [[a]] Buenos Aires.', english: 'I am going to Buenos Aires.' },
+      { spanish: '¿[[Vos]] vas [[a]] casa?', english: 'Are [[you]] going home?' },
       { spanish: 'Vamos [[a]] Argentina.', english: 'We are going to Argentina.' },
       { spanish: 'Ellos van [[al]] trabajo.', english: 'They are going to work.', note: '[[A]] + el becomes [[al]].' },
     ],
@@ -337,12 +337,12 @@ export const lessons: Lesson[] = [
     exercises: [
 { mode: 'recognize', prompt: 'Complete: “[[Vos]] ___ a casa.”', choices: ['vas', 'voy', 'va', 'vamos'], answers: ['vas'], explanation: 'The [[vos]] form of IR is vas.' },
       { mode: 'recall', prompt: 'Write the [[vos]] form of IR.', answers: ['vas'], explanation: '[[Vos]] takes vas.' },
-            { prompt: 'Translate: “I am going to Buenos Aires.”', answers: ['voy a buenos aires', 'yo voy a buenos aires'], explanation: 'Voy is the [[yo]] form of IR. Keep the preposition a before the destination.' },
-      { prompt: 'Translate: “We are going to Argentina.”', answers: ['vamos a argentina', 'nosotros vamos a argentina', 'nosotras vamos a argentina'], explanation: 'Nosotros takes vamos. The destination needs a: vamos a Argentina.' },
-      { prompt: 'Translate: “You are going home.” ([[vos]])', answers: ['vos vas a casa', 'vas a casa'], explanation: '[[Vos]] takes vas. The destination phrase is a casa.' },
-      { prompt: 'Translate: “They are going to work.”', answers: ['ellos van al trabajo', 'van al trabajo', 'ellas van al trabajo'], explanation: 'Ellos/ellas take van. A + el contracts to al: al trabajo.' },
+            { prompt: 'Translate: “I am going to Buenos Aires.”', answers: ['voy a buenos aires', 'yo voy a buenos aires'], explanation: 'Voy is the [[yo]] form of IR. Keep the preposition [[a]] before the destination.' },
+      { prompt: 'Translate: “We are going to Argentina.”', answers: ['vamos a argentina', 'nosotros vamos a argentina', 'nosotras vamos a argentina'], explanation: 'Nosotros takes vamos. The destination needs [[a]]: vamos [[a]] Argentina.' },
+      { prompt: 'Translate: “You are going home.” ([[vos]])', answers: ['vos vas a casa', 'vas a casa'], explanation: '[[Vos]] takes vas. The destination phrase is [[a]] casa.' },
+      { prompt: 'Translate: “They are going to work.”', answers: ['ellos van al trabajo', 'van al trabajo', 'ellas van al trabajo'], explanation: 'Ellos/ellas take van. [[A]] + el contracts to [[al]]: [[al]] trabajo.' },
     ],
-    takeaway: 'IR = movement. For a destination, remember the pattern: IR + A + place.',
+    takeaway: 'IR = movement. For a destination, remember the pattern: IR + [[A]] + place.',
   },
   {
     id: 5,
