@@ -22,6 +22,7 @@ export type Lesson = {
   intro: string
   ruleTitle: string
   rule: string
+  tableHeaders?: { left: string; right: string }
   table?: { person: string; form: string }[]
   examples: { spanish: string; english: string; note?: string }[]
   vocabulary: Vocab[]
@@ -33,6 +34,7 @@ export const lessons: Lesson[] = [
   {
     id: 1,
     title: 'Personal pronouns',
+    tableHeaders: { left: 'MEANING', right: 'PRONOUN' },
     subtitle: 'Who are we talking about?',
     category: 'Foundations',
     duration: '8 min',
@@ -70,6 +72,7 @@ export const lessons: Lesson[] = [
   {
     id: 2,
     title: 'SER',
+    tableHeaders: { left: 'SUBJECT PRONOUN', right: 'SER FORM' },
     subtitle: 'Identity, profession and origin',
     category: 'Core verbs',
     duration: '10 min',
@@ -109,6 +112,7 @@ export const lessons: Lesson[] = [
   {
     id: 3,
     title: 'ESTAR',
+    tableHeaders: { left: 'SUBJECT PRONOUN', right: 'ESTAR FORM' },
     subtitle: 'Location and temporary states',
     category: 'Core verbs',
     duration: '10 min',
@@ -147,6 +151,7 @@ export const lessons: Lesson[] = [
   {
     id: 4,
     title: 'IR',
+    tableHeaders: { left: 'SUBJECT PRONOUN', right: 'IR FORM' },
     subtitle: 'Movement and destinations',
     category: 'Core verbs',
     duration: '8 min',
@@ -187,6 +192,7 @@ export const lessons: Lesson[] = [
   {
     id: 5,
     title: 'TENER',
+    tableHeaders: { left: 'SUBJECT PRONOUN', right: 'TENER FORM' },
     subtitle: 'Possession and everyday needs',
     category: 'Core verbs',
     duration: '10 min',
