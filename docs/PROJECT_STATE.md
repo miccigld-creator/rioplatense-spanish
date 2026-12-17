@@ -42,9 +42,10 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 ## Verification status
 
-- The previous light-theme baseline passed CI with 8 tests and a successful production build.
-- The current dark-theme update has not yet been tested in the owner's local environment or visually inspected in a browser.
-- GitHub Actions CI is configured to run `npm run check` on pushes to `main`; inspect the run for the current head before claiming test success.
+- The current dark-theme source passed GitHub Actions CI on 2026-12-17: 8 tests passed, 0 failed; TypeScript compilation and Vite production build succeeded.
+- CI run: https://github.com/miccigld-creator/rioplatense-spanish/actions/runs/50123557104
+- The owner still needs to pull the update and visually inspect the rendered app at desktop, tablet, and mobile widths.
+- No production deployment has been performed.
 - No production deployment has been performed.
 
 ## Known limitations
