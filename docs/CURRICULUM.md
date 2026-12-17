@@ -30,6 +30,10 @@ Each lesson follows this sequence:
 Do not present an exercise before its required grammar and vocabulary. Do not assume a word is known merely because it is common. Learners may reopen completed stages; review must not lock past content.
 
 
+## Pronoun mapping table
+
+In the personal-pronoun mapping table, put the Spanish **PRONOUN** column first and the English **MEANING** column second. Highlight each pronoun and its English meaning word (I, you, he, she, we, they). Keep qualifiers such as “informal, singular”, “formal, singular”, and “plural” plain and unhighlighted.
+
 ## Inline term highlighting
 
 The active lesson drives inline highlighting. The UI automatically collects Spanish terms from that lesson's vocabulary deck and the forms in its conjugation table, then highlights those terms wherever they appear in lesson explanations, examples, exercises, choices and feedback. Regular plural forms of one-word vocabulary items are included when those forms are actually used in the lesson content.
