@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, CircleHelp, GraduationCap, Home, Layers3, Lightbulb, Menu, RotateCcw, Target, Wifi, WifiOff, X } from 'lucide-react'
 import { lessons, type Exercise, type Lesson, type Vocab } from './data'
 import { checkAnswer, checkVocabularyAnswer } from './answer-check'
-import { emptyProgress, loadProgress, saveProgress, type LessonCheckpoint, type Progress } from './storage'
+import { emptyProgress, loadProgress, saveProgress, type LessonCheckpoint, type Progress, type ReviewItem } from './storage'
+import { getDueReviewItems, recordReviewResult, scheduleLessonReview } from './review'
 
-type Page = 'home' | 'lesson' | 'vocabulary' | 'progress'
+type Page = 'home' | 'lesson' | 'vocabulary' | 'progress' | 'review'
 type Feedback = { correct: boolean; explanation: string; expected: string }
 
 function bestAnswer(exercise: Exercise) {
@@ -58,6 +59,7 @@ function App() {
   const completedCount = progress.completedLessons.length
   const progressPercent = Math.round((completedCount / lessons.length) * 100)
   const accuracy = progress.attempts ? Math.round((progress.correct / progress.attempts) * 100) : 0
+  const dueReviewCount = getDueReviewItems(progress.reviewItems).length
 
   const updateLessonCheckpoint = useCallback((lessonId: number, checkpoint: Partial<LessonCheckpoint>) => {
     setProgress((current) => ({
@@ -69,6 +71,13 @@ function App() {
           ...checkpoint,
         },
       },
+    }))
+  }, [])
+
+  const recordReview = useCallback((itemId: string, correct: boolean) => {
+    setProgress((current) => ({
+      ...current,
+      reviewItems: recordReviewResult(current.reviewItems, itemId, correct),
     }))
   }, [])
 
@@ -123,6 +132,7 @@ function App() {
         <nav className="primary-nav" aria-label="Main navigation">
           <button className={`nav-item ${page === 'home' ? 'active' : ''}`} onClick={() => navigate('home')}><Home size={17} /><span>Overview</span></button>
           <button className={`nav-item ${page === 'vocabulary' ? 'active' : ''}`} onClick={() => navigate('vocabulary')}><Layers3 size={17} /><span>Vocabulary cards</span><span className="nav-count">{lessons.reduce((n, l) => n + l.vocabulary.length, 0)}</span></button>
+          <button className={`nav-item ${page === 'review' ? 'active' : ''}`} onClick={() => navigate('review')}><RotateCcw size={17} /><span>Review due</span><span className="nav-count">{dueReviewCount}</span></button>
           <button className={`nav-item ${page === 'progress' ? 'active' : ''}`} onClick={() => navigate('progress')}><Target size={17} /><span>Your progress</span></button>
         </nav>
 
@@ -157,14 +167,14 @@ function App() {
         </header>
 
         <div className="page-content">
-          {page === 'home' && <HomePage progress={progress} progressPercent={progressPercent} onOpenLesson={openLesson} onNavigate={navigate} />}
+          {page === 'home' && <HomePage progress={progress} progressPercent={progressPercent} dueReviewCount={dueReviewCount} onOpenLesson={openLesson} onNavigate={navigate} />}
           {page === 'lesson' && <LessonPage
             key={activeLesson.id}
             lesson={activeLesson}
             completed={progress.completedLessons.includes(activeLesson.id)}
             checkpoint={progress.lessonCheckpoints[activeLesson.id]}
             onCheckpointChange={updateLessonCheckpoint}
-            onComplete={() => setProgress((current) => ({ ...current, completedLessons: current.completedLessons.includes(activeLesson.id) ? current.completedLessons : [...current.completedLessons, activeLesson.id] }))}
+            onComplete={() => setProgress((current) => ({ ...current, completedLessons: current.completedLessons.includes(activeLesson.id) ? current.completedLessons : [...current.completedLessons, activeLesson.id], reviewItems: scheduleLessonReview(current.reviewItems, activeLesson) }))}
             onRecord={(exercise, answer, correct) => setProgress((current) => ({
               ...current,
               attempts: current.attempts + 1,
@@ -175,6 +185,7 @@ function App() {
             onNext={() => activeLesson.id < lessons.length ? openLesson(activeLesson.id + 1) : navigate('home')}
           />}
           {page === 'vocabulary' && <VocabularyPage />}
+          {page === 'review' && <ReviewPage items={progress.reviewItems} onResult={recordReview} />}
           {page === 'progress' && <ProgressPage progress={progress} accuracy={accuracy} onReset={resetProgress} onOpenLesson={openLesson} />}
         </div>
       </main>
@@ -184,7 +195,7 @@ function App() {
 
 function ArrowDownIcon() { return <ArrowRight size={14} /> }
 
-function HomePage({ progress, progressPercent, onOpenLesson, onNavigate }: { progress: Progress; progressPercent: number; onOpenLesson: (id: number) => void; onNavigate: (page: Page) => void }) {
+function HomePage({ progress, progressPercent, dueReviewCount, onOpenLesson, onNavigate }: { progress: Progress; progressPercent: number; dueReviewCount: number; onOpenLesson: (id: number) => void; onNavigate: (page: Page) => void }) {
   const nextLesson = lessons.find((lesson) => !progress.completedLessons.includes(lesson.id)) ?? lessons[lessons.length - 1]
   const completedCount = progress.completedLessons.length
   const allComplete = completedCount === lessons.length
@@ -239,15 +250,15 @@ function HomePage({ progress, progressPercent, onOpenLesson, onNavigate }: { pro
             )
           })}
         </div>
-        <button className="home-review-link" onClick={() => onNavigate('vocabulary')}>
-          Review vocabulary <ArrowRight size={16} />
+        <button className="home-review-link" onClick={() => onNavigate('review')}>
+          Review due items ({dueReviewCount}) <ArrowRight size={16} />
         </button>
       </section>
     </div>
   )
 }
 
-type LessonStage = 'learn' | 'words' | 'practice' | 'complete'
+type LessonStage = 'learn' | 'words' | 'practice' | 'test' | 'complete'
 
 function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onComplete, onRecord, onBack, onNext }: {
   lesson: Lesson
@@ -260,42 +271,68 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
   onNext: () => void
 }) {
   const [stage, setStage] = useState<LessonStage>(checkpoint?.stage ?? (completed ? 'complete' : 'learn'))
-  const [exerciseIndex, setExerciseIndex] = useState(Math.min(checkpoint?.exerciseIndex ?? 0, Math.max(lesson.exercises.length - 1, 0)))
+  const [objectiveIndex, setObjectiveIndex] = useState(Math.min(checkpoint?.objectiveIndex ?? 0, Math.max(lesson.objectives.length - 1, 0)))
+  const [exerciseIndex, setExerciseIndex] = useState(checkpoint?.exerciseIndex ?? 0)
   const [answer, setAnswer] = useState(checkpoint?.answer ?? '')
   const [feedback, setFeedback] = useState<Feedback | null>(checkpoint?.exerciseFeedback ?? null)
   const [hintOpen, setHintOpen] = useState(checkpoint?.hintOpen ?? false)
   const practiceAnswerRef = useRef<HTMLTextAreaElement>(null)
+  const firstChoiceRef = useRef<HTMLButtonElement>(null)
   const practiceContinueRef = useRef<HTMLButtonElement>(null)
-  const exercise = lesson.exercises[exerciseIndex]
+  const objective = lesson.objectives[objectiveIndex]
+  const currentExercises = stage === 'test' ? lesson.testExercises : lesson.exercises
+  const exercise = currentExercises[Math.min(exerciseIndex, Math.max(currentExercises.length - 1, 0))]
+  const isTest = stage === 'test'
 
   useEffect(() => {
     onCheckpointChange(lesson.id, {
       stage,
+      objectiveIndex,
       exerciseIndex,
       answer,
       exerciseFeedback: feedback,
       hintOpen,
     })
-  }, [lesson.id, stage, exerciseIndex, answer, feedback, hintOpen, onCheckpointChange])
+  }, [lesson.id, stage, objectiveIndex, exerciseIndex, answer, feedback, hintOpen, onCheckpointChange])
 
   useEffect(() => {
-    if (stage !== 'practice') return
+    if (stage !== 'practice' && stage !== 'test') return
     if (feedback) practiceContinueRef.current?.focus()
+    else if (exercise?.mode === 'recognize') firstChoiceRef.current?.focus()
     else practiceAnswerRef.current?.focus()
-  }, [stage, exerciseIndex, feedback])
-  const isLast = exerciseIndex === lesson.exercises.length - 1
+  }, [stage, exerciseIndex, feedback, exercise?.mode])
+
+  const isLast = exerciseIndex === currentExercises.length - 1
   const answeredCount = exerciseIndex + (feedback ? 1 : 0)
-  const practiceProgress = Math.round((answeredCount / lesson.exercises.length) * 100)
-  const flowProgress = stage === 'learn' ? 33 : stage === 'words' ? 66 : stage === 'practice' ? 66 + practiceProgress * 0.34 : 100
+  const exerciseProgress = Math.round((answeredCount / currentExercises.length) * 100)
+  const flowProgress = stage === 'learn'
+    ? Math.round(((objectiveIndex + 1) / lesson.objectives.length) * 25)
+    : stage === 'words' ? 25
+      : stage === 'practice' ? 25 + exerciseProgress * 0.35
+        : stage === 'test' ? 60 + exerciseProgress * 0.4 : 100
+
+  const clearExercise = () => {
+    setExerciseIndex(0)
+    setAnswer('')
+    setFeedback(null)
+    setHintOpen(false)
+  }
 
   const openStage = (nextStage: LessonStage) => {
-    if (nextStage === 'words' && (completed || stage !== 'learn')) setStage(nextStage)
-    if (nextStage === 'practice' && (completed || stage === 'practice' || stage === 'complete')) setStage(nextStage)
     if (nextStage === 'learn') setStage(nextStage)
+    if (nextStage === 'words' && (completed || stage !== 'learn')) setStage(nextStage)
+    if (nextStage === 'practice' && (completed || stage === 'practice' || stage === 'test' || stage === 'complete')) {
+      if (stage !== nextStage) clearExercise()
+      setStage(nextStage)
+    }
+    if (nextStage === 'test' && (completed || stage === 'test' || stage === 'complete')) {
+      if (stage !== nextStage) clearExercise()
+      setStage(nextStage)
+    }
   }
 
   const submit = () => {
-    if (!answer.trim() || feedback) return
+    if (!answer.trim() || feedback || !exercise) return
     const correct = checkAnswer(answer, exercise.answers)
     setFeedback({ correct, explanation: exercise.explanation, expected: bestAnswer(exercise) })
     onRecord(exercise, answer.trim(), correct)
@@ -309,21 +346,27 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
 
   const next = () => {
     if (!feedback) return
-    if (isLast) {
-      onComplete()
-      setStage('complete')
+    if (!isLast) {
+      setExerciseIndex((current) => current + 1)
+      setAnswer('')
+      setFeedback(null)
+      setHintOpen(false)
       return
     }
-    setExerciseIndex((current) => current + 1)
-    setAnswer('')
-    setFeedback(null)
-    setHintOpen(false)
+    if (!isTest) {
+      setStage('test')
+      clearExercise()
+      return
+    }
+    onComplete()
+    setStage('complete')
   }
 
   const stepItems: { key: LessonStage; label: string; number: string; enabled: boolean }[] = [
-    { key: 'learn', label: 'Rule', number: '01', enabled: true },
+    { key: 'learn', label: 'Learn', number: '01', enabled: true },
     { key: 'words', label: 'Words', number: '02', enabled: completed || stage !== 'learn' },
-    { key: 'practice', label: 'Practice', number: '03', enabled: completed || stage === 'practice' || stage === 'complete' },
+    { key: 'practice', label: 'Practice', number: '03', enabled: completed || stage === 'practice' || stage === 'test' || stage === 'complete' },
+    { key: 'test', label: 'Test', number: '04', enabled: completed || stage === 'test' || stage === 'complete' },
   ]
 
   return (
@@ -342,22 +385,22 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
             disabled={!step.enabled}
             onClick={() => openStage(step.key)}
           >
-            <span className="lesson-step-number">{stage === 'complete' || (stage !== 'learn' && step.key === 'learn') || (stage === 'practice' && step.key === 'words') ? <Check size={16} /> : step.number}</span>
+            <span className="lesson-step-number">{stage === 'complete' || (stage !== 'learn' && step.key === 'learn') || (stage === 'practice' && step.key === 'words') || (stage === 'test' && (step.key === 'words' || step.key === 'practice')) ? <Check size={16} /> : step.number}</span>
             <span>{step.label}</span>
           </button>
         ))}
       </nav>
 
-      {stage === 'learn' && (
+      {stage === 'learn' && objective && (
         <section className="lesson-stage-card">
-          <div className="lesson-stage-kicker"><BookOpen size={17} /> THE RULE</div>
+          <div className="lesson-stage-kicker"><BookOpen size={17} /> OBJECTIVE {String(objectiveIndex + 1).padStart(2, '0')} / {String(lesson.objectives.length).padStart(2, '0')}</div>
           <h1>{lesson.title}</h1>
-          <h2>{lesson.ruleTitle}</h2>
-          <p className="lesson-rule-copy">{lesson.rule}</p>
-          {lesson.table && (
+          <h2>{objective.title}</h2>
+          <p className="lesson-rule-copy">{objective.explanation}</p>
+          {objective.tableRows && lesson.table && (
             <div className="lesson-conjugation">
-              <div className="lesson-table-heading"><span>{lesson.tableHeaders?.left ?? 'SUBJECT PRONOUN'}</span><span>{lesson.tableHeaders?.right ?? `${lesson.title} FORM`}</span></div>
-              {lesson.table.map((row) => (
+              <div className="lesson-table-heading"><span>{lesson.tableHeaders?.left ?? 'SUBJECT PRONOUN'}</span><span>{lesson.tableHeaders?.right ?? lesson.title + ' FORM'}</span></div>
+              {lesson.table.filter((_, index) => objective.tableRows?.includes(index)).map((row) => (
                 <div className="lesson-table-row" key={row.person + row.form}>
                   <span>{row.person}</span>
                   <strong>{row.form}</strong>
@@ -367,7 +410,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
           )}
           <div className="lesson-examples">
             <div className="lesson-examples-title">IN USE</div>
-            {lesson.examples.slice(0, 2).map((example, index) => (
+            {objective.examples.map((example, index) => (
               <div className="lesson-example" key={example.spanish + index}>
                 <strong>{example.spanish}</strong>
                 <span>{example.english}</span>
@@ -375,8 +418,11 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
             ))}
           </div>
           <div className="lesson-stage-actions">
-            <span>Step 1 of 3</span>
-            <button className="primary-button" onClick={() => setStage('words')}>Next: words <ArrowRight size={19} /></button>
+            <button className="secondary-button" onClick={() => setObjectiveIndex((current) => Math.max(0, current - 1))} disabled={objectiveIndex === 0}><ArrowLeft size={16} /> Previous</button>
+            <span>Objective {objectiveIndex + 1} of {lesson.objectives.length}</span>
+            <button className="primary-button" onClick={() => objectiveIndex < lesson.objectives.length - 1 ? setObjectiveIndex((current) => current + 1) : setStage('words')}>
+              {objectiveIndex < lesson.objectives.length - 1 ? 'Next objective' : 'Next: words'} <ArrowRight size={19} />
+            </button>
           </div>
         </section>
       )}
@@ -393,16 +439,16 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
         />
       )}
 
-      {stage === 'practice' && (
+      {(stage === 'practice' || stage === 'test') && exercise && (
         <section className="lesson-stage-card practice-stage-card">
           <div className="practice-stage-meta">
-            <span>QUESTION {String(exerciseIndex + 1).padStart(2, '0')} / {String(lesson.exercises.length).padStart(2, '0')}</span>
-            <span>{practiceProgress}%</span>
+            <span>{isTest ? 'MIXED TEST' : 'PRACTICE'} · QUESTION {String(exerciseIndex + 1).padStart(2, '0')} / {String(currentExercises.length).padStart(2, '0')}</span>
+            <span>{exerciseProgress}%</span>
           </div>
-          <div className="practice-stage-track"><span style={{ width: practiceProgress + '%' }} /></div>
-          <div className="lesson-stage-kicker">TRANSLATE INTO SPANISH</div>
+          <div className="practice-stage-track"><span style={{ width: exerciseProgress + '%' }} /></div>
+          <div className="lesson-stage-kicker">{isTest ? 'NO HINTS · CHECK WHAT YOU REMEMBER' : exercise.mode === 'recognize' ? 'RECOGNIZE THE CORRECT FORM' : exercise.mode === 'recall' ? 'RECALL WITHOUT LOOKING' : 'USE IT IN CONTEXT'}</div>
           <h1 className="practice-question">{exercise.prompt}</h1>
-          {exercise.hint && (
+          {exercise.hint && !isTest && exercise.mode !== 'recognize' && (
             <div className="practice-hint-wrap">
               <button className="hint-toggle" onClick={() => setHintOpen((value) => !value)}>
                 <Lightbulb size={17} /> {hintOpen ? 'Hide hint' : 'Show hint'}
@@ -412,23 +458,42 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
           )}
           {!feedback ? (
             <>
-              <textarea
-                ref={practiceAnswerRef}
-                className="practice-answer-input"
-                value={answer}
-                onChange={(event) => setAnswer(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' && !event.shiftKey && !event.repeat) {
-                    event.preventDefault()
-                    submit()
-                  }
-                }}
-                placeholder="Type your answer…"
-                rows={2}
-                aria-label="Your Spanish answer"
-                aria-describedby="practice-keyboard-hint"
-              />
-              <p className="practice-keyboard-hint" id="practice-keyboard-hint">Press Enter to check · Shift+Enter for a new line</p>
+              {exercise.mode === 'recognize' ? (
+                <div className="exercise-choice-list" role="group" aria-label="Answer choices">
+                  {exercise.choices?.map((choice, index) => (
+                    <button
+                      key={choice}
+                      ref={index === 0 ? firstChoiceRef : undefined}
+                      type="button"
+                      className={'exercise-choice' + (answer === choice ? ' is-selected' : '')}
+                      aria-pressed={answer === choice}
+                      onClick={() => setAnswer(choice)}
+                    >
+                      <span>{String.fromCharCode(65 + index)}</span>{choice}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  <textarea
+                    ref={practiceAnswerRef}
+                    className="practice-answer-input"
+                    value={answer}
+                    onChange={(event) => setAnswer(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' && !event.shiftKey && !event.repeat) {
+                        event.preventDefault()
+                        submit()
+                      }
+                    }}
+                    placeholder="Type your answer…"
+                    rows={2}
+                    aria-label="Your Spanish answer"
+                    aria-describedby="practice-keyboard-hint"
+                  />
+                  <p className="practice-keyboard-hint" id="practice-keyboard-hint">Press Enter to check · Shift+Enter for a new line</p>
+                </>
+              )}
               <button className="primary-button practice-submit" disabled={!answer.trim()} onClick={submit}>Check answer <ArrowRight size={19} /></button>
             </>
           ) : (
@@ -444,8 +509,8 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               )}
               <p>{feedback.explanation}</p>
               <div className="practice-feedback-actions">
-                {!feedback.correct && <button className="secondary-button" onClick={retry}><RotateCcw size={17} /> Try again</button>}
-                <button ref={practiceContinueRef} className="primary-button" onClick={next}>{isLast ? 'Finish lesson' : 'Continue'} <ArrowRight size={19} /></button>
+                {!feedback.correct && !isTest && <button className="secondary-button" onClick={retry}><RotateCcw size={17} /> Try again</button>}
+                <button ref={practiceContinueRef} className="primary-button" onClick={next}>{isLast ? (isTest ? 'Finish test' : 'Start mixed test') : 'Continue'} <ArrowRight size={19} /></button>
               </div>
             </div>
           )}
@@ -460,7 +525,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
           <div className="lesson-complete-mark"><CheckCircle2 size={42} /></div>
           <div className="lesson-stage-kicker">LESSON COMPLETE</div>
           <h1>{lesson.title}</h1>
-          <p>All practice questions finished.</p>
+          <p>Practice and the mixed test are finished. A review set is now scheduled for tomorrow.</p>
           <div className="lesson-stage-actions">
             <button className="secondary-button" onClick={onBack}>Course overview</button>
             <button className="primary-button" onClick={onNext}>{lesson.id < lessons.length ? 'Next lesson' : 'Finish course'} <ArrowRight size={19} /></button>
