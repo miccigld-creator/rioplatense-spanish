@@ -18,7 +18,7 @@ All explanations and task instructions are in English. Spanish is used for targe
 
 Each lesson follows this sequence:
 
-1. **Focused objectives:** divide the topic into two or more small teachable ideas. Each objective has one explanation, the relevant rows of a table if needed, and examples.
+1. **Focused objectives:** divide the topic into two or more small teachable ideas. Each objective has one explanation and either the relevant rows of a table or examples that add new information. Do not repeat a table mapping in an examples block.
 2. **Vocabulary:** introduce every word used in exercises with the sequential English-cue / Spanish-recall deck. The learner must attempt or reveal each item before advancing.
 3. **Practice:** change the retrieval task rather than repeating translation prompts only:
    - Recognition: choose the correct form from plausible alternatives.
@@ -28,6 +28,21 @@ Each lesson follows this sequence:
 5. **Spaced review:** after lesson completion, vocabulary, practice, and test prompts enter a local review queue. The first review is due after one day. Correct reviews progress through 3, 7, 14, 30, and 60-day intervals. An incorrect review resets the next interval to one day.
 
 Do not present an exercise before its required grammar and vocabulary. Do not assume a word is known merely because it is common. Learners may reopen completed stages; review must not lock past content.
+
+
+## Inline term markup
+
+Use explicit double-bracket annotations for target-language terms and their English labels when they are being taught as vocabulary items. The UI renders only marked text as rounded term chips.
+
+Examples:
+- Mark the mapping as `[[yo]]` and `[[I]]`.
+- Mark informal singular address as `[[vos]]` and `[[you]]`.
+- Mark `[[tú]]` when contrasting it with local usage.
+
+Do not mark every occurrence of the English word “you” or “I”. Ordinary instructional language stays plain: “Use yo when you speak about yourself.” In that sentence, yo is the target term; you is simply part of the instruction.
+
+Keep exercise answers and recognition choices plain. They are used by deterministic matching and must not contain presentation markup. The renderer applies chips to Spanish pronouns in choices and expected answers without changing the authored answer values.
+
 
 ## Exercise authoring
 
@@ -57,10 +72,12 @@ The deterministic checker ignores case, accents, and basic punctuation. It still
 Before merging curriculum changes into `main`:
 
 - Read every new word, example, prompt, answer variant, and explanation as a beginner would.
+- Mark target pronouns explicitly in visible copy; keep ordinary instructional pronouns unmarked.
+- Keep accepted answers and recognition choices free of display markup.
 - Verify every exercise uses previously introduced vocabulary and grammar.
 - Check gender agreement and omitted pronoun variants.
 - Use Rioplatense forms consistently.
-- Verify every objective contains an explanation and at least one example.
+- Verify every objective contains a clear explanation and either relevant table rows or useful examples. Examples must add information rather than duplicate a table.
 - Verify every recognition option set includes a correct answer and plausible distractors.
 - Verify each lesson has a separate no-hint mixed test.
 - Add or update automated curriculum and review-scheduler tests for new rules.
