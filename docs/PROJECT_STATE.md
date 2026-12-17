@@ -55,9 +55,11 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 - The earlier learning-flow implementation passed 20 tests and a TypeScript/Vite build in a previous GitHub Actions run. That result predates the current design-token and copy-rendering changes and does not verify this update.
 - The push-triggered GitHub Actions workflow has been removed to avoid paid automatic CI. Do not rely on remote automation.
-- The current token and curriculum regression tests have been added but have not yet been run locally in the user's environment.
-- No local browser QA has been performed for the current changes.
+- Static source audit confirms that visible curriculum copy has no unmarked yo/vos/tú terms, all 10 recognition choice sets and 46 accepted-answer sets remain free of display markup, and design tokens load after the structural stylesheet.
+- Dedicated tests cover token presence, primary-action contrast, responsive/reduced-motion rules, explicit term markup, and answer-value integrity; these tests have not yet been run locally.
+- TypeScript compilation, the production build, and browser QA have not been run for the current changes.
 - No production deployment has been performed.
+- No automated GitHub Actions workflow is enabled; all verification is manual and local.
 
 ## Known limitations
 
