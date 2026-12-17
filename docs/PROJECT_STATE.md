@@ -48,8 +48,8 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 ## Verification status
 
-- The current sequential vocabulary implementation and latest documentation head passed GitHub Actions CI on 2026-12-17: 9 tests passed, 0 failed; TypeScript compilation and Vite production build succeeded.
-- CI run: https://github.com/miccigld-creator/rioplatense-spanish/actions/runs/50128573147
+- The lesson navigation, resume checkpoints, and current documentation head passed GitHub Actions CI on 2026-12-17: 12 tests passed, 0 failed; TypeScript compilation and Vite production build succeeded.
+- CI run: https://github.com/miccigld-creator/rioplatense-spanish/actions/runs/50136277495
 - The owner still needs to pull the update and visually inspect the rendered app at desktop, tablet, and mobile widths.
 - No production deployment has been performed.
 
@@ -63,7 +63,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 ## Immediate next steps
 
-1. Pull the latest main and run `npm.cmd ci` followed by `npm.cmd check`.
+1. Pull the latest main and run `npm.cmd ci` followed by `npm.cmd run check`.
 2. Inspect the home screen, Rule, Words, Practice, Vocabulary, and Progress views at 1280px desktop, tablet, and 390px mobile widths.
 3. Check for clipping, horizontal scrolling, focus states, contrast, and consistent vocabulary-card proportions.
 4. Test PWA installation and offline behavior using `npm.cmd run preview`.
