@@ -40,7 +40,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Grammar/conjugation table headers are semantic: SUBJECT PRONOUN / SER FORM (and the corresponding verb form labels for ESTAR, IR, and TENER); the pronoun lesson uses MEANING / PRONOUN.
 - The standalone Vocabulary page uses the same sequential deck rather than displaying all words in a grid.
 - Desktop uses a wider centered content canvas beside a dark navigation rail; lesson flow supports up to approximately 1,160 px while reading copy remains constrained. Mobile uses a dismissible navigation drawer.
-- Vocabulary uses a single responsive 3D flashcard at a time, with English on the front, Spanish on the back, a typed-recall field, and explicit reveal/next controls.
+- Vocabulary uses a single responsive 3D flashcard at a time, with English on the front, Spanish on the back, a typed-recall field, and explicit reveal/next controls. The input remains editable after reveal; typing again hides the answer and resets the word for another attempt.
 - Typography uses only local system fonts. No external font/CDN request is required, preserving offline rendering.
 - Representative text and control contrast pairs were checked against the 4.5:1 WCAG AA normal-text threshold; full rendered-page accessibility still requires browser QA.
 - Design decisions and acceptance checks are documented in `docs/UI_RESEARCH.md` and `docs/ARCHITECTURE.md`.
