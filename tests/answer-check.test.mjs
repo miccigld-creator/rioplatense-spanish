@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { checkAnswer, normalizeAnswer } from '../src/answer-check.ts'
+import { checkAnswer, checkVocabularyAnswer, normalizeAnswer } from '../src/answer-check.ts'
 
 test('normalizes accents, punctuation, case, and repeated spaces', () => {
   assert.equal(normalizeAnswer('  ¿VOS   ESTÁS?  '), 'vos estas')
@@ -18,4 +18,10 @@ test('rejects word-order and conjugation errors', () => {
 
 test('rejects blank answers', () => {
   assert.equal(checkAnswer('   ', ['soy diseñador']), false)
+})
+
+test('accepts one of the authored vocabulary slash variants', () => {
+  assert.equal(checkVocabularyAnswer('la amiga', 'el amigo / la amiga'), true)
+  assert.equal(checkVocabularyAnswer('el amigo', 'el amigo / la amiga'), true)
+  assert.equal(checkVocabularyAnswer('amigo', 'el amigo / la amiga'), false)
 })
