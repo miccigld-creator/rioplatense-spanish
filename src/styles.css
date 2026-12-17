@@ -1203,3 +1203,57 @@ button:focus-visible, textarea:focus-visible { outline-color: rgba(126, 162, 223
   font-size: 12px;
   line-height: 1.4;
 }
+
+
+/* Objective-based lessons, recognition exercises, and spaced review */
+.exercise-choice-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 22px 0 8px;
+}
+.exercise-choice {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 15px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 650;
+  text-align: left;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+.exercise-choice:hover { transform: translateY(-1px); border-color: #9ebda7; background: var(--surface-soft); }
+.exercise-choice.is-selected { border-color: var(--green); background: var(--green-soft); color: var(--green-dark); box-shadow: inset 0 0 0 1px var(--green); }
+.exercise-choice > span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: white;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+.exercise-choice.is-selected > span { border-color: var(--green); background: var(--green); color: white; }
+.review-page { width: 100%; max-width: 980px; margin: 0 auto; }
+.review-session-card { max-width: 880px; margin: 0 auto; }
+.review-session-card > h2 { margin: 0 0 22px; color: var(--ink); font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.35; }
+.review-interval-note { font-size: 13px !important; font-weight: 650; }
+.review-empty-card { padding-top: 48px; padding-bottom: 48px; text-align: center; }
+.review-empty-card .lesson-stage-kicker { justify-content: center; }
+.review-empty-card h2 { margin-bottom: 10px; }
+.review-empty-card > p { max-width: 590px; margin: 0 auto 10px; line-height: 1.6; }
+
+@media (max-width: 640px) {
+  .exercise-choice-list { grid-template-columns: 1fr; }
+  .lesson-stage-actions { flex-wrap: wrap; }
+  .lesson-stage-actions > span { order: 3; width: 100%; text-align: center; }
+}
