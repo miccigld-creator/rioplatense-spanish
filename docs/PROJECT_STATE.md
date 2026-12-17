@@ -31,7 +31,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Vocabulary is introduced before exercises using the sequential flashcard deck; accepted gender/article variants are checked against the authored alternatives.
 - A local spaced-review queue now includes lesson vocabulary, Practice prompts, and Test prompts. The first review is due after one day. Successful reviews advance through 3, 7, 14, 30, and 60-day intervals; a missed answer resets the interval to one day.
 - The Review page displays due items as typed-recall prompts. Review due count is visible in the sidebar and the course overview.
-- Curriculum uses explicit [[term]] annotations for target pronouns. Generic instructional “you” remains plain. Recognition choices and accepted answers remain raw for deterministic matching.
+- Curriculum uses explicit [[term]] annotations for target pronouns, including [[yo]], [[vos]], [[tú]], [[él]], and [[ella]]. Generic instructional “you” remains plain. Recognition choices and accepted answers remain raw for deterministic matching. The display renderer uses Unicode-aware boundaries so accented [[él]] is styled correctly.
 - Lesson explanations are split into intentional paragraphs. Personal-pronoun lesson objectives use the table as the mapping source and do not repeat the same mapping under EXAMPLES.
 - Progress, recent mistakes, current lesson, per-lesson objective/stage checkpoints, and review intervals are stored locally in IndexedDB with a synchronous localStorage recovery mirror. Refresh restores the current lesson checkpoint.
 - Completed lessons can be reopened at Learn, Words, Practice, or Test. Reopening Learn starts at the first objective; reopening Words starts the vocabulary deck from the first card.
