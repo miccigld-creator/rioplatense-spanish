@@ -5,6 +5,7 @@ import test from 'node:test'
 const tokens = readFileSync(new URL('../src/design-tokens.css', import.meta.url), 'utf8')
 const entrypoint = readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8')
 const appSource = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
+const highlighting = readFileSync(new URL('../src/lesson-highlighting.ts', import.meta.url), 'utf8')
 
 function luminance(hex) {
   const channels = hex.match(/[a-f\d]{2}/gi).map((channel) => parseInt(channel, 16) / 255)
@@ -73,8 +74,13 @@ test('secondary vocabulary cards and lesson counters use semantic surfaces', () 
   assert.match(tokens, /\.lesson-stage-heading > strong\s*\{[\s\S]*?background: var\(--ds-surface-3\)/)
 })
 
-test('Spanish pronoun answer renderer uses the same chips for él and ella', () => {
-  assert.ok(appSource.includes('yo|vos|tú|él|ella'), 'Spanish answer renderer must include él and ella')
-  assert.ok(appSource.includes('p{L}') && appSource.includes('p{N}'), 'pronoun matching must use Unicode letter and number boundaries')
+test('lesson highlighting is driven by lesson vocabulary and conjugation targets', () => {
+  assert.match(appSource, /splitLessonCopy/)
+  assert.match(appSource, /getLessonTargetTerms/)
+  assert.match(highlighting, /item\.spanish/)
+  assert.match(highlighting, /row\.form/)
+  assert.match(highlighting, /p\{L\}/)
+  assert.match(highlighting, /p\{N\}/)
+  assert.doesNotMatch(appSource, /yo\|vos\|tú\|él\|ella/, 'highlighting must not depend on a hardcoded pronoun list')
   assert.match(appSource, /lesson-term-chip/)
 })
