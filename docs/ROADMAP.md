@@ -16,7 +16,7 @@ This roadmap is intentionally staged. Do not start AI, accounts, or backend work
 
 ## Phase 1 — Improve the offline learning loop
 
-- [x] Replace the dense lesson page with a guided Rule → Words → Practice sequence.
+- [x] Replace the dense lesson page with objective-based Learn → Words → Practice → Test stages.
 - [x] Simplify the home screen around the next lesson and course progress.
 - [x] Increase the type scale and primary control sizes.
 - [x] Add an app-wide semantic design-token system for the graphite/blue interface.
