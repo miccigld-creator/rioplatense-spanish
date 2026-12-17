@@ -9,7 +9,8 @@ The MVP is a client-side React single-page application built with Vite and TypeS
 - `src/App.tsx` — navigation, lesson display, card interactions, exercise workflow, and progress reporting.
 - `src/data.ts` — authored curriculum data. Content is code-reviewed and bundled with the app.
 - `src/answer-check.ts` — deterministic normalization and exact matching against authored acceptable answers.
-- `src/storage.ts` — IndexedDB persistence with localStorage fallback.
+- `src/storage.ts` — IndexedDB persistence with localStorage fallback, per-objective lesson checkpoints, and spaced-review items.
+- `src/review.ts` — deterministic review scheduling and interval progression.
 - `src/main.tsx` — app bootstrap and production-only service-worker registration.
 - `public/manifest.webmanifest` — install metadata.
 - `public/sw.js` — cache-first offline app shell and assets.
@@ -63,4 +64,5 @@ The recovery mirror in localStorage uses the same `progress` key and is written 
 - Lesson content uses a wider desktop canvas while reading-heavy copy remains line-length constrained.
 - Vocabulary is taught as a sequential deck rather than a grid dump. Cards use perspective and a 3D Y-axis flip, show English on the front and Spanish on the back, support typed active recall, keyboard-first Enter/Ctrl+Enter/arrow-key navigation, and require an attempt or explicit reveal before moving forward.
 - The standalone Vocabulary page reuses the same sequential deck. Cards remain keyboard-focusable, touch-friendly, responsive, and respect reduced-motion preferences.
+- Lesson teaching is objective-based rather than one long rule page. Practice deliberately changes retrieval mode; a no-hint mixed test follows it. The review scheduler stores question prompts and accepted answers locally and does not require network access.
 - Layout changes must preserve focus visibility, touch target sizes, reduced-motion preferences, and readable foreground/background contrast.
