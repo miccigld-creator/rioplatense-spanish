@@ -76,7 +76,7 @@ export const lessons: Lesson[] = [
       },
     ],
     testExercises: [
-      { mode: 'recognize', prompt: 'Which pronoun addresses one person informally in Buenos Aires?', choices: ['[[vos]]', 'tú', 'ustedes', 'vosotros'], answers: ['vos'], explanation: '[[Vos]] is the standard informal singular pronoun in everyday Rioplatense Spanish.' },
+      { mode: 'recognize', prompt: 'Which pronoun addresses one person informally in Buenos Aires?', choices: ['vos', 'tú', 'ustedes', 'vosotros'], answers: ['vos'], explanation: '[[Vos]] is the standard informal singular pronoun in everyday Rioplatense Spanish.' },
       { mode: 'recall', prompt: 'Write the Argentine pronoun for “[[you]]” when speaking to a group.', answers: ['ustedes'], explanation: 'Ustedes is the plural “[[you]]” used in Argentina.' },
       { mode: 'apply', prompt: 'You are referring to yourself and a mixed group of friends. Which pronoun do you use?', answers: ['nosotros'], explanation: 'Nosotros refers to a mixed-gender group or an all-male group. Nosotras is used for an all-female group.' },
     ],
@@ -111,7 +111,7 @@ export const lessons: Lesson[] = [
       { spanish: 'bien', english: 'well / fine', symbol: '✓', color: 'sage' },
     ],
     exercises: [
-{ mode: 'recognize', prompt: 'Which pronoun is the everyday informal singular “[[you]]” in Buenos Aires?', choices: ['[[vos]]', 'tú', 'ustedes', 'vosotros'], answers: ['vos'], explanation: 'Use [[vos]] when speaking informally to one person in Buenos Aires.' },
+{ mode: 'recognize', prompt: 'Which pronoun is the everyday informal singular “[[you]]” in Buenos Aires?', choices: ['vos', 'tú', 'ustedes', 'vosotros'], answers: ['vos'], explanation: 'Use [[vos]] when speaking informally to one person in Buenos Aires.' },
       { mode: 'recall', prompt: 'Write the Argentine pronoun for plural “[[you]]”.', answers: ['ustedes'], explanation: 'Ustedes is used for plural “[[you]]” in Argentina.' },
             { prompt: 'Choose the Argentine informal pronoun for “[[you]]” (one person).', hint: 'Not tú.', answers: ['vos'], explanation: '[[Vos]] is the normal informal singular “[[you]]” in everyday Rioplatense Spanish.' },
       { prompt: 'Choose the pronoun for “[[you]]” when speaking to a group.', answers: ['ustedes'], explanation: 'Argentina uses ustedes for plural “[[you]]”; vosotros is not used in everyday speech.' },
