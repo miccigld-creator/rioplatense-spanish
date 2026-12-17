@@ -101,9 +101,11 @@ export async function loadProgress(): Promise<Progress> {
 }
 
 let saveQueue: Promise<void> = Promise.resolve()
+let lastSavedAt = 0
 
 export function saveProgress(progress: Progress): Promise<void> {
-  const snapshot: Progress = { ...progress, savedAt: Date.now() }
+  lastSavedAt = Math.max(Date.now(), lastSavedAt + 1, (progress.savedAt ?? 0) + 1)
+  const snapshot: Progress = { ...progress, savedAt: lastSavedAt }
 
   // Write a synchronous recovery copy so a refresh cannot outrun the IndexedDB transaction.
   try {
