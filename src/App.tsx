@@ -260,7 +260,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
   onNext: () => void
 }) {
   const [stage, setStage] = useState<LessonStage>(checkpoint?.stage ?? (completed ? 'complete' : 'learn'))
-  const [exerciseIndex, setExerciseIndex] = useState(checkpoint?.exerciseIndex ?? 0)
+  const [exerciseIndex, setExerciseIndex] = useState(Math.min(checkpoint?.exerciseIndex ?? 0, Math.max(lesson.exercises.length - 1, 0)))
   const [answer, setAnswer] = useState(checkpoint?.answer ?? '')
   const [feedback, setFeedback] = useState<Feedback | null>(checkpoint?.exerciseFeedback ?? null)
   const [hintOpen, setHintOpen] = useState(checkpoint?.hintOpen ?? false)
