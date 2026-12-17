@@ -437,8 +437,17 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               <div className="lesson-table-heading"><span>{lesson.tableHeaders?.left ?? 'SUBJECT PRONOUN'}</span><span>{lesson.tableHeaders?.right ?? lesson.title + ' FORM'}</span></div>
               {lesson.table.filter((_, index) => objective.tableRows?.includes(index)).map((row) => (
                 <div className="lesson-table-row" key={row.person + row.form}>
-                  <span>{renderLessonCopy(row.person, lesson)}</span>
-                  <strong>{renderLessonCopy(row.form, lesson)}</strong>
+                  {lesson.title === 'Personal pronouns' ? (
+                    <>
+                      <strong>{renderLessonCopy(row.form, lesson)}</strong>
+                      <span>{renderLessonCopy(row.person, lesson)}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>{renderLessonCopy(row.person, lesson)}</span>
+                      <strong>{renderLessonCopy(row.form, lesson)}</strong>
+                    </>
+                  )}
                 </div>
               ))}
             </div>
