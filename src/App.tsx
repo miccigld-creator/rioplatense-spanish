@@ -491,12 +491,6 @@ function VocabularyDeck({ vocabulary, title, description, onComplete, lessonId, 
   const [finished, setFinished] = useState(false)
   const currentWord = vocabulary[wordIndex]
 
-  if (!currentWord) return null
-
-  const reviewedCurrent = reviewed.includes(wordIndex)
-  const isLastWord = wordIndex === vocabulary.length - 1
-  const reviewPercent = Math.round((reviewed.length / vocabulary.length) * 100)
-
   useEffect(() => {
     if (lessonId === undefined || !onCheckpointChange) return
     onCheckpointChange(lessonId, {
@@ -507,6 +501,12 @@ function VocabularyDeck({ vocabulary, title, description, onComplete, lessonId, 
       reviewedWords: reviewed,
     })
   }, [lessonId, onCheckpointChange, wordIndex, flipped, typedWord, feedback, reviewed])
+
+  if (!currentWord) return null
+
+  const reviewedCurrent = reviewed.includes(wordIndex)
+  const isLastWord = wordIndex === vocabulary.length - 1
+  const reviewPercent = Math.round((reviewed.length / vocabulary.length) * 100)
 
   const markReviewed = () => {
     setReviewed((current) => current.includes(wordIndex) ? current : [...current, wordIndex])
