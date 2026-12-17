@@ -6,7 +6,18 @@ export type Vocab = {
   color: 'sage' | 'clay' | 'gold' | 'blue'
 }
 
+export type ExerciseMode = 'recognize' | 'recall' | 'apply'
+
+export type LessonObjective = {
+  title: string
+  explanation: string
+  examples: { spanish: string; english: string }[]
+  tableRows?: number[]
+}
+
 export type Exercise = {
+  mode?: ExerciseMode
+  choices?: string[]
   prompt: string
   hint?: string
   answers: string[]
@@ -20,6 +31,8 @@ export type Lesson = {
   category: string
   duration: string
   intro: string
+  objectives: LessonObjective[]
+  testExercises: Exercise[]
   ruleTitle: string
   rule: string
   tableHeaders?: { left: string; right: string }
@@ -33,6 +46,31 @@ export type Lesson = {
 export const lessons: Lesson[] = [
   {
     id: 1,
+    objectives: [
+      {
+        title: 'Identify yourself and one other person',
+        explanation: 'Use yo for “I” and vos for the informal singular “you”. In Buenos Aires, vos is the normal everyday choice; do not substitute tú.',
+        tableRows: [0, 1],
+        examples: [{ spanish: 'Yo', english: 'I' }, { spanish: 'Vos', english: 'You (one person, informal)' }],
+      },
+      {
+        title: 'Refer to one person',
+        explanation: 'Use él for “he” and ella for “she”. Usted also means “you” in a formal or respectful singular situation, but vos is the everyday informal form.',
+        tableRows: [2, 3],
+        examples: [{ spanish: 'Él', english: 'He' }, { spanish: 'Ella', english: 'She' }],
+      },
+      {
+        title: 'Talk about groups',
+        explanation: 'Use nosotros / nosotras for “we”, ustedes for plural “you”, and ellos / ellas for “they”. Argentina uses ustedes, not vosotros.',
+        tableRows: [4, 5, 6],
+        examples: [{ spanish: 'Nosotros / nosotras', english: 'We' }, { spanish: 'Ustedes', english: 'You (two or more people)' }, { spanish: 'Ellos / ellas', english: 'They' }],
+      },
+    ],
+    testExercises: [
+      { mode: 'recognize', prompt: 'Which pronoun addresses one person informally in Buenos Aires?', choices: ['vos', 'tú', 'ustedes', 'vosotros'], answers: ['vos'], explanation: 'Vos is the standard informal singular pronoun in everyday Rioplatense Spanish.' },
+      { mode: 'recall', prompt: 'Write the Argentine pronoun for “you” when speaking to a group.', answers: ['ustedes'], explanation: 'Ustedes is the plural “you” used in Argentina.' },
+      { mode: 'apply', prompt: 'You are referring to yourself and a mixed group of friends. Which pronoun do you use?', answers: ['nosotros'], explanation: 'Nosotros refers to a mixed-gender group or an all-male group. Nosotras is used for an all-female group.' },
+    ],
     title: 'Personal pronouns',
     tableHeaders: { left: 'MEANING', right: 'PRONOUN' },
     subtitle: 'Who are we talking about?',
@@ -63,7 +101,9 @@ export const lessons: Lesson[] = [
       { spanish: 'bien', english: 'well / fine', symbol: '✓', color: 'sage' },
     ],
     exercises: [
-      { prompt: 'Choose the Argentine informal pronoun for “you” (one person).', hint: 'Not tú.', answers: ['vos'], explanation: 'Vos is the normal informal singular “you” in everyday Rioplatense Spanish.' },
+{ mode: 'recognize', prompt: 'Which pronoun is the everyday informal singular “you” in Buenos Aires?', choices: ['vos', 'tú', 'ustedes', 'vosotros'], answers: ['vos'], explanation: 'Use vos when speaking informally to one person in Buenos Aires.' },
+      { mode: 'recall', prompt: 'Write the Argentine pronoun for plural “you”.', answers: ['ustedes'], explanation: 'Ustedes is used for plural “you” in Argentina.' },
+            { prompt: 'Choose the Argentine informal pronoun for “you” (one person).', hint: 'Not tú.', answers: ['vos'], explanation: 'Vos is the normal informal singular “you” in everyday Rioplatense Spanish.' },
       { prompt: 'Choose the pronoun for “you” when speaking to a group.', answers: ['ustedes'], explanation: 'Argentina uses ustedes for plural “you”; vosotros is not used in everyday speech.' },
       { prompt: 'Translate: “We”.', answers: ['nosotros', 'nosotras'], explanation: 'Nosotros is masculine or mixed; nosotras is an all-feminine group.' },
     ],
@@ -71,6 +111,30 @@ export const lessons: Lesson[] = [
   },
   {
     id: 2,
+    objectives: [
+      {
+        title: 'Learn the singular forms',
+        explanation: 'SER changes with the subject. Memorize the three most useful singular forms first: yo soy, vos sos, and él / ella / usted es.',
+        tableRows: [0, 1, 2],
+        examples: [{ spanish: 'Yo soy', english: 'I am' }, { spanish: 'Vos sos', english: 'You are (informal)' }, { spanish: 'Ella es', english: 'She is' }],
+      },
+      {
+        title: 'Learn the plural forms',
+        explanation: 'For “we”, use somos. For “you” when speaking to a group and for “they”, use son.',
+        tableRows: [3, 4, 5],
+        examples: [{ spanish: 'Nosotros somos', english: 'We are' }, { spanish: 'Ustedes son', english: 'You are (plural)' }, { spanish: 'Ellos son', english: 'They are' }],
+      },
+      {
+        title: 'Use SER for identity and profession',
+        explanation: 'Use SER to identify people and say what they do. A profession normally appears without an article after SER: Soy diseñador, not Soy el diseñador, when you mean “I am a designer”.',
+        examples: [{ spanish: 'Soy diseñador.', english: 'I am a designer.' }, { spanish: 'Ella es artista.', english: 'She is an artist.' }, { spanish: 'Somos amigos.', english: 'We are friends.' }],
+      },
+    ],
+    testExercises: [
+      { mode: 'recognize', prompt: 'Complete the sentence: “Vos ___ argentino.”', choices: ['sos', 'soy', 'es', 'son'], answers: ['sos'], explanation: 'The Rioplatense vos form of SER is sos.' },
+      { mode: 'recall', prompt: 'Write the nosotros form of SER.', answers: ['somos'], explanation: 'Nosotros / nosotras takes somos.' },
+      { mode: 'apply', prompt: 'Translate: “They are artists.”', answers: ['son artistas', 'ellos son artistas', 'ellas son artistas'], explanation: 'Ellos and ellas both take son. Artista has the same form for men and women.' },
+    ],
     title: 'SER',
     tableHeaders: { left: 'SUBJECT PRONOUN', right: 'SER FORM' },
     subtitle: 'Identity, profession and origin',
@@ -102,7 +166,9 @@ export const lessons: Lesson[] = [
       { spanish: 'el amigo / la amiga', english: 'the friend', symbol: '👥', color: 'sage' },
     ],
     exercises: [
-      { prompt: 'Translate: “I am a designer.”', hint: 'A profession after SER normally has no article.', answers: ['soy diseñador', 'yo soy diseñador', 'soy diseñadora', 'yo soy diseñadora'], explanation: 'Soy is the yo form of SER. Use diseñador for a man and diseñadora for a woman.' },
+{ mode: 'recognize', prompt: 'Complete: “Vos ___ argentino.”', choices: ['sos', 'soy', 'es', 'son'], answers: ['sos'], explanation: 'The vos form of SER is sos.' },
+      { mode: 'recall', prompt: 'Write the vos form of SER.', answers: ['sos'], explanation: 'Vos takes sos.' },
+            { prompt: 'Translate: “I am a designer.”', hint: 'A profession after SER normally has no article.', answers: ['soy diseñador', 'yo soy diseñador', 'soy diseñadora', 'yo soy diseñadora'], explanation: 'Soy is the yo form of SER. Use diseñador for a man and diseñadora for a woman.' },
       { prompt: 'Translate: “You are Argentine.”', hint: 'Use vos and the Argentine form of SER.', answers: ['vos sos argentino', 'sos argentino', 'vos sos argentina', 'sos argentina'], explanation: 'Vos takes sos. Argentine nationality changes with the person: argentino or argentina.' },
       { prompt: 'Translate: “We are friends.”', answers: ['somos amigos', 'nosotros somos amigos', 'somos amigas', 'nosotras somos amigas'], explanation: 'Nosotros takes somos. Use amigos for a masculine or mixed group, amigas for an all-feminine group.' },
       { prompt: 'Translate: “She is an artist.”', answers: ['ella es artista', 'es artista'], explanation: 'Ella takes es. Artista has the same form for men and women.' },
@@ -111,6 +177,30 @@ export const lessons: Lesson[] = [
   },
   {
     id: 3,
+    objectives: [
+      {
+        title: 'Learn the singular forms',
+        explanation: 'ESTAR changes with the subject: yo estoy, vos estás, and él / ella / usted está. Notice the written accent in estás and está.',
+        tableRows: [0, 1, 2],
+        examples: [{ spanish: 'Yo estoy', english: 'I am' }, { spanish: 'Vos estás', english: 'You are (informal)' }, { spanish: 'Ella está', english: 'She is' }],
+      },
+      {
+        title: 'Learn the plural forms',
+        explanation: 'Use estamos with nosotros / nosotras. Use están with ustedes and ellos / ellas.',
+        tableRows: [3, 4, 5],
+        examples: [{ spanish: 'Nosotros estamos', english: 'We are' }, { spanish: 'Ustedes están', english: 'You are (plural)' }, { spanish: 'Ellos están', english: 'They are' }],
+      },
+      {
+        title: 'Use ESTAR for location and states',
+        explanation: 'Use ESTAR to say where someone is or how someone feels. Compare identity with SER and location with ESTAR: Soy argentino, but Estoy en Buenos Aires.',
+        examples: [{ spanish: 'Estoy en casa.', english: 'I am at home.' }, { spanish: 'Vos estás cansado.', english: 'You are tired.' }, { spanish: 'Estamos en Buenos Aires.', english: 'We are in Buenos Aires.' }],
+      },
+    ],
+    testExercises: [
+      { mode: 'recognize', prompt: 'Choose the natural sentence for “I am in Buenos Aires.”', choices: ['Estoy en Buenos Aires.', 'Soy en Buenos Aires.', 'Tengo en Buenos Aires.', 'Voy Buenos Aires.'], answers: ['estoy en buenos aires'], explanation: 'Use ESTAR for location: Estoy en Buenos Aires.' },
+      { mode: 'recall', prompt: 'Write the vos form of ESTAR, including its written accent.', answers: ['estás'], explanation: 'The vos form is estás.' },
+      { mode: 'apply', prompt: 'Translate: “We are at home.”', answers: ['estamos en casa', 'nosotros estamos en casa', 'nosotras estamos en casa'], explanation: 'Nosotros / nosotras takes estamos. The natural phrase is en casa.' },
+    ],
     title: 'ESTAR',
     tableHeaders: { left: 'SUBJECT PRONOUN', right: 'ESTAR FORM' },
     subtitle: 'Location and temporary states',
@@ -141,7 +231,9 @@ export const lessons: Lesson[] = [
       { spanish: 'ocupado / ocupada', english: 'busy', symbol: '🗓️', color: 'blue' },
     ],
     exercises: [
-      { prompt: 'Translate: “I am tired.”', answers: ['estoy cansado', 'yo estoy cansado', 'estoy cansada', 'yo estoy cansada'], explanation: 'Use estoy for yo + ESTAR. Cansado/cansada agrees with the person speaking.' },
+{ mode: 'recognize', prompt: 'Complete: “Vos ___ en casa.”', choices: ['estás', 'estoy', 'está', 'están'], answers: ['estás'], explanation: 'The vos form of ESTAR is estás.' },
+      { mode: 'recall', prompt: 'Write the vos form of ESTAR.', answers: ['estás'], explanation: 'Vos takes estás, with an accent on the á.' },
+            { prompt: 'Translate: “I am tired.”', answers: ['estoy cansado', 'yo estoy cansado', 'estoy cansada', 'yo estoy cansada'], explanation: 'Use estoy for yo + ESTAR. Cansado/cansada agrees with the person speaking.' },
       { prompt: 'Translate: “She is at home.”', answers: ['ella está en casa', 'está en casa'], explanation: 'Ella takes está. The natural expression is en casa, without an article.' },
       { prompt: 'Translate: “We are in Buenos Aires.”', answers: ['estamos en buenos aires', 'nosotros estamos en buenos aires', 'nosotras estamos en buenos aires'], explanation: 'Nosotros takes estamos. Use estar for location.' },
       { prompt: 'Translate: “You are happy.” (vos)', answers: ['vos estás feliz', 'estás feliz'], explanation: 'Vos takes estás. Feliz has the same form for masculine and feminine.' },
@@ -150,6 +242,30 @@ export const lessons: Lesson[] = [
   },
   {
     id: 4,
+    objectives: [
+      {
+        title: 'Learn the singular forms',
+        explanation: 'IR is irregular. Learn the most common singular forms as a set: yo voy, vos vas, and él / ella / usted va.',
+        tableRows: [0, 1, 2],
+        examples: [{ spanish: 'Yo voy', english: 'I go / I am going' }, { spanish: 'Vos vas', english: 'You go / You are going' }, { spanish: 'Ella va', english: 'She goes / She is going' }],
+      },
+      {
+        title: 'Learn the plural forms',
+        explanation: 'Use vamos for nosotros / nosotras and van for ustedes and ellos / ellas.',
+        tableRows: [3, 4, 5],
+        examples: [{ spanish: 'Nosotros vamos', english: 'We go / We are going' }, { spanish: 'Ustedes van', english: 'You go / You are going (plural)' }, { spanish: 'Ellos van', english: 'They go / They are going' }],
+      },
+      {
+        title: 'Build a destination phrase',
+        explanation: 'For a destination, use IR + A + place: voy a casa, vas a Argentina. The contraction a + el becomes al, as in al trabajo.',
+        examples: [{ spanish: 'Voy a Buenos Aires.', english: 'I am going to Buenos Aires.' }, { spanish: '¿Vos vas a casa?', english: 'Are you going home?' }, { spanish: 'Ellos van al trabajo.', english: 'They are going to work.' }],
+      },
+    ],
+    testExercises: [
+      { mode: 'recognize', prompt: 'Which phrase is correct for “to the workplace”?', choices: ['al trabajo', 'a el trabajo', 'a la trabajo', 'el trabajo a'], answers: ['al trabajo'], explanation: 'The preposition a and masculine article el contract to al.' },
+      { mode: 'recall', prompt: 'Write the vos form of IR.', answers: ['vas'], explanation: 'The vos form of IR is vas.' },
+      { mode: 'apply', prompt: 'Translate: “We are going to Argentina.”', answers: ['vamos a argentina', 'nosotros vamos a argentina', 'nosotras vamos a argentina'], explanation: 'Use vamos for nosotros / nosotras and keep a before the destination.' },
+    ],
     title: 'IR',
     tableHeaders: { left: 'SUBJECT PRONOUN', right: 'IR FORM' },
     subtitle: 'Movement and destinations',
@@ -182,7 +298,9 @@ export const lessons: Lesson[] = [
       { spanish: 'Argentina', english: 'Argentina', symbol: '🇦🇷', color: 'sage' },
     ],
     exercises: [
-      { prompt: 'Translate: “I am going to Buenos Aires.”', answers: ['voy a buenos aires', 'yo voy a buenos aires'], explanation: 'Voy is the yo form of IR. Keep the preposition a before the destination.' },
+{ mode: 'recognize', prompt: 'Complete: “Vos ___ a casa.”', choices: ['vas', 'voy', 'va', 'vamos'], answers: ['vas'], explanation: 'The vos form of IR is vas.' },
+      { mode: 'recall', prompt: 'Write the vos form of IR.', answers: ['vas'], explanation: 'Vos takes vas.' },
+            { prompt: 'Translate: “I am going to Buenos Aires.”', answers: ['voy a buenos aires', 'yo voy a buenos aires'], explanation: 'Voy is the yo form of IR. Keep the preposition a before the destination.' },
       { prompt: 'Translate: “We are going to Argentina.”', answers: ['vamos a argentina', 'nosotros vamos a argentina', 'nosotras vamos a argentina'], explanation: 'Nosotros takes vamos. The destination needs a: vamos a Argentina.' },
       { prompt: 'Translate: “You are going home.” (vos)', answers: ['vos vas a casa', 'vas a casa'], explanation: 'Vos takes vas. The destination phrase is a casa.' },
       { prompt: 'Translate: “They are going to work.”', answers: ['ellos van al trabajo', 'van al trabajo', 'ellas van al trabajo'], explanation: 'Ellos/ellas take van. A + el contracts to al: al trabajo.' },
@@ -191,6 +309,32 @@ export const lessons: Lesson[] = [
   },
   {
     id: 5,
+    objectives: [
+      {
+        title: 'Learn the singular forms',
+        explanation: 'TENER means “to have”. The singular forms are yo tengo, vos tenés, and él / ella / usted tiene.',
+        tableRows: [0, 1, 2],
+        examples: [{ spanish: 'Yo tengo', english: 'I have' }, { spanish: 'Vos tenés', english: 'You have' }, { spanish: 'Ella tiene', english: 'She has' }],
+      },
+      {
+        title: 'Learn the plural forms',
+        explanation: 'Use tenemos with nosotros / nosotras. Use tienen with ustedes and ellos / ellas.',
+        tableRows: [3, 4, 5],
+        examples: [{ spanish: 'Nosotros tenemos', english: 'We have' }, { spanish: 'Ustedes tienen', english: 'You have (plural)' }, { spanish: 'Ellos tienen', english: 'They have' }],
+      },
+      {
+        title: 'Use TENER for possession and everyday needs',
+        explanation: 'Use TENER for things you possess and for common expressions such as tener hambre, tener sed, and tener sueño. Spanish says “have hunger”, not “am hungry”.',
+        examples: [{ spanish: 'Tengo hambre.', english: 'I am hungry.' }, { spanish: 'Tenés sed.', english: 'You are thirsty.' }, { spanish: 'Tenemos tiempo.', english: 'We have time.' }],
+      },
+    ],
+    testExercises: [
+      { mode: 'recognize', prompt: 'Choose the correct sentence for “You are hungry” in everyday Buenos Aires Spanish.', choices: ['Tenés hambre.', 'Estás hambre.', 'Sos hambre.', 'Vas hambre.'], answers: ['tenés hambre'], explanation: 'Spanish uses tener hambre. The vos form is tenés.' },
+      { mode: 'recall', prompt: 'Write the yo form of TENER.', answers: ['tengo'], explanation: 'The yo form is tengo.' },
+      { mode: 'apply', prompt: 'Translate: “I am a designer and I am in Buenos Aires.”', answers: ['soy diseñador y estoy en buenos aires', 'yo soy diseñador y estoy en buenos aires', 'soy diseñadora y estoy en buenos aires', 'yo soy diseñadora y estoy en buenos aires'], explanation: 'Use SER for profession (soy diseñador/diseñadora) and ESTAR for location (estoy en Buenos Aires).' },
+      { mode: 'apply', prompt: 'Translate: “You are going home and you are thirsty.” (vos)', answers: ['vas a casa y tenés sed', 'vos vas a casa y tenés sed'], explanation: 'Use vas a casa for the destination and tenés sed for the everyday state.' },
+      { mode: 'apply', prompt: 'Translate: “We are friends and we have time.”', answers: ['somos amigos y tenemos tiempo', 'nosotros somos amigos y tenemos tiempo', 'somos amigas y tenemos tiempo', 'nosotras somos amigas y tenemos tiempo'], explanation: 'Use somos for identity and tenemos for possession.' },
+    ],
     title: 'TENER',
     tableHeaders: { left: 'SUBJECT PRONOUN', right: 'TENER FORM' },
     subtitle: 'Possession and everyday needs',
@@ -222,7 +366,9 @@ export const lessons: Lesson[] = [
       { spanish: 'un / una', english: 'a / an (masculine / feminine)', symbol: '🔤', color: 'gold' },
     ],
     exercises: [
-      { prompt: 'Translate: “I am hungry.”', answers: ['tengo hambre', 'yo tengo hambre'], explanation: 'Spanish uses tener hambre, literally “to have hunger”. Tengo is the yo form.' },
+{ mode: 'recognize', prompt: 'Complete: “Vos ___ sed.”', choices: ['tenés', 'tengo', 'tiene', 'tienen'], answers: ['tenés'], explanation: 'The vos form of TENER is tenés.' },
+      { mode: 'recall', prompt: 'Write the vos form of TENER.', answers: ['tenés'], explanation: 'Vos takes tenés, with an accent on the é.' },
+            { prompt: 'Translate: “I am hungry.”', answers: ['tengo hambre', 'yo tengo hambre'], explanation: 'Spanish uses tener hambre, literally “to have hunger”. Tengo is the yo form.' },
       { prompt: 'Translate: “You are thirsty.” (vos)', answers: ['tenés sed', 'vos tenés sed'], explanation: 'Vos takes tenés. The natural expression is tener sed.' },
       { prompt: 'Translate: “We have time.”', answers: ['tenemos tiempo', 'nosotros tenemos tiempo', 'nosotras tenemos tiempo'], explanation: 'Nosotros takes tenemos.' },
       { prompt: 'Translate: “She has a sister.”', answers: ['ella tiene una hermana', 'tiene una hermana'], explanation: 'Ella takes tiene. Una hermana means a sister.' },
