@@ -54,7 +54,7 @@ export const lessons: Lesson[] = [
           'Use [[vos]] when speaking informally to one person. In Buenos Aires, [[vos]] is the normal informal choice; [[tú]] is not the local default.',
         ],
         tableRows: [0, 1],
-        
+
       },
       {
         title: 'Refer to one person',
@@ -63,7 +63,7 @@ export const lessons: Lesson[] = [
           'Usted is the formal or respectful singular form of [[you]]. Use [[vos]] for informal conversation in Buenos Aires.',
         ],
         tableRows: [2, 3, 4],
-        
+
       },
       {
         title: 'Talk about groups',
@@ -72,7 +72,7 @@ export const lessons: Lesson[] = [
           'Use ustedes when speaking to two or more people. Use ellos or ellas for they. In Argentina, ustedes is standard; vosotros is not used in everyday speech.',
         ],
         tableRows: [5, 6, 7],
-        
+
       },
     ],
     testExercises: [
@@ -93,9 +93,9 @@ export const lessons: Lesson[] = [
       { person: '[[you]] (informal, singular)', form: '[[vos]]' },
       { person: 'he', form: 'él' },
       { person: 'she', form: 'ella' },
-      { person: '[[you]] (formal, singular)', form: 'usted' }, 
+      { person: '[[you]] (formal, singular)', form: 'usted' },
       { person: 'we', form: 'nosotros / nosotras' },
-      { person: '[[you]] (plural)', form: 'ustedes' }, 
+      { person: '[[you]] (plural)', form: 'ustedes' },
       { person: 'they', form: 'ellos / ellas' },
     ],
     examples: [
