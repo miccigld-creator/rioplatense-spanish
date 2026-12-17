@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { lessons } from '../src/data.ts'
 import { emptyProgress, normalizeProgress } from '../src/storage.ts'
+import { checkAnswer } from '../src/answer-check.ts'
 
 test('has the expected five beginner foundation lessons in order', () => {
   assert.deepEqual(lessons.map((lesson) => lesson.id), [1, 2, 3, 4, 5])
@@ -18,9 +19,31 @@ test('every lesson teaches vocabulary and examples before practice', () => {
   }
 })
 
+test('every topic is divided into focused objectives and a separate mixed test', () => {
+  for (const lesson of lessons) {
+    assert.ok(lesson.objectives.length >= 2, `${lesson.title}: add focused objectives`)
+    for (const objective of lesson.objectives) {
+      assert.ok(objective.title.trim(), `${lesson.title}: objective needs a title`)
+      assert.ok(objective.explanation.trim(), `${lesson.title}: objective needs an explanation`)
+      assert.ok(objective.examples.length > 0, `${lesson.title}: objective needs an example`)
+    }
+    assert.ok(lesson.testExercises.length >= 2, `${lesson.title}: add a mixed test`)
+  }
+})
+
+test('recognition questions have selectable options matching an accepted answer', () => {
+  for (const lesson of lessons) {
+    for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
+      if (exercise.mode !== 'recognize') continue
+      assert.ok((exercise.choices?.length ?? 0) >= 3, `${lesson.title}: recognition needs plausible distractors`)
+      assert.ok(exercise.choices?.some((choice) => checkAnswer(choice, exercise.answers)), `${lesson.title}: no choice matches the accepted answer`)
+    }
+  }
+})
+
 test('every exercise has a prompt, at least one accepted answer, and an explanation', () => {
   for (const lesson of lessons) {
-    for (const exercise of lesson.exercises) {
+    for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
       assert.ok(exercise.prompt.trim(), `${lesson.title}: blank prompt`)
       assert.ok(exercise.answers.length > 0, `${lesson.title}: no accepted answers`)
       assert.ok(exercise.answers.every((answer) => answer.trim()), `${lesson.title}: blank accepted answer`)
@@ -57,6 +80,7 @@ test('legacy saved progress receives current resume-state defaults', () => {
 
   assert.equal(legacy.currentLessonId, null)
   assert.deepEqual(legacy.lessonCheckpoints, {})
+  assert.deepEqual(legacy.reviewItems, [])
   assert.deepEqual(legacy.completedLessons, [1])
   assert.equal(legacy.attempts, 4)
 })
@@ -67,7 +91,8 @@ test('saved lesson checkpoints preserve vocabulary and practice position', () =>
     currentLessonId: 2,
     lessonCheckpoints: {
       2: {
-        stage: 'practice',
+        stage: 'test',
+        objectiveIndex: 1,
         exerciseIndex: 2,
         answer: 'vos sos',
         exerciseFeedback: null,
@@ -79,7 +104,8 @@ test('saved lesson checkpoints preserve vocabulary and practice position', () =>
   })
 
   assert.equal(progress.currentLessonId, 2)
-  assert.equal(progress.lessonCheckpoints[2].stage, 'practice')
+  assert.equal(progress.lessonCheckpoints[2].stage, 'test')
+  assert.equal(progress.lessonCheckpoints[2].objectiveIndex, 1)
   assert.equal(progress.lessonCheckpoints[2].exerciseIndex, 2)
   assert.equal(progress.lessonCheckpoints[2].answer, 'vos sos')
   assert.equal(progress.lessonCheckpoints[2].wordIndex, 4)
