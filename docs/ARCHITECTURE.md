@@ -52,3 +52,11 @@ The fallback key in localStorage is also `progress`. Data is device- and browser
 - Audio: add local audio files or a deliberately selected offline-capable playback strategy.
 - AI tutor: add a Worker API proxy, store provider credentials as Worker secrets, apply rate limits, and keep deterministic exercise checking available offline.
 - Sync: add authentication and a remote data model only after local persistence has stable schemas and migration handling.
+
+## Visual system
+
+- `src/styles.css` owns the visual tokens, typography, responsive layouts, and component styles.
+- The UI uses a light canvas, white surfaces, a dark green primary text/action system, and restrained pale accents.
+- Core typography uses local system fonts only; the offline-first shell must not depend on a font CDN.
+- Vocabulary cards use explicit responsive aspect ratios and minimum heights to keep card proportions usable across desktop, tablet, and phone widths.
+- Layout changes must preserve focus visibility, touch target sizes, reduced-motion preferences, and readable foreground/background contrast.
