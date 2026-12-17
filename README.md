@@ -49,7 +49,7 @@ npm run build
 npm run preview
 ```
 
-The first successful `npm install` creates `package-lock.json`. **Commit that file to GitHub.** From then on, use `npm ci` for clean, reproducible installs; the CI workflow currently uses `npm install` so the bootstrap commit can run before the lockfile exists.
+`package-lock.json` is committed. Use `npm ci` for clean, reproducible installs. No automated CI workflow is enabled; run tests and the production build locally with `npm run check`.
 
 ## Commands
 
