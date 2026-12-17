@@ -41,6 +41,7 @@ test('recognition questions have selectable options matching an accepted answer'
     for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
       if (exercise.mode !== 'recognize') continue
       assert.ok((exercise.choices?.length ?? 0) >= 3, `${lesson.title}: recognition needs plausible distractors`)
+      assert.ok(exercise.choices?.every((choice) => !choice.includes('[[')), `${lesson.title}: recognition choices must remain plain for answer checking`)
       assert.ok(exercise.choices?.some((choice) => checkAnswer(choice, exercise.answers)), `${lesson.title}: no choice matches the accepted answer`)
     }
   }
@@ -139,4 +140,35 @@ test('pronoun lesson marks only explicit vocabulary terms and does not repeat it
 test('personal pronoun table includes formal singular usted', () => {
   const pronouns = lessons.find((lesson) => lesson.title === 'Personal pronouns')
   assert.ok(pronouns?.table?.some((row) => row.person === '[[you]] (formal, singular)' && row.form === 'usted'))
+})
+
+test('target pronouns are marked in visible curriculum copy, not in checker data', () => {
+  const visibleStrings = []
+  const visit = (value, key = '') => {
+    if (key === 'answers' || key === 'choices') return
+    if (typeof value === 'string') {
+      visibleStrings.push(value)
+      return
+    }
+    if (Array.isArray(value)) {
+      value.forEach((item) => visit(item, key))
+      return
+    }
+    if (value && typeof value === 'object') {
+      Object.entries(value).forEach(([childKey, childValue]) => visit(childValue, childKey))
+    }
+  }
+  visit(lessons)
+
+  for (const copy of visibleStrings) {
+    assert.doesNotMatch(
+      copy,
+      /(?<!\\[\\[)\\b(?:yo|vos|tú)\\b(?!\\]\\])/iu,
+      `Unmarked target pronoun in visible copy: ${copy}`,
+    )
+  }
+
+  const firstObjective = lessons[0].objectives[0]
+  assert.ok(firstObjective.explanation[0].includes('when you speak'), 'ordinary instructional “you” stays plain')
+  assert.ok(!firstObjective.explanation[0].includes('[[you]]'), 'do not style ordinary instructional “you” as vocabulary')
 })
