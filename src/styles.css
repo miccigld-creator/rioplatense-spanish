@@ -8,7 +8,7 @@
   --ink: #1d342b;
   --body: #344b40;
   --muted: #52685d;
-  --subtle: #667a70;
+  --subtle: #596b61;
   --line: #dfe8e1;
   --line-strong: #cbd9cf;
   --bg: #f4f7f4;
@@ -508,7 +508,7 @@ p { color: var(--muted); }
   line-height: 1.5;
 }
 .practice-answer-input:focus { border-color: #6aab7b; box-shadow: 0 0 0 4px rgba(66, 127, 81, .12); }
-.practice-answer-input::placeholder { color: #718278; }
+.practice-answer-input::placeholder { color: #5f7267; }
 .practice-submit { width: 100%; margin-top: 16px; }
 .practice-feedback { margin-top: 22px; padding: 20px; border: 1px solid; border-radius: 14px; }
 .practice-feedback.is-correct { border-color: #c8e1ce; background: #edf7ef; }
