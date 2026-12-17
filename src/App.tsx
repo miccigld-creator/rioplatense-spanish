@@ -794,6 +794,120 @@ function ProgressPage({ progress, accuracy, onReset, onOpenLesson }: { progress:
   </>
 }
 
+function ReviewPage({ items, onResult }: {
+  items: ReviewItem[]
+  onResult: (itemId: string, correct: boolean) => void
+}) {
+  const dueItems = getDueReviewItems(items)
+  const [activeId, setActiveId] = useState<string | null>(null)
+  const [answer, setAnswer] = useState('')
+  const [feedback, setFeedback] = useState<Feedback | null>(null)
+  const [reviewedCount, setReviewedCount] = useState(0)
+  const answerRef = useRef<HTMLTextAreaElement>(null)
+  const item = items.find((candidate) => candidate.id === activeId) ?? null
+
+  useEffect(() => {
+    if (!activeId && dueItems.length > 0) setActiveId(dueItems[0].id)
+  }, [activeId, dueItems])
+
+  useEffect(() => {
+    if (item && !feedback) answerRef.current?.focus()
+  }, [activeId, item, feedback])
+
+  const submit = () => {
+    if (!item || !answer.trim() || feedback) return
+    const correct = checkAnswer(answer, item.answers)
+    setFeedback({ correct, explanation: item.explanation, expected: item.answers[0] })
+    onResult(item.id, correct)
+  }
+
+  const continueReview = () => {
+    if (!item || !feedback) return
+    const nextItem = getDueReviewItems(items).find((candidate) => candidate.id !== item.id)
+    setReviewedCount((count) => count + 1)
+    setActiveId(nextItem?.id ?? null)
+    setAnswer('')
+    setFeedback(null)
+  }
+
+  const nextScheduled = items
+    .filter((candidate) => candidate.dueAt > Date.now())
+    .sort((a, b) => a.dueAt - b.dueAt)[0]
+  const nextScheduledLabel = nextScheduled
+    ? new Date(nextScheduled.dueAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+    : null
+
+  return (
+    <div className="review-page">
+      <div className="page-heading-row">
+        <div>
+          <div className="eyebrow"><span className="eyebrow-line" /> SPACED RETRIEVAL</div>
+          <h1>Review <em>what you learned.</em></h1>
+          <p>Produce the answer from memory. Correct answers move to a longer interval; missed answers return sooner.</p>
+        </div>
+        <div className="vocab-count-bubble"><strong>{dueItems.length}</strong><span>DUE NOW</span></div>
+      </div>
+
+      {item && feedback ? (
+        <section className="lesson-stage-card review-session-card">
+          <div className="lesson-stage-kicker">REVIEW FEEDBACK · {lessons.find((lesson) => lesson.id === item.lessonId)?.title ?? 'COURSE'}</div>
+          <h2>{item.prompt}</h2>
+          <div className={'practice-feedback ' + (feedback.correct ? 'is-correct' : 'is-incorrect')} role="status">
+            <div className="practice-feedback-title">
+              {feedback.correct ? <><CheckCircle2 size={23} /> Correct</> : <><CircleHelp size={23} /> Not quite</>}
+            </div>
+            {!feedback.correct && <div className="practice-correct-answer"><span>Expected answer</span><strong>{feedback.expected}</strong></div>}
+            <p>{feedback.explanation}</p>
+            <p className="review-interval-note">
+              {feedback.correct ? 'Next review: in ' + (item.repetitions < 1 ? 3 : item.repetitions === 1 ? 7 : item.repetitions === 2 ? 14 : item.repetitions === 3 ? 30 : 60) + ' days.' : 'This item has been reset to a one-day interval.'}
+            </p>
+          </div>
+          <div className="lesson-stage-actions">
+            <span>{reviewedCount + 1} reviewed this session</span>
+            <button className="primary-button" onClick={continueReview}>Continue <ArrowRight size={18} /></button>
+          </div>
+        </section>
+      ) : item ? (
+        <section className="lesson-stage-card review-session-card">
+          <div className="practice-stage-meta">
+            <span>ITEM {String(reviewedCount + 1).padStart(2, '0')} · {lessons.find((lesson) => lesson.id === item.lessonId)?.title ?? 'COURSE'}</span>
+            <span>{dueItems.length} DUE</span>
+          </div>
+          <div className="lesson-stage-kicker">RECALL WITHOUT HINTS</div>
+          <h1 className="practice-question">{item.prompt}</h1>
+          <textarea
+            ref={answerRef}
+            className="practice-answer-input"
+            value={answer}
+            onChange={(event) => setAnswer(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' && !event.shiftKey && !event.repeat) {
+                event.preventDefault()
+                submit()
+              }
+            }}
+            placeholder="Type your answer from memory…"
+            rows={2}
+            aria-label="Your review answer"
+          />
+          <p className="practice-keyboard-hint">Press Enter to check · Shift+Enter for a new line</p>
+          <button className="primary-button practice-submit" disabled={!answer.trim()} onClick={submit}>Check answer <ArrowRight size={19} /></button>
+        </section>
+      ) : (
+        <section className="lesson-stage-card review-session-card review-empty-card">
+          <div className="lesson-complete-mark"><CheckCircle2 size={42} /></div>
+          <div className="lesson-stage-kicker">{items.length ? 'REVIEW SCHEDULE' : 'NO REVIEW ITEMS YET'}</div>
+          <h2>{items.length ? 'Nothing is due right now.' : 'Complete a lesson to start review.'}</h2>
+          <p>{items.length
+            ? nextScheduledLabel ? 'Your next scheduled review is ' + nextScheduledLabel + '.' : 'There are no future review items scheduled.'
+            : 'After you finish a lesson and its mixed test, its questions will return here for spaced retrieval.'}</p>
+          {reviewedCount > 0 && <p>Session complete: {reviewedCount} items reviewed.</p>}
+        </section>
+      )}
+    </div>
+  )
+}
+
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
