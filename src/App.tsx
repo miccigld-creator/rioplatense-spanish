@@ -386,6 +386,9 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
           vocabulary={lesson.vocabulary}
           title="One word at a time"
           description="Read the English meaning, type the Spanish word you remember, then flip the card to check."
+          lessonId={lesson.id}
+          checkpoint={checkpoint}
+          onCheckpointChange={onCheckpointChange}
           onComplete={() => setStage('practice')}
         />
       )}
@@ -470,17 +473,20 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
 
 type DeckVocab = Vocab & { context?: string }
 
-function VocabularyDeck({ vocabulary, title, description, onComplete }: {
+function VocabularyDeck({ vocabulary, title, description, onComplete, lessonId, checkpoint, onCheckpointChange }: {
   vocabulary: DeckVocab[]
   title: string
   description: string
   onComplete?: () => void
+  lessonId?: number
+  checkpoint?: LessonCheckpoint
+  onCheckpointChange?: (lessonId: number, checkpoint: Partial<LessonCheckpoint>) => void
 }) {
-  const [wordIndex, setWordIndex] = useState(0)
-  const [flipped, setFlipped] = useState(false)
-  const [typedWord, setTypedWord] = useState('')
-  const [feedback, setFeedback] = useState<'correct' | 'incorrect' | 'revealed' | null>(null)
-  const [reviewed, setReviewed] = useState<number[]>([])
+  const [wordIndex, setWordIndex] = useState(Math.min(checkpoint?.wordIndex ?? 0, Math.max(vocabulary.length - 1, 0)))
+  const [flipped, setFlipped] = useState(checkpoint?.wordFlipped ?? false)
+  const [typedWord, setTypedWord] = useState(checkpoint?.wordTypedAnswer ?? '')
+  const [feedback, setFeedback] = useState<'correct' | 'incorrect' | 'revealed' | null>(checkpoint?.wordFeedback ?? null)
+  const [reviewed, setReviewed] = useState<number[]>(checkpoint?.reviewedWords ?? [])
   const answerInputRef = useRef<HTMLInputElement>(null)
   const [finished, setFinished] = useState(false)
   const currentWord = vocabulary[wordIndex]
@@ -490,6 +496,17 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
   const reviewedCurrent = reviewed.includes(wordIndex)
   const isLastWord = wordIndex === vocabulary.length - 1
   const reviewPercent = Math.round((reviewed.length / vocabulary.length) * 100)
+
+  useEffect(() => {
+    if (lessonId === undefined || !onCheckpointChange) return
+    onCheckpointChange(lessonId, {
+      wordIndex,
+      wordFlipped: flipped,
+      wordTypedAnswer: typedWord,
+      wordFeedback: feedback,
+      reviewedWords: reviewed,
+    })
+  }, [lessonId, onCheckpointChange, wordIndex, flipped, typedWord, feedback, reviewed])
 
   const markReviewed = () => {
     setReviewed((current) => current.includes(wordIndex) ? current : [...current, wordIndex])
