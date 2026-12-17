@@ -12,15 +12,14 @@ function bestAnswer(exercise: Exercise) {
   return exercise.answers[0]
 }
 
-const highlightedLessonTerms = new Set(['yo', 'vos', 'i', 'you', 'tú'])
-
 function renderLessonCopy(copy: string) {
-  const parts = copy.split(/(\b(?:yo|vos|i|you)\b|(?<![\p{L}\p{N}_])tú(?![\p{L}\p{N}_]))/giu)
-  return parts.map((part, index) => (
-    highlightedLessonTerms.has(part.toLowerCase())
-      ? <span className="lesson-term-chip" key={index}>{part}</span>
+  const parts = copy.split(/(\\[\\[[^\\]]+\\]\\])/g)
+  return parts.map((part, index) => {
+    const term = /^\\[\\[([^\\]]+)\\]\\]$/.exec(part)
+    return term
+      ? <span className="lesson-term-chip" key={index}>{term[1]}</span>
       : part
-  ))
+  })
 }
 
 function App() {
@@ -437,15 +436,17 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               ))}
             </div>
           )}
-          <div className="lesson-examples">
-            <div className="lesson-examples-title">IN USE</div>
-            {objective.examples.map((example, index) => (
-              <div className="lesson-example" key={example.spanish + index}>
-                <strong>{renderLessonCopy(example.spanish)}</strong>
-                <span>{renderLessonCopy(example.english)}</span>
-              </div>
-            ))}
-          </div>
+          {objective.examples && objective.examples.length > 0 && (
+            <div className="lesson-examples">
+              <div className="lesson-examples-title">EXAMPLES</div>
+              {objective.examples.map((example, index) => (
+                <div className="lesson-example" key={example.spanish + index}>
+                  <strong>{renderLessonCopy(example.spanish)}</strong>
+                  <span>{renderLessonCopy(example.english)}</span>
+                </div>
+              ))}
+            </div>
+          )}
           <div className="lesson-stage-actions">
             <button className="secondary-button" onClick={() => setObjectiveIndex((current) => Math.max(0, current - 1))} disabled={objectiveIndex === 0}><ArrowLeft size={16} /> Previous</button>
             <span>Objective {objectiveIndex + 1} of {lesson.objectives.length}</span>
