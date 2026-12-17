@@ -28,6 +28,7 @@ export type Progress = {
   mistakes: Mistake[]
   currentLessonId: number | null
   lessonCheckpoints: Record<number, LessonCheckpoint>
+  savedAt?: number
 }
 
 const DB_NAME = 'rioplatense-learning'
@@ -68,7 +69,17 @@ function openDatabase(): Promise<IDBDatabase> {
   })
 }
 
+function readLocalProgress(): Progress | undefined {
+  try {
+    const stored = localStorage.getItem(PROGRESS_KEY)
+    return stored ? normalizeProgress(JSON.parse(stored) as Partial<Progress>) : undefined
+  } catch {
+    return undefined
+  }
+}
+
 export async function loadProgress(): Promise<Progress> {
+  const localProgress = readLocalProgress()
   try {
     const db = await openDatabase()
     const value = await new Promise<Progress | undefined>((resolve, reject) => {
@@ -78,33 +89,46 @@ export async function loadProgress(): Promise<Progress> {
       request.onerror = () => reject(request.error)
     })
     db.close()
-    return normalizeProgress(value)
+    const databaseProgress = value ? normalizeProgress(value) : undefined
+    if (!databaseProgress) return localProgress ?? emptyProgress()
+    if (!localProgress) return databaseProgress
+    return (localProgress.savedAt ?? 0) > (databaseProgress.savedAt ?? 0)
+      ? localProgress
+      : databaseProgress
   } catch {
-    try {
-      const stored = localStorage.getItem(PROGRESS_KEY)
-      return stored ? normalizeProgress(JSON.parse(stored) as Partial<Progress>) : emptyProgress()
-    } catch {
-      return emptyProgress()
-    }
+    return localProgress ?? emptyProgress()
   }
 }
 
-export async function saveProgress(progress: Progress): Promise<void> {
+let saveQueue: Promise<void> = Promise.resolve()
+
+export function saveProgress(progress: Progress): Promise<void> {
+  const snapshot: Progress = { ...progress, savedAt: Date.now() }
+
+  // Write a synchronous recovery copy so a refresh cannot outrun the IndexedDB transaction.
   try {
-    const db = await openDatabase()
-    await new Promise<void>((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite')
-      tx.objectStore(STORE_NAME).put(progress, PROGRESS_KEY)
-      tx.oncomplete = () => resolve()
-      tx.onerror = () => reject(tx.error ?? new Error('Could not save progress'))
-      tx.onabort = () => reject(tx.error ?? new Error('Save was aborted'))
-    })
-    db.close()
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(snapshot))
   } catch {
-    try {
-      localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress))
-    } catch {
-      // The app remains usable even when browser storage is unavailable.
-    }
+    // IndexedDB remains the primary store when localStorage is unavailable.
   }
+
+  saveQueue = saveQueue.catch(() => undefined).then(async () => {
+    let db: IDBDatabase | undefined
+    try {
+      db = await openDatabase()
+      await new Promise<void>((resolve, reject) => {
+        const tx = db!.transaction(STORE_NAME, 'readwrite')
+        tx.objectStore(STORE_NAME).put(snapshot, PROGRESS_KEY)
+        tx.oncomplete = () => resolve()
+        tx.onerror = () => reject(tx.error ?? new Error('Could not save progress'))
+        tx.onabort = () => reject(tx.error ?? new Error('Save was aborted'))
+      })
+    } catch {
+      // The synchronous localStorage recovery copy already contains this snapshot.
+    } finally {
+      db?.close()
+    }
+  })
+
+  return saveQueue
 }
