@@ -42,28 +42,29 @@ References:
 
 ## Current visual system
 
-The app uses a neutral graphite dark theme. Green is not the brand color. The interface uses off-white text, slate surfaces, and a restrained blue accent. Green is reserved for genuine success feedback and completed states.
+The app uses a neutral, monochrome graphite dark theme. Large backgrounds and cards are charcoal/grey, with near-white text. Blue is reserved for interactive accents; green appears only for genuine success/completion states.
 
-- Canvas: deep charcoal (#0e1116).
-- Navigation and top bar: near-black graphite (#11161e).
-- Main cards and panels: elevated graphite/slate (#171d26 / #171e28).
+- Canvas: neutral charcoal (#111315).
+- Navigation and top bar: slightly elevated graphite (#151719).
+- Main cards and panels: neutral graphite (#1b1d20).
+- Secondary surfaces and hover states: neutral grey (#24272b / #292d32).
+- Borders: low-contrast neutral grey (#34383d / #4b5057).
 - Primary action: restrained blue (#4169a8) with white text.
-- Main text: near-white (#f3f5f8).
-- Body text: cool off-white (#d1d8e2).
-- Secondary text: cool grey (#aeb8c7).
-- Active navigation and focus: slate blue (#243248) and light blue (#a9c6ff).
-- Supporting surfaces: dark slate, muted clay, and muted sand for vocabulary categories and feedback.
-- Success green appears only in completion and correct-answer states.
+- Main text: near-white (#f3f4f6).
+- Body text: light neutral grey (#d5d7db).
+- Secondary text: medium cool grey (#b3b7bf).
+- Active navigation and focus: subtle blue-grey (#292e36) and light blue (#a9c6ff).
+- Vocabulary cards use a shared neutral background instead of large colored category blocks.
+- Green and warm colors are reserved for success, warning, and error feedback.
 
-The visual hierarchy should be mostly neutral: dark surfaces and light text do most of the work; blue is used for navigation, the primary CTA, and progress. Avoid green-tinted panels, green progress bars, mint-colored links, or multiple competing accent colors.
+The background hierarchy should remain neutral and quiet: do not tint large areas green or blue, do not use colorful gradients, and do not assign a different saturated background to every card. Blue should be visible mainly on buttons, selected controls, focus, links, and progress. State colors should communicate meaning rather than decorate the interface.
 
 Contrast pairs were checked against WCAG AA's 4.5:1 normal-text target:
-- Primary text #f3f5f8 on card #171d26: 15.50:1.
-- Body text #d1d8e2 on card #171d26: 11.80:1.
-- Secondary text #aeb8c7 on canvas #0e1116: 9.44:1.
+- Primary text #f3f4f6 on card #1b1d20: 15.35:1.
+- Body text #d5d7db on card #1b1d20: 11.72:1.
+- Secondary text #b3b7bf on canvas #111315: 9.26:1.
 - White button text on primary #4169a8: 5.51:1.
-- Light blue #a9c6ff on active slate #243248: 7.51:1.
-- Hint text #f4deb0 on sand panel #352f24: 10.06:1.
+- Light blue #a9c6ff on active surface #292e36: 7.94:1.
 
 These are representative token pairs, not a substitute for a complete rendered-page accessibility audit.
 
