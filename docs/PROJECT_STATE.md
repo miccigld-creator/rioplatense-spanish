@@ -38,15 +38,15 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - The Rule → Words → Practice lesson path remains. Words now advances one vocabulary item at a time: English cue, typed Spanish recall, 3D card flip to reveal the Spanish, then next word.
 - The standalone Vocabulary page uses the same sequential deck rather than displaying all words in a grid.
 - Desktop uses a wider centered content canvas beside a dark navigation rail; lesson flow supports up to approximately 1,160 px while reading copy remains constrained. Mobile uses a dismissible navigation drawer.
-- Vocabulary cards retain responsive aspect ratios with minimum heights: 1.28:1 desktop, 1.18:1 tablet, and 1.08:1 narrow mobile.
+- Vocabulary uses a single responsive 3D flashcard at a time, with English on the front, Spanish on the back, a typed-recall field, and explicit reveal/next controls.
 - Typography uses only local system fonts. No external font/CDN request is required, preserving offline rendering.
 - Representative text and control contrast pairs were checked against the 4.5:1 WCAG AA normal-text threshold; full rendered-page accessibility still requires browser QA.
 - Design decisions and acceptance checks are documented in `docs/UI_RESEARCH.md` and `docs/ARCHITECTURE.md`.
 
 ## Verification status
 
-- The current dark-theme source passed GitHub Actions CI on 2026-12-17: 8 tests passed, 0 failed; TypeScript compilation and Vite production build succeeded.
-- CI run: https://github.com/miccigld-creator/rioplatense-spanish/actions/runs/50123557104
+- The current sequential vocabulary implementation and latest documentation head passed GitHub Actions CI on 2026-12-17: 9 tests passed, 0 failed; TypeScript compilation and Vite production build succeeded.
+- CI run: https://github.com/miccigld-creator/rioplatense-spanish/actions/runs/50128573147
 - The owner still needs to pull the update and visually inspect the rendered app at desktop, tablet, and mobile widths.
 - No production deployment has been performed.
 
