@@ -24,7 +24,9 @@ test('every topic is divided into focused objectives and a separate mixed test',
     assert.ok(lesson.objectives.length >= 2, `${lesson.title}: add focused objectives`)
     for (const objective of lesson.objectives) {
       assert.ok(objective.title.trim(), `${lesson.title}: objective needs a title`)
-      assert.ok(objective.explanation.trim(), `${lesson.title}: objective needs an explanation`)
+      assert.ok(Array.isArray(objective.explanation), `${lesson.title}: explanation must have explicit paragraphs`)
+      assert.ok(objective.explanation.length >= 2, `${lesson.title}: split the explanation into readable paragraphs`)
+      assert.ok(objective.explanation.every((paragraph) => paragraph.trim()), `${lesson.title}: explanation contains an empty paragraph`)
       assert.ok(objective.examples.length > 0, `${lesson.title}: objective needs an example`)
     }
     assert.ok(lesson.testExercises.length >= 2, `${lesson.title}: add a mixed test`)
