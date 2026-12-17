@@ -109,6 +109,7 @@ Typography uses the system UI font stack only. Do not add an external font reque
 - Lesson vocabulary is presented one item at a time; the card flips to reveal the Spanish side, typed answers are checked deterministically, keyboard controls handle checking/revealing/navigation, focus stays in the answer field between words, and a learner cannot skip forward without attempting or revealing the current word.
 - The lesson canvas uses its wider desktop allowance without making grammar and example paragraphs excessively long.
 - Practice cannot be entered before the vocabulary stage.
+- Practice answers can be submitted with Enter; Shift+Enter inserts a newline. After feedback, Enter activates Continue.
 - Existing curriculum order, accepted answers, mistake tracking, and local progress storage remain intact.
 - No external resources are required for the core UI to render offline.
 - Automated tests and production build must pass after the change.
