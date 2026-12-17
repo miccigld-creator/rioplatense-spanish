@@ -26,9 +26,11 @@ This roadmap is intentionally staged. Do not start AI, accounts, or backend work
 - [x] Keep typography local/system-based so the UI does not depend on a font CDN.
 - [ ] Visually QA the refreshed UI at desktop, tablet, and mobile widths.
 - [ ] Let students mark individual vocabulary cards as known/learning.
-- [ ] Add a dedicated review queue for mistakes.
-- [ ] Add spaced repetition for vocabulary and grammar forms.
-- [ ] Add lesson-level mastery checks and prevent accidental completion without reviewing incorrect items.
+- [x] Add objective-based lesson units with short explanations and examples.
+- [x] Mix recognition, typed recall, contextual application, and a separate no-hint mixed test.
+- [x] Add a dedicated review queue for lesson practice and test items.
+- [x] Add local spaced repetition with 1, 3, 7, 14, 30, and 60-day intervals; reset to one day after a miss.
+- [ ] Add item-level mastery reporting and calibration from actual learner performance.
 - [ ] Add export/import of local progress as a JSON backup.
 - [ ] Improve accessibility and keyboard navigation.
 - [ ] Add UI-level regression coverage for lesson stage progression.
