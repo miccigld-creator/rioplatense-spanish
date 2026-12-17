@@ -22,7 +22,7 @@ The course currently contains five connected beginner topics:
 4. `IR` — movement, destinations (`ir + a`), and `al`.
 5. `TENER` — possession and expressions such as `tener hambre`, plus cumulative review of earlier verbs.
 
-Lesson completion schedules its authored questions for retrieval. Due prompts appear in the Review screen and are answered with typed recall. The schedule is stored locally and works offline.
+Lesson completion schedules vocabulary cards plus practice and test prompts for retrieval. Due prompts appear in the Review screen and are answered with typed recall. The schedule is stored locally and works offline.
 
 ## Requirements
 
