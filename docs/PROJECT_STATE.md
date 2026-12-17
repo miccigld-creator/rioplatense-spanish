@@ -3,7 +3,7 @@
 **Updated:** 2026-12-17  
 **Application version:** 0.1.0  
 **Canonical branch:** `main` (single-branch policy)  
-**Repository status:** local Git repository prepared; GitHub remote not yet created/connected.
+**Repository status:** local Git repository initialized on `main` with one root commit; GitHub remote not yet created/connected.
 
 ## Start here in a new conversation
 
@@ -34,7 +34,7 @@ User's project constraints:
 ## Verified in this work session
 
 - `npm test`: **8 tests passed, 0 failed**.
-- `npm install`: **not completed**. The package registry request failed with DNS `EAI_AGAIN` and the command timed out in this environment.
+- `npm install`: **not completed**. The package registry request failed with DNS `EAI_AGAIN` and the command timed out in this environment. No `package-lock.json` was generated.
 - `npm run build`: **not run successfully** because dependencies could not be installed. Do not describe the production build as verified.
 - GitHub: connected account identified as `miccigld-creator`. The available GitHub connection can list repositories and read/write repository contents, but it does not expose a create-repository operation. No repository named `rioplatense-spanish` was present in the accessible repository list.
 
