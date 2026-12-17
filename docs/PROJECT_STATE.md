@@ -31,7 +31,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Vocabulary is introduced before exercises using the sequential flashcard deck; accepted gender/article variants are checked against the authored alternatives.
 - A local spaced-review queue now includes lesson vocabulary, Practice prompts, and Test prompts. The first review is due after one day. Successful reviews advance through 3, 7, 14, 30, and 60-day intervals; a missed answer resets the interval to one day.
 - The Review page displays due items as typed-recall prompts. Review due count is visible in the sidebar and the course overview.
-- Curriculum uses explicit [[term]] annotations for target pronouns, including [[yo]], [[vos]], [[tú]], [[él]], and [[ella]]. Generic instructional “you” remains plain. Recognition choices and accepted answers remain raw for deterministic matching. The display renderer uses Unicode-aware boundaries so accented [[él]] is styled correctly.
+- Lesson highlighting is data-driven: target terms come from the active lesson's vocabulary deck, conjugation table, and explicit Spanish [[term]] annotations. English cue words such as [[I]] and [[you]] remain local to their marked occurrences; single-letter targets such as [[a]] are also explicit. Recognition choices and accepted answers stay raw for deterministic matching. Whole-word matching uses Unicode-aware boundaries.
 - Lesson explanations are split into intentional paragraphs. Personal-pronoun lesson objectives use the table as the mapping source and do not repeat the same mapping under EXAMPLES.
 - Progress, recent mistakes, current lesson, per-lesson objective/stage checkpoints, and review intervals are stored locally in IndexedDB with a synchronous localStorage recovery mirror. Refresh restores the current lesson checkpoint.
 - Completed lessons can be reopened at Learn, Words, Practice, or Test. Reopening Learn starts at the first objective; reopening Words starts the vocabulary deck from the first card.
@@ -47,7 +47,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Desktop uses a centered content canvas beside navigation; mobile uses a dismissible navigation drawer.
 - Lesson flow has four stages: Learn, Words, Practice, and Test. Review, Vocabulary, and Progress are separate destinations.
 - Vocabulary cards use the sequential 3D deck, with English meaning on the front and Spanish on the back. Keyboard controls: Enter checks; Ctrl+Enter reveals; Enter or ArrowRight advances after check/reveal; ArrowLeft goes back; Space flips the focused card.
-- Term chips are explicit, not guessed from words in prose. Only marked grammatical terms are boxed; ordinary instructional pronouns remain plain.
+- Term chips are derived from the active lesson's target set and explicit annotations, rather than a hardcoded pronoun list. The same renderer is used in lesson copy, answer choices, expected answers, feedback, spaced review, and recent mistakes. Ordinary instructional pronouns remain plain.
 - Typography uses local system fonts only. No external font/CDN request is required for the core app.
 - Representative token contrast pairs are documented in docs/UI_RESEARCH.md. Rendered-page contrast, focus, and layout still require browser QA.
 
@@ -56,7 +56,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - The earlier learning-flow implementation passed 20 tests and a TypeScript/Vite build in a previous GitHub Actions run. That result predates the current design-token and copy-rendering changes and does not verify this update.
 - The push-triggered GitHub Actions workflow has been removed to avoid paid automatic CI. Do not rely on remote automation.
 - Static source audit confirms that visible curriculum copy has no unmarked yo/vos/tú terms, all 10 recognition choice sets and 46 accepted-answer sets remain free of display markup, and design tokens load after the structural stylesheet.
-- Dedicated tests cover token presence, primary-action contrast, responsive/reduced-motion rules, explicit term markup, and answer-value integrity; these tests have not yet been run locally.
+- Dedicated tests cover token presence, primary-action contrast, responsive/reduced-motion rules, lesson-driven vocabulary highlighting, Unicode boundaries, explicit single-letter targets, and answer-value integrity; the full suite has not yet been run locally.
 - TypeScript compilation, the production build, and browser QA have not been run for the current changes.
 - No production deployment has been performed.
 - No automated GitHub Actions workflow is enabled; all verification is manual and local.
