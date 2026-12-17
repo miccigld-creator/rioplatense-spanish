@@ -27,7 +27,10 @@ test('every topic is divided into focused objectives and a separate mixed test',
       assert.ok(Array.isArray(objective.explanation), `${lesson.title}: explanation must have explicit paragraphs`)
       assert.ok(objective.explanation.length >= 2, `${lesson.title}: split the explanation into readable paragraphs`)
       assert.ok(objective.explanation.every((paragraph) => paragraph.trim()), `${lesson.title}: explanation contains an empty paragraph`)
-      assert.ok(objective.examples.length > 0, `${lesson.title}: objective needs an example`)
+      if (objective.examples) {
+        assert.ok(Array.isArray(objective.examples), `${lesson.title}: examples must be an array`)
+        assert.ok(objective.examples.every((example) => example.spanish.trim() && example.english.trim()), `${lesson.title}: examples cannot be empty`)
+      }
     }
     assert.ok(lesson.testExercises.length >= 2, `${lesson.title}: add a mixed test`)
   }
@@ -113,4 +116,27 @@ test('saved lesson checkpoints preserve vocabulary and practice position', () =>
   assert.equal(progress.lessonCheckpoints[2].wordIndex, 4)
   assert.equal(progress.lessonCheckpoints[2].wordTypedAnswer, 'diseñador')
   assert.deepEqual(progress.lessonCheckpoints[2].reviewedWords, [0, 1, 2, 3])
+})
+
+test('pronoun lesson marks only explicit vocabulary terms and does not repeat its mapping table', () => {
+  const pronouns = lessons.find((lesson) => lesson.title === 'Personal pronouns')
+  assert.ok(pronouns)
+
+  const firstObjective = pronouns.objectives[0]
+  assert.ok(firstObjective.explanation[0].includes('[[yo]]'))
+  assert.ok(firstObjective.explanation[0].includes('[[I]]'))
+  assert.ok(firstObjective.explanation[0].includes('when you speak'))
+  assert.ok(!firstObjective.explanation[0].includes('[[you]]'), 'generic instructional “you” must remain ordinary text')
+
+  assert.deepEqual(firstObjective.examples, undefined)
+  assert.ok(pronouns.objectives.every((objective) => !objective.examples), 'pronoun objectives must not repeat the table as examples')
+  assert.deepEqual(pronouns.table?.slice(0, 2), [
+    { person: '[[I]]', form: '[[yo]]' },
+    { person: '[[you]] (informal, singular)', form: '[[vos]]' },
+  ])
+})
+
+test('personal pronoun table includes formal singular usted', () => {
+  const pronouns = lessons.find((lesson) => lesson.title === 'Personal pronouns')
+  assert.ok(pronouns?.table?.some((row) => row.person === 'you (formal, singular)' && row.form === 'usted'))
 })
