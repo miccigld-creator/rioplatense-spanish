@@ -767,6 +767,7 @@ p { color: var(--muted); }
   --shadow-md: 0 14px 38px rgba(0, 0, 0, .28);
 }
 body { background: var(--bg); color: var(--ink); }
+button:focus-visible, textarea:focus-visible { outline-color: rgba(126, 162, 223, .58); }
 h1, h2, h3 { color: var(--ink); }
 h1 em { color: #a9c6ff; }
 p { color: var(--muted); }
@@ -911,7 +912,7 @@ p { color: var(--muted); }
 .vocab-count-bubble span { color: #bdc7d3; }
 .vocab-group-heading { border-bottom-color: #303b48; }
 .vocab-group-heading h2 { color: #eef2f7; }
-.vocab-group-heading > span { color: #bf c9d5; }
+.vocab-group-heading > span { color: #bfc9d5; }
 .progress-summary-card { border-color: #303b49; background: #171e28; }
 .progress-summary-card .eyebrow { color: #bdc7d3; }
 .big-stat { color: #f3f5f8; }
