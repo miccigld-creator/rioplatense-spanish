@@ -170,7 +170,7 @@ test('target pronouns are marked in visible curriculum copy, not in checker data
     const unmarkedCopy = copy.replace(/\[\[(yo|vos|tú|él|ella)\]\]/giu, '')
     assert.doesNotMatch(
       unmarkedCopy,
-      /(?<![\\p{L}\\p{N}_])(?:yo|vos|tú|él|ella)(?![\\p{L}\\p{N}_])/iu,
+      /(?<![\p{L}\p{N}_])(?:yo|vos|tú|él|ella)(?![\p{L}\p{N}_])/iu,
       'Visible target pronouns must be explicitly marked: ' + copy,
     )
   }
