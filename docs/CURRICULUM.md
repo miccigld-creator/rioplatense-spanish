@@ -32,7 +32,7 @@ Do not present an exercise before its required grammar and vocabulary. Do not as
 
 ## Inline term highlighting
 
-The active lesson drives inline highlighting. The UI automatically collects Spanish terms from that lesson's vocabulary deck and the forms in its conjugation table, then highlights those terms wherever they appear in lesson explanations, examples, exercises, choices and feedback. Regular singular/plural forms of one-word vocabulary items are included.
+The active lesson drives inline highlighting. The UI automatically collects Spanish terms from that lesson's vocabulary deck and the forms in its conjugation table, then highlights those terms wherever they appear in lesson explanations, examples, exercises, choices and feedback. Regular plural forms of one-word vocabulary items are included when those forms are actually used in the lesson content.
 
 Use explicit double-bracket annotations for terms that cannot be inferred from those sources, including English labels and single-letter Spanish targets.
 
