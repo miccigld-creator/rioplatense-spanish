@@ -87,7 +87,6 @@ Limitations:
 
 ```text
 .
-├── .github/workflows/ci.yml  # Continuous integration
 ├── docs/                     # Architecture, curriculum, state, roadmap
 ├── public/                   # PWA icon, manifest, service worker
 ├── src/
@@ -95,6 +94,7 @@ Limitations:
 │   ├── answer-check.ts       # Deterministic answer normalization/checking
 │   ├── data.ts               # Curriculum, lesson content, vocabulary, exercises
 │   ├── main.tsx              # Application entry point and SW registration
+│   ├── design-tokens.css     # Semantic visual design tokens and theme
 │   ├── storage.ts            # Local progress persistence
 │   └── styles.css            # Responsive application styles
 ├── tests/                    # Unit and curriculum tests
@@ -136,6 +136,7 @@ Review `docs/DEPLOYMENT.md` before deployment. Do not add a custom domain, DNS r
 - [`docs/PROJECT_STATE.md`](./docs/PROJECT_STATE.md) — canonical new-conversation handoff and verified status.
 - [`docs/GITHUB_BOOTSTRAP.md`](./docs/GITHUB_BOOTSTRAP.md) — create the empty remote and push the prepared single-branch history.
 - [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — application structure and offline/data flow.
+- [`docs/DESIGN_SYSTEM.md`](./docs/DESIGN_SYSTEM.md) — semantic tokens, visual rules, and copy rendering conventions.
 - [`docs/CURRICULUM.md`](./docs/CURRICULUM.md) — lesson sequencing and content standards.
 - [`docs/ROADMAP.md`](./docs/ROADMAP.md) — staged development plan.
 - [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) — isolated Cloudflare Worker deployment.
