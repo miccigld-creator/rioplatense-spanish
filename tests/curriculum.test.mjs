@@ -160,7 +160,8 @@ test('personal pronoun table highlights each meaning term but not its descriptio
       '[[they]]',
     ],
   )
-  assert.ok(pronouns.table?.every((row) => !/\\[\\[(?:informal|formal|singular|plural)\\]\\]/iu.test(row.person)))
+  const descriptions = ['informal', 'formal', 'singular', 'plural']
+  assert.ok(pronouns.table?.every((row) => descriptions.every((word) => !row.person.includes('[[' + word + ']]'))))
 })
 
 test('personal pronoun table includes formal singular usted', () => {
