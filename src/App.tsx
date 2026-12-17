@@ -15,7 +15,7 @@ function bestAnswer(exercise: Exercise) {
 const highlightedLessonTerms = new Set(['yo', 'vos', 'i', 'you', 'tú'])
 
 function renderLessonCopy(copy: string) {
-  const parts = copy.split(/(\\b(?:yo|vos|i|you)\\b|(?<![\\p{L}\\p{N}_])tú(?![\\p{L}\\p{N}_]))/giu)
+  const parts = copy.split(/(\b(?:yo|vos|i|you)\b|(?<![\p{L}\p{N}_])tú(?![\p{L}\p{N}_]))/giu)
   return parts.map((part, index) => (
     highlightedLessonTerms.has(part.toLowerCase())
       ? <span className="lesson-term-chip" key={index}>{part}</span>
