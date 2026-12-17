@@ -163,7 +163,7 @@ function App() {
             lesson={activeLesson}
             completed={progress.completedLessons.includes(activeLesson.id)}
             checkpoint={progress.lessonCheckpoints[activeLesson.id]}
-            onCheckpointChange={(checkpoint) => updateLessonCheckpoint(activeLesson.id, checkpoint)}
+            onCheckpointChange={updateLessonCheckpoint}
             onComplete={() => setProgress((current) => ({ ...current, completedLessons: current.completedLessons.includes(activeLesson.id) ? current.completedLessons : [...current.completedLessons, activeLesson.id] }))}
             onRecord={(exercise, answer, correct) => setProgress((current) => ({
               ...current,
@@ -249,15 +249,34 @@ function HomePage({ progress, progressPercent, onOpenLesson, onNavigate }: { pro
 
 type LessonStage = 'learn' | 'words' | 'practice' | 'complete'
 
-function LessonPage({ lesson, completed, onComplete, onRecord, onBack, onNext }: { lesson: Lesson; completed: boolean; onComplete: () => void; onRecord: (exercise: Exercise, answer: string, correct: boolean) => void; onBack: () => void; onNext: () => void }) {
-  const [stage, setStage] = useState<LessonStage>('learn')
-  const [exerciseIndex, setExerciseIndex] = useState(0)
-  const [answer, setAnswer] = useState('')
-  const [feedback, setFeedback] = useState<Feedback | null>(null)
-  const [hintOpen, setHintOpen] = useState(false)
+function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onComplete, onRecord, onBack, onNext }: {
+  lesson: Lesson
+  completed: boolean
+  checkpoint?: LessonCheckpoint
+  onCheckpointChange: (lessonId: number, checkpoint: Partial<LessonCheckpoint>) => void
+  onComplete: () => void
+  onRecord: (exercise: Exercise, answer: string, correct: boolean) => void
+  onBack: () => void
+  onNext: () => void
+}) {
+  const [stage, setStage] = useState<LessonStage>(checkpoint?.stage ?? (completed ? 'complete' : 'learn'))
+  const [exerciseIndex, setExerciseIndex] = useState(checkpoint?.exerciseIndex ?? 0)
+  const [answer, setAnswer] = useState(checkpoint?.answer ?? '')
+  const [feedback, setFeedback] = useState<Feedback | null>(checkpoint?.exerciseFeedback ?? null)
+  const [hintOpen, setHintOpen] = useState(checkpoint?.hintOpen ?? false)
   const practiceAnswerRef = useRef<HTMLTextAreaElement>(null)
   const practiceContinueRef = useRef<HTMLButtonElement>(null)
   const exercise = lesson.exercises[exerciseIndex]
+
+  useEffect(() => {
+    onCheckpointChange(lesson.id, {
+      stage,
+      exerciseIndex,
+      answer,
+      exerciseFeedback: feedback,
+      hintOpen,
+    })
+  }, [lesson.id, stage, exerciseIndex, answer, feedback, hintOpen, onCheckpointChange])
 
   useEffect(() => {
     if (stage !== 'practice') return
@@ -270,8 +289,8 @@ function LessonPage({ lesson, completed, onComplete, onRecord, onBack, onNext }:
   const flowProgress = stage === 'learn' ? 33 : stage === 'words' ? 66 : stage === 'practice' ? 66 + practiceProgress * 0.34 : 100
 
   const openStage = (nextStage: LessonStage) => {
-    if (nextStage === 'words' && stage !== 'learn') setStage(nextStage)
-    if (nextStage === 'practice' && (stage === 'practice' || stage === 'complete')) setStage(nextStage)
+    if (nextStage === 'words' && (completed || stage !== 'learn')) setStage(nextStage)
+    if (nextStage === 'practice' && (completed || stage === 'practice' || stage === 'complete')) setStage(nextStage)
     if (nextStage === 'learn') setStage(nextStage)
   }
 
@@ -303,8 +322,8 @@ function LessonPage({ lesson, completed, onComplete, onRecord, onBack, onNext }:
 
   const stepItems: { key: LessonStage; label: string; number: string; enabled: boolean }[] = [
     { key: 'learn', label: 'Rule', number: '01', enabled: true },
-    { key: 'words', label: 'Words', number: '02', enabled: stage !== 'learn' },
-    { key: 'practice', label: 'Practice', number: '03', enabled: stage === 'practice' || stage === 'complete' },
+    { key: 'words', label: 'Words', number: '02', enabled: completed || stage !== 'learn' },
+    { key: 'practice', label: 'Practice', number: '03', enabled: completed || stage === 'practice' || stage === 'complete' },
   ]
 
   return (
