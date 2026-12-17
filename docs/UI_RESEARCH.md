@@ -77,6 +77,7 @@ Typography uses the system UI font stack only. Do not add an external font reque
 - Vocabulary instruction is sequential, not a grid dump: one flashcard is shown at a time. The front presents the English meaning, the back presents the Spanish form, and the card flips in 3D on click/tap. A typed recall field is available before revealing the answer; each word requires an attempt or explicit reveal before moving forward. Enter checks, Ctrl+Enter reveals, Enter or ArrowRight advances after checking/revealing, ArrowLeft goes back, and Space flips the card when focused. Keep keyboard focus in the answer field across word changes.
 - The standalone Vocabulary page uses the same sequential deck. Keep the card legible and proportionate on desktop and mobile.
 - The lesson stage is a single focused surface. Rule, Words, and Practice do not appear simultaneously.
+- Once a lesson is completed, its Rule, Words, and Practice steps remain directly accessible from the stepper; review must not force the learner to replay earlier stages.
 - On mobile, the sidebar becomes a dismissible drawer, the welcome panel and stage content become single-column, and action buttons remain touch-friendly.
 - At 520px and below, metadata becomes secondary and may be hidden, but exercise prompts, answer fields, translations, and primary actions remain visible and readable.
 - Respect reduced-motion preferences.
@@ -108,6 +109,7 @@ Typography uses the system UI font stack only. Do not add an external font reque
 - A learner sees only the active stage, not grammar, vocabulary, and exercise panels all at once.
 - Lesson vocabulary is presented one item at a time; the card flips to reveal the Spanish side, typed answers are checked deterministically, keyboard controls handle checking/revealing/navigation, focus stays in the answer field between words, and a learner cannot skip forward without attempting or revealing the current word.
 - The lesson canvas uses its wider desktop allowance without making grammar and example paragraphs excessively long.
+- Refreshing during a lesson restores the last active lesson, stage, vocabulary card, and practice question/answer rather than restarting the lesson.
 - Practice cannot be entered before the vocabulary stage.
 - Practice answers can be submitted with Enter; Shift+Enter inserts a newline. After feedback, Enter activates Continue.
 - Existing curriculum order, accepted answers, mistake tracking, and local progress storage remain intact.
