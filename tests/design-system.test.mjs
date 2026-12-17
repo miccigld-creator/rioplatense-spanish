@@ -74,6 +74,10 @@ test('secondary vocabulary cards and lesson counters use semantic surfaces', () 
   assert.match(tokens, /\.lesson-stage-heading > strong\s*\{[\s\S]*?background: var\(--ds-surface-3\)/)
 })
 
+test('personal pronoun table displays the Spanish target before the English meaning', () => {
+  assert.match(appSource, /lesson\.title === 'Personal pronouns'[\s\S]*?<strong>\{renderLessonCopy\(row\.form, lesson\)\}<\\/strong>[\s\S]*?<span>\{renderLessonCopy\(row\.person, lesson\)\}<\\/span>/)
+})
+
 test('lesson highlighting is driven by lesson vocabulary and conjugation targets', () => {
   assert.match(appSource, /splitLessonCopy/)
   assert.match(appSource, /getLessonTargetTerms/)
