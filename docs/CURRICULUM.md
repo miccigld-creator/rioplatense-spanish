@@ -7,25 +7,27 @@ A beginner whose instruction language is English and whose target is everyday sp
 ## Dialect rules
 
 - Use `vos` for informal singular second person.
-- Use Argentine conjugations such as `sos`, `tenés`, `estás`, `vas`, `tenés`, and imperative forms such as `decime` where taught.
+- Use Argentine conjugations such as `sos`, `tenés`, `estás`, `vas`, and imperative forms such as `decime` where taught.
 - Use `ustedes` for plural second person; do not teach `vosotros` as an Argentine target form.
 - Prefer ordinary Buenos Aires vocabulary. Do not force slang into every example.
 - Label regional or context-specific alternatives when relevant.
 
-## Teaching language and order
+## Teaching sequence
 
 All explanations and task instructions are in English. Spanish is used for target forms and examples.
 
-Every lesson should be structured as:
+Each lesson follows this sequence:
 
-1. Learning goal and short explanation.
-2. Grammar/conjugation table where useful.
-3. Contextual examples with English meaning.
-4. Vocabulary introduced one word at a time. Show the English meaning first, ask the learner to type the Rioplatense Spanish word, and allow an explicit reveal when they do not know it. The card flips to show the Spanish form and its meaning.
-5. Practice exercises.
-6. One concise takeaway.
+1. **Focused objectives:** divide the topic into two or more small teachable ideas. Each objective has one explanation, the relevant rows of a table if needed, and examples.
+2. **Vocabulary:** introduce every word used in exercises with the sequential English-cue / Spanish-recall deck. The learner must attempt or reveal each item before advancing.
+3. **Practice:** change the retrieval task rather than repeating translation prompts only:
+   - Recognition: choose the correct form from plausible alternatives.
+   - Recall: produce a form or phrase without seeing the answer.
+   - Application: use the target language in a short, meaningful context.
+4. **Mixed test:** a separate no-hint checkpoint mixes the lesson objectives. Lesson 5 also retrieves previously taught SER, ESTAR, and IR material.
+5. **Spaced review:** after lesson completion, practice and test prompts enter a local review queue. The first review is due after one day. Correct reviews progress through 3, 7, 14, 30, and 60-day intervals. An incorrect review resets the next interval to one day.
 
-Do not put an exercise before its required grammar and vocabulary. Do not assume a word is known merely because it is common.
+Do not present an exercise before its required grammar and vocabulary. Do not assume a word is known merely because it is common. Learners may reopen completed stages; review must not lock past content.
 
 ## Exercise authoring
 
@@ -35,25 +37,30 @@ Each exercise must include:
 - One or more exact, natural target answers.
 - Accepted variants for subject pronoun omission and legitimate gender alternatives where appropriate.
 - A brief explanation naming the relevant rule.
+- For recognition exercises, at least three plausible choices and one choice that matches an accepted answer.
+- For mixed-test questions, no hint that gives away the answer.
 
 The deterministic checker ignores case, accents, and basic punctuation. It still checks word order and verb forms. Do not add broad variants just to make an exercise pass.
 
 ## Lesson content currently included
 
-| ID | Topic | Main objective |
+| ID | Topic | Focused learning goals |
 |---:|---|---|
-| 1 | Personal pronouns | Recognize yo, vos, él, ella, nosotros, ustedes, ellos |
-| 2 | SER | Express identity, profession, origin, and defining traits |
-| 3 | ESTAR | Express location and temporary states |
-| 4 | IR | Express movement and destinations with `a` |
-| 5 | TENER | Express possession and everyday needs |
+| 1 | Personal pronouns | Singular speakers, third-person references, and group pronouns |
+| 2 | SER | Singular forms, plural forms, identity and professions |
+| 3 | ESTAR | Singular forms, plural forms, location and states |
+| 4 | IR | Singular forms, plural forms, destinations and the `al` contraction |
+| 5 | TENER | Singular forms, plural forms, possession and everyday needs; cumulative retrieval |
 
 ## Quality checks
 
-Before merging any curriculum change into `main`:
+Before merging curriculum changes into `main`:
 
 - Read every new word, example, prompt, answer variant, and explanation as a beginner would.
 - Verify every exercise uses previously introduced vocabulary and grammar.
 - Check gender agreement and omitted pronoun variants.
 - Use Rioplatense forms consistently.
-- Add or update automated curriculum tests when new structural rules are introduced.
+- Verify every objective contains an explanation and at least one example.
+- Verify every recognition option set includes a correct answer and plausible distractors.
+- Verify each lesson has a separate no-hint mixed test.
+- Add or update automated curriculum and review-scheduler tests for new rules.
