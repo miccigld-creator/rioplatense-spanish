@@ -33,20 +33,18 @@ Lesson completion schedules vocabulary cards plus practice and test prompts for 
 ## Run locally — Windows PowerShell
 
 ```powershell
-Set-Location .\rioplatense-spanish
-npm install
-npm test
-npm run build
-npm run dev
+Set-Location C:\Projects\rioplatense-spanish
+npm.cmd ci
+npm.cmd run check
+npm.cmd run dev
 ```
 
 Open the local URL printed by Vite. `npm run dev` is the hot-reload development server. Service-worker/offline behavior should be checked against the production build, not the Vite development server.
 
-To preview the production build locally:
+To preview the production build locally after `npm.cmd run check`:
 
 ```powershell
-npm run build
-npm run preview
+npm.cmd run preview
 ```
 
 `package-lock.json` is committed. Use `npm ci` for clean, reproducible installs. No automated CI workflow is enabled; run tests and the production build locally with `npm run check`.
@@ -55,12 +53,12 @@ npm run preview
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start local Vite development server |
-| `npm test` | Run Node.js unit and curriculum tests |
-| `npm run build` | Type-check and create the production build in `dist/` |
-| `npm run check` | Run tests, then the production build |
-| `npm run preview` | Serve the production build locally |
-| `npm run deploy` | Build and deploy the configured Worker with Wrangler |
+| `npm.cmd run dev` | Start local Vite development server |
+| `npm.cmd test` | Run Node.js unit and curriculum tests |
+| `npm.cmd run build` | Type-check and create the production build in `dist/` |
+| `npm.cmd run check` | Run tests, then the production build |
+| `npm.cmd run preview` | Serve the production build locally |
+| `npm.cmd run deploy` | Build and deploy the configured Worker with Wrangler |
 
 ## Offline behavior
 
