@@ -13,9 +13,9 @@ function bestAnswer(exercise: Exercise) {
 }
 
 function renderLessonCopy(copy: string) {
-  const parts = copy.split(/(\\[\\[[^\\]]+\\]\\])/g)
+  const parts = copy.split(/(\[\[[^\]]+\]\])/g)
   return parts.map((part, index) => {
-    const term = /^\\[\\[([^\\]]+)\\]\\]$/.exec(part)
+    const term = /^\[\[([^\]]+)\]\]$/.exec(part)
     return term
       ? <span className="lesson-term-chip" key={index}>{term[1]}</span>
       : part
