@@ -24,7 +24,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - React + TypeScript + Vite single-page PWA.
 - Five lessons: personal pronouns, SER, ESTAR, IR, TENER.
 - English explanations, Argentine voseo examples, conjugation tables, sequential 3D vocabulary flashcards, typed word recall, translation exercises, deterministic answer checking, and correction explanations.
-- Progress and recent mistakes stored locally in IndexedDB, with localStorage fallback.
+- Progress, recent mistakes, current lesson, and per-lesson learning checkpoints are stored locally in IndexedDB with a synchronous localStorage recovery mirror. Refresh restores the latest saved lesson position.
 - PWA manifest and custom service worker with generated precache manifest.
 - Cloudflare Wrangler configuration for an isolated Worker named rioplatense-spanish, without custom-domain routes.
 - Exact dependency versions and npm install-script approvals for esbuild and workerd are recorded in package files.
@@ -35,7 +35,8 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Backgrounds and vocabulary cards are neutral; large surfaces are not tinted green or blue.
 - Blue is limited to interactive accents, selection, and progress. Green and warm colors are reserved for genuine success, warning, or error states.
 - The main canvas, navigation, top bar, lesson stages, vocabulary cards, progress panels, and form controls use a consistent neutral dark-surface hierarchy.
-- The Rule → Words → Practice lesson path remains. Words advances one vocabulary item at a time: English cue, typed Spanish recall, 3D card flip to reveal the Spanish, then next word. Keyboard controls: Enter checks; Ctrl+Enter reveals; Enter or ArrowRight advances after check/reveal; ArrowLeft goes back; Space flips the focused card. Focus stays in the answer field between words.
+- Completed lessons can be reopened directly at Rule, Words, or Practice through the stepper; they are not forced to replay the lesson from the beginning.
+- The current lesson and per-lesson checkpoints are persisted locally. Refresh resumes the last active lesson at its saved stage, vocabulary card/answer, and practice question/typed answer/feedback. Words advances one vocabulary item at a time: English cue, typed Spanish recall, 3D card flip to reveal the Spanish, then next word. Keyboard controls: Enter checks; Ctrl+Enter reveals; Enter or ArrowRight advances after check/reveal; ArrowLeft goes back; Space flips the focused card. Focus stays in the answer field between words.
 - Practice keyboard controls: Enter submits the translation; Shift+Enter inserts a newline. After feedback, Continue receives focus so Enter advances; focus returns to the answer field on the next question or after retry.
 - Grammar/conjugation table headers are semantic: SUBJECT PRONOUN / SER FORM (and the corresponding verb form labels for ESTAR, IR, and TENER); the pronoun lesson uses MEANING / PRONOUN.
 - The standalone Vocabulary page uses the same sequential deck rather than displaying all words in a grid.
