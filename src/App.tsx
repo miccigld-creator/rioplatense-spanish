@@ -231,8 +231,8 @@ function HomePage({ progress, progressPercent, dueReviewCount, onOpenLesson, onN
             <span>{allComplete ? 'REVIEW' : 'UP NEXT'}</span>
             <span>{nextLesson.duration}</span>
           </div>
-          <h2>{nextLesson.title}</h2>
-          <p>{nextLesson.subtitle}</p>
+          <h2>{renderLessonCopy(nextLesson.title)}</h2>
+          <p>{renderLessonCopy(nextLesson.subtitle)}</p>
           <button className="primary-button" onClick={() => onOpenLesson(nextLesson.id)}>
             {allComplete ? 'Review lesson' : completedCount ? 'Continue' : 'Start lesson'}
             <ArrowRight size={18} />
@@ -562,7 +562,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
         <section className="lesson-stage-card lesson-complete-card">
           <div className="lesson-complete-mark"><CheckCircle2 size={42} /></div>
           <div className="lesson-stage-kicker">LESSON COMPLETE</div>
-          <h1>{lesson.title}</h1>
+          <h1>{renderLessonCopy(lesson.title)}</h1>
           <p>Practice and the mixed test are finished. A review set is now scheduled for tomorrow.</p>
           <div className="lesson-stage-actions">
             <button className="secondary-button" onClick={onBack}>Course overview</button>
