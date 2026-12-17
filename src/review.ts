@@ -35,7 +35,7 @@ export function scheduleLessonReview(
       id,
       lessonId: lesson.id,
       prompt: `Write the Spanish for: “${word.english}”.`,
-      answers: word.spanish.split(/\\s*\\/\\s*/).filter(Boolean),
+      answers: word.spanish.split(/\s*\/\s*/).filter(Boolean),
       explanation: word.note ?? 'Recall the Spanish word or phrase. Gender and article alternatives shown in the lesson are accepted.',
       dueAt: now + DAY_MS,
       intervalDays: 1,
