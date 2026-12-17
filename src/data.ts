@@ -59,7 +59,7 @@ export const lessons: Lesson[] = [
       {
         title: 'Refer to one person',
         explanation: [
-          'Use él for a man and [[ella]] for a woman.',
+          'Use [[él]] for a man and [[ella]] for a woman.',
           'Usted is the formal or respectful singular form of [[you]]. Use [[vos]] for informal conversation in Buenos Aires.',
         ],
         tableRows: [2, 3, 4],
@@ -91,7 +91,7 @@ export const lessons: Lesson[] = [
     table: [
       { person: '[[I]]', form: '[[yo]]' },
       { person: '[[you]] (informal, singular)', form: '[[vos]]' },
-      { person: 'he', form: 'él' },
+      { person: 'he', form: '[[él]]' },
       { person: 'she', form: '[[ella]]' },
       { person: '[[you]] (formal, singular)', form: 'usted' },
       { person: 'we', form: 'nosotros / nosotras' },
@@ -126,7 +126,7 @@ export const lessons: Lesson[] = [
         title: 'Learn the singular forms',
         explanation: [
           'SER changes according to the subject.',
-          'Learn these singular forms together: [[yo]] soy, [[vos]] sos, and él / [[ella]] / usted es.',
+          'Learn these singular forms together: [[yo]] soy, [[vos]] sos, and [[él]] / [[ella]] / usted es.',
         ],
         tableRows: [0, 1, 2],
         examples: [{ spanish: '[[Yo]] soy', english: '[[I]] am' }, { spanish: '[[Vos]] sos', english: '[[You]] are (informal)' }, { spanish: '[[Ella]] es', english: 'She is' }],
@@ -165,7 +165,7 @@ export const lessons: Lesson[] = [
     table: [
       { person: '[[yo]]', form: 'soy' },
       { person: '[[vos]]', form: 'sos' },
-      { person: 'él / [[ella]] / usted', form: 'es' },
+      { person: '[[él]] / [[ella]] / usted', form: 'es' },
       { person: 'nosotros / nosotras', form: 'somos' },
       { person: 'ustedes', form: 'son' },
       { person: 'ellos / ellas', form: 'son' },
@@ -201,7 +201,7 @@ export const lessons: Lesson[] = [
         title: 'Learn the singular forms',
         explanation: [
           'ESTAR changes according to the subject.',
-          'Match estoy with [[yo]], estás with [[vos]], and está with él / [[ella]] / usted. Keep the written accents in estás and está.',
+          'Match estoy with [[yo]], estás with [[vos]], and está with [[él]] / [[ella]] / usted. Keep the written accents in estás and está.',
         ],
         tableRows: [0, 1, 2],
         examples: [{ spanish: '[[Yo]] estoy', english: '[[I]] am' }, { spanish: '[[Vos]] estás', english: '[[You]] are (informal)' }, { spanish: '[[Ella]] está', english: 'She is' }],
@@ -240,7 +240,7 @@ export const lessons: Lesson[] = [
     table: [
       { person: '[[yo]]', form: 'estoy' },
       { person: '[[vos]]', form: 'estás' },
-      { person: 'él / [[ella]] / usted', form: 'está' },
+      { person: '[[él]] / [[ella]] / usted', form: 'está' },
       { person: 'nosotros / nosotras', form: 'estamos' },
       { person: 'ustedes', form: 'están' },
       { person: 'ellos / ellas', form: 'están' },
@@ -275,7 +275,7 @@ export const lessons: Lesson[] = [
         title: 'Learn the singular forms',
         explanation: [
           'IR is irregular. Learn its singular forms as a set: voy, vas, va.',
-          'They match [[yo]], [[vos]], and él / [[ella]] / usted.',
+          'They match [[yo]], [[vos]], and [[él]] / [[ella]] / usted.',
         ],
         tableRows: [0, 1, 2],
         examples: [{ spanish: '[[Yo]] voy', english: '[[I]] go / I am going' }, { spanish: '[[Vos]] vas', english: '[[You]] go / You are going' }, { spanish: '[[Ella]] va', english: 'She goes / She is going' }],
@@ -314,7 +314,7 @@ export const lessons: Lesson[] = [
     table: [
       { person: '[[yo]]', form: 'voy' },
       { person: '[[vos]]', form: 'vas' },
-      { person: 'él / [[ella]] / usted', form: 'va' },
+      { person: '[[él]] / [[ella]] / usted', form: 'va' },
       { person: 'nosotros / nosotras', form: 'vamos' },
       { person: 'ustedes', form: 'van' },
       { person: 'ellos / ellas', form: 'van' },
@@ -351,7 +351,7 @@ export const lessons: Lesson[] = [
         title: 'Learn the singular forms',
         explanation: [
           'TENER means to have.',
-          'Learn its singular forms together: [[yo]] tengo, [[vos]] tenés, and él / [[ella]] / usted tiene.',
+          'Learn its singular forms together: [[yo]] tengo, [[vos]] tenés, and [[él]] / [[ella]] / usted tiene.',
         ],
         tableRows: [0, 1, 2],
         examples: [{ spanish: '[[Yo]] tengo', english: '[[I]] have' }, { spanish: '[[Vos]] tenés', english: '[[You]] have' }, { spanish: '[[Ella]] tiene', english: 'She has' }],
@@ -392,7 +392,7 @@ export const lessons: Lesson[] = [
     table: [
       { person: '[[yo]]', form: 'tengo' },
       { person: '[[vos]]', form: 'tenés' },
-      { person: 'él / [[ella]] / usted', form: 'tiene' },
+      { person: '[[él]] / [[ella]] / usted', form: 'tiene' },
       { person: 'nosotros / nosotras', form: 'tenemos' },
       { person: 'ustedes', form: 'tienen' },
       { person: 'ellos / ellas', form: 'tienen' },
