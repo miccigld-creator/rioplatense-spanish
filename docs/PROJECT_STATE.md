@@ -3,7 +3,7 @@
 **Updated:** 2026-12-17  
 **Application version:** 0.1.0  
 **Canonical branch:** `main` (single-branch policy)  
-**Repository status:** local Git repository initialized on `main` with one root commit; GitHub remote not yet created/connected.
+**Repository status:** local Git repository initialized on `main` with one root commit and two commits total; GitHub remote not yet created/connected.
 
 ## Start here in a new conversation
 
@@ -40,11 +40,10 @@ User's project constraints:
 
 ## Bootstrap tasks still required
 
-1. Create a new **private, empty** GitHub repository named `rioplatense-spanish` under `miccigld-creator`. Do not add a README, license, or `.gitignore` on GitHub; those files already exist locally. Keep the default branch `main` and do not create other branches.
-2. Add the GitHub remote and push the prepared local `main` branch.
-3. On a machine with npm registry access, run `npm install`, verify `npm test` and `npm run build`, then commit the generated `package-lock.json` to `main`.
-4. Check the GitHub Actions CI run. It currently uses `npm install` because the bootstrap lockfile does not exist yet; after `package-lock.json` is committed, change CI and setup docs to use `npm ci`.
-5. Only after build and CI pass, test PWA install/offline behavior against `npm run preview`.
+1. Follow [`GITHUB_BOOTSTRAP.md`](./GITHUB_BOOTSTRAP.md): create a new **private, empty** GitHub repository named `rioplatense-spanish` under `miccigld-creator`, then push the prepared local `main` bundle. Do not add a README, license, or `.gitignore` on GitHub.
+2. On a machine with npm registry access, run `npm install`, verify `npm test` and `npm run build`, then commit the generated `package-lock.json` to `main`.
+3. Check the GitHub Actions CI run. It currently uses `npm install` because the bootstrap lockfile does not exist yet; after `package-lock.json` is committed, change CI and setup docs to use `npm ci`.
+4. Only after build and CI pass, test PWA install/offline behavior against `npm run preview`.
 
 ## Known limitations / not implemented
 
