@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronDown, CircleHelp, GraduationCap, Home, Layers3, Lightbulb, Menu, RotateCcw, Target, Wifi, WifiOff, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, CircleHelp, GraduationCap, Home, Layers3, Lightbulb, Menu, RotateCcw, Target, Wifi, WifiOff, X } from 'lucide-react'
 import { lessons, type Exercise, type Lesson, type Vocab } from './data'
 import { checkAnswer } from './answer-check'
 import { emptyProgress, loadProgress, saveProgress, type Progress } from './storage'
@@ -90,14 +90,13 @@ function App() {
   return (
     <div className="app-shell">
       <aside className={`sidebar ${mobileNav ? 'sidebar-open' : ''}`}>
-        <div className="brand-lockup">
+        <div className="sidebar-mobile-header">
           <button className="icon-button close-mobile" onClick={() => setMobileNav(false)} aria-label="Close navigation"><X size={18} /></button>
         </div>
 
         <div className="course-switcher">
           <div className="course-icon"><GraduationCap size={18} /></div>
           <div className="course-meta"><strong>Spanish foundations</strong><span>Beginner · A0 → A1</span></div>
-          <ChevronDown size={15} className="muted-icon" />
         </div>
 
         <div className="nav-label">LEARN</div>
@@ -128,12 +127,12 @@ function App() {
         <header className="topbar">
           <div className="topbar-left">
             <button className="icon-button menu-mobile" onClick={() => setMobileNav(true)} aria-label="Open navigation"><Menu size={19} /></button>
-            <div className="breadcrumb">Spanish foundations <span>/</span> <strong>{page === 'home' ? 'Overview' : page === 'lesson' ? activeLesson.title : page === 'vocabulary' ? 'Vocabulary' : 'Your progress'}</strong></div>
+            <div className="breadcrumb"><strong>{page === 'home' ? 'Overview' : page === 'lesson' ? activeLesson.title : page === 'vocabulary' ? 'Vocabulary' : 'Your progress'}</strong></div>
           </div>
           <div className="topbar-right">
             <div className={`connection-pill ${online ? 'online' : 'offline'}`}>{online ? <Wifi size={13} /> : <WifiOff size={13} />}<span>{online ? 'Online' : 'Offline mode'}</span></div>
             {installAvailable && <button className="install-button" onClick={() => void installApp()}>Install app <ArrowDownIcon /></button>}
-            <div className="avatar">M</div>
+
           </div>
         </header>
 
@@ -148,7 +147,6 @@ function App() {
           {page === 'vocabulary' && <VocabularyPage revealed={vocabRevealed} onToggle={(key) => setVocabRevealed((current) => current.includes(key) ? current.filter((item) => item !== key) : [...current, key])} />}
           {page === 'progress' && <ProgressPage progress={progress} accuracy={accuracy} onReset={resetProgress} onOpenLesson={openLesson} />}
         </div>
-        <footer className="app-footer"><span>Built for everyday Rioplatense Spanish.</span><span>English explanations · Argentine voseo</span></footer>
       </main>
     </div>
   )
