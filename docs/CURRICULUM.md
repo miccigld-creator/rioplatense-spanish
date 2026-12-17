@@ -21,7 +21,7 @@ Every lesson should be structured as:
 1. Learning goal and short explanation.
 2. Grammar/conjugation table where useful.
 3. Contextual examples with English meaning.
-4. Complete lesson vocabulary list.
+4. Vocabulary introduced one word at a time. Show the English meaning first, ask the learner to type the Rioplatense Spanish word, and allow an explicit reveal when they do not know it. The card flips to show the Spanish form and its meaning.
 5. Practice exercises.
 6. One concise takeaway.
 
