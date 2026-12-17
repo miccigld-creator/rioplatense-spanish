@@ -21,6 +21,18 @@ export type LessonCheckpoint = {
   reviewedWords?: number[]
 }
 
+export type ReviewItem = {
+  id: string
+  lessonId: number
+  prompt: string
+  answers: string[]
+  explanation: string
+  dueAt: number
+  intervalDays: number
+  repetitions: number
+  lastReviewedAt?: number
+}
+
 export type Progress = {
   completedLessons: number[]
   attempts: number
@@ -28,6 +40,7 @@ export type Progress = {
   mistakes: Mistake[]
   currentLessonId: number | null
   lessonCheckpoints: Record<number, LessonCheckpoint>
+  reviewItems: ReviewItem[]
   savedAt?: number
 }
 
@@ -42,6 +55,7 @@ export const emptyProgress = (): Progress => ({
   mistakes: [],
   currentLessonId: null,
   lessonCheckpoints: {},
+  reviewItems: [],
 })
 
 /** Add defaults when reading progress written by older app versions. */
@@ -50,6 +64,7 @@ export function normalizeProgress(value?: Partial<Progress> | null): Progress {
     ...emptyProgress(),
     ...value,
     lessonCheckpoints: value?.lessonCheckpoints ?? {},
+    reviewItems: value?.reviewItems ?? [],
   }
 }
 
