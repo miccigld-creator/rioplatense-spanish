@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import test from 'node:test'
+
+const tokens = readFileSync(new URL('../src/design-tokens.css', import.meta.url), 'utf8')
+const entrypoint = readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8')
+
+function luminance(hex) {
+  const channels = hex.match(/[a-f\d]{2}/gi).map((channel) => parseInt(channel, 16) / 255)
+  const [r, g, b] = channels.map((channel) => (
+    channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+  ))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+function contrastRatio(foreground, background) {
+  const a = luminance(foreground)
+  const b = luminance(background)
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+}
+
+function token(name) {
+  const match = tokens.match(new RegExp(name + ':\\s*(#[0-9a-f]{6})', 'i'))
+  assert.ok(match, 'Missing design token ' + name)
+  return match[1]
+}
+
+test('design system defines semantic color, typography, spacing, shape, and motion tokens', () => {
+  for (const name of [
+    '--ds-canvas',
+    '--ds-surface-1',
+    '--ds-text-primary',
+    '--ds-text-body',
+    '--ds-border',
+    '--ds-accent',
+    '--ds-success',
+    '--ds-danger',
+    '--ds-font-sans',
+    '--ds-text-base',
+    '--ds-space-4',
+    '--ds-radius-lg',
+    '--ds-shadow-card',
+    '--ds-motion-normal',
+    '--ds-sidebar-width',
+  ]) {
+    assert.match(tokens, new RegExp(name + ':'))
+  }
+})
+
+test('design tokens load after the legacy component stylesheet', () => {
+  const stylesIndex = entrypoint.indexOf("import './styles.css'")
+  const tokensIndex = entrypoint.indexOf("import './design-tokens.css'")
+  assert.ok(stylesIndex >= 0, 'styles.css must load')
+  assert.ok(tokensIndex > stylesIndex, 'design tokens must load after component styles')
+})
+
+test('primary button foreground/background meets WCAG AA normal-text contrast', () => {
+  const foreground = token('--ds-neutral-50')
+  const background = token('--ds-blue-600')
+  assert.ok(contrastRatio(foreground, background) >= 4.5)
+})
+
+test('design system keeps responsive and reduced-motion rules local and offline-safe', () => {
+  assert.match(tokens, /@media \(max-width: 760px\)/)
+  assert.match(tokens, /@media \(max-width: 640px\)/)
+  assert.match(tokens, /prefers-reduced-motion: reduce/)
+  assert.doesNotMatch(tokens, /https?:\/\//i, 'the core visual system must not fetch external assets')
+})
