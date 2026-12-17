@@ -135,6 +135,12 @@ test('pronoun lesson marks only explicit vocabulary terms and does not repeat it
     { person: '[[I]]', form: '[[yo]]' },
     { person: '[[you]] (informal, singular)', form: '[[vos]]' },
   ])
+
+  const secondObjective = pronouns.objectives[1]
+  assert.ok(secondObjective.explanation[0].includes('[[él]]'))
+  assert.ok(secondObjective.explanation[0].includes('[[ella]]'))
+  assert.ok(pronouns.table?.some((row) => row.person === 'he' && row.form === '[[él]]'))
+  assert.ok(pronouns.table?.some((row) => row.person === 'she' && row.form === '[[ella]]'))
 })
 
 test('personal pronoun table includes formal singular usted', () => {
@@ -161,10 +167,10 @@ test('target pronouns are marked in visible curriculum copy, not in checker data
   visit(lessons)
 
   for (const copy of visibleStrings) {
-    const unmarkedCopy = copy.replace(/\[\[(yo|vos|tú)\]\]/giu, '')
+    const unmarkedCopy = copy.replace(/\[\[(yo|vos|tú|él|ella)\]\]/giu, '')
     assert.doesNotMatch(
       unmarkedCopy,
-      /\b(?:yo|vos|tú)\b/iu,
+      /\b(?:yo|vos|tú|él|ella)\b/iu,
       'Visible target pronouns must be explicitly marked: ' + copy,
     )
   }
