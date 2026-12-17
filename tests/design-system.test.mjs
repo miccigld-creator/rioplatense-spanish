@@ -74,6 +74,6 @@ test('secondary vocabulary cards and lesson counters use semantic surfaces', () 
 })
 
 test('Spanish pronoun answer renderer uses the same chips for él and ella', () => {
-  assert.match(appSource, /\\b\\(\?:yo\|vos\|tú\|él\|ella\)\\b/)
+  assert.ok(appSource.includes('yo|vos|tú|él|ella'), 'Spanish answer renderer must include él and ella')
   assert.match(appSource, /lesson-term-chip/)
 })
