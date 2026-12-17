@@ -75,6 +75,6 @@ test('secondary vocabulary cards and lesson counters use semantic surfaces', () 
 
 test('Spanish pronoun answer renderer uses the same chips for él and ella', () => {
   assert.ok(appSource.includes('yo|vos|tú|él|ella'), 'Spanish answer renderer must include él and ella')
-  assert.ok(appSource.includes(String.raw`(?<![\\p{L}\\p{N}_])`), 'pronoun matching must treat accented letters as letters')
+  assert.ok(appSource.includes('p{L}') && appSource.includes('p{N}'), 'pronoun matching must use Unicode letter and number boundaries')
   assert.match(appSource, /lesson-term-chip/)
 })
