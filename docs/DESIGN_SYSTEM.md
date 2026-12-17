@@ -66,6 +66,7 @@ The curriculum uses an explicit marker syntax: [[term]]. The renderer displays t
 Use markers when a term is explicitly being taught, named, or contrasted:
 - [[yo]] / [[I]]
 - [[vos]] / [[you]]
+- [[él]] / [[ella]] for third-person singular
 - [[tú]] when comparing regional usage
 
 Do not mark ordinary instructional language. For example, in “Use yo when you speak about yourself,” only yo is a term; you remains ordinary copy.
