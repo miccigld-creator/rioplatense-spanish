@@ -4,7 +4,7 @@ import { lessons, type Exercise, type Lesson, type Vocab } from './data'
 import { checkAnswer, checkVocabularyAnswer } from './answer-check'
 import { emptyProgress, loadProgress, saveProgress, type LessonCheckpoint, type Progress, type ReviewItem } from './storage'
 import { getDueReviewItems, recordReviewResult, scheduleLessonReview } from './review'
-import { getLessonTargetTerms, splitLessonCopy } from './lesson-highlighting'
+import { getLessonAnswerTargetTerms, getLessonTargetTerms, splitLessonCopy } from './lesson-highlighting'
 
 type Page = 'home' | 'lesson' | 'vocabulary' | 'progress' | 'review'
 type Feedback = { correct: boolean; explanation: string; expected: string }
@@ -13,8 +13,7 @@ function bestAnswer(exercise: Exercise) {
   return exercise.answers[0]
 }
 
-function renderLessonCopy(copy: string, lesson?: Lesson) {
-  const targetTerms = lesson ? getLessonTargetTerms(lesson) : []
+function renderCopyWithTerms(copy: string, targetTerms: string[]) {
   return splitLessonCopy(copy, targetTerms).map((part, index) => (
     part.highlighted
       ? <span className="lesson-term-chip" key={index}>{part.text}</span>
@@ -22,8 +21,12 @@ function renderLessonCopy(copy: string, lesson?: Lesson) {
   ))
 }
 
+function renderLessonCopy(copy: string, lesson?: Lesson) {
+  return renderCopyWithTerms(copy, lesson ? getLessonTargetTerms(lesson) : [])
+}
+
 function renderSpanishAnswer(copy: string, lesson?: Lesson) {
-  return renderLessonCopy(copy, lesson)
+  return renderCopyWithTerms(copy, lesson ? getLessonAnswerTargetTerms(lesson) : [])
 }
 
 function App() {
