@@ -292,10 +292,10 @@ export const lessons: Lesson[] = [
       {
         title: 'Build a destination phrase',
         explanation: [
-          'For a destination, use IR + a + place: voy a casa, vas a Argentina.',
-          'Before a masculine noun with el, a + el contracts to al: al trabajo.',
+          'For a destination, use IR + [[a]] + place: voy [[a]] casa, vas [[a]] Argentina.',
+          'Before a masculine noun with el, [[a]] + el contracts to [[al]]: [[al]] trabajo.',
         ],
-        examples: [{ spanish: 'Voy a Buenos Aires.', english: 'I am going to Buenos Aires.' }, { spanish: '¿[[Vos]] vas a casa?', english: 'Are [[you]] going home?' }, { spanish: 'Ellos van al trabajo.', english: 'They are going to work.' }],
+        examples: [{ spanish: 'Voy [[a]] Buenos Aires.', english: 'I am going to Buenos Aires.' }, { spanish: '¿[[Vos]] vas [[a]] casa?', english: 'Are [[you]] going home?' }, { spanish: 'Ellos van [[al]] trabajo.', english: 'They are going to work.' }],
       },
     ],
     testExercises: [
@@ -308,7 +308,7 @@ export const lessons: Lesson[] = [
     subtitle: 'Movement and destinations',
     category: 'Core verbs',
     duration: '8 min',
-    intro: 'IR means “to go”. It is irregular, so learn its forms as a set. To name a destination, use IR + A + place.',
+    intro: 'IR means “to go”. It is irregular, so learn its forms as a set. To name a destination, use IR + [[A]] + place.',
     ruleTitle: 'IR conjugation',
     rule: 'The preposition a means “to” when giving a destination. Say Voy a Argentina and Vamos a Buenos Aires. Do not omit the a.',
     table: [
@@ -322,8 +322,8 @@ export const lessons: Lesson[] = [
     examples: [
       { spanish: 'Voy a Buenos Aires.', english: 'I am going to Buenos Aires.' },
       { spanish: '¿[[Vos]] vas a casa?', english: 'Are [[you]] going home?' },
-      { spanish: 'Vamos a Argentina.', english: 'We are going to Argentina.' },
-      { spanish: 'Ellos van al trabajo.', english: 'They are going to work.', note: 'A + el becomes al.' },
+      { spanish: 'Vamos [[a]] Argentina.', english: 'We are going to Argentina.' },
+      { spanish: 'Ellos van [[al]] trabajo.', english: 'They are going to work.', note: '[[A]] + el becomes [[al]].' },
     ],
     vocabulary: [
       { spanish: 'ir', english: 'to go', symbol: '➡️', color: 'blue' },
