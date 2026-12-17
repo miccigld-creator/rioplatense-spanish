@@ -54,7 +54,7 @@ npm.cmd run preview
 | Command | Purpose |
 |---|---|
 | `npm.cmd run dev` | Start local Vite development server |
-| `npm.cmd test` | Run Node.js unit and curriculum tests |
+| `npm.cmd run test` | Run Node.js unit and curriculum tests |
 | `npm.cmd run build` | Type-check and create the production build in `dist/` |
 | `npm.cmd run check` | Run tests, then the production build |
 | `npm.cmd run preview` | Serve the production build locally |
@@ -111,11 +111,11 @@ Before changing code in a new conversation:
 1. Read `AGENTS.md` and `docs/PROJECT_STATE.md`.
 2. Fetch the GitHub repository and confirm the working tree and branch.
 3. Treat committed GitHub files as authoritative. Do not reconstruct the project from old chat messages or generated ZIP files.
-4. Run `npm test` and `npm run build` before and after material changes where the environment permits.
+4. Run `npm.cmd run check` locally before and after material changes where the environment permits.
 5. Update `docs/PROJECT_STATE.md`, `docs/ROADMAP.md`, and relevant technical/content documentation when behavior or scope changes.
 6. Commit directly to `main`; never silently discard user changes.
 
-The repository must be created in the connected GitHub account before it can become the live remote source of truth. See `docs/PROJECT_STATE.md` for the current handoff status.
+GitHub `main` is the canonical source of truth. See `docs/PROJECT_STATE.md` for the current implementation and verification status.
 
 ## Cloudflare deployment
 
