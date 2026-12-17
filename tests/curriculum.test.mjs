@@ -138,5 +138,5 @@ test('pronoun lesson marks only explicit vocabulary terms and does not repeat it
 
 test('personal pronoun table includes formal singular usted', () => {
   const pronouns = lessons.find((lesson) => lesson.title === 'Personal pronouns')
-  assert.ok(pronouns?.table?.some((row) => row.person === 'you (formal, singular)' && row.form === 'usted'))
+  assert.ok(pronouns?.table?.some((row) => row.person === '[[you]] (formal, singular)' && row.form === 'usted'))
 })
