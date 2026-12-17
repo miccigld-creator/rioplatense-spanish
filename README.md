@@ -6,22 +6,23 @@ An installable, offline-capable beginner Spanish learning app for everyday Bueno
 
 ## Learning approach
 
-Every lesson follows the same sequence:
+The course uses a structured retrieval loop rather than a single explanation followed by translation drills:
 
-1. Grammar explanation.
-2. Conjugation or structure table, when relevant.
-3. Short contextual examples.
-4. Vocabulary introduced before it is tested.
-5. Translation practice with accepted answer variants and explanations.
-6. A short takeaway.
+1. Focused learning objectives, each with a short explanation, relevant table rows, and examples.
+2. Vocabulary introduced one word at a time before it appears in exercises.
+3. Practice that alternates recognition, typed recall, and contextual application.
+4. A separate mixed test without hints.
+5. Spaced review: first review after one day, then 3, 7, 14, 30, and 60-day intervals after successful retrieval. A missed review resets the next interval to one day.
 
-The course currently contains:
+The course currently contains five connected beginner topics:
 
 1. Personal pronouns — including `vos` and `ustedes`.
-2. `SER` — identity, profession, origin, and characteristics.
-3. `ESTAR` — location and temporary states.
-4. `IR` — movement and destinations (`ir + a`).
-5. `TENER` — possession and common expressions such as `tener hambre`.
+2. `SER` — singular/plural forms, identity, and profession.
+3. `ESTAR` — singular/plural forms, location, and states.
+4. `IR` — movement, destinations (`ir + a`), and `al`.
+5. `TENER` — possession and expressions such as `tener hambre`, plus cumulative review of earlier verbs.
+
+Lesson completion schedules its authored questions for retrieval. Due prompts appear in the Review screen and are answered with typed recall. The schedule is stored locally and works offline.
 
 ## Requirements
 
