@@ -319,8 +319,22 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
   }
 
   const openStage = (nextStage: LessonStage) => {
-    if (nextStage === 'learn') setStage(nextStage)
-    if (nextStage === 'words' && (completed || stage !== 'learn')) setStage(nextStage)
+    if (nextStage === 'learn') {
+      if (completed) setObjectiveIndex(0)
+      setStage(nextStage)
+    }
+    if (nextStage === 'words' && (completed || stage !== 'learn')) {
+      if (completed) {
+        onCheckpointChange(lesson.id, {
+          wordIndex: 0,
+          wordFlipped: false,
+          wordTypedAnswer: '',
+          wordFeedback: null,
+          reviewedWords: [],
+        })
+      }
+      setStage(nextStage)
+    }
     if (nextStage === 'practice' && (completed || stage === 'practice' || stage === 'test' || stage === 'complete')) {
       if (stage !== nextStage) clearExercise()
       setStage(nextStage)
