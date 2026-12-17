@@ -1258,3 +1258,42 @@ button:focus-visible, textarea:focus-visible { outline-color: rgba(126, 162, 223
   .lesson-stage-actions { flex-wrap: wrap; }
   .lesson-stage-actions > span { order: 3; width: 100%; text-align: center; }
 }
+
+/* Inline chips for key pronouns and their English meanings. */
+.lesson-term-chip {
+  display: inline-block;
+  margin: 0 .08em;
+  padding: .04em .42em .08em;
+  border: 1px solid #53647f;
+  border-radius: 7px;
+  background: #293342;
+  color: #edf3ff;
+  font-size: .9em;
+  font-weight: 750;
+  line-height: 1.45;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+/* Give each teaching point its own paragraph and predictable rhythm. */
+.lesson-rule-copy {
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 1.72;
+}
+.lesson-rule-copy > p {
+  margin: 0;
+  color: inherit;
+}
+.lesson-rule-copy > p + p { margin-top: 13px; }
+
+/* Keep translations aligned on wide screens and stacked on narrow screens. */
+.lesson-example {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 9px 18px;
+}
+@media (max-width: 640px) {
+  .lesson-example { grid-template-columns: 1fr; gap: 5px; }
+}
