@@ -885,8 +885,8 @@ function ReviewPage({ items, onResult }: {
             <div className="practice-feedback-title">
               {feedback.correct ? <><CheckCircle2 size={23} /> Correct</> : <><CircleHelp size={23} /> Not quite</>}
             </div>
-            {!feedback.correct && <div className="practice-correct-answer"><span>Expected answer</span><strong>{feedback.expected}</strong></div>}
-            <p>{feedback.explanation}</p>
+            {!feedback.correct && <div className="practice-correct-answer"><span>Expected answer</span><strong>{renderLessonCopy(feedback.expected)}</strong></div>}
+            <p>{renderLessonCopy(feedback.explanation)}</p>
             <p className="review-interval-note">
               {feedback.correct ? 'Next review: in ' + item.intervalDays + ' days.' : 'This item has been reset to a one-day interval.'}
             </p>
