@@ -56,7 +56,8 @@ The fallback key in localStorage is also `progress`. Data is device- and browser
 ## Visual system
 
 - `src/styles.css` owns the visual tokens, typography, responsive layouts, and component styles.
-- The UI uses a light canvas, white surfaces, a dark green primary text/action system, and restrained pale accents.
-- Core typography uses local system fonts only; the offline-first shell must not depend on a font CDN.
-- Vocabulary cards use explicit responsive aspect ratios and minimum heights to keep card proportions usable across desktop, tablet, and phone widths.
+- The current theme uses a dark charcoal/green canvas, dark elevated surfaces, near-white main text, muted grey-green secondary text, and mint accents for actions and progress.
+- Contrast targets are documented in `docs/UI_RESEARCH.md`; verify the rendered interface, not only individual token pairs.
+- The app uses local system fonts only; the offline-first shell must not depend on a font CDN.
+- Vocabulary cards use responsive aspect ratios and minimum heights to keep card proportions usable across desktop, tablet, and phone widths.
 - Layout changes must preserve focus visibility, touch target sizes, reduced-motion preferences, and readable foreground/background contrast.
