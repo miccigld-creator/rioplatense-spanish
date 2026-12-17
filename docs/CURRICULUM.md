@@ -30,19 +30,22 @@ Each lesson follows this sequence:
 Do not present an exercise before its required grammar and vocabulary. Do not assume a word is known merely because it is common. Learners may reopen completed stages; review must not lock past content.
 
 
-## Inline term markup
+## Inline term highlighting
 
-Use explicit double-bracket annotations for target-language terms and their English labels when they are being taught as vocabulary items. The UI renders only marked text as rounded term chips.
+The active lesson drives inline highlighting. The UI automatically collects Spanish terms from that lesson's vocabulary deck and the forms in its conjugation table, then highlights those terms wherever they appear in lesson explanations, examples, exercises, choices and feedback. Regular singular/plural forms of one-word vocabulary items are included.
+
+Use explicit double-bracket annotations for terms that cannot be inferred from those sources, including English labels and single-letter Spanish targets.
 
 Examples:
 - Mark the mapping as `[[yo]]` and `[[I]]`.
 - Mark informal singular address as `[[vos]]` and `[[you]]`.
 - Mark third-person singular forms as `[[él]]` and `[[ella]]`.
 - Mark `[[tú]]` when contrasting it with local usage.
+- Mark the Spanish destination preposition as `[[a]]`; do not automatically highlight every English article “a”.
 
 Do not mark every occurrence of the English word “you” or “I”. Ordinary instructional language stays plain: “Use yo when you speak about yourself.” In that sentence, yo is the target term; you is simply part of the instruction.
 
-Keep exercise answers and recognition choices plain. They are used by deterministic matching and must not contain presentation markup. The renderer applies chips to Spanish pronouns in choices and expected answers without changing the authored answer values.
+Keep exercise answers and recognition choices plain. They are used by deterministic matching and must not contain presentation markup. The renderer adds visual highlighting without changing the authored answer values.
 
 
 ## Exercise authoring
