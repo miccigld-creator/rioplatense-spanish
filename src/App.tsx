@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, CircleHelp, GraduationCap, Home, Layers3, Lightbulb, Menu, RotateCcw, Target, Wifi, WifiOff, X } from 'lucide-react'
 import { lessons, type Exercise, type Lesson, type Vocab } from './data'
 import { checkAnswer, checkVocabularyAnswer } from './answer-check'
-import { emptyProgress, loadProgress, saveProgress, type Progress } from './storage'
+import { emptyProgress, loadProgress, saveProgress, type LessonCheckpoint, type Progress } from './storage'
 
 type Page = 'home' | 'lesson' | 'vocabulary' | 'progress'
 type Feedback = { correct: boolean; explanation: string; expected: string }
@@ -24,6 +24,10 @@ function App() {
   useEffect(() => {
     loadProgress().then((saved) => {
       setProgress(saved)
+      if (saved.currentLessonId !== null && lessons.some((lesson) => lesson.id === saved.currentLessonId)) {
+        setActiveLessonId(saved.currentLessonId)
+        setPage('lesson')
+      }
       setReady(true)
     })
   }, [])
@@ -55,14 +59,31 @@ function App() {
   const progressPercent = Math.round((completedCount / lessons.length) * 100)
   const accuracy = progress.attempts ? Math.round((progress.correct / progress.attempts) * 100) : 0
 
+  const updateLessonCheckpoint = useCallback((lessonId: number, checkpoint: Partial<LessonCheckpoint>) => {
+    setProgress((current) => ({
+      ...current,
+      lessonCheckpoints: {
+        ...current.lessonCheckpoints,
+        [lessonId]: {
+          ...current.lessonCheckpoints[lessonId],
+          ...checkpoint,
+        },
+      },
+    }))
+  }, [])
+
   const openLesson = (id: number) => {
     setActiveLessonId(id)
+    setProgress((current) => ({ ...current, currentLessonId: id }))
     setPage('lesson')
     setMobileNav(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const navigate = (next: Page) => {
+    if (next !== 'lesson') {
+      setProgress((current) => ({ ...current, currentLessonId: null }))
+    }
     setPage(next)
     setMobileNav(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -137,12 +158,22 @@ function App() {
 
         <div className="page-content">
           {page === 'home' && <HomePage progress={progress} progressPercent={progressPercent} onOpenLesson={openLesson} onNavigate={navigate} />}
-          {page === 'lesson' && <LessonPage key={activeLesson.id} lesson={activeLesson} completed={progress.completedLessons.includes(activeLesson.id)} onComplete={() => setProgress((current) => ({ ...current, completedLessons: current.completedLessons.includes(activeLesson.id) ? current.completedLessons : [...current.completedLessons, activeLesson.id] }))} onRecord={(exercise, answer, correct) => setProgress((current) => ({
-            ...current,
-            attempts: current.attempts + 1,
-            correct: current.correct + (correct ? 1 : 0),
-            mistakes: correct ? current.mistakes : [{ lessonId: activeLesson.id, prompt: exercise.prompt, expected: bestAnswer(exercise), given: answer, at: Date.now() }, ...current.mistakes].slice(0, 30),
-          }))} onBack={() => navigate('home')} onNext={() => activeLesson.id < lessons.length ? openLesson(activeLesson.id + 1) : navigate('home')} />}
+          {page === 'lesson' && <LessonPage
+            key={activeLesson.id}
+            lesson={activeLesson}
+            completed={progress.completedLessons.includes(activeLesson.id)}
+            checkpoint={progress.lessonCheckpoints[activeLesson.id]}
+            onCheckpointChange={(checkpoint) => updateLessonCheckpoint(activeLesson.id, checkpoint)}
+            onComplete={() => setProgress((current) => ({ ...current, completedLessons: current.completedLessons.includes(activeLesson.id) ? current.completedLessons : [...current.completedLessons, activeLesson.id] }))}
+            onRecord={(exercise, answer, correct) => setProgress((current) => ({
+              ...current,
+              attempts: current.attempts + 1,
+              correct: current.correct + (correct ? 1 : 0),
+              mistakes: correct ? current.mistakes : [{ lessonId: activeLesson.id, prompt: exercise.prompt, expected: bestAnswer(exercise), given: answer, at: Date.now() }, ...current.mistakes].slice(0, 30),
+            }))}
+            onBack={() => navigate('home')}
+            onNext={() => activeLesson.id < lessons.length ? openLesson(activeLesson.id + 1) : navigate('home')}
+          />}
           {page === 'vocabulary' && <VocabularyPage />}
           {page === 'progress' && <ProgressPage progress={progress} accuracy={accuracy} onReset={resetProgress} onOpenLesson={openLesson} />}
         </div>
