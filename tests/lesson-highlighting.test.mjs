@@ -8,7 +8,7 @@ test('lesson target terms come from vocabulary entries and conjugation tables', 
   assert.ok(ser)
   const terms = getLessonTargetTerms(ser)
 
-  for (const term of ['soy', 'sos', 'es', 'somos', 'son', 'diseñador', 'diseñadora', 'diseñadores', 'artista', 'argentino']) {
+  for (const term of ['soy', 'sos', 'es', 'somos', 'son', 'diseñador', 'diseñadora', 'amigos', 'artista', 'argentino']) {
     assert.ok(terms.includes(term), `SER lesson is missing target term: ${term}`)
   }
 })
@@ -17,10 +17,10 @@ test('the renderer highlights lesson words in context, including accented words 
   const ser = lessons.find((lesson) => lesson.title === 'SER')
   assert.ok(ser)
   const terms = getLessonTargetTerms(ser)
-  const parts = splitLessonCopy('Soy diseñador. Vos sos argentino. Ella es artista.', terms)
+  const parts = splitLessonCopy('Soy diseñador. Vos sos argentino. Ella es artista. Somos amigos.', terms)
   const highlighted = parts.filter((part) => part.highlighted).map((part) => part.text)
 
-  assert.deepEqual(highlighted, ['Soy', 'diseñador', 'Vos', 'sos', 'argentino', 'Ella', 'es', 'artista'])
+  assert.deepEqual(highlighted, ['Soy', 'diseñador', 'Vos', 'sos', 'argentino', 'Ella', 'es', 'artista', 'Somos', 'amigos'])
 
   const pronouns = lessons.find((lesson) => lesson.title === 'Personal pronouns')
   assert.ok(pronouns)
