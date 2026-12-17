@@ -572,7 +572,11 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
             value={typedWord}
             onChange={(event) => {
               setTypedWord(event.target.value)
-              if (feedback === 'incorrect') setFeedback(null)
+              if (feedback !== null) {
+                setFeedback(null)
+                setFlipped(false)
+                setReviewed((current) => current.filter((index) => index !== wordIndex))
+              }
             }}
             onKeyDown={(event) => {
               if (event.repeat) return
@@ -602,7 +606,6 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
-            readOnly={feedback === 'correct' || feedback === 'revealed'}
           />
           <button
             className="primary-button word-check-button"
