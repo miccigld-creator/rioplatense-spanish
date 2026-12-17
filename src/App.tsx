@@ -84,15 +84,13 @@ function App() {
   }
 
   if (!ready) {
-    return <div className="loading-screen"><div className="loading-mark">R</div><span>Loading your course…</span></div>
+    return <div className="loading-screen"><span>Loading your course…</span></div>
   }
 
   return (
     <div className="app-shell">
       <aside className={`sidebar ${mobileNav ? 'sidebar-open' : ''}`}>
         <div className="brand-lockup">
-          <div className="brand-mark">R<span>.</span></div>
-          <div><div className="brand-name">rioplatense</div><div className="brand-caption">SPANISH, STEP BY STEP</div></div>
           <button className="icon-button close-mobile" onClick={() => setMobileNav(false)} aria-label="Close navigation"><X size={18} /></button>
         </div>
 
@@ -121,13 +119,7 @@ function App() {
           })}
         </div>
 
-        <div className="sidebar-bottom">
-          <div className="offline-card">
-            <div className="offline-icon"><Wifi size={15} /></div>
-            <div><strong>Works offline</strong><span>Lessons saved on this device</span></div>
-          </div>
-          <div className="sidebar-footer"><span className="footer-dot" /> Personal learning space <span>v0.1</span></div>
-        </div>
+
       </aside>
 
       {mobileNav && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMobileNav(false)} />}
