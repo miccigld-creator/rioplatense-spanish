@@ -23,7 +23,9 @@ function pluralize(term: string) {
 function collectExplicitTerms(value: unknown, terms: Set<string>) {
   if (typeof value === 'string') {
     for (const match of value.matchAll(/\[\[([^\]]+)\]\]/gu)) {
-      const term = cleanTerm(match[1])
+      const markedTerm = match[1]
+      if (!markedTerm) continue
+      const term = cleanTerm(markedTerm)
       // English cue words such as "I" and instructional "you" are not
       // Spanish target vocabulary and must not be highlighted automatically.
       if (!/^(?:i|you)$/iu.test(term)) addTerm(terms, term)
@@ -48,7 +50,7 @@ function collectExplicitTerms(value: unknown, terms: Set<string>) {
  */
 export function getLessonTargetTerms(lesson: Lesson): string[] {
   const terms = new Set<string>()
-  const lessonText = JSON.stringify(lesson)
+  const lessonText = JSON.stringify(lesson) ?? ''
   collectExplicitTerms(lesson, terms)
 
   for (const row of lesson.table ?? []) {
