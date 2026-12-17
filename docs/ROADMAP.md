@@ -21,6 +21,7 @@ This roadmap is intentionally staged. Do not start AI, accounts, or backend work
 - [x] Increase the type scale and primary control sizes.
 - [x] Replace accumulated legacy CSS with a unified, responsive light visual system.
 - [x] Use accessible high-contrast text and action colors with restrained accent surfaces.
+- [x] Apply dark charcoal surfaces, light text, and mint accents consistently across all app views.
 - [x] Define responsive vocabulary-card aspect ratios and minimum heights.
 - [x] Keep typography local/system-based so the UI does not depend on a font CDN.
 - [ ] Visually QA the refreshed UI at desktop, tablet, and mobile widths.
