@@ -17,12 +17,21 @@
 - Do not use AI to evaluate answers in the offline core. The deterministic answer checker must remain functional without network access.
 - Never claim that audio, images, AI, sync, or offline behavior exists unless implemented and tested.
 
+## Design and content rules
+
+- Read docs/DESIGN_SYSTEM.md before changing UI or lesson copy.
+- Use src/design-tokens.css as the source of truth for color, typography, spacing, shape, motion, and layout tokens. Do not add one-off hex colors or component-specific font stacks.
+- Use explicit [[term]] markers only when a target pronoun is being taught as a term. Ordinary instructional “you” and “I” remain plain copy.
+- Keep recognition choices and accepted answers unmarked; display renderers style them without changing answer-check values.
+- Do not duplicate a table mapping in an examples section. Examples must add new contextual information.
+
 ## Engineering rules
 
 - Keep the app client-side and offline-first unless the owner approves a backend.
 - Do not add API keys, secrets, tokens, personal account data, or `.dev.vars` to Git.
 - Keep dependencies pinned to exact versions. Commit `package-lock.json` when generated.
-- Run `npm test` and `npm run build` before considering a change complete. If the environment blocks dependency installation, state that limitation and do not claim the build passed.
+- Run `npm.cmd run check` locally before considering a change complete. If dependency installation or local verification is unavailable, state that limitation and do not claim the build passed.
+- Do not add GitHub Actions, CI workflows, or paid Git automation. Verification is manual and local unless the owner explicitly changes this constraint.
 - When changing generated bundles or PWA caching, update and test the service-worker precache behavior.
 - Add or update automated tests for answer checking and curriculum invariants.
 
