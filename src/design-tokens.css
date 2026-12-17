@@ -623,3 +623,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .practice-stage-card { max-width: 900px; }
 .review-empty-card { background: var(--ds-surface-1); }
 .loading-screen { background: var(--ds-canvas); color: var(--ds-text-muted); }
+
+/* Vocabulary recall labels and completion copy use semantic text roles. */
+.word-recall-panel > label {
+  color: var(--ds-text-muted);
+}
+.word-deck-complete > p {
+  color: var(--ds-text-secondary);
+}
