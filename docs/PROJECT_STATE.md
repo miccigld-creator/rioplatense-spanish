@@ -36,6 +36,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Blue is limited to interactive accents, selection, and progress. Green and warm colors are reserved for genuine success, warning, or error states.
 - The main canvas, navigation, top bar, lesson stages, vocabulary cards, progress panels, and form controls use a consistent neutral dark-surface hierarchy.
 - The Rule → Words → Practice lesson path remains. Words advances one vocabulary item at a time: English cue, typed Spanish recall, 3D card flip to reveal the Spanish, then next word. Keyboard controls: Enter checks; Ctrl+Enter reveals; Enter or ArrowRight advances after check/reveal; ArrowLeft goes back; Space flips the focused card. Focus stays in the answer field between words.
+- Practice keyboard controls: Enter submits the translation; Shift+Enter inserts a newline. After feedback, Continue receives focus so Enter advances; focus returns to the answer field on the next question or after retry.
 - Grammar/conjugation table headers are semantic: SUBJECT PRONOUN / SER FORM (and the corresponding verb form labels for ESTAR, IR, and TENER); the pronoun lesson uses MEANING / PRONOUN.
 - The standalone Vocabulary page uses the same sequential deck rather than displaying all words in a grid.
 - Desktop uses a wider centered content canvas beside a dark navigation rail; lesson flow supports up to approximately 1,160 px while reading copy remains constrained. Mobile uses a dismissible navigation drawer.
