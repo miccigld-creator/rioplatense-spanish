@@ -824,7 +824,20 @@ function ProgressPage({ progress, accuracy, onReset, onOpenLesson }: { progress:
     <div className="page-heading-row"><div><div className="eyebrow"><span className="eyebrow-line" /> YOUR LEARNING DATA</div><h1>Progress <em>report.</em></h1><p>Your progress is stored locally in this browser. No account is required.</p></div><button className="quiet-button" onClick={onReset}><RotateCcw size={14} /> Reset progress</button></div>
     <div className="progress-summary-grid"><div className="progress-summary-card"><div className="eyebrow">LESSONS COMPLETED</div><div className="big-stat">{completed}<span> / {lessons.length}</span></div><div className="progress-line"><span style={{ width: `${(completed / lessons.length) * 100}%` }} /></div></div><div className="progress-summary-card"><div className="eyebrow">ANSWER ACCURACY</div><div className="big-stat">{accuracy}<span>%</span></div><p>{progress.attempts} total attempts</p></div><div className="progress-summary-card"><div className="eyebrow">ITEMS TO REVIEW</div><div className="big-stat">{progress.mistakes.length}<span></span></div><p>Recent incorrect answers saved</p></div></div>
     <section className="content-panel progress-course-panel"><div className="panel-heading"><span className="panel-number">01</span><div><div className="eyebrow">COURSE STATUS</div><h2>Lesson completion</h2></div></div>{lessons.map((lesson) => { const done = progress.completedLessons.includes(lesson.id); return <button className="progress-lesson-row" key={lesson.id} onClick={() => onOpenLesson(lesson.id)}><span className={`progress-check ${done ? 'done' : ''}`}>{done && <Check size={13} />}</span><span>{renderLessonCopy(lesson.title)}<small>{renderLessonCopy(lesson.subtitle)}</small></span><strong>{done ? 'Completed' : 'Not completed'}</strong><ArrowRight size={15} /></button> })}</section>
-    <section className="content-panel mistakes-panel"><div className="panel-heading"><span className="panel-number">02</span><div><div className="eyebrow">REVIEW MATERIAL</div><h2>Recent mistakes</h2></div></div>{recentMistakes.length ? <div className="mistake-list">{recentMistakes.map((mistake, index) => <div className="mistake-row" key={`${mistake.at}-${index}`}><div className="mistake-mark"><X size={14} /></div><div className="mistake-copy"><strong>{renderLessonCopy(mistake.prompt)}</strong><span>Your answer: {mistake.given ? renderSpanishAnswer(mistake.given) : '—'}</span></div><div className="mistake-expected"><small>EXPECTED</small><strong>{renderSpanishAnswer(mistake.expected)}</strong></div></div>)}</div> : <div className="empty-state"><div className="empty-state-icon"><CheckCircle2 size={22} /></div><strong>No recorded mistakes yet</strong><span>Incorrect exercise answers will appear here for review.</span></div>}</section>
+    <section className="content-panel mistakes-panel"><div className="panel-heading"><span className="panel-number">02</span><div><div className="eyebrow">REVIEW MATERIAL</div><h2>Recent mistakes</h2></div></div>{recentMistakes.length ? <div className="mistake-list">{recentMistakes.map((mistake, index) => {
+      const mistakeLesson = lessons.find((lesson) => lesson.id === mistake.lessonId)
+      return <div className="mistake-row" key={`${mistake.at}-${index}`}>
+        <div className="mistake-mark"><X size={14} /></div>
+        <div className="mistake-copy">
+          <strong>{renderLessonCopy(mistake.prompt, mistakeLesson)}</strong>
+          <span>Your answer: {mistake.given ? renderSpanishAnswer(mistake.given, mistakeLesson) : '—'}</span>
+        </div>
+        <div className="mistake-expected">
+          <small>EXPECTED</small>
+          <strong>{renderSpanishAnswer(mistake.expected, mistakeLesson)}</strong>
+        </div>
+      </div>
+    })}</div> : <div className="empty-state"><div className="empty-state-icon"><CheckCircle2 size={22} /></div><strong>No recorded mistakes yet</strong><span>Incorrect exercise answers will appear here for review.</span></div>}</section>
   </>
 }
 
