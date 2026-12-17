@@ -42,23 +42,27 @@ References:
 
 ## Current visual system
 
-The UI uses a bright, low-noise workspace rather than a dark branded sidebar. The palette is intentionally restrained:
+The app uses a dark charcoal/green study workspace with near-white text and a restrained mint-green accent.
 
-- Canvas: very light green-grey (#f4f7f4).
-- Main surfaces: white (#ffffff), with pale green-grey secondary surfaces.
-- Primary action: deep green (#17634f) with white text.
-- Main text: dark green-charcoal (#1d342b).
-- Secondary text: muted green-grey selected for readable contrast.
-- Supporting tints: pale green, soft blue, warm sand, and muted clay for vocabulary categories and feedback states.
+- Canvas: deep charcoal-green (#0d1511).
+- Navigation and top bar: dark forest-charcoal surfaces (#111b15).
+- Main cards and panels: elevated dark green-charcoal (#16221b / #17241c).
+- Primary action: medium green (#28794f) with white text.
+- Main text: near-white (#f2f7f3).
+- Body text: soft off-white (#d0ddd4).
+- Secondary text: muted grey-green (#b2c2b8).
+- Accent and progress: light mint (#a6e4b5 / #82cf94).
+- Supporting surfaces: dark green, blue, sand, and clay tints for vocabulary categories and feedback.
 
-The color hierarchy is functional: the green is reserved for primary actions and positive progress; pale tints group related information; body text remains dark. Avoid low-contrast grey text on white, saturated full-screen backgrounds, or multiple competing accent colors.
+The color hierarchy is intentional: near-white is reserved for important content; muted grey-green supports secondary content; mint is reserved for active navigation, links, and progress; bright green is reserved for primary buttons. Avoid pure black, grey-on-grey low contrast, large saturated accent areas, and pure-white cards that break the dark surface system.
 
-Core contrast pairs were checked against WCAG AA's 4.5:1 normal-text target:
-- Main text #1d342b on white: 13.31:1.
-- Secondary text #52685d on white: 6.01:1.
-- Subtle text #596b61 on app canvas: 5.26:1.
-- White button text on primary green #17634f: 7.16:1.
-- Active navigation text #124b3c on pale green #e4f1e9: 8.61:1.
+Contrast pairs were checked against WCAG AA's 4.5:1 normal-text target:
+- Primary text #f2f7f3 on card #16221b: 15.15:1.
+- Body text #d0ddd4 on card #16221b: 11.71:1.
+- Secondary text #b2c2b8 on canvas #0d1511: 9.98:1.
+- White button text on primary #28794f: 5.33:1.
+- Mint accent #a6e4b5 on dark green #1d3024: 9.59:1.
+- Hint text #f1dfb4 on sand panel #352e1f: 10.21:1.
 
 These are representative token pairs, not a substitute for a complete rendered-page accessibility audit.
 
