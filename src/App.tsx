@@ -434,8 +434,8 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
     if (revealing) {
       setFeedback((current) => current === 'correct' ? current : 'revealed')
       markReviewed()
-      answerInputRef.current?.focus()
     }
+    answerInputRef.current?.focus()
   }
 
   const submitWord = () => {
@@ -514,6 +514,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
           className={'word-flip-card' + (flipped ? ' is-flipped' : '')}
           onClick={flipCard}
           aria-pressed={flipped}
+          aria-keyshortcuts="Space"
           aria-label={flipped ? 'Show the English meaning' : 'Reveal the Spanish word'}
         >
           <span className="word-card-inner">
@@ -522,13 +523,13 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
               {currentWord.context && <span className="word-card-context">{currentWord.context}</span>}
               <span className="word-card-side-label">ENGLISH MEANING</span>
               <span className="word-card-primary">{currentWord.english}</span>
-              <span className="word-card-flip-prompt">Click to flip · Spanish on the back</span>
+              <span className="word-card-flip-prompt">Press Space to flip · Spanish on the back</span>
             </span>
             <span className="word-card-face word-card-back">
               <span className="word-card-side-label">SPANISH</span>
               <span className="word-card-spanish">{currentWord.spanish}</span>
               <span className="word-card-english">{currentWord.english}</span>
-              <span className="word-card-flip-prompt">Click to return to the prompt</span>
+              <span className="word-card-flip-prompt">Press Space to return to the prompt</span>
             </span>
           </span>
         </button>
@@ -541,6 +542,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete }: {
             id="word-recall-input"
             ref={answerInputRef}
             className="word-answer-input"
+            aria-keyshortcuts="Enter"
             type="text"
             value={typedWord}
             onChange={(event) => {
