@@ -31,8 +31,9 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 ## Current UI
 
-- The interface uses a dark charcoal/green study workspace with near-white text, muted grey-green supporting text, and mint-green active/progress accents.
-- The main canvas, navigation, top bar, lesson stages, vocabulary cards, progress panels, and form controls use a consistent dark-surface hierarchy.
+- The interface uses a neutral graphite dark theme with near-white text, cool grey secondary text, and restrained blue active/progress accents.
+- Green is reserved for genuine success and completion states rather than acting as the brand color.
+- The main canvas, navigation, top bar, lesson stages, vocabulary cards, progress panels, and form controls use a consistent neutral dark-surface hierarchy.
 - The Rule → Words → Practice lesson path and all existing lesson interactions remain in place.
 - Desktop uses a centered content column beside a dark navigation rail; mobile uses a dismissible navigation drawer.
 - Vocabulary cards retain responsive aspect ratios with minimum heights: 1.28:1 desktop, 1.18:1 tablet, and 1.08:1 narrow mobile.
@@ -45,7 +46,6 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - The current dark-theme source passed GitHub Actions CI on 2026-12-17: 8 tests passed, 0 failed; TypeScript compilation and Vite production build succeeded.
 - CI run: https://github.com/miccigld-creator/rioplatense-spanish/actions/runs/50123557104
 - The owner still needs to pull the update and visually inspect the rendered app at desktop, tablet, and mobile widths.
-- No production deployment has been performed.
 - No production deployment has been performed.
 
 ## Known limitations
