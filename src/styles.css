@@ -1194,3 +1194,12 @@ button:focus-visible, textarea:focus-visible { outline-color: rgba(126, 162, 223
 @media (prefers-reduced-motion: reduce) {
   .word-card-inner, .word-deck-progress-track span { transition: none !important; }
 }
+
+
+/* Practice keyboard hint */
+.practice-keyboard-hint {
+  margin: 8px 2px 0;
+  color: #aeb7c3;
+  font-size: 12px;
+  line-height: 1.4;
+}
