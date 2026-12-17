@@ -42,6 +42,21 @@ test('ordinary English articles remain plain while explicit single-letter Spanis
   assert.ok(parts.some((part) => part.text === 'a' && part.highlighted))
 })
 
+test('explicit Spanish targets are reused in plain answer choices and feedback', () => {
+  const ir = lessons.find((lesson) => lesson.title === 'IR')
+  assert.ok(ir)
+  const terms = getLessonTargetTerms(ir)
+
+  assert.ok(terms.includes('al'))
+  assert.ok(!terms.includes('a'), 'single-letter a must remain explicit to avoid English article matches')
+
+  const parts = splitLessonCopy('al trabajo', terms)
+  assert.deepEqual(
+    parts.filter((part) => part.highlighted).map((part) => part.text),
+    ['al', 'trabajo'],
+  )
+})
+
 test('target terms are matched as whole Unicode words, not substrings', () => {
   const lesson = lessons.find((item) => item.title === 'IR')
   assert.ok(lesson)
