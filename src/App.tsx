@@ -22,6 +22,12 @@ function renderLessonCopy(copy: string) {
   })
 }
 
+function renderLessonTermOrCopy(copy: string) {
+  return /^(yo|vos|i|you|tú)$/i.test(copy.trim())
+    ? <span className="lesson-term-chip">{copy}</span>
+    : renderLessonCopy(copy)
+}
+
 function App() {
   const [page, setPage] = useState<Page>('home')
   const [activeLessonId, setActiveLessonId] = useState(1)
@@ -499,7 +505,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                       aria-pressed={answer === choice}
                       onClick={() => setAnswer(choice)}
                     >
-                      <span>{String.fromCharCode(65 + index)}</span>{renderLessonCopy(choice)}
+                      <span>{String.fromCharCode(65 + index)}</span>{renderLessonTermOrCopy(choice)}
                     </button>
                   ))}
                 </div>
@@ -534,7 +540,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               {!feedback.correct && (
                 <div className="practice-correct-answer">
                   <span>Correct answer</span>
-                  <strong>{renderLessonCopy(feedback.expected)}</strong>
+                  <strong>{renderLessonTermOrCopy(feedback.expected)}</strong>
                 </div>
               )}
               <p>{renderLessonCopy(feedback.explanation)}</p>
@@ -886,7 +892,7 @@ function ReviewPage({ items, onResult }: {
             <div className="practice-feedback-title">
               {feedback.correct ? <><CheckCircle2 size={23} /> Correct</> : <><CircleHelp size={23} /> Not quite</>}
             </div>
-            {!feedback.correct && <div className="practice-correct-answer"><span>Expected answer</span><strong>{renderLessonCopy(feedback.expected)}</strong></div>}
+            {!feedback.correct && <div className="practice-correct-answer"><span>Expected answer</span><strong>{renderLessonTermOrCopy(feedback.expected)}</strong></div>}
             <p>{renderLessonCopy(feedback.explanation)}</p>
             <p className="review-interval-note">
               {feedback.correct ? 'Next review: in ' + item.intervalDays + ' days.' : 'This item has been reset to a one-day interval.'}
