@@ -65,7 +65,7 @@ The active lesson supplies the target-term set. The renderer collects Spanish te
 
 Use explicit markers when a term cannot be inferred from the vocabulary deck or table:
 - [[I]] and [[you]] for English cue words where those exact mappings are being taught.
-- [[a]] for the single-letter Spanish destination preposition; it must not be inferred globally because English uses the same character as an article.
+- [[a]] for the single-letter Spanish destination preposition in mixed English teaching copy; it must not be inferred globally because English uses the same character as an article. Spanish-only answer displays can safely highlight single-letter entries that appear in the vocabulary deck.
 - Other Spanish targets introduced outside the vocabulary deck or table.
 
 Do not mark ordinary instructional language. For example, in “Use yo when you speak about yourself,” only yo is a term; you remains ordinary copy.
