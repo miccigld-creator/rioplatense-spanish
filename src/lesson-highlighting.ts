@@ -20,6 +20,27 @@ function pluralize(term: string) {
   return term + 'es'
 }
 
+function collectExplicitTerms(value: unknown, terms: Set<string>) {
+  if (typeof value === 'string') {
+    for (const match of value.matchAll(/\[\[([^\]]+)\]\]/gu)) {
+      const term = cleanTerm(match[1])
+      // English cue words such as "I" and instructional "you" are not
+      // Spanish target vocabulary and must not be highlighted automatically.
+      if (!/^(?:i|you)$/iu.test(term)) addTerm(terms, term)
+    }
+    return
+  }
+
+  if (Array.isArray(value)) {
+    value.forEach((item) => collectExplicitTerms(item, terms))
+    return
+  }
+
+  if (value && typeof value === 'object') {
+    Object.values(value).forEach((item) => collectExplicitTerms(item, terms))
+  }
+}
+
 /**
  * Collects the Spanish terms taught by a lesson.
  * Vocabulary entries supply lexical items; conjugation table forms supply
@@ -27,6 +48,7 @@ function pluralize(term: string) {
  */
 export function getLessonTargetTerms(lesson: Lesson): string[] {
   const terms = new Set<string>()
+  collectExplicitTerms(lesson, terms)
 
   for (const row of lesson.table ?? []) {
     for (const form of row.form.split(/\s*\/\s*/u)) addTerm(terms, form)
