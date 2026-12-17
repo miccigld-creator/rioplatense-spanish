@@ -224,7 +224,15 @@ function LessonPage({ lesson, completed, onComplete, onRecord, onBack, onNext }:
   const [answer, setAnswer] = useState('')
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [hintOpen, setHintOpen] = useState(false)
+  const practiceAnswerRef = useRef<HTMLTextAreaElement>(null)
+  const practiceContinueRef = useRef<HTMLButtonElement>(null)
   const exercise = lesson.exercises[exerciseIndex]
+
+  useEffect(() => {
+    if (stage !== 'practice') return
+    if (feedback) practiceContinueRef.current?.focus()
+    else practiceAnswerRef.current?.focus()
+  }, [stage, exerciseIndex, feedback])
   const isLast = exerciseIndex === lesson.exercises.length - 1
   const answeredCount = exerciseIndex + (feedback ? 1 : 0)
   const practiceProgress = Math.round((answeredCount / lesson.exercises.length) * 100)
@@ -351,7 +359,23 @@ function LessonPage({ lesson, completed, onComplete, onRecord, onBack, onNext }:
           )}
           {!feedback ? (
             <>
-              <textarea className="practice-answer-input" value={answer} onChange={(event) => setAnswer(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) submit() }} placeholder="Type your answer…" rows={2} aria-label="Your Spanish answer" />
+              <textarea
+                ref={practiceAnswerRef}
+                className="practice-answer-input"
+                value={answer}
+                onChange={(event) => setAnswer(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' && !event.shiftKey && !event.repeat) {
+                    event.preventDefault()
+                    submit()
+                  }
+                }}
+                placeholder="Type your answer…"
+                rows={2}
+                aria-label="Your Spanish answer"
+                aria-describedby="practice-keyboard-hint"
+              />
+              <p className="practice-keyboard-hint" id="practice-keyboard-hint">Press Enter to check · Shift+Enter for a new line</p>
               <button className="primary-button practice-submit" disabled={!answer.trim()} onClick={submit}>Check answer <ArrowRight size={19} /></button>
             </>
           ) : (
@@ -368,7 +392,7 @@ function LessonPage({ lesson, completed, onComplete, onRecord, onBack, onNext }:
               <p>{feedback.explanation}</p>
               <div className="practice-feedback-actions">
                 {!feedback.correct && <button className="secondary-button" onClick={retry}><RotateCcw size={17} /> Try again</button>}
-                <button className="primary-button" onClick={next}>{isLast ? 'Finish lesson' : 'Continue'} <ArrowRight size={19} /></button>
+                <button ref={practiceContinueRef} className="primary-button" onClick={next}>{isLast ? 'Finish lesson' : 'Continue'} <ArrowRight size={19} /></button>
               </div>
             </div>
           )}
