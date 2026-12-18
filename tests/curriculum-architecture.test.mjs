@@ -29,7 +29,7 @@ test('A1 contains 100 lessons in chapter order while preserving legacy lesson ID
   assert.equal(orderedIds.length, 100)
   assert.equal(new Set(orderedIds).size, 100)
   assert.deepEqual(orderedIds.slice(0, 5), [1, 2, 12, 13, 14])
-  assert.equal(getNextLessonId(2), 15)
+  assert.equal(getNextLessonId(2), 12)
   assert.equal(getNextLessonId(29), 3)
   assert.equal(getNextLessonId(100), null)
   assert.ok(lessons.some((lesson) => lesson.id === 1))
