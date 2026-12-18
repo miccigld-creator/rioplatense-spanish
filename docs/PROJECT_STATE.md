@@ -48,7 +48,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Desktop uses a centered content canvas beside navigation; mobile uses a dismissible navigation drawer.
 - Lesson flow has four stages: Learn, Words, Practice, and Test. Review, Vocabulary, and Progress are separate destinations.
 - Vocabulary cards use the sequential 3D deck, with English meaning on the front and Spanish on the back. Keyboard controls: Enter checks; Ctrl+Enter reveals; Enter or ArrowRight advances after check/reveal; ArrowLeft goes back; Space flips the focused card.
-- Term chips are derived from the active lesson's target set and explicit annotations, rather than a hardcoded pronoun list. The same renderer is used in lesson copy, answer choices, expected answers, feedback, spaced review, and recent mistakes. Ordinary instructional pronouns remain plain.
+- Term chips are derived from the active lesson's target set and explicit annotations, rather than a hardcoded pronoun list. The renderer is used in lesson copy, expected answers, feedback, spaced review, and recent mistakes. Recognition choices are deliberately plain text so the options remain easy to scan. Ordinary instructional pronouns remain plain.
 - Typography uses local system fonts only. No external font/CDN request is required for the core app.
 - Representative token contrast pairs are documented in docs/UI_RESEARCH.md. Rendered-page contrast, focus, and layout still require browser QA.
 
