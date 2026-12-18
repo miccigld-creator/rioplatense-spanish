@@ -7,13 +7,12 @@ import { validateCurriculum } from '../src/curriculum-validation.ts'
 import { emptyProgress, normalizeProgress } from '../src/storage.ts'
 
 function containsCompleteAnswer(text, answer) {
-  const normalize = (value) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[¿?¡!.,;:]/g, '').replace(/\\s+/g, ' ').trim()
+  const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[¿?¡!.,;:]/g, '').replace(/\s+/g, ' ').trim()
   const textWords = normalize(text).split(' ').filter(Boolean)
   const answerWords = normalize(answer).split(' ').filter(Boolean)
   if (!answerWords.length || answerWords.length > textWords.length) return false
   return textWords.some((_, index) => answerWords.every((word, offset) => textWords[index + offset] === word))
 }
-
 
 test('the active course is organized as levels, chapters, units and focused lessons', () => {
   const activeLevels = curriculumLevels.filter((level) => level.status === 'active')
