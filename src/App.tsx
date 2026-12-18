@@ -515,7 +515,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                       aria-pressed={answer === choice}
                       onClick={() => setAnswer(choice)}
                     >
-                      <span>{String.fromCharCode(65 + index)}</span>{renderSpanishAnswer(choice, lesson)}
+                      <span>{String.fromCharCode(65 + index)}</span>{choice}
                     </button>
                   ))}
                 </div>
