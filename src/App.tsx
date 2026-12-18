@@ -7,7 +7,7 @@ import { getDueReviewItems, recordReviewResult, scheduleLessonReview } from './r
 import { getLessonAnswerTargetTerms, getLessonTargetTerms, splitLessonCopy } from './lesson-highlighting'
 import { CourseOutline } from './CourseOutline'
 import { getExerciseClues } from './exercise-clues'
-import { getNextLessonId, getOrderedLessonIds } from './curriculum'
+import { getLessonSequenceNumber, getNextLessonId, getOrderedLessonIds } from './curriculum'
 
 type Page = 'home' | 'lesson' | 'vocabulary' | 'progress' | 'review'
 type Feedback = { correct: boolean; explanation: string; expected: string }
@@ -275,6 +275,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
   onBack: () => void
   onNext: () => void
 }) {
+  const sequenceNumber = getLessonSequenceNumber(lesson.id) ?? lesson.id
   const [stage, setStage] = useState<LessonStage>(checkpoint?.stage ?? (completed ? 'complete' : 'learn'))
   const [objectiveIndex, setObjectiveIndex] = useState(Math.min(checkpoint?.objectiveIndex ?? 0, Math.max(lesson.objectives.length - 1, 0)))
   const [exerciseIndex, setExerciseIndex] = useState(checkpoint?.exerciseIndex ?? 0)
@@ -394,7 +395,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
     <div className="lesson-flow">
       <div className="lesson-flow-top">
         <button className="back-link" onClick={onBack}><ArrowLeft size={18} /> Course</button>
-        <span>LESSON {String(lesson.id).padStart(2, '0')} / {String(lessons.length).padStart(2, '0')}</span>
+        <span>LESSON {String(sequenceNumber).padStart(2, '0')} / {String(lessons.length).padStart(2, '0')}</span>
         {completed && <span className="lesson-completed-pill"><Check size={14} /> Completed</span>}
       </div>
       <div className="lesson-flow-track"><span style={{ width: flowProgress + '%' }} /></div>
