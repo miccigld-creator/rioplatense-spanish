@@ -475,7 +475,6 @@ export const lessons: Lesson[] = [
     examples: [
       { spanish: 'El libro está acá.', english: 'The book is here.' },
       { spanish: 'La mesa está en casa.', english: 'The table is at home.' },
-      { spanish: 'El agua está acá.', english: 'The water is here.' },
       { spanish: 'Tengo dos libros.', english: 'I have two books.' },
       { spanish: 'Un café, por favor.', english: 'A coffee, please.' },
     ],
