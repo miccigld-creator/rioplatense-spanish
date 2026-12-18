@@ -19,7 +19,7 @@ The canonical hierarchy is:
 - **Lesson:** a focused teaching event with explicit learning outcomes, prerequisites, new concepts and reused concepts.
 - **Learning segment:** one short teaching cycle. The target pattern is explanation → example → guided puzzle → cumulative retrieval.
 
-A unit will normally contain a small number of lessons (a planning guide is 3–6), but this is not a hard technical limit. Avoid creating units solely to satisfy a numeric target.
+A published chapter must contain at least 20 lessons. The current A1 design uses 20 lessons per chapter, organized into four units of five lessons. A unit is a coherent learning sequence, not a wrapper created merely to reach a count. If a future level needs a different number of units, preserve the chapter minimum and the instructional logic.
 
 ## Lesson types
 
@@ -45,35 +45,31 @@ Weak: “Understand IR.”
 
 Each lesson needs at least one outcome. Chapter outcomes should summarize what learners can do after combining the lessons in that chapter.
 
-## Current A1 migration
+## Current A1 curriculum
 
-The first eleven lessons are organized as follows:
+A1 is now organized as five published chapters with 20 lessons each (100 lessons total). Each chapter contains four units of five lessons. The original lesson IDs 1–11 are retained so existing progress records remain meaningful; the manifest defines the learner-facing course order independently of numeric IDs.
 
-| Chapter | Unit | Existing lesson |
-|---|---|---|
-| People and identity | Talking about people | 1. Personal pronouns |
-| People and identity | Identity and professions | 2. SER |
-| Places and movement | Location and states | 3. ESTAR |
-| Places and movement | Going places | 4. IR |
-| Needs and everyday things | Possession and needs | 5. TENER |
-| Needs and everyday things | Nouns and articles | 6. Articles and nouns |
-| Descriptions and questions | Describing people and things | 7. Adjective agreement |
-| Descriptions and questions | Questions and negative statements | 8. Questions and negation |
-| Everyday actions | Regular present-tense verbs | 9. Regular -AR; 10. Regular -ER/-IR |
-| Everyday actions | Common irregular verbs | 11. Everyday irregular verbs |
+| Chapter | Units | Lessons |
+|---|---|---:|
+| People and identity | First introductions; Names and background; Family and personal details; Social conversation | 20 |
+| Places and movement | City places and existence; Relative location; Transport and routes; Navigating the city | 20 |
+| Needs and everyday things | Nouns and articles; Quantities and prices; Food and cafés; Shopping and payment | 20 |
+| Descriptions and questions | Describing things; Describing people and asking questions; Questions and responses; Clarification and description lab | 20 |
+| Everyday actions and plans | Present-tense foundations; Daily routines; Common verbs and skills; Plans and schedules | 20 |
 
-This grouping does not imply that A1 is complete. It is the initial published portion of the level.
+The original eleven lessons remain the starting material within those chapters. Eighty-nine additional lessons extend them into a complete A1 learning sequence. New lessons include their own objectives, examples, vocabulary, three practice exercises, two mixed-test questions and two authored progressive clues per test question. All are currently marked `legacy-staged`: the application still uses Learn → Words → Practice → Test, rather than interleaving each explanation with its immediate practice.
 
 ## Navigation and scale
 
-The sidebar and course overview show levels and chapters first. A learner opens a chapter to reveal its units, then opens a unit to reveal its lessons. Only one chapter and one unit are expanded at a time. This prevents a 200-lesson catalogue from becoming a 200-row panel.
+The sidebar and course overview show levels and chapters first. A learner expands a chapter to reveal its units and lesson rows. Units are plain headings, not a second expandable control or nested card. Every lesson row has the same full-width treatment, with completion state integrated into the row. This keeps the hierarchy visible without multiplying interaction layers.
 
 Chapter and unit progress are computed from their lesson IDs. Do not store duplicate progress totals in curriculum metadata.
 
 ## Source of truth
 
 - `src/curriculum.ts` contains levels, chapters, units, concepts and lesson plans.
-- `src/data.ts` contains lesson teaching content and stable exercise IDs.
+- `src/data.ts` combines the original lessons with the generated A1 lesson objects and exposes the complete ordered lesson library.
+- `src/expanded-a1-lessons.ts` authors the 89 additional A1 lessons and their stable exercise IDs, examples, vocabulary and inline clue ladders.
 - `src/exercise-clues.ts` contains progressively revealed exercise clues.
 - `src/curriculum-validation.ts` checks hierarchy, prerequisites, cumulative reuse and clue coverage.
 - `src/CourseOutline.tsx` renders the collapsible hierarchy.
