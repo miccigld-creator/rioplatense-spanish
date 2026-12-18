@@ -17,12 +17,18 @@ type TestDraft = {
   clue2: string
   choices?: string[]
 }
+type ObjectiveDraft = {
+  title: string
+  explanation: [string, string, ...string[]]
+  examples?: [string, string][]
+}
 type Draft = {
   id: number
   unitId: string
   title: string
   subtitle: string
   rule: string
+  objectives?: ObjectiveDraft[]
   examples: [string, string][]
   vocabulary: [string, string, string, Vocab['color']][]
   practice: PracticeDraft[]
@@ -193,6 +199,22 @@ function buildLesson(draft: Draft): Lesson {
     spanish: markVisiblePronouns(spanish),
     english: markVisiblePronouns(english),
   }))
+  const objectiveDrafts: ObjectiveDraft[] = draft.objectives ?? [
+    {
+      title: draft.subtitle,
+      explanation: [
+        draft.rule,
+        'Identify the target form or expression in this model: ' + firstExample[0],
+      ],
+    },
+    {
+      title: 'Produce a complete response using ' + draft.title.toLocaleLowerCase(),
+      explanation: [
+        'Move from recognizing the pattern to retrieving it without copying the model.',
+        'Use this second example to check word order and form: ' + secondExample[0],
+      ],
+    },
+  ]
 
   return {
     id: draft.id,
@@ -201,22 +223,16 @@ function buildLesson(draft: Draft): Lesson {
     category: draft.unitId,
     duration: '7 min',
     intro: markVisiblePronouns(draft.rule),
-    objectives: [
-      {
-        title: markVisiblePronouns(draft.subtitle),
-        explanation: [
-          markVisiblePronouns(draft.rule),
-          markVisiblePronouns('Identify the target form or expression in this model: ' + firstExample[0]),
-        ],
-      },
-      {
-        title: markVisiblePronouns('Produce a complete response using ' + draft.title.toLocaleLowerCase()),
-        explanation: [
-          'Move from recognizing the pattern to retrieving it without copying the model.',
-          markVisiblePronouns('Use this second example to check word order and form: ' + secondExample[0]),
-        ],
-      },
-    ],
+    objectives: objectiveDrafts.map((objective) => ({
+      title: markVisiblePronouns(objective.title),
+      explanation: objective.explanation.map(markVisiblePronouns),
+      ...(objective.examples ? {
+        examples: objective.examples.map(([spanish, english]) => ({
+          spanish: markVisiblePronouns(spanish),
+          english: markVisiblePronouns(english),
+        })),
+      } : {}),
+    })),
     testExercises,
     ruleTitle: 'Key pattern',
     rule: markVisiblePronouns(draft.rule),
