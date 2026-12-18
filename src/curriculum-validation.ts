@@ -6,6 +6,16 @@ export type CurriculumIssue = { code: string; path: string; message: string }
 
 const duplicates = (values: string[]) => values.filter((value, index) => values.indexOf(value) !== index)
 const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[¿?¡!.,;:]/g, '').replace(/\s+/g, ' ').trim()
+const containsCompleteAnswer = (text: string, answer: string) => {
+  const normalizedText = normalize(text)
+  const normalizedAnswer = normalize(answer)
+  if (!normalizedAnswer) return false
+  const escapedPhrase = normalizedAnswer
+    .split(' ')
+    .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[¿?¡!.,;:]/g, '').replace(/\s+/g, ' ').trim()'))
+    .join('\\s+')
+  return new RegExp(`(?:^|\\s)${escapedPhrase}(?:$|\\s)`).test(normalizedText)
+}
 
 export function validateCurriculum(
   sourceLessons: Lesson[] = lessons,
@@ -152,7 +162,7 @@ export function validateCurriculum(
         if (clues.some((clue, clueIndex) => clue.level !== clueIndex + 1)) add('clue-order', path, 'Clue levels must be sequential starting at 1.')
         for (const clue of clues) {
           if (!clue.text.trim()) add('empty-clue', path, 'Clue text cannot be empty.')
-          if (exercise.answers.some((answer) => normalize(clue.text).includes(normalize(answer)))) add('answer-revealed-in-clue', path, 'A clue must not contain a complete accepted answer.')
+          if (exercise.answers.some((answer) => containsCompleteAnswer(clue.text, answer))) add('answer-revealed-in-clue', path, 'A clue must not contain a complete accepted answer.')
         }
         if (phase === 'test') {
           const key = exercise.id
