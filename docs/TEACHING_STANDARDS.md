@@ -24,7 +24,7 @@ The target pattern for new lessons is:
 
 Do not make the learner wait until the end of a long lesson to use the concept just explained.
 
-The existing eleven lessons retain their earlier Learn → Words → Practice → Test runtime flow during this first structural migration. They are marked `legacy-staged` in the manifest. The new `teacher-cycle` pattern is the authoring target; converting the current eleven lesson screens to interleaved segments is a separate implementation task and must not be described as already complete.
+All 100 published A1 lessons currently retain the Learn → Words → Practice → Test runtime flow. They are marked `legacy-staged` in the manifest. The `teacher-cycle` pattern remains the authoring target; converting lesson screens to interleaved explanation → guided practice segments is a separate implementation task and must not be described as already complete.
 
 ## 3. Cumulative learning
 
