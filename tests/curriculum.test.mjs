@@ -255,6 +255,11 @@ test('practice includes recognition, typed recall, and contextual application in
     assert.ok(modes.has('recognize'), `${lesson.title}: missing recognition practice`)
     assert.ok(modes.has('recall'), `${lesson.title}: missing typed recall practice`)
     assert.ok(modes.has('apply'), `${lesson.title}: missing contextual application practice`)
+    for (const mode of ['recall', 'apply']) {
+      assert.ok(lesson.exercises.filter((exercise) => exercise.mode === mode).every((exercise) => !exercise.choices?.length), `${lesson.title}: ${mode} should use typed input, not recognition choices`)
+    }
+    const testModes = new Set(lesson.testExercises.map((exercise) => exercise.mode ?? 'apply'))
+    assert.ok(['recognize', 'recall', 'apply'].every((mode) => testModes.has(mode)), `${lesson.title}: mixed test must cover all three retrieval modes`)
   }
 })
 

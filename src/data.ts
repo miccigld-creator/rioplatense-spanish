@@ -222,7 +222,7 @@ export const lessons: Lesson[] = [
       },
     ],
     testExercises: [
-      { mode: 'recognize', prompt: 'Choose the natural sentence for “I am in Buenos Aires.”', choices: ['Estoy en Buenos Aires.', 'Soy en Buenos Aires.', 'Tengo en Buenos Aires.', 'Voy Buenos Aires.'], answers: ['estoy en buenos aires'], explanation: 'Use ESTAR for location: Estoy en Buenos Aires.' },
+      { mode: 'recognize', prompt: 'Choose the natural sentence for “I am in Buenos Aires.”', choices: ['Estoy en Buenos Aires.', 'Soy en Buenos Aires.', 'Está en Buenos Aires.', 'Estoy a Buenos Aires.'], answers: ['estoy en buenos aires'], explanation: 'Use ESTAR for location: Estoy en Buenos Aires.' },
       { mode: 'recall', prompt: 'Write the ustedes form of ESTAR, including its written accent.', answers: ['están'], explanation: 'Ustedes takes están, with a written accent on the á.' },
       { mode: 'apply', prompt: 'Translate: “We are at home.”', answers: ['estamos en casa', 'nosotros estamos en casa', 'nosotras estamos en casa'], explanation: 'Nosotros / nosotras takes estamos. The natural phrase is en casa.' },
     ],
@@ -588,7 +588,7 @@ export const lessons: Lesson[] = [
       { mode: 'recognize', prompt: 'Complete: “El agua está ___.”', choices: ['fría', 'frío', 'frías', 'fríos'], answers: ['fría'], explanation: 'Agua is feminine, so the adjective is fría even though the singular article is el.' },
     ],
     testExercises: [
-      { mode: 'recognize', prompt: 'Choose the correct phrase for “a big city”.', choices: ['una ciudad grande', 'un ciudad grande', 'una ciudad granda', 'unas ciudad grande'], answers: ['una ciudad grande'], explanation: 'Ciudad is feminine, so it takes una. Grande has the same form for masculine and feminine nouns.' },
+      { mode: 'recognize', prompt: 'Choose the correct phrase for “a big city”.', choices: ['una ciudad grande', 'un ciudad grande', 'una ciudad grandes', 'unas ciudad grande'], answers: ['una ciudad grande'], explanation: 'Ciudad is feminine, so it takes una. Grande has the same form for masculine and feminine nouns.' },
       { mode: 'recall', prompt: 'Write the plural form of interesante.', answers: ['interesantes'], explanation: 'Adjectives ending in a vowel usually add -s for the plural.' },
       { mode: 'apply', prompt: 'Translate: “The tables are small.”', answers: ['las mesas son pequeñas'], explanation: 'Mesas is feminine plural, so pequeño becomes pequeñas.' },
       { mode: 'recognize', prompt: 'Choose the correct phrase for “the cold water”.', choices: ['el agua fría', 'el agua frío', 'la agua fría', 'las aguas fría'], answers: ['el agua fría'], explanation: 'El is used before the singular noun agua, but the noun and adjective remain feminine.' },
@@ -835,7 +835,7 @@ export const lessons: Lesson[] = [
       { mode: 'recognize', prompt: 'Choose the [[vos]] form of comer.', choices: ['comés', 'como', 'come', 'comen'], answers: ['comés'], explanation: 'Regular -ER verbs use -és with [[vos]].' },
     ],
     testExercises: [
-      { mode: 'recognize', prompt: 'Which pair gives the nosotros forms of comer and vivir in that order?', choices: ['comemos / vivimos', 'comemos / vivemos', 'comimos / vivimos', 'comen / viven'], answers: ['comemos / vivimos'], explanation: 'The regular -ER nosotros ending is -emos; the regular -IR nosotros ending is -imos.' },
+      { mode: 'recognize', prompt: 'Which pair gives the nosotros forms of comer and vivir in that order?', choices: ['comemos / vivimos', 'comemos / vivís', 'comen / vivimos', 'comemos / vive'], answers: ['comemos / vivimos'], explanation: 'The regular -ER nosotros ending is -emos; the regular -IR nosotros ending is -imos.' },
       { mode: 'recall', prompt: 'Write the nosotros form of beber.', answers: ['bebemos'], explanation: 'Regular -ER verbs use -emos with nosotros and nosotras.' },
       { mode: 'apply', prompt: 'Translate: “Where do you live?” (informal, singular)', answers: ['dónde vivís'], explanation: 'Use dónde for where and vivís for the Buenos Aires [[vos]] form of vivir.' },
     ],
