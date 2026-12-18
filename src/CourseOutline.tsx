@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Check, ChevronDown, ChevronRight } from 'lucide-react'
-import { curriculumChapters, curriculumLevels, curriculumUnits } from './curriculum'
+import { curriculumChapters, curriculumLevels, curriculumUnits, getOrderedLessonIds } from './curriculum'
 import { lessons } from './data'
 
 type CourseOutlineProps = {
@@ -12,6 +12,7 @@ type CourseOutlineProps = {
 
 export function CourseOutline({ completedLessonIds, onOpenLesson, activeLessonId, variant = 'overview' }: CourseOutlineProps) {
   const completed = new Set(completedLessonIds)
+  const sequenceByLessonId = new Map(getOrderedLessonIds().map((id, index) => [id, index + 1]))
   const activeChapter = curriculumChapters.find((chapter) =>
     chapter.unitIds.some((unitId) => curriculumUnits.find((unit) => unit.id === unitId)?.lessonIds.includes(activeLessonId ?? -1)),
   )
@@ -107,7 +108,7 @@ export function CourseOutline({ completedLessonIds, onOpenLesson, activeLessonId
                                   >
                                     {isDone ? <Check size={12} aria-hidden="true" /> : null}
                                   </span>
-                                  <span className="curriculum-lesson-number">{String(lessonId).padStart(2, '0')}</span>
+                                  <span className="curriculum-lesson-number">{String(sequenceByLessonId.get(lessonId) ?? lessonId).padStart(2, '0')}</span>
                                   <span className="curriculum-lesson-title">{lesson.title}</span>
                                 </button>
                               )
