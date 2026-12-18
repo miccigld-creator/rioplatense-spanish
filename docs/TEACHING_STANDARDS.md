@@ -1,0 +1,108 @@
+# Global teaching standards
+
+These standards apply to every lesson in the Buenos Aires Spanish course. Lesson-specific content may add detail, but it cannot override the global rules.
+
+## 1. Learner and dialect
+
+- Teach everyday spoken Spanish as used in Buenos Aires.
+- Use `vos` for informal singular address and local voseo conjugations.
+- Use `ustedes` for plural address. Do not teach `vosotros` as a local target form.
+- Explanations and instructions are in English. Target-language material is in Spanish.
+- Prefer natural, useful language over artificial sentences designed only to demonstrate a rule.
+- Label regional, formal or context-specific alternatives when they matter.
+
+## 2. Teach in small cycles
+
+The target pattern for new lessons is:
+
+1. **Explain one concept:** a short explanation, not a chapter-sized lecture.
+2. **Model it:** one or more natural examples that demonstrate the new concept.
+3. **Practise immediately:** a short puzzle using the concept just taught.
+4. **Retrieve earlier learning:** reuse selected concepts from previous chapters in a new context.
+5. Repeat for the next concept.
+6. Finish with a mixed lesson test covering new and previously taught material.
+
+Do not make the learner wait until the end of a long lesson to use the concept just explained.
+
+The existing eleven lessons retain their earlier Learn → Words → Practice → Test runtime flow during this first structural migration. They are marked `legacy-staged` in the manifest. The new `teacher-cycle` pattern is the authoring target; converting the current eleven lesson screens to interleaved segments is a separate implementation task and must not be described as already complete.
+
+## 3. Cumulative learning
+
+Learning is cumulative, not a sequence of isolated topics.
+
+Every lesson after the first must deliberately retrieve at least one concept introduced earlier. Reuse should be meaningful: a new verb lesson can reuse familiar pronouns, articles, questions or sentence structures; a description lesson can reuse nouns and earlier verbs.
+
+Every lesson plan must declare:
+- `requires`: concepts the learner must already know before starting.
+- `introduces`: concepts taught for the first time in this lesson.
+- `reuses`: earlier concepts deliberately retrieved in this lesson.
+- `outcomes`: observable things the learner can do after the lesson.
+
+Never use an untaught word, grammatical form or construction in an exercise answer merely because it seems obvious to an adult.
+
+## 4. Puzzles and progressive clues
+
+Every practice puzzle and test question must offer at least one optional clue. Every mixed-test question must have at least two authored clue levels.
+
+Clues are revealed one at a time:
+
+1. **Context clue:** helps identify the intended meaning, speaker, situation or problem.
+2. **Rule clue:** points to the relevant grammatical or vocabulary rule.
+3. **Structure clue (optional):** helps the learner organize the answer without giving the full answer.
+
+Rules:
+- A clue must reduce uncertainty without writing the complete accepted answer.
+- Do not expose a recognition option as a clue.
+- Clues should not simply restate the prompt.
+- Use a more explicit second clue rather than showing the full answer.
+- Preserve clue order and assign stable IDs to exercises.
+- Legacy practice questions without authored clues may use the current mode-based scaffold temporarily. New questions must have authored, question-specific clues.
+
+The application records whether an answer used clues and how many were revealed. Overall accuracy and unaided accuracy must remain distinguishable. A clue-assisted correct answer is a useful result, but it is not equivalent to independent retrieval.
+
+## 5. Exercise design
+
+Use a mixture of:
+- **Recognition:** select a correct form from plausible alternatives.
+- **Recall:** produce a word or form without seeing the answer.
+- **Application:** use the target language in a meaningful situation.
+
+Recognition questions need one unambiguous correct choice and plausible distractors. Recall and application should normally require typed production. Application prompts should identify a communicative context, not just say “translate this” repeatedly.
+
+Accepted answers must contain only genuinely acceptable variants. The deterministic checker ignores case, accents and basic punctuation, so do not add alternatives that become identical after normalization.
+
+## 6. Assessment
+
+- Each lesson ends with a mixed test that samples the new concepts and selected earlier concepts.
+- Test questions may have optional progressive clues. The test should not automatically reveal them.
+- Each chapter should ultimately have a cumulative chapter examination that draws from all units in that chapter.
+- A chapter examination must include both current-chapter learning and planned retrieval of earlier material.
+- A learner must be able to revisit completed lessons. Passing a later checkpoint must not lock earlier content.
+
+Chapter examinations are part of the curriculum design target; a dedicated chapter-exam runtime and result model are not yet implemented.
+
+## 7. Error-driven remediation
+
+A wrong answer should be connected to the concept it tests. The long-term remediation loop is:
+
+`Mistake → concept → recommended lesson or explanation → targeted practice → retry`
+
+Do not recommend an arbitrary lesson based only on its title. The concept metadata must support the mapping.
+
+The current app records recent mistakes and schedules spaced review. Concept-level recommendations are a planned extension, not an existing feature.
+
+## 8. Spaced review
+
+Keep spaced review distinct from immediate guided practice and remediation:
+- Immediate practice follows a new explanation.
+- Cumulative practice retrieves previous learning inside a later lesson.
+- Spaced review schedules retrieval over time.
+- Remediation responds to a specific weakness.
+
+These mechanisms complement each other; one does not replace the others.
+
+## 9. Quality assurance
+
+The automated validator must run across the entire curriculum, not only the lesson currently being authored. It checks hierarchy integrity, stable IDs, concept ordering, deliberate cumulative reuse, outcomes, answer/choice integrity and clue coverage.
+
+Human review remains necessary for naturalness, factual grammar accuracy, pedagogical clarity and contextual suitability. For a small edit, review the changed lesson and its dependencies. For a course release, sample lessons across chapters and inspect the complete learning flow.

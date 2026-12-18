@@ -25,13 +25,19 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 - React + TypeScript + Vite single-page PWA; eleven authored lessons: personal pronouns, SER, ESTAR, IR, TENER, articles and nouns, adjective agreement, questions and negation, regular -AR verbs, regular -ER/-IR verbs, and everyday irregular verbs.
 - Every topic is divided into three or more focused objectives. The adjective-agreement and irregular-verb lessons use four objectives; objectives show relevant table rows or contextual examples without repeating the same material.
-- Each lesson follows Learn → Words → Practice → Test. The mixed Test is separate and has no hints.
+- Each lesson currently follows Learn → Words → Practice → Test. The mixed Test offers optional progressive clues; clue-assisted and unaided attempts are tracked separately. Interleaved teaching cycles are the target pattern for new lessons.
 - Practice combines three types of retrieval: multiple-choice recognition, typed recall, and contextual application. Existing deterministic answer checking remains offline-capable.
 - TENER includes cumulative application prompts that retrieve earlier SER, ESTAR, and IR material.
 - Lessons 6–11 extend the A1 sequence with definite/indefinite articles and noun gender/number, adjective agreement, question words and negation, regular -AR/-ER/-IR present-tense patterns, and everyday HACER/QUERER/PODER forms. New content continues to use Buenos Aires voseo.
 - The content audit revised all eleven lessons: removed table/example repetition, improved contextual examples, aligned Lesson 1's flashcards with its pronoun topic, eliminated Lesson 5's premature article dependency, clarified the stressed-initial-/a/ article exception for both el agua and un agua, taught feminine adjective agreement with el agua, and added a side-by-side HACER/QUERER/PODER reference.
 - The latest content pass changes translation-only prompts into everyday application situations, removes accepted-answer variants that are identical after accent normalization, varies repeated mixed-test targets, clarifies intonation and interrogative accents, and explicitly teaches querer/poder + infinitive.
 - `src/ipa.ts` provides broad, slash-delimited IPA for every vocabulary label and core verb forms, with a consistent seseo convention and a common voiceless rehilado model; voiced /ʒ/ variation is documented.
+- `src/curriculum.ts` defines A1–C2 level support, explicit outcomes at level/chapter/unit/lesson level, five current A1 chapters, ten units, the concept inventory, and an explicit plan for each of the eleven lessons.
+- `src/exercise-clues.ts` provides two authored progressive clues for every current mixed-test question and at least one clue for every practice puzzle.
+- Every exercise in `src/data.ts` now has a stable ID. `src/curriculum-validation.ts` validates hierarchy references, lesson placement, prerequisites, concept introductions, cumulative reuse, and clue coverage.
+- `src/CourseOutline.tsx` provides collapsible chapter and unit navigation. The sidebar and overview no longer render the full lesson list.
+- Progress records clue-assisted attempts and clue-assisted correct answers; the report can distinguish unaided accuracy from overall accuracy.
+- The eleven lessons are mapped into the new hierarchy but still use the legacy Learn → Words → Practice → Test runtime. Interleaved teaching cycles are the standard for new lessons and remain a follow-up migration for these eleven.
 - Vocabulary is introduced before exercises using the sequential flashcard deck; accepted gender/article variants are checked against the authored alternatives.
 - A local spaced-review queue now includes lesson vocabulary, Practice prompts, and Test prompts. The first review is due after one day. Successful reviews advance through 3, 7, 14, 30, and 60-day intervals; a missed answer resets the interval to one day.
 - The Review page displays due items as typed-recall prompts. Review due count is visible in the sidebar and the course overview.
@@ -57,16 +63,14 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 ## Verification status
 
-- The earlier learning-flow implementation passed 20 tests and a TypeScript/Vite build in a previous GitHub Actions run. That result predates the current design-token, copy-rendering, and eleven-lesson curriculum changes and does not verify this update.
-- Historical local verification before the present quality and IPA commits: 57 tests passed, but the following TypeScript/Vite build failed on an undeclared `note` property in one objective example. That field was removed afterward. This result predates the current tests and does not verify current `main`.
-- The push-triggered GitHub Actions workflow has been removed to avoid paid automatic CI. Do not rely on remote automation.
-- Curriculum tests additionally enforce one correct recognition option, unique choices, no redundant accepted answers after normalization, distinct practice/test prompts, contextual application in every lesson, and coverage of Spanish exercise answers and recognition choices by current or earlier teaching content. The curriculum file now defines 31 test cases; `tests/ipa.test.mjs` defines four IPA-specific cases. Neither suite has yet been executed on the current `main` head.
-- `tests/ipa.test.mjs` verifies IPA coverage for every vocabulary entry, local rehilamiento/seseo conventions, lexical stress in voseo forms, and phrase/gender alternatives.
-- Dedicated tests cover token presence, primary-action contrast, responsive/reduced-motion rules, lesson-driven vocabulary highlighting, Unicode boundaries, explicit single-letter targets, and answer-value integrity; the full suite has not yet been run locally.
-- The latest tests and production build have not been run locally. The earlier 57-test run predates the new regression and IPA tests; do not treat it as verification of this commit.
-- Browser QA has not been completed. IPA dictionary integration with the visible vocabulary-card UI is pending reconciliation with the user's existing uncommitted pronunciation component and styles.
-- No production deployment has been performed.
-- No automated GitHub Actions workflow is enabled; all verification is manual and local.
+- The curriculum architecture, stable exercise IDs, clue bank, validator, navigation component, storage metrics and documentation have been written to canonical GitHub `main`.
+- The new curriculum architecture tests are part of `npm.cmd run test`. They cover hierarchy consistency, outcomes at every active hierarchy level, cumulative concept reuse, stable exercise IDs, clue availability, and clue-answer leakage. Static source inspection found 92 unique exercise IDs and 38 test clue ladders with no missing or orphan clue keys; this is not a substitute for running the tests.
+- This update has **not yet been run locally**. Do not claim the test suite, TypeScript build or production build passed until the user runs `npm.cmd run check`.
+- Browser QA remains pending for the collapsible navigation, responsive behavior, clue reveal states, keyboard focus, and the clue-assisted/unaided progress report.
+- The eleven existing lessons have been assigned to chapters and units; they have not yet been converted to interleaved explain → immediate puzzle → cumulative retrieval screens.
+- Chapter examinations and concept-linked remediation recommendations are not implemented.
+- The user's local uncommitted pronunciation work in `src/App.tsx`, `src/styles.css`, `tests/design-system.test.mjs`, `models/`, `src/pronunciation.ts` and `tests/pronunciation.test.mjs` must be preserved and reconciled after pulling. Do not reset, discard or overwrite those local changes.
+- No production deployment has been performed. No automated GitHub Actions workflow is enabled; verification remains manual and local.
 
 ## Known limitations
 
@@ -80,8 +84,9 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 ## Immediate next steps
 
-1. Preserve the local modified and untracked pronunciation files, pull the latest `main`, then run `npm.cmd run check`; resolve any new test, type, or build failures.
-2. Reconcile the local pronunciation component with `src/ipa.ts` and render the IPA on the revealed vocabulary side.
-3. Inspect Learn, Words, Practice, Test, Review, Vocabulary, and Progress at desktop, tablet, and 390px mobile widths.
-4. Check IPA wrapping, card clipping, horizontal scrolling, choice selection, keyboard focus, checkpoint restoration, and stage navigation.
-5. Test full lesson completion, review scheduling, PWA installation, and offline behavior using `npm.cmd run preview`.
+1. Pull the latest `main` without discarding local pronunciation work.
+2. Run `npm.cmd run check` locally and resolve any test, type or build failures before proceeding.
+3. Complete browser QA of the new chapter/unit navigation and progressive clue interface at desktop, tablet and mobile widths.
+4. Reconcile and verify the user's local IPA/pronunciation component with the canonical `src/ipa.ts`.
+5. Convert the eleven legacy lessons to interleaved teaching cycles; add chapter examinations and concept-linked remediation only after the lesson-cycle model is stable.
+6. Test completion, assisted versus unaided progress, spaced review, PWA installation and offline behavior using the production preview.

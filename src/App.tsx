@@ -5,6 +5,8 @@ import { checkAnswer, checkVocabularyAnswer } from './answer-check'
 import { emptyProgress, loadProgress, saveProgress, type LessonCheckpoint, type Progress, type ReviewItem } from './storage'
 import { getDueReviewItems, recordReviewResult, scheduleLessonReview } from './review'
 import { getLessonAnswerTargetTerms, getLessonTargetTerms, splitLessonCopy } from './lesson-highlighting'
+import { CourseOutline } from './CourseOutline'
+import { getExerciseClues } from './exercise-clues'
 
 type Page = 'home' | 'lesson' | 'vocabulary' | 'progress' | 'review'
 type Feedback = { correct: boolean; explanation: string; expected: string }
@@ -142,7 +144,7 @@ function App() {
 
         <div className="course-switcher">
           <div className="course-icon"><GraduationCap size={18} /></div>
-          <div className="course-meta"><strong>Spanish foundations</strong><span>Beginner · A0 → A1</span></div>
+          <div className="course-meta"><strong>Spanish foundations</strong><span>A1 · Beginner</span></div>
         </div>
 
         <div className="nav-label">LEARN</div>
@@ -154,16 +156,12 @@ function App() {
         </nav>
 
         <div className="nav-label course-label">COURSE CONTENT</div>
-        <div className="lesson-nav">
-          {lessons.map((lesson) => {
-            const isComplete = progress.completedLessons.includes(lesson.id)
-            return <button key={lesson.id} className={`lesson-nav-item ${page === 'lesson' && activeLessonId === lesson.id ? 'selected' : ''}`} onClick={() => openLesson(lesson.id)}>
-              <span className={`lesson-number ${isComplete ? 'done' : ''}`}>{isComplete ? <Check size={12} /> : String(lesson.id).padStart(2, '0')}</span>
-              <span className="lesson-nav-text">{renderLessonCopy(lesson.title)}</span>
-              {isComplete && <span className="lesson-done-dot" />}
-            </button>
-          })}
-        </div>
+        <CourseOutline
+          variant="sidebar"
+          completedLessonIds={progress.completedLessons}
+          activeLessonId={activeLessonId}
+          onOpenLesson={openLesson}
+        />
 
 
       </aside>
@@ -192,11 +190,13 @@ function App() {
             checkpoint={progress.lessonCheckpoints[activeLesson.id]}
             onCheckpointChange={updateLessonCheckpoint}
             onComplete={() => setProgress((current) => ({ ...current, completedLessons: current.completedLessons.includes(activeLesson.id) ? current.completedLessons : [...current.completedLessons, activeLesson.id], reviewItems: scheduleLessonReview(current.reviewItems, activeLesson) }))}
-            onRecord={(exercise, answer, correct) => setProgress((current) => ({
+            onRecord={(exercise, answer, correct, cluesUsed) => setProgress((current) => ({
               ...current,
               attempts: current.attempts + 1,
               correct: current.correct + (correct ? 1 : 0),
-              mistakes: correct ? current.mistakes : [{ lessonId: activeLesson.id, prompt: exercise.prompt, expected: bestAnswer(exercise), given: answer, at: Date.now() }, ...current.mistakes].slice(0, 30),
+              assistedAttempts: current.assistedAttempts + (cluesUsed > 0 ? 1 : 0),
+              assistedCorrect: current.assistedCorrect + (cluesUsed > 0 && correct ? 1 : 0),
+              mistakes: correct ? current.mistakes : [{ lessonId: activeLesson.id, prompt: exercise.prompt, expected: bestAnswer(exercise), given: answer, cluesUsed, at: Date.now() }, ...current.mistakes].slice(0, 30),
             }))}
             onBack={() => navigate('home')}
             onNext={() => activeLesson.id < lessons.length ? openLesson(activeLesson.id + 1) : navigate('home')}
@@ -247,26 +247,11 @@ function HomePage({ progress, progressPercent, dueReviewCount, onOpenLesson, onN
           <h2>Your course</h2>
           <span>{completedCount} of {lessons.length} complete</span>
         </div>
-        <div className="home-lesson-list">
-          {lessons.map((lesson) => {
-            const done = progress.completedLessons.includes(lesson.id)
-            const active = lesson.id === nextLesson.id && !allComplete
-            return (
-              <button className={'home-lesson-row' + (active ? ' is-next' : '')} key={lesson.id} onClick={() => onOpenLesson(lesson.id)}>
-                <span className={'home-lesson-number' + (done ? ' is-done' : '')}>
-                  {done ? <Check size={18} /> : String(lesson.id).padStart(2, '0')}
-                </span>
-                <span className="home-lesson-copy">
-                  <strong>{renderLessonCopy(lesson.title)}</strong>
-                  <small>{renderLessonCopy(lesson.subtitle)}</small>
-                </span>
-                <span className="home-lesson-duration">{lesson.duration}</span>
-                <span className="home-lesson-status">{done ? 'Done' : active ? 'Next' : 'Start'}</span>
-                <ArrowRight className="home-lesson-arrow" size={19} />
-              </button>
-            )
-          })}
-        </div>
+        <CourseOutline
+          completedLessonIds={progress.completedLessons}
+          activeLessonId={nextLesson.id}
+          onOpenLesson={onOpenLesson}
+        />
         <button className="home-review-link" onClick={() => onNavigate('review')}>
           Review due items ({dueReviewCount}) <ArrowRight size={16} />
         </button>
@@ -283,7 +268,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
   checkpoint?: LessonCheckpoint
   onCheckpointChange: (lessonId: number, checkpoint: Partial<LessonCheckpoint>) => void
   onComplete: () => void
-  onRecord: (exercise: Exercise, answer: string, correct: boolean) => void
+  onRecord: (exercise: Exercise, answer: string, correct: boolean, cluesUsed: number) => void
   onBack: () => void
   onNext: () => void
 }) {
@@ -292,7 +277,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
   const [exerciseIndex, setExerciseIndex] = useState(checkpoint?.exerciseIndex ?? 0)
   const [answer, setAnswer] = useState(checkpoint?.answer ?? '')
   const [feedback, setFeedback] = useState<Feedback | null>(checkpoint?.exerciseFeedback ?? null)
-  const [hintOpen, setHintOpen] = useState(checkpoint?.hintOpen ?? false)
+  const [revealedClueCount, setRevealedClueCount] = useState(checkpoint?.revealedClues ?? (checkpoint?.hintOpen ? 1 : 0))
   const practiceAnswerRef = useRef<HTMLTextAreaElement>(null)
   const firstChoiceRef = useRef<HTMLButtonElement>(null)
   const practiceContinueRef = useRef<HTMLButtonElement>(null)
@@ -300,6 +285,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
   const currentExercises = stage === 'test' ? lesson.testExercises : lesson.exercises
   const exercise = currentExercises[Math.min(exerciseIndex, Math.max(currentExercises.length - 1, 0))]
   const isTest = stage === 'test'
+  const exerciseClues = exercise ? getExerciseClues(isTest ? 'test' : 'practice', exercise) : []
 
   useEffect(() => {
     onCheckpointChange(lesson.id, {
@@ -308,9 +294,10 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
       exerciseIndex,
       answer,
       exerciseFeedback: feedback,
-      hintOpen,
+      hintOpen: revealedClueCount > 0,
+      revealedClues: revealedClueCount,
     })
-  }, [lesson.id, stage, objectiveIndex, exerciseIndex, answer, feedback, hintOpen, onCheckpointChange])
+  }, [lesson.id, stage, objectiveIndex, exerciseIndex, answer, feedback, revealedClueCount, onCheckpointChange])
 
   useEffect(() => {
     if (stage !== 'practice' && stage !== 'test') return
@@ -332,7 +319,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
     setExerciseIndex(0)
     setAnswer('')
     setFeedback(null)
-    setHintOpen(false)
+    setRevealedClueCount(0)
   }
 
   const openStage = (nextStage: LessonStage) => {
@@ -366,13 +353,13 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
     if (!answer.trim() || feedback || !exercise) return
     const correct = checkAnswer(answer, exercise.answers)
     setFeedback({ correct, explanation: exercise.explanation, expected: bestAnswer(exercise) })
-    onRecord(exercise, answer.trim(), correct)
+    onRecord(exercise, answer.trim(), correct, revealedClueCount)
   }
 
   const retry = () => {
     setAnswer('')
     setFeedback(null)
-    setHintOpen(false)
+    // Keep clues visible across retries so a later correct answer is not misreported as unaided.
   }
 
   const next = () => {
@@ -381,7 +368,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
       setExerciseIndex((current) => current + 1)
       setAnswer('')
       setFeedback(null)
-      setHintOpen(false)
+      setRevealedClueCount(0)
       return
     }
     if (!isTest) {
@@ -492,14 +479,29 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
             <span>{exerciseProgress}%</span>
           </div>
           <div className="practice-stage-track"><span style={{ width: exerciseProgress + '%' }} /></div>
-          <div className="lesson-stage-kicker">{isTest ? 'NO HINTS · CHECK WHAT YOU REMEMBER' : exercise.mode === 'recognize' ? 'RECOGNIZE THE CORRECT FORM' : exercise.mode === 'recall' ? 'RECALL WITHOUT LOOKING' : 'USE IT IN CONTEXT'}</div>
+          <div className="lesson-stage-kicker">{isTest ? 'MIXED TEST · OPTIONAL CLUES' : exercise.mode === 'recognize' ? 'RECOGNIZE THE CORRECT FORM' : exercise.mode === 'recall' ? 'RECALL WITHOUT LOOKING' : 'USE IT IN CONTEXT'}</div>
           <h1 className="practice-question">{renderLessonCopy(exercise.prompt, lesson)}</h1>
-          {exercise.hint && !isTest && exercise.mode !== 'recognize' && (
-            <div className="practice-hint-wrap">
-              <button className="hint-toggle" onClick={() => setHintOpen((value) => !value)}>
-                <Lightbulb size={17} /> {hintOpen ? 'Hide hint' : 'Show hint'}
+          {exerciseClues.length > 0 && (
+            <div className="practice-hint-wrap practice-clues-wrap">
+              <button
+                className="hint-toggle"
+                onClick={() => setRevealedClueCount((count) => Math.min(count + 1, exerciseClues.length))}
+                disabled={revealedClueCount >= exerciseClues.length}
+                aria-label="Reveal the next clue"
+              >
+                <Lightbulb size={17} />
+                {revealedClueCount === 0 ? 'Reveal a clue' : revealedClueCount < exerciseClues.length ? `Reveal next clue (${revealedClueCount}/${exerciseClues.length})` : 'All clues revealed'}
               </button>
-              {hintOpen && <p className="practice-hint">{renderLessonCopy(exercise.hint, lesson)}</p>}
+              {revealedClueCount > 0 && (
+                <ol className="practice-clues-list" aria-live="polite">
+                  {exerciseClues.slice(0, revealedClueCount).map((clue) => (
+                    <li className="practice-clue" key={clue.level}>
+                      <span>CLUE {clue.level}</span>
+                      <p>{renderLessonCopy(clue.text, lesson)}</p>
+                    </li>
+                  ))}
+                </ol>
+              )}
             </div>
           )}
           {!feedback ? (
@@ -554,6 +556,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                 </div>
               )}
               <p>{renderLessonCopy(feedback.explanation, lesson)}</p>
+              {revealedClueCount > 0 && <p className="clue-use-note">Solved after using {revealedClueCount} clue{revealedClueCount === 1 ? '' : 's'}.</p>}
               <div className="practice-feedback-actions">
                 {!feedback.correct && !isTest && <button className="secondary-button" onClick={retry}><RotateCcw size={17} /> Try again</button>}
                 <button ref={practiceContinueRef} className="primary-button" onClick={next}>{isLast ? (isTest ? 'Finish test' : 'Start mixed test') : 'Continue'} <ArrowRight size={19} /></button>
@@ -832,17 +835,27 @@ function VocabularyPage() {
 function ProgressPage({ progress, accuracy, onReset, onOpenLesson }: { progress: Progress; accuracy: number; onReset: () => void; onOpenLesson: (id: number) => void }) {
   const completed = progress.completedLessons.length
   const recentMistakes = progress.mistakes.slice(0, 8)
+  const unaidedAttempts = Math.max(0, progress.attempts - progress.assistedAttempts)
+  const unaidedCorrect = Math.max(0, progress.correct - progress.assistedCorrect)
+  const unaidedAccuracy = unaidedAttempts ? Math.round((unaidedCorrect / unaidedAttempts) * 100) : 0
   return <>
     <div className="page-heading-row"><div><div className="eyebrow"><span className="eyebrow-line" /> YOUR LEARNING DATA</div><h1>Progress <em>report.</em></h1><p>Your progress is stored locally in this browser. No account is required.</p></div><button className="quiet-button" onClick={onReset}><RotateCcw size={14} /> Reset progress</button></div>
-    <div className="progress-summary-grid"><div className="progress-summary-card"><div className="eyebrow">LESSONS COMPLETED</div><div className="big-stat">{completed}<span> / {lessons.length}</span></div><div className="progress-line"><span style={{ width: `${(completed / lessons.length) * 100}%` }} /></div></div><div className="progress-summary-card"><div className="eyebrow">ANSWER ACCURACY</div><div className="big-stat">{accuracy}<span>%</span></div><p>{progress.attempts} total attempts</p></div><div className="progress-summary-card"><div className="eyebrow">ITEMS TO REVIEW</div><div className="big-stat">{progress.mistakes.length}<span></span></div><p>Recent incorrect answers saved</p></div></div>
-    <section className="content-panel progress-course-panel"><div className="panel-heading"><span className="panel-number">01</span><div><div className="eyebrow">COURSE STATUS</div><h2>Lesson completion</h2></div></div>{lessons.map((lesson) => { const done = progress.completedLessons.includes(lesson.id); return <button className="progress-lesson-row" key={lesson.id} onClick={() => onOpenLesson(lesson.id)}><span className={`progress-check ${done ? 'done' : ''}`}>{done && <Check size={13} />}</span><span>{renderLessonCopy(lesson.title)}<small>{renderLessonCopy(lesson.subtitle)}</small></span><strong>{done ? 'Completed' : 'Not completed'}</strong><ArrowRight size={15} /></button> })}</section>
+    <div className="progress-summary-grid"><div className="progress-summary-card"><div className="eyebrow">LESSONS COMPLETED</div><div className="big-stat">{completed}<span> / {lessons.length}</span></div><div className="progress-line"><span style={{ width: `${(completed / lessons.length) * 100}%` }} /></div></div><div className="progress-summary-card"><div className="eyebrow">ANSWER ACCURACY</div><div className="big-stat">{accuracy}<span>%</span></div><p>{progress.attempts} total attempts · {progress.assistedAttempts} clue-assisted</p><p>Unaided accuracy: {unaidedAccuracy}% ({unaidedCorrect}/{unaidedAttempts})</p></div><div className="progress-summary-card"><div className="eyebrow">ITEMS TO REVIEW</div><div className="big-stat">{progress.mistakes.length}<span></span></div><p>Recent incorrect answers saved</p></div></div>
+    <section className="content-panel progress-course-panel">
+      <div className="panel-heading"><span className="panel-number">01</span><div><div className="eyebrow">COURSE STATUS</div><h2>Chapter completion</h2></div></div>
+      <CourseOutline
+        variant="progress"
+        completedLessonIds={progress.completedLessons}
+        onOpenLesson={onOpenLesson}
+      />
+    </section>
     <section className="content-panel mistakes-panel"><div className="panel-heading"><span className="panel-number">02</span><div><div className="eyebrow">REVIEW MATERIAL</div><h2>Recent mistakes</h2></div></div>{recentMistakes.length ? <div className="mistake-list">{recentMistakes.map((mistake, index) => {
       const mistakeLesson = lessons.find((lesson) => lesson.id === mistake.lessonId)
       return <div className="mistake-row" key={`${mistake.at}-${index}`}>
         <div className="mistake-mark"><X size={14} /></div>
         <div className="mistake-copy">
           <strong>{renderLessonCopy(mistake.prompt, mistakeLesson)}</strong>
-          <span>Your answer: {mistake.given ? renderSpanishAnswer(mistake.given, mistakeLesson) : '—'}</span>
+          <span>Your answer: {mistake.given ? renderSpanishAnswer(mistake.given, mistakeLesson) : '—'} · {mistake.cluesUsed ? `used ${mistake.cluesUsed} clues` : 'no clues used'}</span>
         </div>
         <div className="mistake-expected">
           <small>EXPECTED</small>

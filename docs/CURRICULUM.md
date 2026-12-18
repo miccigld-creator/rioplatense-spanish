@@ -24,7 +24,7 @@ Each lesson follows this sequence:
    - Recognition: choose the correct form from plausible alternatives.
    - Recall: produce a form or phrase without seeing the answer.
    - Application: use the target language in a short, meaningful context.
-4. **Mixed test:** a separate no-hint checkpoint mixes the lesson objectives. Lesson 5 also retrieves previously taught SER, ESTAR, and IR material.
+4. **Mixed test:** a separate checkpoint mixes the lesson objectives and selected earlier concepts. Questions offer optional progressive clues; answers reached with clues are recorded separately from unaided retrieval. Lesson 5 also retrieves previously taught SER, ESTAR, and IR material.
 5. **Spaced review:** after lesson completion, vocabulary, practice, and test prompts enter a local review queue. The first review is due after one day. Correct reviews progress through 3, 7, 14, 30, and 60-day intervals. An incorrect review resets the next interval to one day.
 
 Do not present an exercise before its required grammar and vocabulary. Do not assume a word is known merely because it is common. Learners may reopen completed stages; review must not lock past content.
@@ -66,6 +66,7 @@ Each exercise must include:
 - One or more exact, natural target answers.
 - Accepted variants for subject pronoun omission and legitimate gender alternatives where appropriate.
 - A brief explanation naming the relevant rule.
+- A stable exercise ID and at least one useful clue. Mixed-test questions require at least two progressive clue levels that do not reveal a complete accepted answer.
 - For recognition exercises, at least three plausible choices and one choice that matches an accepted answer.
 - For mixed-test questions, no hint that gives away the answer.
 
@@ -99,7 +100,9 @@ Before merging curriculum changes into `main`:
 - Use Rioplatense forms consistently.
 - Verify every objective contains a clear explanation and either relevant table rows or useful examples. Examples must add information rather than duplicate a table.
 - Verify every recognition option set includes a correct answer and plausible distractors.
-- Verify each lesson has a separate no-hint mixed test.
+- Verify each lesson has a separate mixed test with optional progressive clues.
+- Verify every practice puzzle and test question has a clue; test questions have at least two authored steps.
+- Verify new lessons reuse previously taught concepts and declare prerequisites, new concepts and learning outcomes in the curriculum manifest.
 - Add or update automated curriculum and review-scheduler tests for new rules.
 
 
@@ -115,3 +118,6 @@ The IPA dictionary is ready for use by the vocabulary deck; after UI integration
 - IPA is a pronunciation aid, not a replacement for listening to local speakers. Add audio only after the recording source and regional reading have been verified.
 
 References: RAE/ASALE, *Diccionario panhispánico de dudas*, entry “voseo” (https://www.rae.es/dpd/voseo); “Argentine Spanish”, *Journal of the International Phonetic Association* (https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/argentine-spanish/2B2B77C73AC33BDC2BBC79F242ADC682).
+
+
+See [Curriculum architecture](./CURRICULUM_ARCHITECTURE.md), [Global teaching standards](./TEACHING_STANDARDS.md), and [Curriculum schema](./CURRICULUM_SCHEMA.md) for the course-wide structure and authoring contract.

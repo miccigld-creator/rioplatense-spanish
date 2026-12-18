@@ -35,6 +35,21 @@ This roadmap is intentionally staged. Do not start AI, accounts, or backend work
 - [ ] Complete rendered-page accessibility and keyboard QA.
 - [ ] Add UI-level regression coverage for lesson stage progression.
 
+## Phase 1B — Formal curriculum system
+
+- [x] Define the CEFR level → chapter/theme → unit → lesson hierarchy.
+- [x] Map the eleven existing lessons into five A1 chapters and ten units.
+- [x] Define lesson types, observable outcomes and a concept inventory.
+- [x] Record prerequisites, new concepts and deliberate cumulative reuse for each existing lesson.
+- [x] Define global teaching standards for small teaching cycles, clue-supported puzzles, cumulative retrieval and assessment.
+- [x] Add stable IDs to the existing practice and test questions.
+- [x] Add a whole-curriculum validator and regression tests for hierarchy, sequencing, reuse and clue coverage.
+- [x] Replace flat lesson navigation with collapsible level/chapter/unit navigation.
+- [x] Add progressive clues to tests and distinguish clue-assisted from unaided accuracy.
+- [ ] Convert the eleven legacy staged lessons to interleaved explanation → guided puzzle → cumulative retrieval segments.
+- [ ] Add cumulative chapter examinations.
+- [ ] Add concept-linked remediation recommendations.
+
 ## Phase 2 — Content expansion
 
 - [x] Add the next A1 block: articles and nouns, adjective agreement, questions and negation, regular -AR verbs, regular -ER/-IR verbs, and everyday irregular verbs.

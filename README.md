@@ -11,7 +11,7 @@ The course uses a structured retrieval loop rather than a single explanation fol
 1. Focused learning objectives, each with a short explanation, relevant table rows, and examples.
 2. Vocabulary introduced one word at a time before it appears in exercises.
 3. Practice that alternates recognition, typed recall, and contextual application.
-4. A separate mixed test without hints.
+4. A separate mixed test with optional progressive clues. Clue-assisted and unaided results are tracked separately.
 5. Spaced review: first review after one day, then 3, 7, 14, 30, and 60-day intervals after successful retrieval. A missed review resets the next interval to one day.
 
 The course currently contains eleven connected beginner topics:
@@ -96,7 +96,11 @@ Limitations:
 ├── src/
 │   ├── App.tsx               # Application UI and learning flow
 │   ├── answer-check.ts       # Deterministic answer normalization/checking
-│   ├── data.ts               # Curriculum, lesson content, vocabulary, exercises
+│   ├── data.ts               # Lesson content, vocabulary, exercises with stable IDs
+│   ├── curriculum.ts         # CEFR levels, chapters, units, concepts and lesson plans
+│   ├── exercise-clues.ts     # Progressive clues and practice clue scaffolds
+│   ├── curriculum-validation.ts # Whole-course structure and sequencing validator
+│   ├── CourseOutline.tsx     # Hierarchical course navigation
 │   ├── ipa.ts                # Broad Buenos Aires IPA reference for taught vocabulary/forms
 │   ├── main.tsx              # Application entry point and SW registration
 │   ├── design-tokens.css     # Semantic visual design tokens and theme
@@ -142,7 +146,10 @@ Review `docs/DEPLOYMENT.md` before deployment. Do not add a custom domain, DNS r
 - [`docs/GITHUB_BOOTSTRAP.md`](./docs/GITHUB_BOOTSTRAP.md) — create the empty remote and push the prepared single-branch history.
 - [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — application structure and offline/data flow.
 - [`docs/DESIGN_SYSTEM.md`](./docs/DESIGN_SYSTEM.md) — semantic tokens, visual rules, and copy rendering conventions.
-- [`docs/CURRICULUM.md`](./docs/CURRICULUM.md) — lesson sequencing and content standards.
+- [`docs/CURRICULUM.md`](./docs/CURRICULUM.md) — lesson content and dialect rules.
+- [`docs/CURRICULUM_ARCHITECTURE.md`](./docs/CURRICULUM_ARCHITECTURE.md) — levels, chapters, units and learning outcomes.
+- [`docs/TEACHING_STANDARDS.md`](./docs/TEACHING_STANDARDS.md) — global teacher method, cumulative learning and progressive clues.
+- [`docs/CURRICULUM_SCHEMA.md`](./docs/CURRICULUM_SCHEMA.md) — machine-readable content model and validation contract.
 - [`docs/ROADMAP.md`](./docs/ROADMAP.md) — staged development plan.
 - [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) — isolated Cloudflare Worker deployment.
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md) — development and commit workflow.

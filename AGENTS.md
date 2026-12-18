@@ -19,7 +19,7 @@
 
 ## Design and content rules
 
-- Read docs/DESIGN_SYSTEM.md before changing UI or lesson copy.
+- Read docs/DESIGN_SYSTEM.md before changing UI or lesson copy. Before authoring or changing lessons, also read docs/CURRICULUM_ARCHITECTURE.md, docs/TEACHING_STANDARDS.md, and docs/CURRICULUM_SCHEMA.md.
 - Use src/design-tokens.css as the source of truth for color, typography, spacing, shape, motion, and layout tokens. Do not add one-off hex colors or component-specific font stacks.
 - Use explicit [[term]] markers only when a target pronoun is being taught as a term. Ordinary instructional “you” and “I” remain plain copy.
 - Keep recognition choices and accepted answers unmarked; display renderers style them without changing answer-check values.
@@ -33,7 +33,7 @@
 - Run `npm.cmd run check` locally before considering a change complete. If dependency installation or local verification is unavailable, state that limitation and do not claim the build passed.
 - Do not add GitHub Actions, CI workflows, or paid Git automation. Verification is manual and local unless the owner explicitly changes this constraint.
 - When changing generated bundles or PWA caching, update and test the service-worker precache behavior.
-- Add or update automated tests for answer checking and curriculum invariants.
+- Add or update automated tests for answer checking and curriculum invariants. The whole-course validator must be exercised by the ordinary test suite; do not substitute manual lesson-by-lesson checks.
 
 ## Documentation and handoff
 

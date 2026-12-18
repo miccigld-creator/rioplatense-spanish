@@ -3,6 +3,7 @@ export type Mistake = {
   prompt: string
   expected: string
   given: string
+  cluesUsed?: number
   at: number
 }
 
@@ -15,6 +16,7 @@ export type LessonCheckpoint = {
   answer?: string
   exerciseFeedback?: { correct: boolean; explanation: string; expected: string } | null
   hintOpen?: boolean
+  revealedClues?: number
   wordIndex?: number
   wordFlipped?: boolean
   wordTypedAnswer?: string
@@ -38,6 +40,8 @@ export type Progress = {
   completedLessons: number[]
   attempts: number
   correct: number
+  assistedAttempts: number
+  assistedCorrect: number
   mistakes: Mistake[]
   currentLessonId: number | null
   lessonCheckpoints: Record<number, LessonCheckpoint>
@@ -53,6 +57,8 @@ export const emptyProgress = (): Progress => ({
   completedLessons: [],
   attempts: 0,
   correct: 0,
+  assistedAttempts: 0,
+  assistedCorrect: 0,
   mistakes: [],
   currentLessonId: null,
   lessonCheckpoints: {},
@@ -64,6 +70,8 @@ export function normalizeProgress(value?: Partial<Progress> | null): Progress {
   return {
     ...emptyProgress(),
     ...value,
+    assistedAttempts: value?.assistedAttempts ?? 0,
+    assistedCorrect: value?.assistedCorrect ?? 0,
     lessonCheckpoints: value?.lessonCheckpoints ?? {},
     reviewItems: value?.reviewItems ?? [],
   }

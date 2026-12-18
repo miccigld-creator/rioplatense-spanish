@@ -69,5 +69,17 @@ The recovery mirror in localStorage uses the same `progress` key and is written 
 - Lesson content uses a wider desktop canvas while reading-heavy copy remains line-length constrained.
 - Vocabulary is taught as a sequential deck rather than a grid dump. Cards use perspective and a 3D Y-axis flip, show English on the front and Spanish on the back, support typed active recall, keyboard-first Enter/Ctrl+Enter/arrow-key navigation, and require an attempt or explicit reveal before moving forward.
 - The standalone Vocabulary page reuses the same sequential deck. Cards remain keyboard-focusable, touch-friendly, responsive, and respect reduced-motion preferences.
-- Lesson teaching is objective-based rather than one long rule page. Practice deliberately changes retrieval mode; a no-hint mixed test follows it. The review scheduler stores question prompts and accepted answers locally and does not require network access.
+- Lesson teaching is objective-based rather than one long rule page. Practice deliberately changes retrieval mode; a mixed test with optional progressive clues follows it. The review scheduler stores question prompts and accepted answers locally and does not require network access.
 - Layout changes must preserve focus visibility, touch target sizes, reduced-motion preferences, and readable foreground/background contrast.
+
+
+## Curriculum architecture and clue support
+
+- `src/curriculum.ts` defines the CEFR levels, chapters, units, concept inventory, lesson outcomes, prerequisites, introduced concepts and deliberate cumulative reuse.
+- `src/data.ts` retains the lesson body. Every exercise has a stable ID so support content remains associated with the correct prompt when lists are reordered.
+- `src/exercise-clues.ts` provides progressive test clues and practice clue scaffolds. Clues reveal one at a time; the full answer is never shown as a clue.
+- `src/curriculum-validation.ts` validates hierarchy placement, concept ordering, cumulative reuse, stable exercise IDs and clue coverage across the full curriculum.
+- `src/CourseOutline.tsx` displays levels, collapsible chapters, collapsible units and the selected unit's lessons. It never expands the entire lesson catalogue at once.
+- Progress records both clue-assisted attempts and clue-assisted correct answers. The progress screen reports unaided accuracy separately from overall accuracy.
+
+The current eleven lessons are mapped to the hierarchy but retain the legacy staged lesson flow. The target for new content is an interleaved teacher cycle: explain one concept, model it, practise it immediately, then retrieve earlier concepts in a new context. The old lessons still need a separate runtime/content migration to that cycle. Chapter examinations and concept-driven remediation are also future capabilities, not current runtime features.
