@@ -1,4 +1,4 @@
-import { expandedA1Lessons } from './expanded-a1-lessons'
+import { expandedA1Lessons } from './expanded-a1-lessons.ts'
 
 export type Vocab = {
   spanish: string
