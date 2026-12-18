@@ -101,3 +101,17 @@ Before merging curriculum changes into `main`:
 - Verify every recognition option set includes a correct answer and plausible distractors.
 - Verify each lesson has a separate no-hint mixed test.
 - Add or update automated curriculum and review-scheduler tests for new rules.
+
+
+## Buenos Aires IPA convention
+
+The vocabulary deck displays broad IPA after a card is revealed. Use these conventions consistently:
+
+- Use slash-delimited broad transcriptions and mark primary lexical stress with \`ˈ\` before the stressed syllable.
+- Model Argentine seseo: /s/, /z/, and soft /c/ correspond to /s/; do not use /θ/.
+- Model the common Buenos Aires rehilado realization of written \`y\` and \`ll\` as /ʃ/. The voiced postalveolar /ʒ/ is also used by some speakers; do not present either realization as universal.
+- Keep transcriptions broad. Do not encode variable aspiration/deletion of syllable-final /s/ or every connected-speech allophone.
+- Teach the local present-indicative voseo forms and stress: \`hablás\`, \`comés\`, \`vivís\`, \`tenés\`, \`querés\`, \`podés\`. Do not teach \`comís\` as the standard Buenos Aires target.
+- IPA is a pronunciation aid, not a replacement for listening to local speakers. Add audio only after the recording source and regional reading have been verified.
+
+References: RAE/ASALE, *Diccionario panhispánico de dudas*, entry “voseo” (https://www.rae.es/dpd/voseo); “Argentine Spanish”, *Journal of the International Phonetic Association* (https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/argentine-spanish/2B2B77C73AC33BDC2BBC79F242ADC682).

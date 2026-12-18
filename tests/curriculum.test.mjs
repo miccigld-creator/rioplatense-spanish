@@ -61,7 +61,10 @@ test('recognition questions have selectable options matching an accepted answer'
       if (exercise.mode !== 'recognize') continue
       assert.ok((exercise.choices?.length ?? 0) >= 3, `${lesson.title}: recognition needs plausible distractors`)
       assert.ok(exercise.choices?.every((choice) => !choice.includes('[[')), `${lesson.title}: recognition choices must remain plain for answer checking`)
-      assert.ok(exercise.choices?.some((choice) => checkAnswer(choice, exercise.answers)), `${lesson.title}: no choice matches the accepted answer`)
+      const matchingChoices = exercise.choices?.filter((choice) => checkAnswer(choice, exercise.answers)) ?? []
+      assert.equal(matchingChoices.length, 1, `${lesson.title}: recognition must have exactly one correct choice`)
+      const normalizedChoices = exercise.choices?.map((choice) => choice.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[¿?¡!.,;:]/g, '').replace(/\\s+/g, ' ').trim()) ?? []
+      assert.equal(new Set(normalizedChoices).size, normalizedChoices.length, `${lesson.title}: recognition choices must be unique`)
     }
   }
 })
@@ -339,4 +342,67 @@ test('personal pronoun vocabulary deck matches the pronoun lesson', () => {
     pronouns?.vocabulary.map((word) => word.spanish),
     ['yo', 'vos', 'él', 'ella', 'usted', 'nosotros / nosotras', 'ustedes', 'ellos / ellas'],
   )
+})
+
+test('accepted-answer alternatives are unique after answer normalization', () => {
+  const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[¿?¡!.,;:]/g, '').replace(/\s+/g, ' ').trim()
+  for (const lesson of lessons) {
+    for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
+      const normalized = exercise.answers.map(normalize)
+      assert.equal(new Set(normalized).size, normalized.length, lesson.title + ': redundant accepted answer in ' + exercise.prompt)
+    }
+  }
+})
+
+test('practice and mixed-test prompts do not repeat the same question', () => {
+  for (const lesson of lessons) {
+    const practice = new Set(lesson.exercises.map((exercise) => exercise.prompt.normalize('NFC').toLowerCase().trim()))
+    for (const exercise of lesson.testExercises) {
+      assert.ok(!practice.has(exercise.prompt.normalize('NFC').toLowerCase().trim()), lesson.title + ': repeated prompt ' + exercise.prompt)
+    }
+  }
+})
+
+test('every lesson includes contextual application rather than only isolated translation drills', () => {
+  const context = /\b(?:at|before|after|when|someone|a friend|your friend|a coworker|you are|you get|you see|ask|tell|introducing|server|station)\b/iu
+  for (const lesson of lessons) {
+    const applications = lesson.exercises.filter((exercise) => (exercise.mode ?? 'apply') === 'apply')
+    assert.ok(applications.length > 0, lesson.title + ': missing application')
+    assert.ok(applications.some((exercise) => context.test(exercise.prompt)), lesson.title + ': no contextual application prompt')
+  }
+})
+
+test('exercise answers use vocabulary and forms introduced by the current lesson or an earlier lesson', () => {
+  const functionWords = new Set(['a', 'al', 'de', 'del', 'en', 'y', 'o', 'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'por', 'para', 'con', 'no', 'sí', 'yo', 'vos', 'él', 'ella', 'usted', 'nosotros', 'nosotras', 'ustedes', 'ellos', 'ellas'])
+  const words = (value) => value.replace(/\[\[([^\]]+)\]\]/gu, '$1').normalize('NFD').replace(/[\u0300-\u036f]/gu, '').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
+  for (const lesson of lessons) {
+    const known = new Set(functionWords)
+    const add = (value) => words(value).forEach((word) => known.add(word))
+    for (const prior of lessons.filter((item) => item.id <= lesson.id)) {
+      for (const item of prior.vocabulary) {
+        add(item.spanish)
+        for (const variant of item.spanish.split(/\s*\/\s*/u)) {
+          const bare = variant.replace(/^(?:el|la|los|las|un|una|unos|unas)\s+/iu, '')
+          for (const word of words(bare)) {
+            if (/^[\p{L}]+$/u.test(word) && !/(?:ar|er|ir)$/u.test(word)) {
+              const plural = word.endsWith('z') ? word.slice(0, -1) + 'ces' : /[aeiou]$/u.test(word) ? word + 's' : word + 'es'
+              known.add(plural)
+            }
+            if (/ar$/u.test(word)) ['o', 'ás', 'a', 'amos', 'an'].forEach((ending) => known.add(word.slice(0, -2) + ending))
+            if (/er$/u.test(word)) ['o', 'és', 'e', 'emos', 'en'].forEach((ending) => known.add(word.slice(0, -2) + ending))
+            if (/ir$/u.test(word)) ['o', 'ís', 'e', 'imos', 'en'].forEach((ending) => known.add(word.slice(0, -2) + ending))
+          }
+        }
+      }
+      for (const row of prior.table ?? []) { add(row.person); add(row.form) }
+      for (const example of [...prior.examples, ...prior.objectives.flatMap((objective) => objective.examples ?? [])]) add(example.spanish)
+      for (const copy of [prior.intro, prior.rule, prior.takeaway, ...prior.objectives.flatMap((objective) => objective.explanation)]) {
+        for (const match of copy.matchAll(/\[\[([^\]]+)\]\]/gu)) add(match[1])
+      }
+    }
+    for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
+      const unknown = [...new Set(words(exercise.answers.join(' ')).filter((word) => !known.has(word)))]
+      assert.deepEqual(unknown, [], lesson.title + ': answer includes not-yet-taught token(s) in ' + exercise.prompt)
+    }
+  }
 })

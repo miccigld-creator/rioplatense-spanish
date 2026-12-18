@@ -1,83 +1,72 @@
-# Project state and new-conversation handoff
+# Roadmap
 
-Updated: 2026-12-18
-Application version: 0.1.0
-Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
-Canonical branch: main (single-branch policy)
-Current implementation head: see main branch in canonical repository; browser QA and local build still required.
+This roadmap is intentionally staged. Do not start AI, accounts, or backend work before the core lesson experience is verified.
 
-## Start here in a new conversation
+## Phase 0 — Stabilize the foundation
 
-Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README.md, docs/ARCHITECTURE.md, docs/CURRICULUM.md, docs/ROADMAP.md, and docs/UI_RESEARCH.md before changing code. Inspect the current remote head and local git status; never assume a past chat accurately represents the repository.
+- [x] Build the five-lesson beginner course.
+- [x] Add answer-check and curriculum tests.
+- [x] Add local progress storage.
+- [x] Add PWA manifest and precache generation.
+- [x] Document the architecture and handoff process.
+- [x] Create and maintain the GitHub repository on `main`.
+- [x] Generate and commit `package-lock.json`.
+- [ ] Run the full test suite and production build locally with `npm.cmd run check`.
+- [ ] Verify installed PWA and offline behavior on desktop and mobile.
 
-## Product requirements
+## Phase 1 — Improve the offline learning loop
 
-- Target dialect: everyday Buenos Aires / Rioplatense Spanish.
-- Use voseo: vos, sos, tenés, estás, podés, and natural voseo imperatives.
-- Teaching instructions and grammar explanations are in English.
-- Introduce grammar and all vocabulary before using them in exercises.
-- Keep completed lessons and stages directly accessible. Do not lock past material after completion.
-- Default interface copy should be concise and task-focused.
-- Maintain one branch only: main, unless the owner explicitly changes this rule.
-- Do not attach the app to the user's existing Cloudflare website, domain, DNS, routes, or deployment pipeline.
+- [x] Replace the dense lesson page with objective-based Learn → Words → Practice → Test stages.
+- [x] Simplify the home screen around the next lesson and course progress.
+- [x] Increase the type scale and primary control sizes.
+- [x] Add an app-wide semantic design-token system for the graphite/blue interface.
+- [x] Define high-contrast text/action tokens and restrained semantic state colors.
+- [x] Apply graphite surfaces, cool-grey text, and blue interactive accents across all app views.
+- [x] Define responsive vocabulary-card aspect ratios and minimum heights.
+- [x] Keep typography local/system-based so the UI does not depend on a font CDN.
+- [ ] Visually QA all app screens at desktop, tablet, and mobile widths.
+- [ ] Let students mark individual vocabulary cards as known/learning.
+- [x] Add objective-based lesson units with short explanations and examples.
+- [x] Mix recognition, typed recall, contextual application, and a separate no-hint mixed test.
+- [x] Add a dedicated review queue for lesson practice and test items.
+- [x] Add local spaced repetition with 1, 3, 7, 14, 30, and 60-day intervals; reset to one day after a miss.
+- [ ] Add item-level mastery reporting and calibration from actual learner performance.
+- [ ] Add export/import of local progress as a JSON backup.
+- [ ] Complete rendered-page accessibility and keyboard QA.
+- [ ] Add UI-level regression coverage for lesson stage progression.
 
-## Current implemented scope
+## Phase 2 — Content expansion
 
-- React + TypeScript + Vite single-page PWA; eleven authored lessons: personal pronouns, SER, ESTAR, IR, TENER, articles and nouns, adjective agreement, questions and negation, regular -AR verbs, regular -ER/-IR verbs, and everyday irregular verbs.
-- Every topic is divided into three or more focused objectives. The adjective-agreement and irregular-verb lessons use four objectives; objectives show relevant table rows or contextual examples without repeating the same material.
-- Each lesson follows Learn → Words → Practice → Test. The mixed Test is separate and has no hints.
-- Practice combines three types of retrieval: multiple-choice recognition, typed recall, and contextual application. Existing deterministic answer checking remains offline-capable.
-- TENER includes cumulative application prompts that retrieve earlier SER, ESTAR, and IR material.
-- Lessons 6–11 extend the A1 sequence with definite/indefinite articles and noun gender/number, adjective agreement, question words and negation, regular -AR/-ER/-IR present-tense patterns, and everyday HACER/QUERER/PODER forms. New content continues to use Buenos Aires voseo.
-- The content audit revised all eleven lessons: removed table/example repetition, improved contextual examples, aligned Lesson 1's flashcards with its pronoun topic, eliminated Lesson 5's premature article dependency, clarified the stressed-initial-/a/ article exception, taught feminine adjective agreement with el agua, and added a side-by-side HACER/QUERER/PODER reference.
-- Vocabulary is introduced before exercises using the sequential flashcard deck; accepted gender/article variants are checked against the authored alternatives.
-- A local spaced-review queue now includes lesson vocabulary, Practice prompts, and Test prompts. The first review is due after one day. Successful reviews advance through 3, 7, 14, 30, and 60-day intervals; a missed answer resets the interval to one day.
-- The Review page displays due items as typed-recall prompts. Review due count is visible in the sidebar and the course overview.
-- Lesson highlighting is data-driven: target terms come from the active lesson's vocabulary deck, conjugation table, and explicit Spanish [[term]] annotations. English cue words such as [[I]] and [[you]] remain local to their marked occurrences. Single-letter targets such as [[a]] are explicit in mixed English copy and can be derived from the vocabulary deck in Spanish-only answer displays. Recognition choices and accepted answers stay raw for deterministic matching. Whole-word matching uses Unicode-aware boundaries.
-- Lesson explanations are split into intentional paragraphs. The personal-pronoun mapping table puts Spanish PRONOUN first and English MEANING second; the lexical item in each column is highlighted while qualifiers remain plain. Lesson objectives use the table as the mapping source and do not repeat the same mapping under EXAMPLES.
-- Progress, recent mistakes, current lesson, per-lesson objective/stage checkpoints, and review intervals are stored locally in IndexedDB with a synchronous localStorage recovery mirror. Refresh restores the current lesson checkpoint.
-- Completed lessons can be reopened at Learn, Words, Practice, or Test. Reopening Learn starts at the first objective; reopening Words starts the vocabulary deck from the first card.
-- PWA manifest and custom service worker with generated precache manifest.
-- Cloudflare Wrangler configuration for an isolated Worker named rioplatense-spanish, without custom-domain routes.
-- Exact dependency versions and npm install-script approvals for esbuild and workerd are recorded in package files.
+- [x] Add the next A1 block: articles and nouns, adjective agreement, questions and negation, regular -AR verbs, regular -ER/-IR verbs, and everyday irregular verbs.
+- [ ] Complete the remaining A1 grammar and communication goals in a coherent sequence.
+- [ ] Add practical Buenos Aires contexts: shops, transport, work, housing, appointments, and social conversation.
+- [x] Audit and revise all eleven lessons for grammar accuracy, vocabulary sequencing, useful examples, and Rioplatense naturalness.
+- [ ] Run the revised curriculum tests and production build locally; complete browser QA before release.
 
-## Current UI
+## Phase 3 — Audio and visuals
 
-- The app uses a dark graphite canvas and surfaces, cool grey text, and a restrained blue interaction accent. Green is reserved for success, amber for caution, and muted red for incorrect states.
-- src/design-tokens.css is the source of truth for semantic color, typography, spacing, radius, shadow, motion, focus, and layout tokens. It loads after src/styles.css so the token-driven skin is consistent across all screens.
-- The browser theme color, PWA manifest, and icon are aligned with the graphite/blue palette.
-- Desktop uses a centered content canvas beside navigation; mobile uses a dismissible navigation drawer.
-- Lesson flow has four stages: Learn, Words, Practice, and Test. Review, Vocabulary, and Progress are separate destinations.
-- Vocabulary cards use the sequential 3D deck, with English meaning on the front and Spanish on the back. Keyboard controls: Enter checks; Ctrl+Enter reveals; Enter or ArrowRight advances after check/reveal; ArrowLeft goes back; Space flips the focused card.
-- Term chips are derived from the active lesson's target set and explicit annotations, rather than a hardcoded pronoun list. The renderer is used in lesson copy, expected answers, feedback, spaced review, and recent mistakes. Recognition choices are deliberately plain text so the options remain easy to scan. Ordinary instructional pronouns remain plain.
-- Typography uses local system fonts only. No external font/CDN request is required for the core app.
-- Representative token contrast pairs are documented in docs/UI_RESEARCH.md. Rendered-page contrast, focus, and layout still require browser QA.
+- [ ] Add short pronunciation recordings with a documented source/licence.
+- [ ] Add optional listening discrimination exercises.
+- [ ] Add a coherent set of generated/custom vocabulary illustrations.
+- [ ] Keep all required lesson content available offline.
 
-## Verification status
+## Phase 4 — Optional online tutor
 
-- The earlier learning-flow implementation passed 20 tests and a TypeScript/Vite build in a previous GitHub Actions run. That result predates the current design-token, copy-rendering, and eleven-lesson curriculum changes and does not verify this update.
-- Local verification after the curriculum sync: all 57 tests passed. The TypeScript/Vite build then found an undeclared `note` property on one objective example; that redundant field has been removed in the latest main commit. Re-run `npm.cmd run check` to verify the corrected build. Browser QA remains outstanding.
-- The push-triggered GitHub Actions workflow has been removed to avoid paid automatic CI. Do not rely on remote automation.
-- The curriculum tests expect eleven lessons and cover the stressed-/a/ `el agua` rule, feminine adjective agreement, retrieval-mode coverage, example duplication, the irregular-verb comparison table, and Lesson 5's vocabulary sequence. They have not yet been run locally.
-- Dedicated tests cover token presence, primary-action contrast, responsive/reduced-motion rules, lesson-driven vocabulary highlighting, Unicode boundaries, explicit single-letter targets, and answer-value integrity; the full suite has not yet been run locally.
-- TypeScript compilation, the production build, and browser QA have not been run for the current changes.
-- No production deployment has been performed.
-- No automated GitHub Actions workflow is enabled; all verification is manual and local.
+- [ ] Define a separate Worker API boundary.
+- [ ] Add Gemini or another provider through server-side secrets only.
+- [ ] Keep AI suggestions separate from deterministic answer checking.
+- [ ] Add usage limits, error handling, privacy disclosures, and a no-AI fallback.
+- [ ] Avoid making the online model necessary to complete the course.
 
-## Known limitations
+## Phase 5 — Optional synchronization
 
-- No video-based virtual teacher, recorded explanations, or live tutor. This adopts the instructional sequence and retrieval architecture, not Puzzle English's media or tutoring products.
-- The first spaced-review interval is a fixed one-day delay; no learner-performance calibration or adaptive difficulty model is implemented.
-- Review prompts are authored vocabulary and exercise questions, not automatic AI-generated dialogue.
-- Vocabulary currently uses authored emoji symbols; generated illustration assets and audio have not yet been added.
-- No accounts, cloud database, or cross-device synchronization.
-- Offline behavior still needs testing against the production preview on desktop and mobile.
-- Full rendered accessibility, focus, and layout checks remain outstanding.
+- [ ] Define an account requirement and privacy model first.
+- [ ] Add remote persistence only if multi-device access is needed.
+- [ ] Implement schema migrations, conflict handling, export, and account deletion.
 
-## Immediate next steps
+## Out of scope until explicitly approved
 
-1. Pull the latest `main` and run `npm.cmd run check` locally; resolve curriculum, TypeScript, or production-build failures.
-2. Inspect Learn, Words, Practice, Test, Review, Vocabulary, and Progress at 1280px desktop, tablet, and 390px mobile widths.
-3. Check clipping, horizontal scrolling, choice selection, keyboard focus, lesson checkpoint restoration, and stage navigation.
-4. Test full lesson completion and verify review due dates using scheduler unit tests.
-5. Test PWA installation and offline behavior using `npm.cmd run preview`.
+- Paid subscriptions or monetization.
+- Public social profiles, leaderboards, or chat.
+- Automatically generated curriculum without review.
+- A native mobile application.
