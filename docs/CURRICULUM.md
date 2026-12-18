@@ -74,6 +74,12 @@ The deterministic checker ignores case, accents, and basic punctuation. It still
 | 3 | ESTAR | Singular forms, plural forms, location and states |
 | 4 | IR | Singular forms, plural forms, destinations and the `al` contraction |
 | 5 | TENER | Singular forms, plural forms, possession and everyday needs; cumulative retrieval |
+| 6 | Articles and nouns | Definite and indefinite articles, grammatical gender, and plural nouns |
+| 7 | Adjective agreement | Gender and number agreement; adjectives with stable gender forms |
+| 8 | Questions and negation | Yes/no questions, question words, and `no` before the conjugated verb |
+| 9 | Regular -AR verbs | Present-tense endings, including the Buenos Aires `vos` form |
+| 10 | Regular -ER and -IR verbs | Present-tense endings and the distinction between their `nosotros` forms |
+| 11 | Everyday irregular verbs | Common present-tense forms of HACER, QUERER, and PODER |
 
 ## Quality checks
 
