@@ -1,6 +1,6 @@
-import { lessons, type Lesson } from './data'
-import { curriculumDefinition, type CurriculumDefinition } from './curriculum'
-import { getAuthoredTestClueKeys, getExerciseClues } from './exercise-clues'
+import { lessons, type Lesson } from './data.ts'
+import { curriculumDefinition, type CurriculumDefinition } from './curriculum.ts'
+import { getAuthoredTestClueKeys, getExerciseClues } from './exercise-clues.ts'
 
 export type CurriculumIssue = { code: string; path: string; message: string }
 
