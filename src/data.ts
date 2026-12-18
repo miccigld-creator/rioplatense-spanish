@@ -436,13 +436,14 @@ export const lessons: Lesson[] = [
         title: 'Choose the definite article',
         explanation: [
           'A singular masculine noun normally uses el. A singular feminine noun normally uses la: el libro, la mesa.',
-          'Gender is a grammatical feature of the noun, not necessarily the real-world gender of the thing. Endings are clues, not a complete rule, so memorize the noun with its article.',
+          'Gender is a grammatical feature of the noun, not necessarily the real-world gender of the thing. Endings are clues, not a complete rule, so memorize the noun with its article. One common exception: feminine nouns beginning with a stressed a use el in the singular: el agua. The noun is still feminine, so its plural is las aguas.',
         ],
         examples: [
           { spanish: 'el libro', english: 'the book' },
           { spanish: 'la mesa', english: 'the table' },
           { spanish: 'el café', english: 'the coffee' },
           { spanish: 'la estación', english: 'the station' },
+          { spanish: 'el agua', english: 'the water', note: 'Agua is feminine, although it uses el in the singular.' },
         ],
       },
       {
@@ -474,6 +475,7 @@ export const lessons: Lesson[] = [
     examples: [
       { spanish: 'El libro está acá.', english: 'The book is here.' },
       { spanish: 'La mesa está en casa.', english: 'The table is at home.' },
+      { spanish: 'El agua está acá.', english: 'The water is here.' },
       { spanish: 'Tengo dos libros.', english: 'I have two books.' },
       { spanish: 'Un café, por favor.', english: 'A coffee, please.' },
     ],
@@ -487,6 +489,7 @@ export const lessons: Lesson[] = [
       { spanish: 'el café', english: 'the coffee', symbol: '☕', color: 'gold' },
       { spanish: 'la ciudad', english: 'the city', symbol: '🏙️', color: 'clay' },
       { spanish: 'la estación', english: 'the station', symbol: '🚉', color: 'blue' },
+      { spanish: 'el agua', english: 'the water', symbol: '💧', color: 'blue' },
       { spanish: 'el lápiz', english: 'the pencil', symbol: '✏️', color: 'gold' },
       { spanish: 'dos', english: 'two', symbol: '2️⃣', color: 'sage' },
       { spanish: 'por favor', english: 'please', symbol: '🙏', color: 'clay' },
@@ -813,7 +816,6 @@ export const lessons: Lesson[] = [
       { spanish: 'el almuerzo', english: 'lunch', symbol: '🥗', color: 'sage' },
       { spanish: 'la cena', english: 'dinner', symbol: '🍝', color: 'clay' },
       { spanish: 'el barrio', english: 'the neighbourhood', symbol: '🏘️', color: 'blue' },
-      { spanish: 'el agua', english: 'the water', symbol: '💧', color: 'blue' },
     ],
     exercises: [
       { mode: 'recognize', prompt: 'Complete: “[[[[Vos]]]] ___ en Buenos Aires.”', choices: ['vivís', 'vivo', 'vive', 'viven'], answers: ['vivís'], explanation: 'The [[vos]] form of vivir is vivís.' },
