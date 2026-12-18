@@ -1,4 +1,5 @@
 import type { Exercise } from './data'
+import { lessons } from './data.ts'
 
 export type ExercisePhase = 'practice' | 'test'
 export type ExerciseClue = {
@@ -50,6 +51,9 @@ const authoredTestClues: Record<string, Omit<ExerciseClue, 'source'>[]> = {
 }
 
 export function getExerciseClues(phase: ExercisePhase, exercise: Exercise): ExerciseClue[] {
+  if (exercise.clues?.length) {
+    return exercise.clues.map((clue) => ({ ...clue, source: 'authored' }))
+  }
   const authored = authoredTestClues[exercise.id]
   if (authored) return authored.map((clue) => ({ ...clue, source: 'authored' }))
   if (phase === 'test') return []
@@ -65,5 +69,8 @@ export function getExerciseClues(phase: ExercisePhase, exercise: Exercise): Exer
 }
 
 export function getAuthoredTestClueKeys() {
-  return Object.keys(authoredTestClues)
+  const inlineAuthoredKeys = lessons.flatMap((lesson) =>
+    lesson.testExercises.filter((exercise) => (exercise.clues?.length ?? 0) >= 2).map((exercise) => exercise.id),
+  )
+  return [...new Set([...Object.keys(authoredTestClues), ...inlineAuthoredKeys])]
 }
