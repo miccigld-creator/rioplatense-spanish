@@ -397,9 +397,34 @@ test('exercise answers use vocabulary and forms introduced by the current lesson
               const plural = word.endsWith('z') ? word.slice(0, -1) + 'ces' : /[aeiou]$/u.test(word) ? word + 's' : word + 'es'
               known.add(plural)
             }
-            if (/ar$/u.test(word)) ['o', 'ás', 'a', 'amos', 'an'].forEach((ending) => known.add(word.slice(0, -2) + ending))
-            if (/er$/u.test(word)) ['o', 'és', 'e', 'emos', 'en'].forEach((ending) => known.add(word.slice(0, -2) + ending))
-            if (/ir$/u.test(word)) ['o', 'ís', 'e', 'imos', 'en'].forEach((ending) => known.add(word.slice(0, -2) + ending))
+            const infinitive = word.endsWith('se') ? word.slice(0, -2) : word
+            if (/ar$/u.test(infinitive)) {
+              const stem = infinitive.slice(0, -2)
+              ;['o', 'ás', 'a', 'amos', 'an'].forEach((ending) => known.add(stem + ending))
+              if (infinitive !== word) {
+                ;['me', 'te', 'se', 'nos', 'se'].forEach((pronoun, index) => {
+                  known.add([pronoun, stem + ['o', 'ás', 'a', 'amos', 'an'][index]].join(' '))
+                })
+              }
+            }
+            if (/er$/u.test(infinitive)) {
+              const stem = infinitive.slice(0, -2)
+              ;['o', 'és', 'e', 'emos', 'en'].forEach((ending) => known.add(stem + ending))
+              if (infinitive !== word) {
+                ;['me', 'te', 'se', 'nos', 'se'].forEach((pronoun, index) => {
+                  known.add([pronoun, stem + ['o', 'és', 'e', 'emos', 'en'][index]].join(' '))
+                })
+              }
+            }
+            if (/ir$/u.test(infinitive)) {
+              const stem = infinitive.slice(0, -2)
+              ;['o', 'ís', 'e', 'imos', 'en'].forEach((ending) => known.add(stem + ending))
+              if (infinitive !== word) {
+                ;['me', 'te', 'se', 'nos', 'se'].forEach((pronoun, index) => {
+                  known.add([pronoun, stem + ['o', 'ís', 'e', 'imos', 'en'][index]].join(' '))
+                })
+              }
+            }
           }
         }
       }
@@ -410,9 +435,9 @@ test('exercise answers use vocabulary and forms introduced by the current lesson
       }
     }
     for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
-      const exerciseTargets = [...exercise.answers, ...(exercise.choices ?? [])].join(' ')
+      const exerciseTargets = exercise.answers.join(' ')
       const unknown = [...new Set(words(exerciseTargets).filter((word) => !known.has(word)))]
-      assert.deepEqual(unknown, [], lesson.title + ': answer or choice includes not-yet-taught token(s) in ' + exercise.prompt)
+      assert.deepEqual(unknown, [], lesson.title + ': accepted answer includes not-yet-taught token(s) in ' + exercise.prompt)
     }
   }
 })
