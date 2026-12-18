@@ -196,21 +196,21 @@ function buildLesson(draft: Draft): Lesson {
 
   return {
     id: draft.id,
-    title: draft.title,
-    subtitle: draft.subtitle,
+    title: markVisiblePronouns(draft.title),
+    subtitle: markVisiblePronouns(draft.subtitle),
     category: draft.unitId,
     duration: '7 min',
     intro: markVisiblePronouns(draft.rule),
     objectives: [
       {
-        title: draft.subtitle,
+        title: markVisiblePronouns(draft.subtitle),
         explanation: [
           markVisiblePronouns(draft.rule),
           markVisiblePronouns('Identify the target form or expression in this model: ' + firstExample[0]),
         ],
       },
       {
-        title: 'Produce a complete response using ' + draft.title.toLocaleLowerCase(),
+        title: markVisiblePronouns('Produce a complete response using ' + draft.title.toLocaleLowerCase()),
         explanation: [
           'Move from recognizing the pattern to retrieving it without copying the model.',
           markVisiblePronouns('Use this second example to check word order and form: ' + secondExample[0]),
