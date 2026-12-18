@@ -1,6 +1,6 @@
 # Project state and new-conversation handoff
 
-Updated: 2026-12-17
+Updated: 2026-12-18
 Application version: 0.1.0
 Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
 Canonical branch: main (single-branch policy)
@@ -23,11 +23,12 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 ## Current implemented scope
 
-- React + TypeScript + Vite single-page PWA; five topics remain: personal pronouns, SER, ESTAR, IR, TENER.
+- React + TypeScript + Vite single-page PWA; eleven authored lessons: personal pronouns, SER, ESTAR, IR, TENER, articles and nouns, adjective agreement, questions and negation, regular -AR verbs, regular -ER/-IR verbs, and everyday irregular verbs.
 - Every topic is divided into three focused objectives. Each objective has a short explanation, contextual examples, and relevant conjugation rows where applicable.
 - Each lesson follows Learn → Words → Practice → Test. The mixed Test is separate and has no hints.
 - Practice combines three types of retrieval: multiple-choice recognition, typed recall, and contextual application. Existing deterministic answer checking remains offline-capable.
 - TENER includes cumulative application prompts that retrieve earlier SER, ESTAR, and IR material.
+- Lessons 6–11 extend the A1 sequence with definite/indefinite articles and noun gender/number, adjective agreement, question words and negation, regular -AR/-ER/-IR present-tense patterns, and everyday HACER/QUERER/PODER forms. New content continues to use Buenos Aires voseo.
 - Vocabulary is introduced before exercises using the sequential flashcard deck; accepted gender/article variants are checked against the authored alternatives.
 - A local spaced-review queue now includes lesson vocabulary, Practice prompts, and Test prompts. The first review is due after one day. Successful reviews advance through 3, 7, 14, 30, and 60-day intervals; a missed answer resets the interval to one day.
 - The Review page displays due items as typed-recall prompts. Review due count is visible in the sidebar and the course overview.
@@ -53,9 +54,10 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 ## Verification status
 
-- The earlier learning-flow implementation passed 20 tests and a TypeScript/Vite build in a previous GitHub Actions run. That result predates the current design-token and copy-rendering changes and does not verify this update.
+- The earlier learning-flow implementation passed 20 tests and a TypeScript/Vite build in a previous GitHub Actions run. That result predates the current design-token, copy-rendering, and eleven-lesson curriculum changes and does not verify this update.
+- The curriculum expansion was written directly to GitHub `main`. The local working tree was not available to this session, so `npm.cmd run check`, TypeScript/Vite build, and browser QA have not been run for lessons 6–11.
 - The push-triggered GitHub Actions workflow has been removed to avoid paid automatic CI. Do not rely on remote automation.
-- Static source audit confirms that visible curriculum copy has no unmarked yo/vos/tú terms, all 10 recognition choice sets and 46 accepted-answer sets remain free of display markup, and design tokens load after the structural stylesheet.
+- The curriculum test now expects eleven lessons and includes a regression check for the feminine noun exception `el agua`; the expanded lesson data has not yet been run through the local test suite.
 - Dedicated tests cover token presence, primary-action contrast, responsive/reduced-motion rules, lesson-driven vocabulary highlighting, Unicode boundaries, explicit single-letter targets, and answer-value integrity; the full suite has not yet been run locally.
 - TypeScript compilation, the production build, and browser QA have not been run for the current changes.
 - No production deployment has been performed.
@@ -73,9 +75,9 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 ## Immediate next steps
 
-1. Pull the latest main and run `npm.cmd run check` locally.
-2. Inspect Learn, Words, Practice, Test, Review, Vocabulary, and Progress at 1280px desktop, tablet, and 390px mobile widths.
-3. Check clipping, horizontal scrolling, choice selection, keyboard focus, lesson checkpoint restoration, and stage navigation.
-4. Test a full lesson completion, then verify review due dates by adjusting test data or using the scheduler unit tests; do not wait for a real day-long interval during QA.
-5. Test PWA installation and offline behavior using `npm.cmd run preview`.
-6. Review all five lessons for natural Buenos Aires usage and verify the explicit term markers in context.
+1. Pull the latest `main` and run `npm.cmd run check` locally; fix any curriculum or TypeScript failures before proceeding.
+2. Review all eleven lessons for vocabulary sequencing, grammatical accuracy, and natural Buenos Aires usage. Pay particular attention to the article exception `el agua` and the -ER/-IR voseo endings.
+3. Inspect Learn, Words, Practice, Test, Review, Vocabulary, and Progress at 1280px desktop, tablet, and 390px mobile widths.
+4. Check clipping, horizontal scrolling, choice selection, keyboard focus, lesson checkpoint restoration, and stage navigation.
+5. Test a full lesson completion, then verify review due dates by adjusting test data or using the scheduler unit tests; do not wait for a real day-long interval during QA.
+6. Test PWA installation and offline behavior using `npm.cmd run preview`.
