@@ -4,11 +4,30 @@ import { lessons } from '../src/data.ts'
 import { emptyProgress, normalizeProgress } from '../src/storage.ts'
 import { checkAnswer } from '../src/answer-check.ts'
 
-test('has the expected five beginner foundation lessons in order', () => {
-  assert.deepEqual(lessons.map((lesson) => lesson.id), [1, 2, 3, 4, 5])
+test('has the expected eleven beginner lessons in a coherent order', () => {
+  assert.deepEqual(lessons.map((lesson) => lesson.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
   assert.deepEqual(lessons.map((lesson) => lesson.title), [
-    'Personal pronouns', 'SER', 'ESTAR', 'IR', 'TENER',
+    'Personal pronouns',
+    'SER',
+    'ESTAR',
+    'IR',
+    'TENER',
+    'Articles and nouns',
+    'Adjective agreement',
+    'Questions and negation',
+    'Regular -AR verbs',
+    'Regular -ER and -IR verbs',
+    'Everyday irregular verbs',
   ])
+})
+
+test('article lesson teaches the feminine el agua exception explicitly', () => {
+  const articles = lessons.find((lesson) => lesson.title === 'Articles and nouns')
+  assert.ok(articles)
+  assert.ok(articles.vocabulary.some((word) => word.spanish === 'el agua'))
+  assert.ok(articles.objectives.some((objective) =>
+    objective.explanation.some((paragraph) => paragraph.includes('feminine') && paragraph.includes('las aguas')),
+  ))
 })
 
 test('every lesson teaches vocabulary and examples before practice', () => {
