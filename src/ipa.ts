@@ -64,7 +64,7 @@ const ipaByWord: Record<string, string> = {
   'café': 'kaˈfe',
   'ciudad': 'sjuˈdad',
   'estación': 'estaˈsjon',
-  'agua': 'ˈagua',
+  'agua': 'ˈagwa',
   'lápiz': 'ˈlapis',
   'dos': 'dos',
   'por': 'poɾ',

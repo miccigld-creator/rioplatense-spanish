@@ -428,7 +428,7 @@ export const lessons: Lesson[] = [
         title: 'Choose the definite article',
         explanation: [
           'A singular masculine noun normally uses el. A singular feminine noun normally uses la: el libro, la mesa.',
-          'Gender is a grammatical feature of the noun, not necessarily the real-world gender of the thing. Endings are clues, not a complete rule, so memorize the noun with its article. A special article rule applies to feminine singular nouns beginning with a stressed /a/ sound (written a- or ha-): when the definite article comes immediately before the noun, use el, as in el agua. The noun remains feminine, so its plural is las aguas.',
+          'Gender is a grammatical feature of the noun, not necessarily the real-world gender of the thing. Endings are clues, not a complete rule, so memorize the noun with its article. A special article rule applies to feminine singular nouns beginning with a stressed /a/ sound (written a- or ha-): when the definite article comes immediately before the noun, use el, as in el agua. The same pattern normally uses un before the noun with the singular indefinite article: un agua. In a café order, un agua means one serving of water, with the container understood. The noun remains feminine: el agua fría, un agua fría, and las aguas frías. If another word comes between the article and noun, use the feminine article: la misma agua.',
         ],
         examples: [
           { spanish: 'el libro', english: 'the book' },
@@ -436,6 +436,7 @@ export const lessons: Lesson[] = [
           { spanish: 'el café', english: 'the coffee' },
           { spanish: 'la estación', english: 'the station' },
           { spanish: 'el agua', english: 'the water' },
+          { spanish: 'un agua', english: 'a water (one serving, as in a café order)' },
         ],
       },
       {
@@ -492,6 +493,7 @@ export const lessons: Lesson[] = [
       { mode: 'apply', prompt: 'At a café, politely order one coffee.', answers: ['un café por favor'], explanation: 'Use un with the masculine noun café. Por favor makes the request polite.' },
       { mode: 'recognize', prompt: 'Which phrase means “some tables”?', choices: ['unas mesas', 'unos mesas', 'una mesas', 'las mesa'], answers: ['unas mesas'], explanation: 'Mesas is feminine plural, so use unas for “some”.' },
       { mode: 'recognize', prompt: 'Choose the correct singular phrase for “the water”.', choices: ['el agua', 'la agua', 'los agua', 'el aguas'], answers: ['el agua'], explanation: 'Agua is feminine, but the definite article el is used immediately before this singular noun because it begins with stressed /a/. The noun is not masculine.' },
+      { mode: 'recognize', prompt: 'At a café, which is the standard way to ask for one serving of water?', choices: ['un agua', 'una agua', 'unos agua', 'unas aguas'], answers: ['un agua'], explanation: 'Agua is feminine, but the singular article immediately before this stressed-/a/ noun takes the form un. The noun remains feminine; the café context implies one serving of water.' },
     ],
     testExercises: [
       { mode: 'recognize', prompt: 'Choose the correct definite article for ciudad.', choices: ['la ciudad', 'el ciudad', 'las ciudad', 'los ciudad'], answers: ['la ciudad'], explanation: 'Ciudad is feminine singular. Its ending is a reminder that noun gender must be learned with the noun.' },

@@ -406,3 +406,16 @@ test('exercise answers use vocabulary and forms introduced by the current lesson
     }
   }
 })
+
+test('stressed-initial-a feminine nouns use un in the singular indefinite form', () => {
+  const articles = lessons.find((lesson) => lesson.title === 'Articles and nouns')
+  assert.ok(articles)
+  const explanation = articles.objectives.flatMap((objective) => objective.explanation).join(' ')
+  assert.match(explanation, /un before the noun with the singular indefinite article: un agua/u)
+  assert.ok(articles.objectives.some((objective) =>
+    objective.examples?.some((example) => example.spanish === 'un agua'),
+  ))
+  assert.ok(articles.exercises.some((exercise) =>
+    exercise.choices?.includes('un agua') && exercise.answers.includes('un agua'),
+  ))
+})
