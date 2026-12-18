@@ -39,7 +39,7 @@ const ipaByWord: Record<string, string> = {
   'argentino': 'aɾxenˈtino',
   'argentina': 'aɾxenˈtina',
   'amigo': 'aˈmigo',
-  'amiga': 'aˈmiɣa',
+  'amiga': 'aˈmiga',
   'cansado': 'kanˈsado',
   'cansada': 'kanˈsada',
   'feliz': 'feˈlis',

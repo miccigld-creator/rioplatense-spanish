@@ -63,7 +63,7 @@ test('recognition questions have selectable options matching an accepted answer'
       assert.ok(exercise.choices?.every((choice) => !choice.includes('[[')), `${lesson.title}: recognition choices must remain plain for answer checking`)
       const matchingChoices = exercise.choices?.filter((choice) => checkAnswer(choice, exercise.answers)) ?? []
       assert.equal(matchingChoices.length, 1, `${lesson.title}: recognition must have exactly one correct choice`)
-      const normalizedChoices = exercise.choices?.map((choice) => choice.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[¿?¡!.,;:]/g, '').replace(/\\s+/g, ' ').trim()) ?? []
+      const normalizedChoices = exercise.choices?.map((choice) => choice.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[¿?¡!.,;:]/g, '').replace(/\s+/g, ' ').trim()) ?? []
       assert.equal(new Set(normalizedChoices).size, normalizedChoices.length, `${lesson.title}: recognition choices must be unique`)
     }
   }
