@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Check, ChevronDown, ChevronRight } from 'lucide-react'
-import { curriculumChapters, curriculumLevels, curriculumUnits, getOrderedLessonIds } from './curriculum'
+import { Check, ChevronDown, ChevronRight, Lock } from 'lucide-react'
+import { curriculumChapters, curriculumLevels, curriculumUnits, getOrderedLessonIds, isLessonUnlocked } from './curriculum'
 import { lessons } from './data'
 
 type CourseOutlineProps = {
@@ -91,22 +91,26 @@ export function CourseOutline({ completedLessonIds, onOpenLesson, activeLessonId
                               if (!lesson) return null
 
                               const isDone = completed.has(lessonId)
+                              const isLocked = !isLessonUnlocked(lessonId, completedLessonIds)
                               const isActive = activeLessonId === lessonId
 
                               return (
                                 <button
                                   type="button"
                                   key={lessonId}
-                                  className={`curriculum-lesson-link ${isActive ? 'is-active' : ''} ${isDone ? 'is-done' : ''}`}
+                                  className={`curriculum-lesson-link ${isActive ? 'is-active' : ''} ${isDone ? 'is-done' : ''} ${isLocked ? 'is-locked' : ''}`}
                                   aria-current={isActive ? 'page' : undefined}
+                                  aria-label={isLocked ? `Lesson ${sequenceByLessonId.get(lessonId) ?? lessonId}: ${lesson.title}. Locked. Complete the previous lesson to unlock.` : `Lesson ${sequenceByLessonId.get(lessonId) ?? lessonId}: ${lesson.title}`}
+                                  title={isLocked ? 'Complete the previous lesson to unlock' : undefined}
+                                  disabled={isLocked}
                                   onClick={() => onOpenLesson(lessonId)}
                                 >
                                   <span
                                     className={`curriculum-lesson-progress ${isDone ? 'is-done' : ''}`}
-                                    aria-label={isDone ? 'Completed' : 'Not completed'}
-                                    title={isDone ? 'Completed' : 'Not completed'}
+                                    aria-label={isDone ? 'Completed' : isLocked ? 'Locked' : 'Available'}
+                                    title={isDone ? 'Completed' : isLocked ? 'Locked — complete the previous lesson' : 'Available'}
                                   >
-                                    {isDone ? <Check size={12} aria-hidden="true" /> : null}
+                                    {isDone ? <Check size={12} aria-hidden="true" /> : isLocked ? <Lock size={11} aria-hidden="true" /> : null}
                                   </span>
                                   <span className="curriculum-lesson-number">{String(sequenceByLessonId.get(lessonId) ?? lessonId).padStart(2, '0')}</span>
                                   <span className="curriculum-lesson-title">{lesson.title}</span>
