@@ -66,7 +66,7 @@ test('every practice puzzle offers a clue and every test question has two author
 test('every exercise has a unique stable ID and every test clue is attached to a known question', () => {
   const allExercises = lessons.flatMap((lesson) => [...lesson.exercises, ...lesson.testExercises])
   const ids = allExercises.map((exercise) => exercise.id)
-  assert.ok(ids.every((id) => /^l\d{2}-(practice|test)-\d{2}$/u.test(id)))
+  assert.ok(ids.every((id) => /^l\d{2,3}-(practice|test)-\d{2}$/u.test(id)))
   assert.equal(new Set(ids).size, ids.length)
   const testIds = new Set(lessons.flatMap((lesson) => lesson.testExercises.map((exercise) => exercise.id)))
   assert.deepEqual(new Set(getAuthoredTestClueKeys()), testIds)
