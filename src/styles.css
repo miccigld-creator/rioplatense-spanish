@@ -160,47 +160,43 @@ p { color: var(--muted); }
   flex-direction: column;
 }
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 15;
   display: flex;
-  height: 70px;
+  height: 56px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
-  padding: 0 clamp(24px, 4vw, 48px);
+  padding: 0 clamp(20px, 3vw, 36px);
   border-bottom: 1px solid rgba(219, 230, 221, .9);
-  background: rgba(255, 255, 255, .93);
-  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, .97);
 }
 .topbar-left, .topbar-right { display: flex; align-items: center; gap: 14px; }
-.breadcrumb { color: var(--muted); font-size: 14px; }
+.breadcrumb { color: var(--muted); font-size: 13px; }
 .breadcrumb strong { color: var(--ink); font-weight: 700; }
 .topbar-right { gap: 12px; }
 .connection-pill {
   display: inline-flex;
-  min-height: 36px;
+  min-height: 30px;
   align-items: center;
-  gap: 8px;
-  padding: 7px 11px;
+  gap: 7px;
+  padding: 5px 9px;
   border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
 }
 .connection-pill.online { border-color: #d5e8da; background: #edf7ef; color: #246342; }
 .connection-pill.offline { border-color: #eadfc6; background: #fbf5e8; color: #795b25; }
 .install-button {
   display: inline-flex;
-  min-height: 40px;
+  min-height: 32px;
   align-items: center;
-  gap: 8px;
-  padding: 8px 13px;
+  gap: 7px;
+  padding: 6px 10px;
   border: 1px solid var(--line-strong);
   border-radius: 10px;
   background: var(--surface);
   color: var(--green-dark);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   transition: background .16s ease, border-color .16s ease;
 }
@@ -632,7 +628,7 @@ p { color: var(--muted); }
   .menu-mobile { display: inline-grid; }
   .mobile-scrim { display: block; position: fixed; inset: 0; z-index: 29; background: rgba(19, 34, 25, .38); }
   .main-area { margin-left: 0; }
-  .topbar { height: 64px; padding: 0 18px; }
+  .topbar { height: 52px; padding: 0 16px; }
   .page-content { padding: 27px 18px 42px; }
   .home-welcome { min-height: 0; padding: 26px 23px; border-radius: 18px; }
   .home-welcome-copy h1 { font-size: clamp(2.4rem, 8vw, 3.2rem); }
@@ -662,12 +658,12 @@ p { color: var(--muted); }
   .progress-summary-card { min-height: 118px; }
 }
 @media (max-width: 520px) {
-  .topbar { height: 60px; padding: 0 13px; }
+  .topbar { height: 48px; padding: 0 13px; }
   .topbar-left, .topbar-right { gap: 9px; }
   .breadcrumb { font-size: 13px; }
-  .connection-pill { min-height: 34px; gap: 6px; padding: 6px 8px; font-size: 12px; }
+  .connection-pill { min-height: 28px; gap: 5px; padding: 4px 7px; font-size: 11px; }
   .connection-pill span { display: none; }
-  .install-button { min-height: 36px; padding: 6px 9px; font-size: 12px; }
+  .install-button { min-height: 30px; padding: 5px 8px; font-size: 11px; }
   .page-content { padding: 21px 13px 34px; }
   .home-welcome { gap: 20px; padding: 22px 18px; }
   .home-welcome-copy .eyebrow { font-size: 10px; }
@@ -1352,4 +1348,22 @@ button:focus-visible, textarea:focus-visible { outline-color: rgba(126, 162, 223
   .course-chapter-description { padding-left: var(--ds-space-3); }
   .course-unit-list { padding-inline: var(--ds-space-2); }
   .course-lesson-link { min-height: 44px; }
+}
+
+
+/* Sequential lesson access */
+.curriculum-lesson-link.is-locked,
+.curriculum-lesson-link:disabled {
+  cursor: not-allowed;
+  opacity: .46;
+}
+.curriculum-lesson-link.is-locked:hover,
+.curriculum-lesson-link:disabled:hover {
+  background: transparent;
+}
+.lesson-test-required {
+  margin: 0;
+  color: var(--ds-text-muted, var(--muted));
+  font-size: 13px;
+  line-height: 1.45;
 }
