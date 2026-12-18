@@ -35,3 +35,11 @@ test('preserves complete phrases and slash-separated gender alternatives', () =>
   assert.equal(ipaForSpanish('ruso / rusa'), '/ˈruso/ · /ˈrusa/')
   assert.equal(ipaForSpanish('Buenos Aires'), '/ˈbwenos ˈaiɾes/')
 })
+
+test('transcribes uncovered vocabulary with Buenos Aires spelling and stress rules', () => {
+  assert.equal(ipaForSpanish('hola'), '/ˈola/')
+  assert.equal(ipaForSpanish('¿Cómo llego?'), '/ˈkomo ˈʃego/')
+  assert.equal(ipaForSpanish('buen día'), '/bwen ˈdia/')
+  assert.equal(ipaForSpanish('aceite'), '/aˈseite/')
+  assert.equal(ipaForSpanish('eme / m'), '/ˈeme/ · /ˈeme/')
+})
