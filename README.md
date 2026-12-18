@@ -2,7 +2,7 @@
 
 An installable, offline-capable beginner Spanish learning app for everyday Buenos Aires Spanish. The teaching language is English; the target language is Rioplatense Spanish with consistent **voseo**.
 
-> **Project status:** MVP foundation. Five lessons are authored. The app has local progress storage, deterministic answer checking, PWA installation metadata, and a generated offline precache manifest. AI tutoring, accounts, cloud synchronization, audio, and production deployment are not included.
+> **Project status:** MVP foundation with eleven authored beginner lessons. The app has local progress storage, deterministic answer checking, PWA installation metadata, and a generated offline precache manifest. AI tutoring, accounts, cloud synchronization, audio, and production deployment are not included.
 
 ## Learning approach
 
@@ -14,13 +14,19 @@ The course uses a structured retrieval loop rather than a single explanation fol
 4. A separate mixed test without hints.
 5. Spaced review: first review after one day, then 3, 7, 14, 30, and 60-day intervals after successful retrieval. A missed review resets the next interval to one day.
 
-The course currently contains five connected beginner topics:
+The course currently contains eleven connected beginner topics:
 
 1. Personal pronouns — including `vos` and `ustedes`.
 2. `SER` — singular/plural forms, identity, and profession.
 3. `ESTAR` — singular/plural forms, location, and states.
 4. `IR` — movement, destinations (`ir + a`), and `al`.
 5. `TENER` — possession and expressions such as `tener hambre`, plus cumulative review of earlier verbs.
+6. Articles and nouns — grammatical gender, definite and indefinite articles, and plural forms.
+7. Adjective agreement — gender and number agreement in descriptions.
+8. Questions and negation — yes/no questions, question words, and negative statements.
+9. Regular `-AR` verbs — present-tense endings with Buenos Aires voseo.
+10. Regular `-ER` and `-IR` verbs — present-tense endings and their different nosotros forms.
+11. Everyday irregular verbs — common forms of `hacer`, `querer`, and `poder`.
 
 Lesson completion schedules vocabulary cards plus practice and test prompts for retrieval. Due prompts appear in the Review screen and are answered with typed recall. The schedule is stored locally and works offline.
 
