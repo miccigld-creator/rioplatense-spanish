@@ -15,7 +15,7 @@ The canonical hierarchy is:
 - **Course:** the complete Buenos Aires Spanish programme.
 - **Level:** a CEFR proficiency band. The data model supports A1, A2, B1, B2, C1 and C2. A level is visible as active only when it has published chapters.
 - **Chapter/theme:** a meaningful communication or grammar domain within a level. A chapter has a clear cumulative outcome.
-- **Unit:** a small, coherent group of lessons within a chapter. Units are the navigation boundary for lesson lists.
+- **Unit:** a small, coherent group of lessons within a chapter. Units are semantic groupings inside a chapter; the chapter is the only expandable navigation level.
 - **Lesson:** a focused teaching event with explicit learning outcomes, prerequisites, new concepts and reused concepts.
 - **Learning segment:** one short teaching cycle. The target pattern is explanation → example → guided puzzle → cumulative retrieval.
 
@@ -68,10 +68,10 @@ Chapter and unit progress are computed from their lesson IDs. Do not store dupli
 ## Source of truth
 
 - `src/curriculum.ts` contains levels, chapters, units, concepts and lesson plans.
-- `src/data.ts` combines the original lessons with the generated A1 lesson objects and exposes the complete ordered lesson library.
+- `src/data.ts` combines the original lessons with the generated A1 lesson objects. `getOrderedLessonIds()` in the curriculum manifest defines pedagogical order independently of the preserved storage IDs.
 - `src/expanded-a1-lessons.ts` authors the 89 additional A1 lessons and their stable exercise IDs, examples, vocabulary and inline clue ladders.
 - `src/exercise-clues.ts` contains progressively revealed exercise clues.
 - `src/curriculum-validation.ts` checks hierarchy, prerequisites, cumulative reuse and clue coverage.
-- `src/CourseOutline.tsx` renders the collapsible hierarchy.
+- `src/CourseOutline.tsx` renders expandable chapters, non-interactive unit headings and continuous display numbers for lesson rows.
 
 The curriculum manifest is deliberately separate from the lesson body data. It lets the programme evolve without turning every lesson into a deeply nested object.
