@@ -2,7 +2,7 @@
 
 ## TypeScript source of truth
 
-The typed contracts and current manifest live in `src/curriculum.ts`. The current lesson content remains in `src/data.ts`. This split is intentional:
+The typed contracts and current manifest live in `src/curriculum.ts`. Existing lesson content is in `src/data.ts`; the 89 additional A1 lessons are authored in `src/expanded-a1-lessons.ts` and combined by the data module. This split is intentional:
 
 - `data.ts` owns the lesson body: objectives, vocabulary, examples, practice and test questions.
 - `curriculum.ts` owns course structure and pedagogical relationships.
@@ -14,7 +14,7 @@ The typed contracts and current manifest live in `src/curriculum.ts`. The curren
 | Entity | Required fields |
 |---|---|
 | Level | stable ID, CEFR code, title, description, status, learning outcomes, chapter IDs |
-| Chapter | stable ID, parent level, order, title, description, learning outcomes, unit IDs |
+| Chapter | stable ID, parent level, order, title, description, learning outcomes, unit IDs; at least 20 lessons when published |
 | Unit | stable ID, parent chapter, order, title, description, learning outcomes, lesson IDs |
 | Concept | stable ID, title, domain/area |
 | Lesson plan | lesson ID, unit ID, primary type, outcomes, prerequisites, introduced concepts, reused concepts, teaching pattern |
@@ -49,4 +49,4 @@ npm.cmd run build
 npm.cmd run check
 ```
 
-The validator is deterministic and offline. It does not call an AI model or an external service. It is intended to catch mechanical consistency failures; it cannot determine whether Spanish sounds natural.
+The validator is deterministic and offline. It checks that every active chapter contains at least 20 lessons and evaluates prerequisite/reuse order using the manifest's learner-facing sequence, not numeric lesson IDs. It does not call an AI model or an external service. It catches mechanical consistency failures; it cannot determine whether Spanish sounds natural.
