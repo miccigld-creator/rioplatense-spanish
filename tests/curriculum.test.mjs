@@ -401,8 +401,9 @@ test('exercise answers use vocabulary and forms introduced by the current lesson
       }
     }
     for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
-      const unknown = [...new Set(words(exercise.answers.join(' ')).filter((word) => !known.has(word)))]
-      assert.deepEqual(unknown, [], lesson.title + ': answer includes not-yet-taught token(s) in ' + exercise.prompt)
+      const exerciseTargets = [...exercise.answers, ...(exercise.choices ?? [])].join(' ')
+      const unknown = [...new Set(words(exerciseTargets).filter((word) => !known.has(word)))]
+      assert.deepEqual(unknown, [], lesson.title + ': answer or choice includes not-yet-taught token(s) in ' + exercise.prompt)
     }
   }
 })
