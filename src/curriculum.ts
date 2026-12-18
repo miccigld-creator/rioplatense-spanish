@@ -1,5 +1,5 @@
 import type { Lesson } from './data'
-import { expandedA1LessonMeta } from './expanded-a1-lessons'
+import { expandedA1LessonMeta } from './expanded-a1-lessons.ts'
 
 export type LessonType = 'grammar' | 'vocabulary' | 'pronunciation' | 'communication' | 'review'
 export type CurriculumStatus = 'active' | 'planned'
