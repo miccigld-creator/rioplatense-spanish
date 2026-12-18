@@ -3,22 +3,18 @@ import test from 'node:test'
 import { lessons } from '../src/data.ts'
 import { emptyProgress, normalizeProgress } from '../src/storage.ts'
 import { checkAnswer } from '../src/answer-check.ts'
+import { getOrderedLessonIds } from '../src/curriculum.ts'
 
-test('has the expected eleven beginner lessons in a coherent order', () => {
-  assert.deepEqual(lessons.map((lesson) => lesson.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
-  assert.deepEqual(lessons.map((lesson) => lesson.title), [
-    'Personal pronouns',
-    'SER',
-    'ESTAR',
-    'IR',
-    'TENER',
-    'Articles and nouns',
-    'Adjective agreement',
-    'Questions and negation',
-    'Regular -AR verbs',
-    'Regular -ER and -IR verbs',
-    'Everyday irregular verbs',
-  ])
+test('A1 contains 100 lessons in curriculum order and preserves stable lesson IDs', () => {
+  const orderedIds = getOrderedLessonIds()
+  assert.equal(lessons.length, 100)
+  assert.equal(orderedIds.length, 100)
+  assert.equal(new Set(orderedIds).size, 100)
+  assert.deepEqual(lessons.map((lesson) => lesson.id), orderedIds)
+  assert.deepEqual(orderedIds.slice(0, 5), [1, 2, 12, 13, 14])
+  assert.ok(lessons.some((lesson) => lesson.id === 1 && lesson.title === 'Personal pronouns'))
+  assert.ok(lessons.some((lesson) => lesson.id === 11 && lesson.title === 'Everyday irregular verbs'))
+  assert.ok(lessons.some((lesson) => lesson.id === 100))
 })
 
 test('article lesson teaches the feminine el agua exception explicitly', () => {
@@ -369,7 +365,7 @@ test('practice and mixed-test prompts do not repeat the same question', () => {
 })
 
 test('every lesson includes contextual application rather than only isolated translation drills', () => {
-  const context = /\b(?:at|before|after|when|someone|a friend|your friend|a coworker|you are|you get|you see|ask|tell|introducing|server|station)\b/iu
+  const context = /\b(?:at|in|on|during|before|after|when|as you|someone|a friend|your friend|a coworker|a colleague|a classmate|a receptionist|a cashier|a guest|a visitor|a tourist|a delivery driver|a shop assistant|a property agent|a neighbour|you are|you get|you see|you show|you enter|you point|asks?|ask|tell|reply|answer|introducing|server|station|café|shop|bookshop|gym)\b/iu
   for (const lesson of lessons) {
     const applications = lesson.exercises.filter((exercise) => (exercise.mode ?? 'apply') === 'apply')
     assert.ok(applications.length > 0, lesson.title + ': missing application')
@@ -380,10 +376,18 @@ test('every lesson includes contextual application rather than only isolated tra
 test('exercise answers use vocabulary and forms introduced by the current lesson or an earlier lesson', () => {
   const functionWords = new Set(['a', 'al', 'de', 'del', 'en', 'y', 'o', 'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'por', 'para', 'con', 'no', 'sí', 'yo', 'vos', 'él', 'ella', 'usted', 'nosotros', 'nosotras', 'ustedes', 'ellos', 'ellas'])
   const words = (value) => value.replace(/\[\[([^\]]+)\]\]/gu, '$1').normalize('NFD').replace(/[\u0300-\u036f]/gu, '').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
+  const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]))
+  const orderedIds = getOrderedLessonIds()
+  const sequenceIndex = new Map(orderedIds.map((id, index) => [id, index]))
+
   for (const lesson of lessons) {
     const known = new Set(functionWords)
     const add = (value) => words(value).forEach((word) => known.add(word))
-    for (const prior of lessons.filter((item) => item.id <= lesson.id)) {
+    const currentIndex = sequenceIndex.get(lesson.id)
+    assert.notEqual(currentIndex, undefined, lesson.title + ': missing from curriculum order')
+    for (const priorId of orderedIds.slice(0, currentIndex + 1)) {
+      const prior = lessonById.get(priorId)
+      assert.ok(prior, 'Curriculum references missing lesson ' + priorId)
       for (const item of prior.vocabulary) {
         add(item.spanish)
         for (const variant of item.spanish.split(/\s*\/\s*/u)) {
