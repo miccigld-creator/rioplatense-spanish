@@ -56,7 +56,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 ## Verification status
 
 - The earlier learning-flow implementation passed 20 tests and a TypeScript/Vite build in a previous GitHub Actions run. That result predates the current design-token, copy-rendering, and eleven-lesson curriculum changes and does not verify this update.
-- The revised eleven-lesson curriculum and regression tests were written directly to GitHub `main`. The local working tree was not available to this session, so `npm.cmd run check`, the TypeScript/Vite production build, and browser QA have not been run for this revision.
+- Local verification after the curriculum sync: all 57 tests passed. The TypeScript/Vite build then found an undeclared `note` property on one objective example; that redundant field has been removed in the latest main commit. Re-run `npm.cmd run check` to verify the corrected build. Browser QA remains outstanding.
 - The push-triggered GitHub Actions workflow has been removed to avoid paid automatic CI. Do not rely on remote automation.
 - The curriculum tests expect eleven lessons and cover the stressed-/a/ `el agua` rule, feminine adjective agreement, retrieval-mode coverage, example duplication, the irregular-verb comparison table, and Lesson 5's vocabulary sequence. They have not yet been run locally.
 - Dedicated tests cover token presence, primary-action contrast, responsive/reduced-motion rules, lesson-driven vocabulary highlighting, Unicode boundaries, explicit single-letter targets, and answer-value integrity; the full suite has not yet been run locally.

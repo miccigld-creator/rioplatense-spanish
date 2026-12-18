@@ -435,7 +435,7 @@ export const lessons: Lesson[] = [
           { spanish: 'la mesa', english: 'the table' },
           { spanish: 'el café', english: 'the coffee' },
           { spanish: 'la estación', english: 'the station' },
-          { spanish: 'el agua', english: 'the water', note: 'Agua is feminine, although it uses el in the singular.' },
+          { spanish: 'el agua', english: 'the water' },
         ],
       },
       {
