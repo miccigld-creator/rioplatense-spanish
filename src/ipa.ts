@@ -10,6 +10,10 @@
  * - Variable coda-/s/ weakening and connected-speech detail are not encoded.
  */
 const ipaByWord: Record<string, string> = {
+  'm': 'ˈeme',
+  'j': 'ˈxota',
+  'v': 'ˈube',
+  's': 'ˈese',
   'yo': 'ʃo',
   'vos': 'bos',
   'él': 'el',
@@ -162,6 +166,192 @@ const ipaByWord: Record<string, string> = {
   'pueden': 'ˈpweden',
 }
 
+type PronunciationGrapheme = {
+  source: string
+  ipa: string
+  vowel: boolean
+  weak: boolean
+  explicitStress: boolean
+  position: number
+}
+
+function isAllowedOnset(cluster: string): boolean {
+  return /^(?:pl|bl|cl|gl|fl|pr|br|tr|dr|cr|gr|fr|gü)$/u.test(cluster)
+}
+
+function vowelValue(char: string): string {
+  return ({ á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u' } as Record<string, string>)[char] ?? char
+}
+
+/**
+ * Fallback for vocabulary not yet listed in the hand-authored reference.
+ * It follows broad Spanish spelling-to-sound rules and the course's
+ * Buenos Aires seseo /ʃ/ model. Irregular or dialect-sensitive forms
+ * should remain explicit entries in ipaByWord.
+ */
+function transcribeUnknownSpanishWord(word: string): string {
+  const chars = Array.from(word)
+  const graphemes: PronunciationGrapheme[] = []
+
+  for (let i = 0; i < chars.length;) {
+    const current = chars[i]
+    const next = chars[i + 1] ?? ''
+    const afterNext = chars[i + 2] ?? ''
+
+    if (current === 'h') {
+      i += 1
+      continue
+    }
+    if (current === 'c' && next === 'h') {
+      graphemes.push({ source: 'ch', ipa: 'tʃ', vowel: false, weak: false, explicitStress: false, position: i })
+      i += 2
+      continue
+    }
+    if (current === 'l' && next === 'l') {
+      graphemes.push({ source: 'll', ipa: 'ʃ', vowel: false, weak: false, explicitStress: false, position: i })
+      i += 2
+      continue
+    }
+    if (current === 'r' && next === 'r') {
+      graphemes.push({ source: 'rr', ipa: 'r', vowel: false, weak: false, explicitStress: false, position: i })
+      i += 2
+      continue
+    }
+    if (current === 'q' && next === 'u' && 'eiéí'.includes(afterNext)) {
+      graphemes.push({ source: 'q', ipa: 'k', vowel: false, weak: false, explicitStress: false, position: i })
+      i += 2
+      continue
+    }
+    if (current === 'g' && next === 'u' && 'eiéí'.includes(afterNext)) {
+      graphemes.push({ source: 'g', ipa: 'g', vowel: false, weak: false, explicitStress: false, position: i })
+      i += 2
+      continue
+    }
+    if (current === 'g' && next === 'ü' && 'eiéí'.includes(afterNext)) {
+      graphemes.push({ source: 'g', ipa: 'g', vowel: false, weak: false, explicitStress: false, position: i })
+      graphemes.push({ source: 'ü', ipa: 'w', vowel: false, weak: false, explicitStress: false, position: i + 1 })
+      i += 2
+      continue
+    }
+
+    const accentedVowel = 'áéíóú'.includes(current)
+    const baseVowel = vowelValue(current)
+    if ('aeiou'.includes(baseVowel)) {
+      graphemes.push({
+        source: current,
+        ipa: baseVowel,
+        vowel: true,
+        weak: baseVowel === 'i' || baseVowel === 'u',
+        explicitStress: accentedVowel,
+        position: i,
+      })
+      i += 1
+      continue
+    }
+
+    let ipa = current
+    if (current === 'c') ipa = 'eiéí'.includes(next) ? 's' : 'k'
+    else if (current === 'z') ipa = 's'
+    else if (current === 'g') ipa = 'eiéí'.includes(next) ? 'x' : 'g'
+    else if (current === 'j') ipa = 'x'
+    else if (current === 'ñ') ipa = 'ɲ'
+    else if (current === 'v' || current === 'b') ipa = 'b'
+    else if (current === 'y') {
+      if (i === chars.length - 1) {
+        graphemes.push({ source: current, ipa: 'i', vowel: true, weak: true, explicitStress: false, position: i })
+        i += 1
+        continue
+      }
+      ipa = 'ʃ'
+    } else if (current === 'r') {
+      const previous = chars[i - 1] ?? ''
+      ipa = i === 0 || 'lns'.includes(previous) ? 'r' : 'ɾ'
+    } else if (current === 'x') ipa = 'ks'
+    else if (current === 'w') ipa = 'w'
+    else if (current === 'ü') ipa = 'u'
+
+    graphemes.push({ source: current, ipa, vowel: false, weak: false, explicitStress: false, position: i })
+    i += 1
+  }
+
+  const nuclei: number[][] = []
+  for (let i = 0; i < graphemes.length; i += 1) {
+    const item = graphemes[i]
+    if (!item.vowel) continue
+
+    const previousNucleus = nuclei[nuclei.length - 1]
+    const previousIndex = previousNucleus?.[previousNucleus.length - 1]
+    const previous = previousIndex === undefined ? undefined : graphemes[previousIndex]
+    const silentHGap = previous
+      ? chars.slice(previous.position + 1, item.position).every(char => char === 'h')
+      : false
+    const adjacentVowels = previous && (item.position === previous.position + 1 || silentHGap)
+    const weakAccent = (previous?.weak && previous.explicitStress) || (item.weak && item.explicitStress)
+    const twoStrongVowels = previous && !previous.weak && !item.weak
+    const canJoin = Boolean(adjacentVowels && !weakAccent && !twoStrongVowels)
+
+    if (canJoin && previousNucleus && previousNucleus.length < 3) previousNucleus.push(i)
+    else nuclei.push([i])
+  }
+
+  if (nuclei.length === 0) return graphemes.map(item => item.ipa).join('')
+
+  const syllables = nuclei.map(() => ({ onset: '', nucleus: '', coda: '' }))
+  const nucleusPhoneme = (index: number, nucleus: number[]): string => {
+    const item = graphemes[index]
+    if (nucleus.length > 1 && item.weak && index === nucleus[0] && index !== nucleus[nucleus.length - 1]) {
+      return item.ipa === 'i' ? 'j' : 'w'
+    }
+    return item.ipa
+  }
+
+  syllables[0].onset = graphemes.slice(0, nuclei[0][0]).map(item => item.ipa).join('')
+
+  for (let n = 0; n < nuclei.length; n += 1) {
+    syllables[n].nucleus = nuclei[n].map(index => nucleusPhoneme(index, nuclei[n])).join('')
+    if (n === nuclei.length - 1) continue
+
+    const gapStart = nuclei[n][nuclei[n].length - 1] + 1
+    const gapEnd = nuclei[n + 1][0]
+    const consonants = graphemes.filter((_, index) => index >= gapStart && index < gapEnd)
+    const cluster = consonants.map(item => item.source).join('')
+    let onsetCount = 0
+
+    if (consonants.length === 1) onsetCount = 1
+    else if (consonants.length === 2) onsetCount = isAllowedOnset(cluster) ? 2 : 1
+    else if (consonants.length >= 3) {
+      const lastTwo = consonants.slice(-2).map(item => item.source).join('')
+      onsetCount = isAllowedOnset(lastTwo) ? 2 : 1
+    }
+
+    const codaCount = consonants.length - onsetCount
+    syllables[n].coda = consonants.slice(0, codaCount).map(item => item.ipa).join('')
+    syllables[n + 1].onset = consonants.slice(codaCount).map(item => item.ipa).join('')
+  }
+
+  const lastNucleusEnd = nuclei[nuclei.length - 1][nuclei[nuclei.length - 1].length - 1]
+  syllables[syllables.length - 1].coda = graphemes.slice(lastNucleusEnd + 1).map(item => item.ipa).join('')
+
+  let stressedSyllable = -1
+  const accentedIndex = graphemes.findIndex(item => item.explicitStress)
+  if (accentedIndex >= 0) {
+    stressedSyllable = nuclei.findIndex(nucleus => nucleus.includes(accentedIndex))
+  } else if (syllables.length > 1) {
+    const endsInVowelNOrS = /[aeiousnyáéíóú]$/u.test(word)
+    stressedSyllable = endsInVowelNOrS ? syllables.length - 2 : syllables.length - 1
+  }
+
+  return syllables.map((syllable, index) =>
+    (index === stressedSyllable ? 'ˈ' : '') + syllable.onset + syllable.nucleus + syllable.coda
+  ).join('')
+}
+
+function cleanVocabularyToken(token: string): string {
+  return token
+    .replace(/^[¿¡"'“‘([{]+/u, '')
+    .replace(/[?!.,;:…'"”’)\]}]+$/u, '')
+}
+
 /** Return IPA for a word, phrase, or slash-separated gender alternatives. */
 export function ipaForSpanish(value: string): string | null {
   const alternatives = value.split(/\s*\/\s*/u).map((part) => part.trim()).filter(Boolean)
@@ -171,11 +361,14 @@ export function ipaForSpanish(value: string): string | null {
   for (const alternative of alternatives) {
     const words = alternative.toLocaleLowerCase('es-AR').split(/\s+/u).filter(Boolean)
     const phonemes: string[] = []
-    for (const word of words) {
-      const ipa = ipaByWord[word]
+    for (const rawWord of words) {
+      const word = cleanVocabularyToken(rawWord)
+      if (!word || word === '+' || word === '→') continue
+      const ipa = ipaByWord[word] ?? transcribeUnknownSpanishWord(word)
       if (!ipa) return null
       phonemes.push(ipa)
     }
+    if (phonemes.length === 0) return null
     transcriptions.push('/' + phonemes.join(' ') + '/')
   }
   return transcriptions.join(' · ')
