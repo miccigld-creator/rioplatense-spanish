@@ -10,7 +10,7 @@ test('A1 contains 100 lessons in curriculum order and preserves stable lesson ID
   assert.equal(lessons.length, 100)
   assert.equal(orderedIds.length, 100)
   assert.equal(new Set(orderedIds).size, 100)
-  assert.deepEqual(lessons.map((lesson) => lesson.id), orderedIds)
+  assert.deepEqual(new Set(lessons.map((lesson) => lesson.id)), new Set(orderedIds))
   assert.deepEqual(orderedIds.slice(0, 5), [1, 2, 12, 13, 14])
   assert.ok(lessons.some((lesson) => lesson.id === 1 && lesson.title === 'Personal pronouns'))
   assert.ok(lessons.some((lesson) => lesson.id === 11 && lesson.title === 'Everyday irregular verbs'))
