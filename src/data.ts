@@ -406,7 +406,7 @@ export const lessons: Lesson[] = [
             { prompt: 'Translate: “I am hungry.”', answers: ['tengo hambre', 'yo tengo hambre'], explanation: 'Spanish uses tener hambre, literally “to have hunger”. Tengo is the [[yo]] form.' },
       { prompt: 'Translate: “You are thirsty.” ([[vos]])', answers: ['tenés sed', 'vos tenés sed'], explanation: '[[Vos]] takes tenés. The natural expression is tener sed.' },
       { prompt: 'Translate: “We have time.”', answers: ['tenemos tiempo', 'nosotros tenemos tiempo', 'nosotras tenemos tiempo'], explanation: 'Nosotros takes tenemos.' },
-      { prompt: 'Translate: “She has a sister.”', answers: ['ella tiene una hermana', 'tiene una hermana'], explanation: '[[Ella]] takes tiene. Una hermana means a sister.' },
+      { mode: 'apply', prompt: 'Translate: “She is sleepy.”', answers: ['ella tiene sueño', 'tiene sueño'], explanation: 'Use tiene with [[ella]]. Spanish uses tener sueño to describe sleepiness.' },
     ],
     takeaway: 'TENER = to have. Learn the everyday expressions: tengo hambre, tenés sed, tenemos sueño.',
   },

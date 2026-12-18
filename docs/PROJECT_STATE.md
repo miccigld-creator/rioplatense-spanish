@@ -29,6 +29,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Practice combines three types of retrieval: multiple-choice recognition, typed recall, and contextual application. Existing deterministic answer checking remains offline-capable.
 - TENER includes cumulative application prompts that retrieve earlier SER, ESTAR, and IR material.
 - Lessons 6–11 extend the A1 sequence with definite/indefinite articles and noun gender/number, adjective agreement, question words and negation, regular -AR/-ER/-IR present-tense patterns, and everyday HACER/QUERER/PODER forms. New content continues to use Buenos Aires voseo.
+- The content audit revised all eleven lessons: removed table/example repetition, improved contextual examples, eliminated Lesson 5's premature article dependency, clarified the stressed-initial-/a/ article exception, taught feminine adjective agreement with el agua, and added a side-by-side HACER/QUERER/PODER reference.
 - Vocabulary is introduced before exercises using the sequential flashcard deck; accepted gender/article variants are checked against the authored alternatives.
 - A local spaced-review queue now includes lesson vocabulary, Practice prompts, and Test prompts. The first review is due after one day. Successful reviews advance through 3, 7, 14, 30, and 60-day intervals; a missed answer resets the interval to one day.
 - The Review page displays due items as typed-recall prompts. Review due count is visible in the sidebar and the course overview.
@@ -55,9 +56,9 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 ## Verification status
 
 - The earlier learning-flow implementation passed 20 tests and a TypeScript/Vite build in a previous GitHub Actions run. That result predates the current design-token, copy-rendering, and eleven-lesson curriculum changes and does not verify this update.
-- The curriculum expansion was written directly to GitHub `main`. The local working tree was not available to this session, so `npm.cmd run check`, TypeScript/Vite build, and browser QA have not been run for lessons 6–11.
+- The revised eleven-lesson curriculum and regression tests were written directly to GitHub `main`. The local working tree was not available to this session, so `npm.cmd run check`, the TypeScript/Vite production build, and browser QA have not been run for this revision.
 - The push-triggered GitHub Actions workflow has been removed to avoid paid automatic CI. Do not rely on remote automation.
-- The curriculum test now expects eleven lessons and includes a regression check for the feminine noun exception `el agua`; the expanded lesson data has not yet been run through the local test suite.
+- The curriculum tests expect eleven lessons and cover the stressed-/a/ `el agua` rule, feminine adjective agreement, retrieval-mode coverage, example duplication, the irregular-verb comparison table, and Lesson 5's vocabulary sequence. They have not yet been run locally.
 - Dedicated tests cover token presence, primary-action contrast, responsive/reduced-motion rules, lesson-driven vocabulary highlighting, Unicode boundaries, explicit single-letter targets, and answer-value integrity; the full suite has not yet been run locally.
 - TypeScript compilation, the production build, and browser QA have not been run for the current changes.
 - No production deployment has been performed.
@@ -75,9 +76,8 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 ## Immediate next steps
 
-1. Pull the latest `main` and run `npm.cmd run check` locally; fix any curriculum or TypeScript failures before proceeding.
-2. Review all eleven lessons for vocabulary sequencing, grammatical accuracy, and natural Buenos Aires usage. Pay particular attention to the article exception `el agua` and the -ER/-IR voseo endings.
-3. Inspect Learn, Words, Practice, Test, Review, Vocabulary, and Progress at 1280px desktop, tablet, and 390px mobile widths.
-4. Check clipping, horizontal scrolling, choice selection, keyboard focus, lesson checkpoint restoration, and stage navigation.
-5. Test a full lesson completion, then verify review due dates by adjusting test data or using the scheduler unit tests; do not wait for a real day-long interval during QA.
-6. Test PWA installation and offline behavior using `npm.cmd run preview`.
+1. Pull the latest `main` and run `npm.cmd run check` locally; resolve curriculum, TypeScript, or production-build failures.
+2. Inspect Learn, Words, Practice, Test, Review, Vocabulary, and Progress at 1280px desktop, tablet, and 390px mobile widths.
+3. Check clipping, horizontal scrolling, choice selection, keyboard focus, lesson checkpoint restoration, and stage navigation.
+4. Test full lesson completion and verify review due dates using scheduler unit tests.
+5. Test PWA installation and offline behavior using `npm.cmd run preview`.

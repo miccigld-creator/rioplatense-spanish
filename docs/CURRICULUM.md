@@ -18,7 +18,7 @@ All explanations and task instructions are in English. Spanish is used for targe
 
 Each lesson follows this sequence:
 
-1. **Focused objectives:** divide the topic into two or more small teachable ideas. Each objective has one explanation and either the relevant rows of a table or examples that add new information. Do not repeat a table mapping in an examples block.
+1. **Focused objectives:** divide the topic into two or more small teachable ideas. Each objective has one explanation and either the relevant rows of a table or examples that add new information. When a table already gives a conjugation mapping, do not restate bare subject-plus-verb forms beneath it. Lesson-level examples should add context rather than repeat objective examples.
 2. **Vocabulary:** introduce every word used in exercises with the sequential English-cue / Spanish-recall deck. The learner must attempt or reveal each item before advancing.
 3. **Practice:** change the retrieval task rather than repeating translation prompts only:
    - Recognition: choose the correct form from plausible alternatives.
@@ -51,6 +51,12 @@ Do not mark every occurrence of the English word “you” or “I”. Ordinary 
 
 Keep exercise answers and recognition choices plain. They are used by deterministic matching and must not contain presentation markup. The renderer adds visual highlighting without changing the authored answer values.
 
+
+## Article and adjective agreement notes
+
+For feminine singular nouns beginning with a stressed /a/ sound, the definite article immediately before the noun takes the form **el**: *el agua*. The noun remains feminine. Adjectives and other agreeing words remain feminine (*el agua fría*), and the plural article is *las* (*las aguas*). Do not generalize this rule to every noun beginning with the letter a; the initial /a/ must be stressed. When an adjective or other modifier comes between the article and noun, the normal feminine article is used: *la misma agua*.
+
+For adjective patterns, teach -o/-a gender changes and plural marking first. Explain that many -e and consonant-ending adjectives have one form for masculine and feminine but still mark number. Present these as common patterns, not exhaustive rules for every adjective.
 
 ## Exercise authoring
 

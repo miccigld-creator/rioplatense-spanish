@@ -308,3 +308,14 @@ test('irregular verb lesson provides a side-by-side reference for all three verb
   assert.ok(lesson?.table?.some((row) => row.person === '[[vos]]' && row.form === '[[hacés]] · [[querés]] · [[podés]]'))
   assert.ok(lesson?.vocabulary.some((word) => word.spanish === 'la cena'))
 })
+
+
+test('TENER practice does not require vocabulary from the later article lesson', () => {
+  const lesson = lessons.find((item) => item.title === 'TENER')
+  assert.ok(lesson)
+  assert.ok(lesson.vocabulary.some((word) => word.spanish === 'sueño'))
+  assert.doesNotMatch(JSON.stringify(lesson.exercises), /una hermana|un hermano/u)
+  assert.ok(lesson.exercises.some((exercise) =>
+    exercise.prompt.includes('She is sleepy') && exercise.answers.includes('ella tiene sueño'),
+  ))
+})
