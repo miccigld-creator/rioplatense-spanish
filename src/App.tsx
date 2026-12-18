@@ -7,6 +7,7 @@ import { getDueReviewItems, recordReviewResult, scheduleLessonReview } from './r
 import { getLessonAnswerTargetTerms, getLessonTargetTerms, splitLessonCopy } from './lesson-highlighting'
 import { CourseOutline } from './CourseOutline'
 import { getExerciseClues } from './exercise-clues'
+import { getNextLessonId, getOrderedLessonIds } from './curriculum'
 
 type Page = 'home' | 'lesson' | 'vocabulary' | 'progress' | 'review'
 type Feedback = { correct: boolean; explanation: string; expected: string }
@@ -199,7 +200,7 @@ function App() {
               mistakes: correct ? current.mistakes : [{ lessonId: activeLesson.id, prompt: exercise.prompt, expected: bestAnswer(exercise), given: answer, cluesUsed, at: Date.now() }, ...current.mistakes].slice(0, 30),
             }))}
             onBack={() => navigate('home')}
-            onNext={() => activeLesson.id < lessons.length ? openLesson(activeLesson.id + 1) : navigate('home')}
+            onNext={() => { const nextLessonId = getNextLessonId(activeLesson.id); if (nextLessonId !== null) openLesson(nextLessonId); else navigate('home') }}
           />}
           {page === 'vocabulary' && <VocabularyPage />}
           {page === 'review' && <ReviewPage items={progress.reviewItems} onResult={recordReview} />}
@@ -213,7 +214,9 @@ function App() {
 function ArrowDownIcon() { return <ArrowRight size={14} /> }
 
 function HomePage({ progress, progressPercent, dueReviewCount, onOpenLesson, onNavigate }: { progress: Progress; progressPercent: number; dueReviewCount: number; onOpenLesson: (id: number) => void; onNavigate: (page: Page) => void }) {
-  const nextLesson = lessons.find((lesson) => !progress.completedLessons.includes(lesson.id)) ?? lessons[lessons.length - 1]
+  const courseLessonIds = getOrderedLessonIds()
+  const nextLessonId = courseLessonIds.find((lessonId) => !progress.completedLessons.includes(lessonId)) ?? courseLessonIds[courseLessonIds.length - 1]
+  const nextLesson = lessons.find((lesson) => lesson.id === nextLessonId) ?? lessons[0]
   const completedCount = progress.completedLessons.length
   const allComplete = completedCount === lessons.length
 
