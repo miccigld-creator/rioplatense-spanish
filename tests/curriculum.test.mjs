@@ -3,7 +3,7 @@ import test from 'node:test'
 import { lessons } from '../src/data.ts'
 import { emptyProgress, normalizeProgress } from '../src/storage.ts'
 import { checkAnswer } from '../src/answer-check.ts'
-import { getOrderedLessonIds } from '../src/curriculum.ts'
+import { getOrderedLessonIds, getNextAvailableLessonId, isLessonUnlocked } from '../src/curriculum.ts'
 
 test('A1 contains 100 lessons in curriculum order and preserves stable lesson IDs', () => {
   const orderedIds = getOrderedLessonIds()
@@ -15,6 +15,28 @@ test('A1 contains 100 lessons in curriculum order and preserves stable lesson ID
   assert.ok(lessons.some((lesson) => lesson.id === 1 && lesson.title === 'Personal pronouns'))
   assert.ok(lessons.some((lesson) => lesson.id === 11 && lesson.title === 'Everyday irregular verbs'))
   assert.ok(lessons.some((lesson) => lesson.id === 100))
+})
+
+test('new lessons unlock sequentially only after every previous lesson is passed', () => {
+  const ids = getOrderedLessonIds()
+
+  assert.equal(getNextAvailableLessonId([]), ids[0])
+  assert.equal(isLessonUnlocked(ids[0], []), true)
+  assert.equal(isLessonUnlocked(ids[1], []), false)
+  assert.equal(isLessonUnlocked(ids[5], []), false)
+
+  const firstTwoPassed = ids.slice(0, 2)
+  assert.equal(getNextAvailableLessonId(firstTwoPassed), ids[2])
+  assert.equal(isLessonUnlocked(ids[0], firstTwoPassed), true, 'passed lessons remain available for review')
+  assert.equal(isLessonUnlocked(ids[1], firstTwoPassed), true, 'passed lessons remain available for review')
+  assert.equal(isLessonUnlocked(ids[2], firstTwoPassed), true)
+  assert.equal(isLessonUnlocked(ids[3], firstTwoPassed), false)
+
+  const outOfOrderLegacyProgress = [ids[0], ids[2], ids[3]]
+  assert.equal(isLessonUnlocked(ids[2], outOfOrderLegacyProgress), true, 'previously passed lessons remain reviewable')
+  assert.equal(isLessonUnlocked(ids[4], outOfOrderLegacyProgress), false, 'a later lesson stays locked while an earlier lesson is incomplete')
+  assert.equal(getNextAvailableLessonId(ids), null)
+  assert.equal(isLessonUnlocked(9999, ids), false)
 })
 
 test('article lesson teaches the feminine el agua exception explicitly', () => {
