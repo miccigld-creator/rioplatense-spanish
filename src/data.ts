@@ -368,7 +368,7 @@ export const lessons: Lesson[] = [
       },
     ],
     testExercises: [
-      { mode: 'recognize', prompt: 'Choose the correct sentence for “You are hungry” in everyday Buenos Aires Spanish.', choices: ['Tenés hambre.', 'Estás hambre.', 'Sos hambre.', 'Vas hambre.'], answers: ['tenés hambre'], explanation: 'Spanish uses tener hambre. The [[vos]] form is tenés.' },
+      { mode: 'recognize', prompt: 'Choose the correct sentence for “You are hungry” in everyday Buenos Aires Spanish.', choices: ['Tenés hambre.', 'Tengo hambre.', 'Tiene hambre.', 'Tienen hambre.'], answers: ['tenés hambre'], explanation: 'Spanish uses tener hambre. The [[vos]] form is tenés.' },
       { mode: 'recall', prompt: 'Write the [[yo]] form of TENER.', answers: ['tengo'], explanation: 'The [[yo]] form is tengo.' },
       { mode: 'apply', prompt: 'Translate: “I am a designer and I am in Buenos Aires.”', answers: ['soy diseñador y estoy en buenos aires', 'yo soy diseñador y estoy en buenos aires', 'soy diseñadora y estoy en buenos aires', 'yo soy diseñadora y estoy en buenos aires'], explanation: 'Use SER for profession (soy diseñador/diseñadora) and ESTAR for location (estoy en Buenos Aires).' },
       { mode: 'apply', prompt: 'Translate: “You are going home and you are thirsty.” ([[vos]])', answers: ['vas a casa y tenés sed', 'vos vas a casa y tenés sed'], explanation: 'Use vas a casa for the destination and tenés sed for the everyday state.' },

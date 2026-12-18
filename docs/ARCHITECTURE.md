@@ -8,6 +8,7 @@ The MVP is a client-side React single-page application built with Vite and TypeS
 
 - `src/App.tsx` — navigation, lesson display, card interactions, exercise workflow, and progress reporting.
 - `src/data.ts` — authored curriculum data. Content is code-reviewed and bundled with the app.
+- `src/ipa.ts` — curated broad IPA dictionary for lesson vocabulary and core verb forms; no network service is required.
 - `src/answer-check.ts` — deterministic normalization and exact matching against authored acceptable answers.
 - `src/storage.ts` — IndexedDB persistence with localStorage fallback, per-objective lesson checkpoints, and spaced-review items.
 - `src/review.ts` — deterministic review scheduling and interval progression.

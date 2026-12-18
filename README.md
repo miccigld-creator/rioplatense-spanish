@@ -97,6 +97,7 @@ Limitations:
 │   ├── App.tsx               # Application UI and learning flow
 │   ├── answer-check.ts       # Deterministic answer normalization/checking
 │   ├── data.ts               # Curriculum, lesson content, vocabulary, exercises
+│   ├── ipa.ts                # Broad Buenos Aires IPA reference for taught vocabulary/forms
 │   ├── main.tsx              # Application entry point and SW registration
 │   ├── design-tokens.css     # Semantic visual design tokens and theme
 │   ├── storage.ts            # Local progress persistence
