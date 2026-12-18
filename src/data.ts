@@ -1,3 +1,5 @@
+import { expandedA1Lessons } from './expanded-a1-lessons'
+
 export type Vocab = {
   spanish: string
   english: string
@@ -23,6 +25,7 @@ export type Exercise = {
   hint?: string
   answers: string[]
   explanation: string
+  clues?: { level: number; kind: 'context' | 'rule' | 'structure'; text: string }[]
 }
 
 export type Lesson = {
@@ -44,7 +47,7 @@ export type Lesson = {
   takeaway: string
 }
 
-export const lessons: Lesson[] = [
+const initialLessons: Lesson[] = [
   {
     id: 1,
     objectives: [
@@ -929,3 +932,6 @@ export const lessons: Lesson[] = [
     takeaway: 'Learn the everyday forms as complete pairs: [[hago]] / [[hacés]], [[quiero]] / [[querés]], [[puedo]] / [[podés]].',
   },
 ]
+
+
+export const lessons: Lesson[] = [...initialLessons, ...expandedA1Lessons]
