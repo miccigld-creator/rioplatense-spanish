@@ -24,12 +24,12 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 ## Current implemented scope
 
 - React + TypeScript + Vite single-page PWA; eleven authored lessons: personal pronouns, SER, ESTAR, IR, TENER, articles and nouns, adjective agreement, questions and negation, regular -AR verbs, regular -ER/-IR verbs, and everyday irregular verbs.
-- Every topic is divided into three focused objectives. Each objective has a short explanation, contextual examples, and relevant conjugation rows where applicable.
+- Every topic is divided into three or more focused objectives. The adjective-agreement and irregular-verb lessons use four objectives; objectives show relevant table rows or contextual examples without repeating the same material.
 - Each lesson follows Learn → Words → Practice → Test. The mixed Test is separate and has no hints.
 - Practice combines three types of retrieval: multiple-choice recognition, typed recall, and contextual application. Existing deterministic answer checking remains offline-capable.
 - TENER includes cumulative application prompts that retrieve earlier SER, ESTAR, and IR material.
 - Lessons 6–11 extend the A1 sequence with definite/indefinite articles and noun gender/number, adjective agreement, question words and negation, regular -AR/-ER/-IR present-tense patterns, and everyday HACER/QUERER/PODER forms. New content continues to use Buenos Aires voseo.
-- The content audit revised all eleven lessons: removed table/example repetition, improved contextual examples, eliminated Lesson 5's premature article dependency, clarified the stressed-initial-/a/ article exception, taught feminine adjective agreement with el agua, and added a side-by-side HACER/QUERER/PODER reference.
+- The content audit revised all eleven lessons: removed table/example repetition, improved contextual examples, aligned Lesson 1's flashcards with its pronoun topic, eliminated Lesson 5's premature article dependency, clarified the stressed-initial-/a/ article exception, taught feminine adjective agreement with el agua, and added a side-by-side HACER/QUERER/PODER reference.
 - Vocabulary is introduced before exercises using the sequential flashcard deck; accepted gender/article variants are checked against the authored alternatives.
 - A local spaced-review queue now includes lesson vocabulary, Practice prompts, and Test prompts. The first review is due after one day. Successful reviews advance through 3, 7, 14, 30, and 60-day intervals; a missed answer resets the interval to one day.
 - The Review page displays due items as typed-recall prompts. Review due count is visible in the sidebar and the course overview.

@@ -209,13 +209,13 @@ test('personal pronoun table highlights each meaning term but not its descriptio
 
 test('personal pronoun table includes formal singular usted', () => {
   const pronouns = lessons.find((lesson) => lesson.title === 'Personal pronouns')
-  assert.ok(pronouns?.table?.some((row) => row.person === '[[you]] (formal, singular)' && row.form === 'usted'))
+  assert.ok(pronouns?.table?.some((row) => row.person === '[[you]] (formal, singular)' && row.form === '[[usted]]'))
 })
 
 test('target pronouns are marked in visible curriculum copy, not in checker data', () => {
   const visibleStrings = []
   const visit = (value, key = '') => {
-    if (key === 'answers' || key === 'choices') return
+    if (key === 'answers' || key === 'choices' || key === 'vocabulary') return
     if (typeof value === 'string') {
       visibleStrings.push(value)
       return
@@ -330,4 +330,13 @@ test('noun plural examples match their stated ending patterns', () => {
   assert.match(explanation, /nouns ending in a vowel, add -s \(libro → libros\)/u)
   assert.match(explanation, /nouns ending in a consonant, add -es \(ciudad → ciudades\)/u)
   assert.match(explanation, /nouns ending in z, change z to c/u)
+})
+
+
+test('personal pronoun vocabulary deck matches the pronoun lesson', () => {
+  const pronouns = lessons.find((lesson) => lesson.title === 'Personal pronouns')
+  assert.deepEqual(
+    pronouns?.vocabulary.map((word) => word.spanish),
+    ['yo', 'vos', 'él', 'ella', 'usted', 'nosotros / nosotras', 'ustedes', 'ellos / ellas'],
+  )
 })
