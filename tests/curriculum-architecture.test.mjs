@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { lessons } from '../src/data.ts'
-import { curriculumDefinition, curriculumConcepts, curriculumChapters, curriculumLevels, curriculumUnits, getNextLessonId, getOrderedLessonIds, lessonPlans } from '../src/curriculum.ts'
+import { curriculumDefinition, curriculumConcepts, curriculumChapters, curriculumLevels, curriculumUnits, getLessonSequenceNumber, getNextLessonId, getOrderedLessonIds, lessonPlans } from '../src/curriculum.ts'
 import { getAuthoredTestClueKeys, getExerciseClues } from '../src/exercise-clues.ts'
 import { validateCurriculum } from '../src/curriculum-validation.ts'
 import { emptyProgress, normalizeProgress } from '../src/storage.ts'
@@ -40,6 +40,10 @@ test('A1 contains 100 lessons in chapter order while preserving legacy lesson ID
   assert.equal(getNextLessonId(2), 12)
   assert.equal(getNextLessonId(29), 3)
   assert.equal(getNextLessonId(100), null)
+  assert.equal(getLessonSequenceNumber(1), 1)
+  assert.equal(getLessonSequenceNumber(12), 3)
+  assert.equal(getLessonSequenceNumber(3), 21)
+  assert.equal(getLessonSequenceNumber(100), 100)
   assert.ok(lessons.some((lesson) => lesson.id === 1))
   assert.ok(lessons.some((lesson) => lesson.id === 100))
 })
