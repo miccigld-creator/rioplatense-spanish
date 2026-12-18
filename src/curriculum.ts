@@ -226,6 +226,11 @@ export function getNextLessonId(currentLessonId: number, definition: CurriculumD
   return currentIndex >= 0 ? orderedIds[currentIndex + 1] ?? null : null
 }
 
+export function getLessonSequenceNumber(lessonId: number, definition: CurriculumDefinition = curriculumDefinition): number | null {
+  const index = getOrderedLessonIds(definition).indexOf(lessonId)
+  return index >= 0 ? index + 1 : null
+}
+
 export function getLessonPlan(lessonId: number) {
   return lessonPlans.find((plan) => plan.lessonId === lessonId)
 }
