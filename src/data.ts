@@ -439,7 +439,7 @@ export const lessons: Lesson[] = [
         title: 'Make nouns plural',
         explanation: [
           'Use los with masculine plural nouns and las with feminine plural nouns. The article and the noun both show plural number.',
-          'For many nouns ending in a vowel, add -s. For many nouns ending in a consonant, add -es: libro → libros, ciudad → ciudades. For nouns ending in z, change z to c before -es: lápiz → lápices.',
+          'For many nouns ending in a vowel, add -s (libro → libros). For many nouns ending in a consonant, add -es (ciudad → ciudades). For nouns ending in z, change z to c before -es: lápiz → lápices.',
         ],
         examples: [
           { spanish: 'los libros', english: 'the books' },

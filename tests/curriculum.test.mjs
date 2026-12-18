@@ -319,3 +319,15 @@ test('TENER practice does not require vocabulary from the later article lesson',
     exercise.prompt.includes('She is sleepy') && exercise.answers.includes('ella tiene sueño'),
   ))
 })
+
+
+test('noun plural examples match their stated ending patterns', () => {
+  const articles = lessons.find((lesson) => lesson.title === 'Articles and nouns')
+  assert.ok(articles)
+  const pluralRule = articles.objectives.find((objective) => objective.title === 'Make nouns plural')
+  assert.ok(pluralRule)
+  const explanation = pluralRule.explanation.join(' ')
+  assert.match(explanation, /nouns ending in a vowel, add -s \(libro → libros\)/u)
+  assert.match(explanation, /nouns ending in a consonant, add -es \(ciudad → ciudades\)/u)
+  assert.match(explanation, /nouns ending in z, change z to c/u)
+})
