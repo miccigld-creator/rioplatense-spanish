@@ -220,6 +220,25 @@ export function getOrderedLessonIds(definition: CurriculumDefinition = curriculu
     }))
 }
 
+/**
+ * The next lesson in sequence becomes available only after every earlier
+ * lesson has been passed. Returns null when the active course is complete.
+ */
+export function getNextAvailableLessonId(completedLessonIds: number[], definition: CurriculumDefinition = curriculumDefinition): number | null {
+  const completed = new Set(completedLessonIds)
+  return getOrderedLessonIds(definition).find((lessonId) => !completed.has(lessonId)) ?? null
+}
+
+/** Completed lessons remain available for review; new lessons require all prerequisites. */
+export function isLessonUnlocked(lessonId: number, completedLessonIds: number[], definition: CurriculumDefinition = curriculumDefinition): boolean {
+  const orderedIds = getOrderedLessonIds(definition)
+  const lessonIndex = orderedIds.indexOf(lessonId)
+  if (lessonIndex < 0) return false
+
+  const completed = new Set(completedLessonIds)
+  return completed.has(lessonId) || orderedIds.slice(0, lessonIndex).every((previousId) => completed.has(previousId))
+}
+
 export function getNextLessonId(currentLessonId: number, definition: CurriculumDefinition = curriculumDefinition): number | null {
   const orderedIds = getOrderedLessonIds(definition)
   const currentIndex = orderedIds.indexOf(currentLessonId)
