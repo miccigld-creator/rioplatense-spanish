@@ -296,7 +296,7 @@ export const lessons: Lesson[] = [
     testExercises: [
       { mode: 'recognize', prompt: 'Which phrase is correct for “to the workplace”?', choices: ['al trabajo', 'a el trabajo', 'a la trabajo', 'el trabajo a'], answers: ['al trabajo'], explanation: 'The preposition [[a]] and masculine article el contract to [[al]].' },
       { mode: 'recall', prompt: 'Write the ustedes form of IR.', answers: ['van'], explanation: 'Ustedes takes van.' },
-      { mode: 'apply', prompt: 'Translate: “We are going to Argentina.”', answers: ['vamos a argentina', 'nosotros vamos a argentina', 'nosotras vamos a argentina'], explanation: 'Use vamos for nosotros / nosotras and keep a before the destination.' },
+      { mode: 'apply', prompt: 'Your friend asks whether you and the others are going home. Reply that you are all going home.', answers: ['vamos a casa', 'nosotros vamos a casa', 'nosotras vamos a casa'], explanation: 'Use vamos for nosotros / nosotras. The destination phrase is a casa; keep the preposition a.' },
     ],
     title: 'IR',
     tableHeaders: { left: 'SUBJECT PRONOUN', right: 'IR FORM' },
