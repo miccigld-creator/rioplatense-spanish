@@ -37,10 +37,10 @@ This roadmap is intentionally staged. Do not start AI, accounts, or backend work
 
 ## Phase 2 — Content expansion
 
-- [ ] Complete the rest of A1 in a coherent sequence.
-- [ ] Add question formation, negation, articles, adjective agreement, present tense regular verbs, common irregular verbs, and everyday interactions.
+- [x] Add the next A1 block: articles and nouns, adjective agreement, questions and negation, regular -AR verbs, regular -ER/-IR verbs, and everyday irregular verbs.
+- [ ] Complete the remaining A1 grammar and communication goals in a coherent sequence.
 - [ ] Add practical Buenos Aires contexts: shops, transport, work, housing, appointments, and social conversation.
-- [ ] Have each lesson reviewed for grammatical correctness and dialect naturalness before release.
+- [ ] Review all eleven authored lessons for grammatical correctness, vocabulary sequencing, and dialect naturalness before release.
 
 ## Phase 3 — Audio and visuals
 
