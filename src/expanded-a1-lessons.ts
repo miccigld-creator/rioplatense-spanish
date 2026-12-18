@@ -203,17 +203,17 @@ function buildLesson(draft: Draft): Lesson {
     intro: markVisiblePronouns(draft.rule),
     objectives: [
       {
-        title: 'Recognize ' + draft.title.toLocaleLowerCase(),
+        title: draft.subtitle,
         explanation: [
           markVisiblePronouns(draft.rule),
-          markVisiblePronouns('Notice the target pattern in this example: ' + firstExample[0]),
+          markVisiblePronouns('Identify the target form or expression in this model: ' + firstExample[0]),
         ],
       },
       {
-        title: 'Use ' + draft.title.toLocaleLowerCase() + ' in context',
+        title: 'Produce a complete response using ' + draft.title.toLocaleLowerCase(),
         explanation: [
-          'Apply the same pattern in a complete everyday response or exchange.',
-          markVisiblePronouns('Compare your wording with this second model: ' + secondExample[0]),
+          'Move from recognizing the pattern to retrieving it without copying the model.',
+          markVisiblePronouns('Use this second example to check word order and form: ' + secondExample[0]),
         ],
       },
     ],
