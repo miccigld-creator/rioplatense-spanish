@@ -7,7 +7,7 @@ import { getDueReviewItems, recordReviewResult, scheduleLessonReview } from './r
 import { getLessonAnswerTargetTerms, getLessonTargetTerms, splitLessonCopy } from './lesson-highlighting'
 import { CourseOutline } from './CourseOutline'
 import { getExerciseClues } from './exercise-clues'
-import { getLessonSequenceNumber, getNextLessonId, getOrderedLessonIds } from './curriculum'
+import { getLessonSequenceNumber, getNextAvailableLessonId, getOrderedLessonIds, isLessonUnlocked } from './curriculum'
 
 type Page = 'home' | 'lesson' | 'vocabulary' | 'progress' | 'review'
 type Feedback = { correct: boolean; explanation: string; expected: string }
@@ -44,9 +44,18 @@ function App() {
 
   useEffect(() => {
     loadProgress().then((saved) => {
-      setProgress(saved)
-      if (saved.currentLessonId !== null && lessons.some((lesson) => lesson.id === saved.currentLessonId)) {
-        setActiveLessonId(saved.currentLessonId)
+      const resumeLessonId = saved.currentLessonId === null
+        ? null
+        : isLessonUnlocked(saved.currentLessonId, saved.completedLessons)
+          ? saved.currentLessonId
+          : getNextAvailableLessonId(saved.completedLessons)
+      const restored = saved.currentLessonId === resumeLessonId
+        ? saved
+        : { ...saved, currentLessonId: resumeLessonId }
+
+      setProgress(restored)
+      if (resumeLessonId !== null) {
+        setActiveLessonId(resumeLessonId)
         setPage('lesson')
       }
       setReady(true)
@@ -102,6 +111,7 @@ function App() {
   }, [])
 
   const openLesson = (id: number) => {
+    if (!isLessonUnlocked(id, progress.completedLessons)) return
     setActiveLessonId(id)
     setProgress((current) => ({ ...current, currentLessonId: id }))
     setPage('lesson')
@@ -200,7 +210,7 @@ function App() {
               mistakes: correct ? current.mistakes : [{ lessonId: activeLesson.id, prompt: exercise.prompt, expected: bestAnswer(exercise), given: answer, cluesUsed, at: Date.now() }, ...current.mistakes].slice(0, 30),
             }))}
             onBack={() => navigate('home')}
-            onNext={() => { const nextLessonId = getNextLessonId(activeLesson.id); if (nextLessonId !== null) openLesson(nextLessonId); else navigate('home') }}
+            onNext={() => { const nextLessonId = getNextAvailableLessonId([...progress.completedLessons, activeLesson.id]); if (nextLessonId !== null) openLesson(nextLessonId); else navigate('home') }}
           />}
           {page === 'vocabulary' && <VocabularyPage />}
           {page === 'review' && <ReviewPage items={progress.reviewItems} onResult={recordReview} />}
@@ -215,7 +225,7 @@ function ArrowDownIcon() { return <ArrowRight size={14} /> }
 
 function HomePage({ progress, progressPercent, dueReviewCount, onOpenLesson, onNavigate }: { progress: Progress; progressPercent: number; dueReviewCount: number; onOpenLesson: (id: number) => void; onNavigate: (page: Page) => void }) {
   const courseLessonIds = getOrderedLessonIds()
-  const nextLessonId = courseLessonIds.find((lessonId) => !progress.completedLessons.includes(lessonId)) ?? courseLessonIds[courseLessonIds.length - 1]
+  const nextLessonId = getNextAvailableLessonId(progress.completedLessons) ?? courseLessonIds[courseLessonIds.length - 1]
   const nextLesson = lessons.find((lesson) => lesson.id === nextLessonId) ?? lessons[0]
   const completedCount = progress.completedLessons.length
   const allComplete = completedCount === lessons.length
@@ -562,8 +572,9 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               <p>{renderLessonCopy(feedback.explanation, lesson)}</p>
               {revealedClueCount > 0 && <p className="clue-use-note">Solved after using {revealedClueCount} clue{revealedClueCount === 1 ? '' : 's'}.</p>}
               <div className="practice-feedback-actions">
-                {!feedback.correct && !isTest && <button className="secondary-button" onClick={retry}><RotateCcw size={17} /> Try again</button>}
-                <button ref={practiceContinueRef} className="primary-button" onClick={next}>{isLast ? (isTest ? 'Finish test' : 'Start mixed test') : 'Continue'} <ArrowRight size={19} /></button>
+                {!feedback.correct && <button className="secondary-button" onClick={retry}><RotateCcw size={17} /> Try again</button>}
+                {(feedback.correct || !isTest) && <button ref={practiceContinueRef} className="primary-button" onClick={next}>{isLast ? (isTest ? 'Finish test' : 'Start mixed test') : 'Continue'} <ArrowRight size={19} /></button>}
+                {isTest && !feedback.correct && <p className="lesson-test-required">Answer correctly to pass this lesson and unlock the next one.</p>}
               </div>
             </div>
           )}
