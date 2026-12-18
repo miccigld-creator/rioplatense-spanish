@@ -36,7 +36,7 @@ In the personal-pronoun mapping table, put the Spanish **PRONOUN** column first 
 
 ## Inline term highlighting
 
-The active lesson drives inline highlighting. The UI automatically collects Spanish terms from that lesson's vocabulary deck and the forms in its conjugation table, then highlights those terms wherever they appear in lesson explanations, examples, exercises, choices and feedback. Regular plural forms of one-word vocabulary items are included when those forms are actually used in the lesson content.
+The active lesson drives inline highlighting. The UI automatically collects Spanish terms from that lesson's vocabulary deck and the forms in its conjugation table, then highlights those terms in lesson explanations, examples, exercise prompts and feedback. Recognition choices remain plain text for quick comparison. Regular plural forms of one-word vocabulary items are included when those forms are actually used in the lesson content.
 
 Use explicit double-bracket annotations for terms that cannot be inferred from those sources, including English labels and single-letter Spanish targets.
 
