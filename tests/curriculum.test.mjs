@@ -66,6 +66,30 @@ test('recognition questions have selectable options matching an accepted answer'
   }
 })
 
+test('accepted answers and recognition choices stay free of display markup', () => {
+  for (const lesson of lessons) {
+    for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
+      assert.ok(exercise.answers.every((answer) => !answer.includes('[[')), `${lesson.title}: accepted answers must remain plain`)
+      assert.ok((exercise.choices ?? []).every((choice) => !choice.includes('[[')), `${lesson.title}: choices must remain plain`)
+    }
+  }
+})
+
+test('everyday irregular verb forms are explicit lesson targets', () => {
+  const lesson = lessons.find((item) => item.title === 'Everyday irregular verbs')
+  assert.ok(lesson)
+  const visibleCopy = JSON.stringify({
+    intro: lesson.intro,
+    rule: lesson.rule,
+    objectives: lesson.objectives,
+    examples: lesson.examples,
+    takeaway: lesson.takeaway,
+  })
+  for (const form of ['hago', 'hacés', 'hace', 'hacemos', 'hacen', 'quiero', 'querés', 'quiere', 'quieren', 'queremos', 'puedo', 'podés', 'puede', 'pueden', 'podemos']) {
+    assert.ok(visibleCopy.includes(`[[${form}]]`), `${form} should be marked as a taught target`)
+  }
+})
+
 test('every exercise has a prompt, at least one accepted answer, and an explanation', () => {
   for (const lesson of lessons) {
     for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
