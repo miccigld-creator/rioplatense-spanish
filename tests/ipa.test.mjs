@@ -18,6 +18,7 @@ test('uses the Buenos Aires teaching model for rehilamiento and seseo', () => {
   assert.equal(ipaForSpanish('ella'), '/ˈeʃa/')
   assert.equal(ipaForSpanish('lápiz'), '/ˈlapis/')
   assert.equal(ipaForSpanish('un agua'), '/un ˈagwa/')
+  assert.equal(ipaForSpanish('modelador'), '/mo.de.laˈdoɾ/')
 })
 
 test('marks stress and represents the standard Buenos Aires voseo endings', () => {
