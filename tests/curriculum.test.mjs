@@ -417,7 +417,7 @@ test('stressed-initial-a feminine nouns use un in the singular indefinite form',
   const articles = lessons.find((lesson) => lesson.title === 'Articles and nouns')
   assert.ok(articles)
   const explanation = articles.objectives.flatMap((objective) => objective.explanation).join(' ')
-  assert.match(explanation, /un before the noun with the singular indefinite article: un agua/u)
+  assert.match(explanation, /preferred form in common contemporary usage; the full feminine form una agua is also grammatically accepted but less common/u)
   assert.ok(articles.objectives.some((objective) =>
     objective.examples?.some((example) => example.spanish === 'un agua'),
   ))
