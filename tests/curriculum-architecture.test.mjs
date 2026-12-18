@@ -6,6 +6,15 @@ import { getAuthoredTestClueKeys, getExerciseClues } from '../src/exercise-clues
 import { validateCurriculum } from '../src/curriculum-validation.ts'
 import { emptyProgress, normalizeProgress } from '../src/storage.ts'
 
+function containsCompleteAnswer(text, answer) {
+  const normalize = (value) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[¿?¡!.,;:]/g, '').replace(/\\s+/g, ' ').trim()
+  const textWords = normalize(text).split(' ').filter(Boolean)
+  const answerWords = normalize(answer).split(' ').filter(Boolean)
+  if (!answerWords.length || answerWords.length > textWords.length) return false
+  return textWords.some((_, index) => answerWords.every((word, offset) => textWords[index + offset] === word))
+}
+
+
 test('the active course is organized as levels, chapters, units and focused lessons', () => {
   const activeLevels = curriculumLevels.filter((level) => level.status === 'active')
   assert.ok(activeLevels.length > 0)
@@ -57,7 +66,7 @@ test('every practice puzzle offers a clue and every test question has two author
       assert.deepEqual(clues.map((clue) => clue.level), [1, 2])
       for (const clue of clues) {
         assert.ok(clue.text.trim())
-        assert.ok(!exercise.answers.some((answer) => clue.text.toLowerCase().includes(answer.toLowerCase())), 'A clue must not reveal a complete answer.')
+        assert.ok(!exercise.answers.some((answer) => containsCompleteAnswer(clue.text, answer)), 'A clue must not reveal a complete answer.')
       }
     })
   }
