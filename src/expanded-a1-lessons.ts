@@ -181,7 +181,7 @@ function buildLesson(draft: Draft): Lesson {
 export const expandedA1Lessons: Lesson[] = drafts.map(buildLesson)
 
 
-const conceptSlug = (value: string) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const conceptSlug = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 export const expandedA1LessonMeta = drafts.map((draft) => ({
   lessonId: draft.id,
