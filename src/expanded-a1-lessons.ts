@@ -235,7 +235,7 @@ const conceptSlug = (value: string) => value.normalize('NFD').replace(/[\u0300-\
 export const expandedA1LessonMeta = drafts.map((draft) => ({
   lessonId: draft.id,
   unitId: draft.unitId,
-  title: draft.title,
-  outcome: draft.subtitle,
+  title: markVisiblePronouns(draft.title),
+  outcome: markVisiblePronouns(draft.subtitle),
   conceptId: 'a1.' + String(draft.id).padStart(3, '0') + '.' + conceptSlug(draft.title),
 }))
