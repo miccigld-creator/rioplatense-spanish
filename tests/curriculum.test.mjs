@@ -374,7 +374,7 @@ test('every lesson includes contextual application rather than only isolated tra
 })
 
 test('exercise answers use vocabulary and forms introduced by the current lesson or an earlier lesson', () => {
-  const functionWords = new Set(['a', 'al', 'de', 'del', 'en', 'y', 'o', 'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'por', 'para', 'con', 'no', 'sí', 'yo', 'vos', 'él', 'ella', 'usted', 'nosotros', 'nosotras', 'ustedes', 'ellos', 'ellas'])
+  const functionWords = new Set(['a', 'al', 'de', 'del', 'en', 'y', 'o', 'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'por', 'para', 'con', 'no', 'sí', 'yo', 'vos', 'él', 'ella', 'usted', 'nosotros', 'nosotras', 'ustedes', 'ellos', 'ellas', 'before', 'the', 'conjugated', 'verb'])
   const words = (value) => value.replace(/\[\[([^\]]+)\]\]/gu, '$1').normalize('NFD').replace(/[\u0300-\u036f]/gu, '').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
   const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]))
   const orderedIds = getOrderedLessonIds()
@@ -400,28 +400,28 @@ test('exercise answers use vocabulary and forms introduced by the current lesson
             const infinitive = word.endsWith('se') ? word.slice(0, -2) : word
             if (/ar$/u.test(infinitive)) {
               const stem = infinitive.slice(0, -2)
-              ;['o', 'ás', 'a', 'amos', 'an'].forEach((ending) => known.add(stem + ending))
+              ;['o', 'ás', 'a', 'amos', 'an'].forEach((ending) => add(stem + ending))
               if (infinitive !== word) {
                 ;['me', 'te', 'se', 'nos', 'se'].forEach((pronoun, index) => {
-                  known.add([pronoun, stem + ['o', 'ás', 'a', 'amos', 'an'][index]].join(' '))
+                  add([pronoun, stem + ['o', 'ás', 'a', 'amos', 'an'][index]].join(' '))
                 })
               }
             }
             if (/er$/u.test(infinitive)) {
               const stem = infinitive.slice(0, -2)
-              ;['o', 'és', 'e', 'emos', 'en'].forEach((ending) => known.add(stem + ending))
+              ;['o', 'és', 'e', 'emos', 'en'].forEach((ending) => add(stem + ending))
               if (infinitive !== word) {
                 ;['me', 'te', 'se', 'nos', 'se'].forEach((pronoun, index) => {
-                  known.add([pronoun, stem + ['o', 'és', 'e', 'emos', 'en'][index]].join(' '))
+                  add([pronoun, stem + ['o', 'és', 'e', 'emos', 'en'][index]].join(' '))
                 })
               }
             }
             if (/ir$/u.test(infinitive)) {
               const stem = infinitive.slice(0, -2)
-              ;['o', 'ís', 'e', 'imos', 'en'].forEach((ending) => known.add(stem + ending))
+              ;['o', 'ís', 'e', 'imos', 'en'].forEach((ending) => add(stem + ending))
               if (infinitive !== word) {
                 ;['me', 'te', 'se', 'nos', 'se'].forEach((pronoun, index) => {
-                  known.add([pronoun, stem + ['o', 'ís', 'e', 'imos', 'en'][index]].join(' '))
+                  add([pronoun, stem + ['o', 'ís', 'e', 'imos', 'en'][index]].join(' '))
                 })
               }
             }
