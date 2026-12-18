@@ -47,6 +47,10 @@ export function validateCurriculum(
   for (const chapter of definition.chapters) {
     if (!levels.has(chapter.levelId)) add('missing-level', `chapters.${chapter.id}`, `Unknown level ${chapter.levelId}`)
     if (chapter.unitIds.length === 0) add('empty-chapter', `chapters.${chapter.id}`, 'A published chapter must contain at least one unit.')
+    const chapterLessonCount = chapter.unitIds.reduce((count, unitId) => count + (units.get(unitId)?.lessonIds.length ?? 0), 0)
+    if (levels.get(chapter.levelId)?.status === 'active' && chapterLessonCount < 20) {
+      add('undersized-chapter', `chapters.${chapter.id}`, `An active chapter must contain at least 20 lessons; found ${chapterLessonCount}.`)
+    }
     if (levels.get(chapter.levelId)?.status === 'active' && (!chapter.outcomes.length || chapter.outcomes.some((outcome) => !outcome.trim()))) add('missing-chapter-outcome', `chapters.${chapter.id}`, 'Every published chapter needs non-empty observable outcomes.')
     for (const unitId of chapter.unitIds) {
       unitOccurrences.set(unitId, (unitOccurrences.get(unitId) ?? 0) + 1)
@@ -102,8 +106,20 @@ export function validateCurriculum(
     if (!lessonById.has(plan.lessonId)) add('orphan-lesson-plan', `lessonPlans.${plan.lessonId}`, 'Lesson plan references a lesson that does not exist.')
   }
 
+  const orderedLessonIds = definition.levels
+    .filter((level) => level.status === 'active')
+    .flatMap((level) => level.chapterIds.flatMap((chapterId) => {
+      const chapter = chapters.get(chapterId)
+      return chapter ? chapter.unitIds.flatMap((unitId) => units.get(unitId)?.lessonIds ?? []) : []
+    }))
+  const courseOrder = new Map(orderedLessonIds.map((lessonId, index) => [lessonId, index]))
+  const firstCourseLessonId = orderedLessonIds[0] ?? sourceLessons[0]?.id
+  const lessonsInCourseOrder = [...sourceLessons].sort((a, b) =>
+    (courseOrder.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (courseOrder.get(b.id) ?? Number.MAX_SAFE_INTEGER) || a.id - b.id,
+  )
+
   const introducedBefore = new Set<string>()
-  for (const lesson of [...sourceLessons].sort((a, b) => a.id - b.id)) {
+  for (const lesson of lessonsInCourseOrder) {
     const plan = plans.get(lesson.id)
     if (!plan) continue
     for (const conceptId of plan.requires) {
@@ -112,7 +128,7 @@ export function validateCurriculum(
     for (const conceptId of plan.reuses) {
       if (!introducedBefore.has(conceptId)) add('cumulative-reuse-order', `lessonPlans.${lesson.id}`, `Reused concept ${conceptId} was not introduced in an earlier lesson.`)
     }
-    if (lesson.id !== sourceLessons[0]?.id && plan.reuses.length === 0) add('missing-cumulative-reuse', `lessonPlans.${lesson.id}`, 'Every lesson after the first must deliberately retrieve earlier learning.')
+    if (lesson.id !== firstCourseLessonId && plan.reuses.length === 0) add('missing-cumulative-reuse', `lessonPlans.${lesson.id}`, 'Every lesson after the first must deliberately retrieve earlier learning.')
     for (const conceptId of plan.introduces) {
       if (introducedBefore.has(conceptId)) add('duplicate-concept-introduction', `lessonPlans.${lesson.id}`, `Concept ${conceptId} is introduced more than once.`)
       introducedBefore.add(conceptId)
