@@ -243,3 +243,68 @@ test('target pronouns are marked in visible curriculum copy, not in checker data
   assert.ok(firstObjective.explanation[0].includes('when you speak'), 'ordinary instructional “you” stays plain')
   assert.ok(!firstObjective.explanation[0].includes('[[you]]'), 'do not style ordinary instructional “you” as vocabulary')
 })
+
+
+test('practice includes recognition, typed recall, and contextual application in every lesson', () => {
+  for (const lesson of lessons) {
+    // The app treats an omitted mode as contextual application.
+    const modes = new Set(lesson.exercises.map((exercise) => exercise.mode ?? 'apply'))
+    assert.ok(modes.has('recognize'), `${lesson.title}: missing recognition practice`)
+    assert.ok(modes.has('recall'), `${lesson.title}: missing typed recall practice`)
+    assert.ok(modes.has('apply'), `${lesson.title}: missing contextual application practice`)
+  }
+})
+
+test('objective examples add context instead of repeating lesson-level examples', () => {
+  for (const lesson of lessons) {
+    const lessonExamples = new Set(lesson.examples.map((example) => example.spanish.trim().toLocaleLowerCase()))
+    for (const objective of lesson.objectives) {
+      for (const example of objective.examples ?? []) {
+        assert.ok(!lessonExamples.has(example.spanish.trim().toLocaleLowerCase()), `${lesson.title}: repeated example ${example.spanish}`)
+      }
+    }
+  }
+})
+
+test('conjugation tables are not restated as bare subject-and-verb examples', () => {
+  for (const title of ['SER', 'ESTAR', 'IR', 'TENER']) {
+    const lesson = lessons.find((item) => item.title === title)
+    assert.ok(lesson)
+    for (const objective of lesson.objectives.filter((item) => item.tableRows)) {
+      assert.equal(objective.examples, undefined, `${title}: use the conjugation table instead of repeating bare forms`)
+    }
+  }
+})
+
+test('el agua explanation specifies stressed initial /a/ and keeps the noun feminine', () => {
+  const articles = lessons.find((lesson) => lesson.title === 'Articles and nouns')
+  assert.ok(articles)
+  const explanation = articles.objectives.flatMap((objective) => objective.explanation).join(' ')
+  assert.match(explanation, /feminine singular nouns beginning with a stressed \/a\/ sound/iu)
+  assert.match(explanation, /noun remains feminine/iu)
+  assert.match(explanation, /las aguas/iu)
+})
+
+test('adjective agreement explicitly keeps el agua feminine', () => {
+  const adjectives = lessons.find((lesson) => lesson.title === 'Adjective agreement')
+  assert.ok(adjectives)
+  assert.ok(adjectives.vocabulary.some((word) => word.spanish === 'frío / fría'))
+  assert.ok(adjectives.objectives.some((objective) =>
+    objective.examples?.some((example) => example.spanish === 'el agua fría') &&
+    objective.examples?.some((example) => example.spanish === 'las aguas frías'),
+  ))
+  assert.ok(adjectives.exercises.some((exercise) => exercise.prompt.includes('El agua está') && exercise.answers.includes('fría')))
+})
+
+test('regular -ER lesson models the tested nosotros form of beber before practice', () => {
+  const lesson = lessons.find((item) => item.title === 'Regular -ER and -IR verbs')
+  assert.ok(lesson)
+  assert.ok(lesson.objectives.some((objective) => objective.examples?.some((example) => example.spanish === 'Bebemos agua en casa.')))
+})
+
+test('irregular verb lesson provides a side-by-side reference for all three verbs', () => {
+  const lesson = lessons.find((item) => item.title === 'Everyday irregular verbs')
+  assert.deepEqual(lesson?.tableHeaders, { left: 'SUBJECT', right: 'HACER · QUERER · PODER' })
+  assert.ok(lesson?.table?.some((row) => row.person === '[[vos]]' && row.form === '[[hacés]] · [[querés]] · [[podés]]'))
+  assert.ok(lesson?.vocabulary.some((word) => word.spanish === 'la cena'))
+})

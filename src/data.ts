@@ -76,8 +76,8 @@ export const lessons: Lesson[] = [
       },
     ],
     testExercises: [
-      { mode: 'recognize', prompt: 'Which pronoun addresses one person informally in Buenos Aires?', choices: ['vos', 'tú', 'ustedes', 'vosotros'], answers: ['vos'], explanation: '[[Vos]] is the standard informal singular pronoun in everyday Rioplatense Spanish.' },
-      { mode: 'recall', prompt: 'Write the Argentine pronoun for “[[you]]” when speaking to a group.', answers: ['ustedes'], explanation: 'Ustedes is the plural “[[you]]” used in Argentina.' },
+      { mode: 'recognize', prompt: 'Which pronoun refers to a woman?', choices: ['ella', 'él', 'usted', 'nosotros'], answers: ['ella'], explanation: 'Use [[ella]] when the person being referred to is a woman.' },
+      { mode: 'recall', prompt: 'Write the formal singular pronoun for “you”.', answers: ['usted'], explanation: 'Usted is the formal or respectful singular form. The everyday informal form in Buenos Aires is vos.' },
       { mode: 'apply', prompt: 'You are referring to yourself and a mixed group of friends. Which pronoun do you use?', answers: ['nosotros'], explanation: 'Nosotros refers to a mixed-gender group or an all-male group. Nosotras is used for an all-female group.' },
     ],
     title: 'Personal pronouns',
@@ -99,9 +99,9 @@ export const lessons: Lesson[] = [
       { person: '[[they]]', form: 'ellos / ellas' },
     ],
     examples: [
-      { spanish: '[[Vos]]', english: '[[You]] (one person, informal)', note: 'The standard informal form in Argentina.' },
-      { spanish: 'Ustedes', english: 'You (two or more people)', note: 'Used instead of vosotros.' },
-      { spanish: 'Nosotros', english: 'We (masculine or mixed group)' },
+      { spanish: '¿Y vos?', english: 'And you? (one person, informal)', note: 'A common way to return a question to one person.' },
+      { spanish: '¿Y ustedes?', english: 'And you all? (two or more people)', note: 'Use ustedes when addressing a group.' },
+      { spanish: 'Ella y yo', english: 'She and I', note: 'Subject pronouns can be joined to refer to more than one person.' },
     ],
     vocabulary: [
       { spanish: 'el amigo / la amiga', english: 'the friend', symbol: '👥', color: 'sage' },
@@ -111,11 +111,9 @@ export const lessons: Lesson[] = [
       { spanish: 'bien', english: 'well / fine', symbol: '✓', color: 'sage' },
     ],
     exercises: [
-{ mode: 'recognize', prompt: 'Which pronoun is the everyday informal singular “[[you]]” in Buenos Aires?', choices: ['vos', 'tú', 'ustedes', 'vosotros'], answers: ['vos'], explanation: 'Use [[vos]] when speaking informally to one person in Buenos Aires.' },
-      { mode: 'recall', prompt: 'Write the Argentine pronoun for plural “[[you]]”.', answers: ['ustedes'], explanation: 'Ustedes is used for plural “[[you]]” in Argentina.' },
-            { prompt: 'Choose the Argentine informal pronoun for “[[you]]” (one person).', hint: 'Not [[tú]].', answers: ['vos'], explanation: '[[Vos]] is the normal informal singular “[[you]]” in everyday Rioplatense Spanish.' },
-      { prompt: 'Choose the pronoun for “[[you]]” when speaking to a group.', answers: ['ustedes'], explanation: 'Argentina uses ustedes for plural “[[you]]”; vosotros is not used in everyday speech.' },
-      { prompt: 'Translate: “We”.', answers: ['nosotros', 'nosotras'], explanation: 'Nosotros is masculine or mixed; nosotras is an all-feminine group.' },
+      { mode: 'recognize', prompt: 'You are speaking informally to one friend. Which subject pronoun do you use?', choices: ['vos', 'tú', 'usted', 'ustedes'], answers: ['vos'], explanation: 'Vos is the everyday informal singular choice in Buenos Aires.' },
+      { mode: 'recall', prompt: 'Write the feminine plural pronoun for “we”.', answers: ['nosotras'], explanation: 'Nosotras refers to an all-feminine group.' },
+      { mode: 'apply', prompt: 'Translate “she and I” using two subject pronouns.', answers: ['ella y yo'], explanation: 'Ella means she, yo means I, and y joins them.' },
     ],
     takeaway: 'Prioritize [[vos]] and ustedes. You will hear them constantly in Buenos Aires.',
   },
@@ -129,7 +127,6 @@ export const lessons: Lesson[] = [
           'Learn these singular forms together: [[yo]] soy, [[vos]] sos, and [[él]] / [[ella]] / usted es.',
         ],
         tableRows: [0, 1, 2],
-        examples: [{ spanish: '[[Yo]] soy', english: '[[I]] am' }, { spanish: '[[Vos]] sos', english: '[[You]] are (informal)' }, { spanish: '[[Ella]] es', english: 'She is' }],
       },
       {
         title: 'Learn the plural forms',
@@ -138,7 +135,6 @@ export const lessons: Lesson[] = [
           'Use son with ustedes and ellos or ellas.',
         ],
         tableRows: [3, 4, 5],
-        examples: [{ spanish: 'Nosotros somos', english: 'We are' }, { spanish: 'Ustedes son', english: 'You are (plural)' }, { spanish: 'Ellos son', english: 'They are' }],
       },
       {
         title: 'Use SER for identity and profession',
@@ -171,10 +167,10 @@ export const lessons: Lesson[] = [
       { person: 'ellos / ellas', form: 'son' },
     ],
     examples: [
-      { spanish: 'Soy diseñador.', english: 'I am a designer.', note: 'The subject pronoun [[yo]] is optional.' },
-      { spanish: '[[Vos]] sos argentino.', english: '[[You]] are Argentine. (to a man)' },
-      { spanish: 'Somos amigos.', english: 'We are friends.' },
-      { spanish: '[[Ella]] es artista.', english: 'She is an artist.' },
+      { spanish: '[[Vos]] sos estudiante.', english: 'You are a student.' },
+      { spanish: '[[Ella]] es diseñadora.', english: 'She is a designer.' },
+      { spanish: 'Ustedes son artistas.', english: 'You are artists.' },
+      { spanish: 'Somos estudiantes.', english: 'We are students.' },
     ],
     vocabulary: [
       { spanish: 'el diseñador / la diseñadora', english: 'the designer', symbol: '✏️', color: 'gold' },
@@ -204,7 +200,6 @@ export const lessons: Lesson[] = [
           'Match estoy with [[yo]], estás with [[vos]], and está with [[él]] / [[ella]] / usted. Keep the written accents in estás and está.',
         ],
         tableRows: [0, 1, 2],
-        examples: [{ spanish: '[[Yo]] estoy', english: '[[I]] am' }, { spanish: '[[Vos]] estás', english: '[[You]] are (informal)' }, { spanish: '[[Ella]] está', english: 'She is' }],
       },
       {
         title: 'Learn the plural forms',
@@ -213,7 +208,6 @@ export const lessons: Lesson[] = [
           'Use están with ustedes and ellos or ellas.',
         ],
         tableRows: [3, 4, 5],
-        examples: [{ spanish: 'Nosotros estamos', english: 'We are' }, { spanish: 'Ustedes están', english: 'You are (plural)' }, { spanish: 'Ellos están', english: 'They are' }],
       },
       {
         title: 'Use ESTAR for location and states',
@@ -221,7 +215,7 @@ export const lessons: Lesson[] = [
           'Use ESTAR for location and many feelings or temporary states.',
           'Compare Soy argentino (identity) with Estoy en Buenos Aires (location).',
         ],
-        examples: [{ spanish: 'Estoy en casa.', english: 'I am at home.' }, { spanish: '[[Vos]] estás cansado.', english: '[[You]] are tired.' }, { spanish: 'Estamos en Buenos Aires.', english: 'We are in Buenos Aires.' }],
+        examples: [{ spanish: '¿[[Vos]] estás ocupado?', english: 'Are you busy?' }, { spanish: '[[Ella]] está feliz.', english: 'She is happy.' }, { spanish: 'Estamos en Buenos Aires.', english: 'We are in Buenos Aires.' }],
       },
     ],
     testExercises: [
@@ -246,10 +240,10 @@ export const lessons: Lesson[] = [
       { person: 'ellos / ellas', form: 'están' },
     ],
     examples: [
-      { spanish: 'Estoy en casa.', english: 'I am at home.', note: 'The usual expression is en casa, without la.' },
-      { spanish: '[[Vos]] estás cansado.', english: '[[You]] are tired. (to a man)' },
-      { spanish: 'Estamos en Buenos Aires.', english: 'We are in Buenos Aires.' },
-      { spanish: '[[Ella]] está feliz.', english: 'She is happy.' },
+      { spanish: 'Estoy ocupado.', english: 'I am busy.' },
+      { spanish: '¿[[Vos]] estás cansada?', english: 'Are you tired? (to a woman)' },
+      { spanish: '[[Ella]] está ocupada.', english: 'She is busy.' },
+      { spanish: 'Están acá.', english: 'They are here.' },
     ],
     vocabulary: [
       { spanish: 'cansado / cansada', english: 'tired', symbol: '😴', color: 'blue' },
@@ -278,7 +272,6 @@ export const lessons: Lesson[] = [
           'They match [[yo]], [[vos]], and [[él]] / [[ella]] / usted.',
         ],
         tableRows: [0, 1, 2],
-        examples: [{ spanish: '[[Yo]] voy', english: '[[I]] go / I am going' }, { spanish: '[[Vos]] vas', english: '[[You]] go / You are going' }, { spanish: '[[Ella]] va', english: 'She goes / She is going' }],
       },
       {
         title: 'Learn the plural forms',
@@ -287,7 +280,6 @@ export const lessons: Lesson[] = [
           'Use van with ustedes and ellos or ellas.',
         ],
         tableRows: [3, 4, 5],
-        examples: [{ spanish: 'Nosotros vamos', english: 'We go / We are going' }, { spanish: 'Ustedes van', english: 'You go / You are going (plural)' }, { spanish: 'Ellos van', english: 'They go / They are going' }],
       },
       {
         title: 'Build a destination phrase',
@@ -320,10 +312,10 @@ export const lessons: Lesson[] = [
       { person: 'ellos / ellas', form: 'van' },
     ],
     examples: [
-      { spanish: 'Voy [[a]] Buenos Aires.', english: 'I am going to Buenos Aires.' },
-      { spanish: '¿[[Vos]] vas [[a]] casa?', english: 'Are [[you]] going home?' },
-      { spanish: 'Vamos [[a]] Argentina.', english: 'We are going to Argentina.' },
-      { spanish: 'Ellos van [[al]] trabajo.', english: 'They are going to work.', note: '[[A]] + el becomes [[al]].' },
+      { spanish: 'Voy [[a]] casa.', english: 'I am going home.' },
+      { spanish: '¿[[Vos]] vas [[a]] Argentina?', english: 'Are you going to Argentina?' },
+      { spanish: 'Vamos [[al]] trabajo.', english: 'We are going to work.' },
+      { spanish: 'Van [[a]] Buenos Aires.', english: 'They are going to Buenos Aires.' },
     ],
     vocabulary: [
       { spanish: 'ir', english: 'to go', symbol: '➡️', color: 'blue' },
@@ -354,7 +346,6 @@ export const lessons: Lesson[] = [
           'Learn its singular forms together: [[yo]] tengo, [[vos]] tenés, and [[él]] / [[ella]] / usted tiene.',
         ],
         tableRows: [0, 1, 2],
-        examples: [{ spanish: '[[Yo]] tengo', english: '[[I]] have' }, { spanish: '[[Vos]] tenés', english: '[[You]] have' }, { spanish: '[[Ella]] tiene', english: 'She has' }],
       },
       {
         title: 'Learn the plural forms',
@@ -363,7 +354,6 @@ export const lessons: Lesson[] = [
           'Use tienen with ustedes and ellos or ellas.',
         ],
         tableRows: [3, 4, 5],
-        examples: [{ spanish: 'Nosotros tenemos', english: 'We have' }, { spanish: 'Ustedes tienen', english: 'You have (plural)' }, { spanish: 'Ellos tienen', english: 'They have' }],
       },
       {
         title: 'Use TENER for possession and everyday needs',
@@ -371,7 +361,7 @@ export const lessons: Lesson[] = [
           'Use TENER for possession and everyday expressions such as tener hambre, tener sed, and tener sueño.',
           'Spanish says have hunger; English says I am hungry. Learn the Spanish expression rather than translating it word for word.',
         ],
-        examples: [{ spanish: 'Tengo hambre.', english: 'I am hungry.' }, { spanish: 'Tenés sed.', english: '[[You]] are thirsty.' }, { spanish: 'Tenemos tiempo.', english: 'We have time.' }],
+        examples: [{ spanish: 'Tengo hambre.', english: 'I am hungry.' }, { spanish: 'Tenés sed.', english: 'You are thirsty.' }, { spanish: 'Tenemos tiempo.', english: 'We have time.' }, { spanish: 'Ella tiene familia.', english: 'She has family.' }],
       },
     ],
     testExercises: [
@@ -388,7 +378,7 @@ export const lessons: Lesson[] = [
     duration: '10 min',
     intro: 'TENER means “to have”. Spanish also uses it for several everyday states that English expresses with “to be”. You say tengo hambre, literally “I have hunger”.',
     ruleTitle: 'TENER conjugation',
-    rule: 'Use TENER for possession, age, and common expressions such as hunger, thirst and sleepiness. Do not translate these expressions word for word from English.',
+    rule: 'Use TENER for possession and common expressions such as hunger, thirst and sleepiness. Do not translate these expressions word for word from English.',
     table: [
       { person: '[[yo]]', form: 'tengo' },
       { person: '[[vos]]', form: 'tenés' },
@@ -398,18 +388,17 @@ export const lessons: Lesson[] = [
       { person: 'ellos / ellas', form: 'tienen' },
     ],
     examples: [
-      { spanish: 'Tengo hambre.', english: 'I am hungry.', note: 'Literally: I have hunger.' },
-      { spanish: 'Tenés sed.', english: '[[You]] are thirsty.' },
-      { spanish: 'Tenemos tiempo.', english: 'We have time.' },
-      { spanish: '[[Ella]] tiene una hermana.', english: 'She has a sister.' },
+      { spanish: '¿Tenés sueño?', english: 'Are you sleepy?' },
+      { spanish: 'Ella tiene sed.', english: 'She is thirsty.' },
+      { spanish: 'Tienen hambre.', english: 'They are hungry.' },
+      { spanish: 'Tengo tiempo.', english: 'I have time.' },
     ],
     vocabulary: [
       { spanish: 'hambre', english: 'hunger', symbol: '🍽️', color: 'gold' },
       { spanish: 'sed', english: 'thirst', symbol: '🥛', color: 'blue' },
       { spanish: 'sueño', english: 'sleepiness', symbol: '🌙', color: 'sage' },
       { spanish: 'tiempo', english: 'time', symbol: '⏳', color: 'clay' },
-      { spanish: 'el hermano / la hermana', english: 'the brother / sister', symbol: '👫', color: 'blue' },
-      { spanish: 'un / una', english: 'a / an (masculine / feminine)', symbol: '🔤', color: 'gold' },
+      { spanish: 'la familia', english: 'the family', symbol: '👨‍👩‍👧', color: 'blue' },
     ],
     exercises: [
 { mode: 'recognize', prompt: 'Complete: “[[Vos]] ___ sed.”', choices: ['tenés', 'tengo', 'tiene', 'tienen'], answers: ['tenés'], explanation: 'The [[vos]] form of TENER is tenés.' },
@@ -436,7 +425,7 @@ export const lessons: Lesson[] = [
         title: 'Choose the definite article',
         explanation: [
           'A singular masculine noun normally uses el. A singular feminine noun normally uses la: el libro, la mesa.',
-          'Gender is a grammatical feature of the noun, not necessarily the real-world gender of the thing. Endings are clues, not a complete rule, so memorize the noun with its article. One common exception: feminine nouns beginning with a stressed a use el in the singular: el agua. The noun is still feminine, so its plural is las aguas.',
+          'Gender is a grammatical feature of the noun, not necessarily the real-world gender of the thing. Endings are clues, not a complete rule, so memorize the noun with its article. A special article rule applies to feminine singular nouns beginning with a stressed /a/ sound (written a- or ha-): when the definite article comes immediately before the noun, use el, as in el agua. The noun remains feminine, so its plural is las aguas.',
         ],
         examples: [
           { spanish: 'el libro', english: 'the book' },
@@ -499,12 +488,14 @@ export const lessons: Lesson[] = [
       { mode: 'recall', prompt: 'Write the plural form of “el libro”.', answers: ['los libros'], explanation: 'Libro ends in a vowel, so add -s and use the plural article los.' },
       { mode: 'apply', prompt: 'Translate: “I have a coffee.”', answers: ['tengo un café', 'yo tengo un café'], explanation: 'Café is masculine singular, so the indefinite article is un.' },
       { mode: 'recognize', prompt: 'Which phrase means “some tables”?', choices: ['unas mesas', 'unos mesas', 'una mesas', 'las mesa'], answers: ['unas mesas'], explanation: 'Mesas is feminine plural, so use unas for “some”.' },
+      { mode: 'recognize', prompt: 'Choose the correct singular phrase for “the water”.', choices: ['el agua', 'la agua', 'los agua', 'el aguas'], answers: ['el agua'], explanation: 'Agua is feminine, but the definite article el is used immediately before this singular noun because it begins with stressed /a/. The noun is not masculine.' },
     ],
     testExercises: [
       { mode: 'recognize', prompt: 'Choose the correct definite article for ciudad.', choices: ['la ciudad', 'el ciudad', 'las ciudad', 'los ciudad'], answers: ['la ciudad'], explanation: 'Ciudad is feminine singular. Its ending is a reminder that noun gender must be learned with the noun.' },
       { mode: 'recall', prompt: 'Write the plural form of “la estación”.', answers: ['las estaciones'], explanation: 'Estación ends in a consonant, so add -es and use las.' },
       { mode: 'recall', prompt: 'Write the plural form of “el lápiz”.', answers: ['los lápices'], explanation: 'A noun ending in z changes z to c before -es: lápiz becomes lápices.' },
       { mode: 'apply', prompt: 'Translate: “A coffee, please.”', answers: ['un café por favor'], explanation: 'Café is masculine singular, so use un.' },
+      { mode: 'recognize', prompt: 'Choose the correct plural phrase for “the waters”.', choices: ['las aguas', 'los aguas', 'las agua', 'el aguas'], answers: ['las aguas'], explanation: 'The plural article is las because agua remains feminine.' },
     ],
     takeaway: 'Learn every noun with its article. Match both the article and the noun to singular or plural.',
   },
@@ -516,7 +507,7 @@ export const lessons: Lesson[] = [
     duration: '9 min',
     intro: 'Spanish adjectives usually agree with the noun they describe. Their form can change for gender and number.',
     ruleTitle: 'Make the adjective agree',
-    rule: 'Many adjectives ending in -o change to -a for a feminine noun and add -s for plural nouns. Adjectives ending in -e usually keep the same form for masculine and feminine nouns, but still become plural.',
+    rule: 'Many adjectives ending in -o change to -a for a feminine noun and add -s for plural nouns. Adjectives ending in -e and many adjectives ending in a consonant keep the same form for masculine and feminine nouns, but still change for number. In simple descriptive phrases, adjectives commonly follow the noun.',
     objectives: [
       {
         title: 'Match adjective gender',
@@ -546,8 +537,8 @@ export const lessons: Lesson[] = [
       {
         title: 'Use adjectives that do not change for gender',
         explanation: [
-          'Many adjectives ending in -e have the same masculine and feminine form: un libro interesante, una película interesante.',
-          'These adjectives still change for number: interesante becomes interesantes. Adjectives commonly follow the noun in Spanish.',
+          'Many adjectives ending in -e and many ending in a consonant have the same masculine and feminine form: un libro interesante, una película interesante, un libro grande.',
+          'These adjectives still change for number: interesante becomes interesantes and grande becomes grandes. In simple descriptive phrases, the adjective commonly follows the noun.',
         ],
         examples: [
           { spanish: 'un libro interesante', english: 'an interesting book' },
@@ -555,12 +546,23 @@ export const lessons: Lesson[] = [
           { spanish: 'dos películas interesantes', english: 'two interesting movies' },
         ],
       },
+      {
+        title: 'Keep feminine agreement with el agua',
+        explanation: [
+          'The article in el agua has the form el because agua begins with a stressed /a/ sound. The noun itself is still feminine.',
+          'The adjective must therefore be feminine: el agua fría. The plural is las aguas frías.',
+        ],
+        examples: [
+          { spanish: 'el agua fría', english: 'the cold water' },
+          { spanish: 'las aguas frías', english: 'the cold waters' },
+        ],
+      },
     ],
     examples: [
-      { spanish: 'El libro es nuevo.', english: 'The book is new.' },
-      { spanish: 'La mesa es nueva.', english: 'The table is new.' },
-      { spanish: 'Los libros son pequeños.', english: 'The books are small.' },
-      { spanish: 'La ciudad es grande.', english: 'The city is big.' },
+      { spanish: 'El libro es barato.', english: 'The book is inexpensive.' },
+      { spanish: 'La película es interesante.', english: 'The movie is interesting.' },
+      { spanish: 'La estudiante es alta.', english: 'The student is tall.' },
+      { spanish: 'El café es caro.', english: 'The coffee is expensive.' },
     ],
     vocabulary: [
       { spanish: 'nuevo / nueva', english: 'new', symbol: '✨', color: 'blue' },
@@ -570,6 +572,7 @@ export const lessons: Lesson[] = [
       { spanish: 'interesante', english: 'interesting', symbol: '💡', color: 'blue' },
       { spanish: 'caro / cara', english: 'expensive', symbol: '💳', color: 'gold' },
       { spanish: 'barato / barata', english: 'cheap / inexpensive', symbol: '🏷️', color: 'sage' },
+      { spanish: 'frío / fría', english: 'cold', symbol: '❄️', color: 'blue' },
       { spanish: 'la película', english: 'the movie', symbol: '🎬', color: 'clay' },
     ],
     exercises: [
@@ -577,11 +580,13 @@ export const lessons: Lesson[] = [
       { mode: 'recall', prompt: 'Change pequeño to agree with a feminine singular noun.', answers: ['pequeña'], explanation: 'A feminine singular noun takes pequeña.' },
       { mode: 'apply', prompt: 'Translate: “The books are expensive.”', answers: ['los libros son caros'], explanation: 'Libros is masculine plural, so caro becomes caros.' },
       { mode: 'recognize', prompt: 'Which phrase has correct adjective agreement?', choices: ['las mesas nuevas', 'las mesas nuevo', 'los mesas nuevas', 'la mesas nuevos'], answers: ['las mesas nuevas'], explanation: 'Mesas is feminine plural, so both the article and adjective are feminine plural.' },
+      { mode: 'recognize', prompt: 'Complete: “El agua está ___.”', choices: ['fría', 'frío', 'frías', 'fríos'], answers: ['fría'], explanation: 'Agua is feminine, so the adjective is fría even though the singular article is el.' },
     ],
     testExercises: [
       { mode: 'recognize', prompt: 'Choose the correct phrase for “a big city”.', choices: ['una ciudad grande', 'un ciudad grande', 'una ciudad granda', 'unas ciudad grande'], answers: ['una ciudad grande'], explanation: 'Ciudad is feminine, so it takes una. Grande has the same form for masculine and feminine nouns.' },
       { mode: 'recall', prompt: 'Write the plural form of interesante.', answers: ['interesantes'], explanation: 'Adjectives ending in a vowel usually add -s for the plural.' },
       { mode: 'apply', prompt: 'Translate: “The tables are small.”', answers: ['las mesas son pequeñas'], explanation: 'Mesas is feminine plural, so pequeño becomes pequeñas.' },
+      { mode: 'recognize', prompt: 'Choose the correct phrase for “the cold water”.', choices: ['el agua fría', 'el agua frío', 'la agua fría', 'las aguas fría'], answers: ['el agua fría'], explanation: 'El is used before the singular noun agua, but the noun and adjective remain feminine.' },
     ],
     takeaway: 'Match adjectives to the noun: gender first, then number. Grande and interesante do not change for gender.',
   },
@@ -602,9 +607,8 @@ export const lessons: Lesson[] = [
           'In writing, Spanish uses an opening inverted question mark and a closing question mark. The question mark does not change the verb form.',
         ],
         examples: [
-          { spanish: '¿Tenés tiempo?', english: 'Do you have time?' },
           { spanish: '¿Estás en casa?', english: 'Are you at home?' },
-          { spanish: '¿Sos estudiante?', english: 'Are you a student?' },
+          { spanish: '¿Vas a casa mañana?', english: 'Are you going home tomorrow?' },
         ],
       },
       {
@@ -636,10 +640,10 @@ export const lessons: Lesson[] = [
       },
     ],
     examples: [
-      { spanish: '¿Tenés tiempo?', english: 'Do you have time?' },
-      { spanish: '¿Dónde está la estación?', english: 'Where is the station?' },
-      { spanish: 'No estoy en casa.', english: 'I am not at home.' },
-      { spanish: '¿Cuándo vas a casa?', english: 'When are you going home?' },
+      { spanish: '¿Qué tenés hoy?', english: 'What do you have today?' },
+      { spanish: '¿Cómo estás hoy?', english: 'How are you today?' },
+      { spanish: 'No voy mañana.', english: 'I am not going tomorrow.' },
+      { spanish: 'Sí, estoy en casa.', english: 'Yes, I am at home.' },
     ],
     vocabulary: [
       { spanish: 'qué', english: 'what', symbol: '❔', color: 'blue' },
@@ -651,7 +655,7 @@ export const lessons: Lesson[] = [
       { spanish: 'no', english: 'no / not', symbol: '🚫', color: 'clay' },
       { spanish: 'sí', english: 'yes', symbol: '✅', color: 'gold' },
       { spanish: 'hoy', english: 'today', symbol: '☀️', color: 'gold' },
-      { spanish: 'mañana', english: 'tomorrow / morning', symbol: '🌅', color: 'blue' },
+      { spanish: 'mañana', english: 'tomorrow; also “morning” in some phrases', symbol: '🌅', color: 'blue' },
     ],
     exercises: [
       { mode: 'recognize', prompt: 'Which question word asks about a place?', choices: ['dónde', 'cuándo', 'quién', 'qué'], answers: ['dónde'], explanation: 'Dónde asks where something or someone is.' },
@@ -716,10 +720,10 @@ export const lessons: Lesson[] = [
       },
     ],
     examples: [
-      { spanish: 'Hablo español.', english: 'I speak Spanish.' },
-      { spanish: '¿[[Vos]] trabajás hoy?', english: 'Do you work today?' },
-      { spanish: 'Estudiamos en casa.', english: 'We study at home.' },
-      { spanish: 'Comprás un café.', english: 'You buy a coffee.' },
+      { spanish: 'Camino al trabajo.', english: 'I walk to work.' },
+      { spanish: 'Trabajo en la oficina.', english: 'I work in the office.' },
+      { spanish: 'Estudiás español.', english: 'You study Spanish.' },
+      { spanish: 'Compro un café.', english: 'I buy a coffee.' },
     ],
     vocabulary: [
       { spanish: 'hablar', english: 'to speak / talk', symbol: '💬', color: 'blue' },
@@ -777,7 +781,7 @@ export const lessons: Lesson[] = [
         tableRows: [0, 1, 2, 3, 4],
         examples: [
           { spanish: 'Como en casa.', english: 'I eat at home.' },
-          { spanish: '¿[[Vos]] comés acá?', english: 'Do you eat here?' },
+          { spanish: '¿[[Vos]] comés en el barrio?', english: 'Do you eat in the neighbourhood?' },
         ],
       },
       {
@@ -799,16 +803,17 @@ export const lessons: Lesson[] = [
           'Use the same pattern with other regular verbs such as beber and aprender. The infinitive names the action; the conjugated form places it in a sentence.',
         ],
         examples: [
-          { spanish: 'Bebo agua.', english: 'I drink water.' },
-          { spanish: 'Aprendés español.', english: 'You learn Spanish.' },
+          { spanish: 'Bebemos agua en casa.', english: 'We drink water at home.' },
+          { spanish: 'Aprendés español en el barrio.', english: 'You learn Spanish in the neighbourhood.' },
+          { spanish: 'La comida está en la mesa.', english: 'The food is on the table.' },
         ],
       },
     ],
     examples: [
-      { spanish: 'Como en casa.', english: 'I eat at home.' },
-      { spanish: '¿[[Vos]] comés acá?', english: 'Do you eat here?' },
-      { spanish: 'Vivimos en Buenos Aires.', english: 'We live in Buenos Aires.' },
-      { spanish: '¿Dónde vivís?', english: 'Where do you live?' },
+      { spanish: 'Comemos acá.', english: 'We eat here.' },
+      { spanish: 'Vivo en Buenos Aires.', english: 'I live in Buenos Aires.' },
+      { spanish: '¿Bebés agua en casa?', english: 'Do you drink water at home?' },
+      { spanish: 'Aprendemos español.', english: 'We learn Spanish.' },
     ],
     vocabulary: [
       { spanish: 'comer', english: 'to eat', symbol: '🍽️', color: 'gold' },
@@ -816,8 +821,6 @@ export const lessons: Lesson[] = [
       { spanish: 'aprender', english: 'to learn', symbol: '📖', color: 'sage' },
       { spanish: 'vivir', english: 'to live', symbol: '🏠', color: 'clay' },
       { spanish: 'la comida', english: 'food / the meal', symbol: '🍲', color: 'gold' },
-      { spanish: 'el almuerzo', english: 'lunch', symbol: '🥗', color: 'sage' },
-      { spanish: 'la cena', english: 'dinner', symbol: '🍝', color: 'clay' },
       { spanish: 'el barrio', english: 'the neighbourhood', symbol: '🏘️', color: 'blue' },
     ],
     exercises: [
@@ -842,23 +845,40 @@ export const lessons: Lesson[] = [
     intro: 'Three very common verbs have irregular present-tense forms: hacer, querer and poder. Their Buenos Aires [[vos]] forms are [[hacés]], [[querés]] and [[podés]].',
     ruleTitle: 'HACER, QUERER and PODER',
     rule: 'Learn each verb as a set. Hacer has [[hago]] for [[yo]] and [[hacés]] for [[vos]]. Querer and poder change their stem in several forms ([[quiero]], [[puedo]]), but the local [[vos]] forms are [[querés]] and [[podés]].',
+    tableHeaders: { left: 'SUBJECT', right: 'HACER · QUERER · PODER' },
+    table: [
+      { person: '[[yo]]', form: '[[hago]] · [[quiero]] · [[puedo]]' },
+      { person: '[[vos]]', form: '[[hacés]] · [[querés]] · [[podés]]' },
+      { person: '[[él]] / [[ella]] / usted', form: '[[hace]] · [[quiere]] · [[puede]]' },
+      { person: 'nosotros / nosotras', form: '[[hacemos]] · [[queremos]] · [[podemos]]' },
+      { person: 'ustedes / ellos / ellas', form: '[[hacen]] · [[quieren]] · [[pueden]]' },
+    ],
     objectives: [
+      {
+        title: 'Compare the three verb patterns',
+        explanation: [
+          'These are three high-frequency verbs with irregular present-tense forms. Learn each row as a set: HACER, QUERER, then PODER.',
+          'The Buenos Aires [[vos]] forms are [[hacés]], [[querés]] and [[podés]]. Use the table as a reference, then learn what each verb means and how it works in a sentence.',
+        ],
+        tableRows: [0, 1, 2, 3, 4],
+      },
       {
         title: 'Use HACER for activities',
         explanation: [
           'Hacer means to do or make. Its [[yo]] form is [[hago]]; the Buenos Aires [[vos]] form is [[hacés]].',
-          'The other common forms are [[hace]], [[hacemos]] and [[hacen]]. Use the verb for activities and tasks: [[hago]] la cena, [[hacés]] una pregunta.',
+          'The other forms are [[hace]], [[hacemos]] and [[hacen]]. Use hacer for activities and tasks.',
         ],
         examples: [
           { spanish: '[[Hago]] la cena.', english: 'I make dinner.' },
           { spanish: '¿Qué [[hacés]] hoy?', english: 'What are you doing today?' },
+          { spanish: '[[Hacemos]] la cena en casa.', english: 'We make dinner at home.' },
         ],
       },
       {
         title: 'Use QUERER to express what you want',
         explanation: [
           'Querer means to want. Use [[quiero]] with [[yo]] and [[querés]] with [[vos]].',
-          'The stem changes from e to ie in [[quiero]], [[quiere]] and [[quieren]]. The nosotros form is [[queremos]], with no stem change.',
+          'The stem changes from e to ie in [[quiero]], [[quiere]] and [[quieren]]. The nosotros and [[vos]] forms are [[queremos]] and [[querés]], without the stem change.',
         ],
         examples: [
           { spanish: '[[Quiero]] un café.', english: 'I want a coffee.' },
@@ -869,7 +889,7 @@ export const lessons: Lesson[] = [
         title: 'Use PODER to talk about ability',
         explanation: [
           'Poder means can or to be able to. Use [[puedo]] with [[yo]] and [[podés]] with [[vos]].',
-          'The stem changes from o to ue in [[puedo]], [[puede]] and [[pueden]]. Nosotros keeps the stem: [[podemos]].',
+          'The stem changes from o to ue in [[puedo]], [[puede]] and [[pueden]]. The nosotros and [[vos]] forms are [[podemos]] and [[podés]], without the stem change.',
         ],
         examples: [
           { spanish: '¿[[Podés]] trabajar mañana?', english: 'Can you work tomorrow?' },
@@ -878,15 +898,16 @@ export const lessons: Lesson[] = [
       },
     ],
     examples: [
-      { spanish: '¿Qué [[hacés]] hoy?', english: 'What are you doing today?' },
-      { spanish: '[[Quiero]] un café.', english: 'I want a coffee.' },
-      { spanish: '¿[[Podés]] trabajar mañana?', english: 'Can you work tomorrow?' },
-      { spanish: 'No [[puedo]] hoy.', english: 'I cannot today.' },
+      { spanish: '[[Hacés]] la cena en casa.', english: 'You make dinner at home.' },
+      { spanish: '[[Queremos]] comer acá.', english: 'We want to eat here.' },
+      { spanish: '[[Pueden]] trabajar mañana.', english: 'They can work tomorrow.' },
+      { spanish: '[[Hacen]] la cena en casa.', english: 'They make dinner at home.' },
     ],
     vocabulary: [
       { spanish: 'hacer', english: 'to do / make', symbol: '🛠️', color: 'gold' },
       { spanish: 'querer', english: 'to want', symbol: '❤️', color: 'clay' },
       { spanish: 'poder', english: 'can / to be able to', symbol: '💪', color: 'blue' },
+      { spanish: 'la cena', english: 'dinner', symbol: '🍝', color: 'clay' },
     ],
     exercises: [
       { mode: 'recognize', prompt: 'Complete: “[[Vos]] ___ trabajar hoy.”', choices: ['podés', 'puedo', 'puede', 'pueden'], answers: ['podés'], explanation: 'The Buenos Aires [[vos]] form of poder is [[podés]].' },
