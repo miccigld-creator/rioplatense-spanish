@@ -7,14 +7,12 @@ export type CurriculumIssue = { code: string; path: string; message: string }
 const duplicates = (values: string[]) => values.filter((value, index) => values.indexOf(value) !== index)
 const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[¿?¡!.,;:]/g, '').replace(/\s+/g, ' ').trim()
 const containsCompleteAnswer = (text: string, answer: string) => {
-  const normalizedText = normalize(text)
-  const normalizedAnswer = normalize(answer)
-  if (!normalizedAnswer) return false
-  const escapedPhrase = normalizedAnswer
-    .split(' ')
-    .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[¿?¡!.,;:]/g, '').replace(/\s+/g, ' ').trim()'))
-    .join('\\s+')
-  return new RegExp(`(?:^|\\s)${escapedPhrase}(?:$|\\s)`).test(normalizedText)
+  const textWords = normalize(text).split(' ').filter(Boolean)
+  const answerWords = normalize(answer).split(' ').filter(Boolean)
+  if (!answerWords.length || answerWords.length > textWords.length) return false
+  return textWords.some((_, index) =>
+    answerWords.every((word, offset) => textWords[index + offset] === word),
+  )
 }
 
 export function validateCurriculum(
