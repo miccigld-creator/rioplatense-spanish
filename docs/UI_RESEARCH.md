@@ -86,7 +86,7 @@ Use semantic tokens in component styles. Do not introduce one-off hex colors, ar
 
 ### Inline teaching-term chips
 
-Curriculum text uses explicit [[term]] annotations. The renderer turns only those marked spans into rounded rectangular chips.
+Curriculum text uses explicit [[term]] annotations. The renderer turns only those marked spans into rounded rectangular chips in teaching copy and feedback. Recognition choices remain plain text for quick comparison.
 
 Examples:
 - [[yo]] and [[I]] when teaching their mapping.
