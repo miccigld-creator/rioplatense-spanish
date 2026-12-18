@@ -222,7 +222,7 @@ export const lessons: Lesson[] = [
       },
     ],
     testExercises: [
-      { mode: 'recognize', prompt: 'Choose the natural sentence for “I am in Buenos Aires.”', choices: ['Estoy en Buenos Aires.', 'Soy en Buenos Aires.', 'Está en Buenos Aires.', 'Estoy a Buenos Aires.'], answers: ['estoy en buenos aires'], explanation: 'Use ESTAR for location: Estoy en Buenos Aires.' },
+      { mode: 'recognize', prompt: 'Choose the natural sentence for “I am in Buenos Aires.”', choices: ['Estoy en Buenos Aires.', 'Soy en Buenos Aires.', 'Está en Buenos Aires.', 'Estoy Buenos Aires.'], answers: ['estoy en buenos aires'], explanation: 'Use ESTAR for location: Estoy en Buenos Aires.' },
       { mode: 'recall', prompt: 'Write the ustedes form of ESTAR, including its written accent.', answers: ['están'], explanation: 'Ustedes takes están, with a written accent on the á.' },
       { mode: 'apply', prompt: 'Translate: “We are at home.”', answers: ['estamos en casa', 'nosotros estamos en casa', 'nosotras estamos en casa'], explanation: 'Nosotros / nosotras takes estamos. The natural phrase is en casa.' },
     ],
