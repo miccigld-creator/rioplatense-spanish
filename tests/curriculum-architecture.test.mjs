@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { lessons } from '../src/data.ts'
-import { curriculumDefinition, curriculumConcepts, curriculumChapters, curriculumLevels, curriculumUnits, lessonPlans } from '../src/curriculum.ts'
+import { curriculumDefinition, curriculumConcepts, curriculumChapters, curriculumLevels, curriculumUnits, getNextLessonId, getOrderedLessonIds, lessonPlans } from '../src/curriculum.ts'
 import { getAuthoredTestClueKeys, getExerciseClues } from '../src/exercise-clues.ts'
 import { validateCurriculum } from '../src/curriculum-validation.ts'
 import { emptyProgress, normalizeProgress } from '../src/storage.ts'
@@ -16,6 +16,24 @@ test('the active course is organized as levels, chapters, units and focused less
   assert.ok(curriculumUnits.every((unit) => unit.outcomes.length > 0))
   assert.ok(curriculumUnits.every((unit) => unit.lessonIds.length > 0))
   assert.deepEqual(new Set(curriculumUnits.flatMap((unit) => unit.lessonIds)), new Set(lessons.map((lesson) => lesson.id)))
+  for (const chapter of curriculumChapters.filter((item) => activeLevels.some((level) => level.id === item.levelId))) {
+    const lessonCount = chapter.unitIds.flatMap((unitId) => curriculumUnits.find((unit) => unit.id === unitId)?.lessonIds ?? []).length
+    assert.ok(lessonCount >= 20, `${chapter.title} has only ${lessonCount} lessons; active chapters need at least 20.`)
+    assert.equal(chapter.unitIds.length, 4, `${chapter.title} should be structured into four focused units.`)
+  }
+})
+
+
+test('A1 contains 100 lessons in chapter order while preserving legacy lesson IDs', () => {
+  const orderedIds = getOrderedLessonIds()
+  assert.equal(orderedIds.length, 100)
+  assert.equal(new Set(orderedIds).size, 100)
+  assert.deepEqual(orderedIds.slice(0, 5), [1, 2, 12, 13, 14])
+  assert.equal(getNextLessonId(2), 15)
+  assert.equal(getNextLessonId(29), 3)
+  assert.equal(getNextLessonId(100), null)
+  assert.ok(lessons.some((lesson) => lesson.id === 1))
+  assert.ok(lessons.some((lesson) => lesson.id === 100))
 })
 
 test('every lesson has observable outcomes and explicit concept introduction/reuse metadata', () => {
