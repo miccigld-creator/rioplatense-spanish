@@ -450,12 +450,13 @@ export const lessons: Lesson[] = [
         title: 'Make nouns plural',
         explanation: [
           'Use los with masculine plural nouns and las with feminine plural nouns. The article and the noun both show plural number.',
-          'For many nouns ending in a vowel, add -s. For many nouns ending in a consonant, add -es: libro → libros, ciudad → ciudades.',
+          'For many nouns ending in a vowel, add -s. For many nouns ending in a consonant, add -es: libro → libros, ciudad → ciudades. For nouns ending in z, change z to c before -es: lápiz → lápices.',
         ],
         examples: [
           { spanish: 'los libros', english: 'the books' },
           { spanish: 'las mesas', english: 'the tables' },
           { spanish: 'las ciudades', english: 'the cities' },
+          { spanish: 'los lápices', english: 'the pencils' },
         ],
       },
       {
@@ -502,6 +503,7 @@ export const lessons: Lesson[] = [
     testExercises: [
       { mode: 'recognize', prompt: 'Choose the correct definite article for ciudad.', choices: ['la ciudad', 'el ciudad', 'las ciudad', 'los ciudad'], answers: ['la ciudad'], explanation: 'Ciudad is feminine singular. Its ending is a reminder that noun gender must be learned with the noun.' },
       { mode: 'recall', prompt: 'Write the plural form of “la estación”.', answers: ['las estaciones'], explanation: 'Estación ends in a consonant, so add -es and use las.' },
+      { mode: 'recall', prompt: 'Write the plural form of “el lápiz”.', answers: ['los lápices'], explanation: 'A noun ending in z changes z to c before -es: lápiz becomes lápices.' },
       { mode: 'apply', prompt: 'Translate: “A coffee, please.”', answers: ['un café por favor'], explanation: 'Café is masculine singular, so use un.' },
     ],
     takeaway: 'Learn every noun with its article. Match both the article and the noun to singular or plural.',
