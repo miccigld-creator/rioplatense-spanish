@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { lessons } from '../src/data.ts'
-import { getAllVocabularyCards, getVocabularyFolders, sampleVocabularyCards, shuffleVocabularyCards } from '../src/vocabulary-library.ts'
+import { filterVocabularyCards, getAllVocabularyCards, getVocabularyFolders, sampleVocabularyCards, shuffleVocabularyCards } from '../src/vocabulary-library.ts'
 
 test('vocabulary cards are distributed into non-empty unit folders', () => {
   const folders = getVocabularyFolders()
@@ -13,6 +13,19 @@ test('vocabulary cards are distributed into non-empty unit folders', () => {
   assert.equal(new Set(cards.map((card) => card.id)).size, cards.length)
   assert.equal(new Set(cards.map((card) => card.folderId)).size, folders.length)
   assert.ok(cards.every((card) => card.context && card.chapterTitle && card.folderTitle))
+})
+
+test('theme and topic filters narrow the library to the matching cards', () => {
+  const cards = getAllVocabularyCards()
+  const peopleTheme = filterVocabularyCards(cards, { chapterId: 'people-identity' })
+  const familyTopic = filterVocabularyCards(cards, { chapterId: 'people-identity', folderId: 'family-work' })
+
+  assert.ok(peopleTheme.length > familyTopic.length)
+  assert.ok(peopleTheme.length > 0)
+  assert.ok(peopleTheme.every((card) => card.chapterId === 'people-identity'))
+  assert.ok(familyTopic.length > 0)
+  assert.ok(familyTopic.every((card) => card.chapterId === 'people-identity' && card.folderId === 'family-work'))
+  assert.equal(new Set(familyTopic.map((card) => card.id)).size, familyTopic.length)
 })
 
 test('shuffling changes order without losing or duplicating vocabulary cards', () => {
