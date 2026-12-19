@@ -104,7 +104,7 @@ test('lesson 94 irregular yo forms remain in its lesson-specific vocabulary deck
     ['hago', 'I do / make'],
     ['poner', 'to put'],
     ['pongo', 'I put'],
-    ['salir', 'to leave'],
+    ['salir', 'to leave / go out'],
     ['salgo', 'I leave'],
   ]
 
