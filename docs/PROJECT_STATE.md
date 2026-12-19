@@ -6,6 +6,19 @@ Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
 Canonical branch: main (single-branch policy)
 Current implementation head: see main branch in canonical repository; browser QA and local build still required.
 
+## Latest implementation update — 2026-12-18
+
+Implementation commit: `297da35b8e68abf15a978aca62783f7592acced1` (directly on `main`).
+
+- The source currently contains 100 lessons, five A1 chapter themes, 20 topic units, and the vocabulary library (the UI count shown by the owner is 460 cards).
+- The standalone Vocabulary page now has five chapter-level theme filters, a dependent topic selector, deck-size options (10 / 20 / 40 / all matching cards), and a visible Remix action. The deck is sampled from the selected theme/topic filters and reset when a new mix is applied.
+- The topbar is explicitly static (not sticky), 44px on desktop and 42px on narrow screens. The design-token layer no longer applies backdrop blur.
+- The service-worker cache namespace is now `rioplatense-app-v3`.
+- Theme/topic filter regression tests were added. **The test suite and production build have not yet been run after these changes.** Do not report them as passing until `npm.cmd run check` completes locally.
+- No production deployment has been confirmed. `wrangler.jsonc` configures a separate Worker named `rioplatense-spanish`; `npm.cmd run deploy` publishes that Worker and does not update any other site or existing domain. Do not deploy it as a way to update another website.
+- The local checkout may contain uncommitted pronunciation work in `src/App.tsx`, `src/styles.css`, tests and model files. Inspect local `git status` and preserve those changes before syncing with `origin/main`.
+
+
 ## Start here in a new conversation
 
 Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README.md, docs/ARCHITECTURE.md, docs/CURRICULUM.md, docs/ROADMAP.md, and docs/UI_RESEARCH.md before changing code. Inspect the current remote head and local git status; never assume a past chat accurately represents the repository.
