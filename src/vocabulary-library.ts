@@ -59,9 +59,13 @@ export function sampleVocabularyCards<T extends { id: string }>(
   count: number,
   previousFirstCardId: string | null = null,
   random: () => number = Math.random,
+  recentlySeenIds: readonly string[] = [],
 ): T[] {
   const size = Math.max(0, Math.min(Math.floor(count), cards.length))
-  return shuffleVocabularyCards(cards, previousFirstCardId, random).slice(0, size)
+  const recent = new Set(recentlySeenIds)
+  const unseenCards = cards.filter((card) => !recent.has(card.id))
+  const source = unseenCards.length >= size ? unseenCards : cards
+  return shuffleVocabularyCards(source, previousFirstCardId, random).slice(0, size)
 }
 
 /**
