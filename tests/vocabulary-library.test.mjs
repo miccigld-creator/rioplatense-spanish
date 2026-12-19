@@ -47,3 +47,22 @@ test('a single-card folder remains usable and empty folders stay empty', () => {
   assert.deepEqual(shuffleVocabularyCards([{ id: 'only' }], 'only', () => 0), [{ id: 'only' }])
   assert.deepEqual(shuffleVocabularyCards([], null, () => 0), [])
 })
+
+test('mixed decks sample a changing subset without duplicates', () => {
+  const cards = Array.from({ length: 80 }, (_, index) => ({ id: String(index) }))
+  const firstMix = sampleVocabularyCards(cards, 20, null, () => 0)
+  const secondMix = sampleVocabularyCards(cards, 20, firstMix[0].id, () => 0)
+
+  assert.equal(firstMix.length, 20)
+  assert.equal(new Set(firstMix.map((card) => card.id)).size, 20)
+  assert.equal(secondMix.length, 20)
+  assert.notEqual(secondMix[0].id, firstMix[0].id)
+  assert.notDeepEqual(secondMix.map((card) => card.id), firstMix.map((card) => card.id))
+  assert.ok(secondMix.every((card) => cards.some((source) => source.id === card.id)))
+})
+
+test('mix size is capped to the selected folders and zero produces no cards', () => {
+  const cards = [{ id: 'one' }, { id: 'two' }, { id: 'three' }]
+  assert.equal(sampleVocabularyCards(cards, 10, null, () => 0).length, 3)
+  assert.equal(sampleVocabularyCards(cards, 0, null, () => 0).length, 0)
+})
