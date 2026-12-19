@@ -35,6 +35,7 @@ No student answer is sent to a server in this version.
 - Vite emits hashed JS/CSS assets during the production build.
 - The custom Vite plugin writes their public paths to `precache-manifest.json`.
 - On service-worker installation, `public/sw.js` downloads that manifest and caches the application shell plus all emitted build assets.
+- Increment the `CACHE_NAME` version in `public/sw.js` whenever a production build changes the precache contents. This changes the worker script, triggers browser installation of a new cache, and lets activation remove the previous app cache; otherwise an installed worker can continue serving the old app shell.
 - On activation, older caches owned by this app are removed. Other cache namespaces are left untouched.
 - Same-origin GET requests use the cache first. A navigation request falls back to `/index.html` when the network is unavailable.
 
