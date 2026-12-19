@@ -1367,3 +1367,182 @@ button:focus-visible, textarea:focus-visible { outline-color: rgba(126, 162, 223
   font-size: 13px;
   line-height: 1.45;
 }
+
+
+/* Vocabulary folders and mixed decks */
+.vocab-library {
+  margin: 0 0 30px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface, #fff);
+  box-shadow: var(--shadow-sm);
+}
+.vocab-library-heading,
+.vocab-active-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.vocab-library-heading > div:first-child .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+.vocab-library-heading h2,
+.vocab-active-heading h2 {
+  margin: 6px 0 0;
+  font-size: 22px;
+}
+.vocab-library-heading p {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+.vocab-library-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vocab-library-actions .primary-button,
+.vocab-library-actions .secondary-button {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.vocab-library-actions button:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+  box-shadow: none;
+}
+.vocab-folder-groups {
+  display: grid;
+  gap: 22px;
+  margin-top: 22px;
+}
+.vocab-folder-group-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.vocab-folder-group-heading h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+.vocab-folder-group-heading > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.vocab-folder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.vocab-folder {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+}
+.vocab-folder.is-active {
+  border-color: var(--ds-accent-border, #9bb6df);
+  background: var(--ds-accent-soft, #eff4fc);
+}
+.vocab-folder-open {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 2px 9px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+.vocab-folder-open > svg:first-child {
+  flex: 0 0 auto;
+  color: var(--ds-accent, #557db5);
+}
+.vocab-folder-open > svg:last-child {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--muted);
+}
+.vocab-folder-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+.vocab-folder-copy strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vocab-folder-copy small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.vocab-folder-select {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+.vocab-folder-select input {
+  accent-color: var(--ds-accent, #557db5);
+}
+.vocab-active-deck {
+  margin-top: 30px;
+}
+.vocab-active-heading {
+  margin-bottom: 12px;
+}
+.vocab-active-heading > span {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.word-deck-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.word-deck-shuffle {
+  min-height: 34px !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+}
+@media (max-width: 760px) {
+  .vocab-library { padding: 17px; }
+  .vocab-library-heading { align-items: flex-start; flex-direction: column; }
+  .vocab-library-actions { width: 100%; }
+  .vocab-library-actions button { flex: 1; justify-content: center; }
+  .vocab-folder-grid { grid-template-columns: 1fr; }
+  .vocab-active-heading { align-items: flex-start; }
+  .word-deck-heading-actions { flex-direction: column; align-items: flex-end; gap: 7px; }
+}
+@media (max-width: 520px) {
+  .vocab-library { padding: 14px; }
+  .vocab-folder-group-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .word-deck-heading-actions { gap: 5px; }
+  .word-deck-shuffle { min-height: 30px !important; padding: 5px 7px !important; }
+}
