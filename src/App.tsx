@@ -8,7 +8,7 @@ import { getLessonAnswerTargetTerms, getLessonTargetTerms, splitLessonCopy } fro
 import { CourseOutline } from './CourseOutline'
 import { getExerciseClues } from './exercise-clues'
 import { getLessonSequenceNumber, getNextAvailableLessonId, getOrderedLessonIds, isLessonUnlocked } from './curriculum'
-import { getAllVocabularyCards, getVocabularyFolders, shuffleVocabularyCards, type VocabularyCard } from './vocabulary-library'
+import { getVocabularyFolders, shuffleVocabularyCards, type VocabularyCard } from './vocabulary-library'
 
 type Page = 'home' | 'lesson' | 'vocabulary' | 'progress' | 'review'
 type Feedback = { correct: boolean; explanation: string; expected: string }
@@ -35,6 +35,7 @@ function renderSpanishAnswer(copy: string, lesson?: Lesson) {
 
 function App() {
   const [page, setPage] = useState<Page>('home')
+  const [vocabularyMenuVersion, setVocabularyMenuVersion] = useState(0)
   const [activeLessonId, setActiveLessonId] = useState(1)
   const [progress, setProgress] = useState<Progress>(emptyProgress())
   const [ready, setReady] = useState(false)
@@ -121,6 +122,7 @@ function App() {
   }
 
   const navigate = (next: Page) => {
+    if (next === 'vocabulary') setVocabularyMenuVersion((version) => version + 1)
     if (next !== 'lesson') {
       setProgress((current) => ({ ...current, currentLessonId: null }))
     }
@@ -213,7 +215,7 @@ function App() {
             onBack={() => navigate('home')}
             onNext={() => { const nextLessonId = getNextAvailableLessonId([...progress.completedLessons, activeLesson.id]); if (nextLessonId !== null) openLesson(nextLessonId); else navigate('home') }}
           />}
-          {page === 'vocabulary' && <VocabularyPage />}
+          {page === 'vocabulary' && <VocabularyPage key={vocabularyMenuVersion} />}
           {page === 'review' && <ReviewPage items={progress.reviewItems} onResult={recordReview} />}
           {page === 'progress' && <ProgressPage progress={progress} accuracy={accuracy} onReset={resetProgress} onOpenLesson={openLesson} />}
         </div>
@@ -856,7 +858,7 @@ function shuffleVocabularyForMenu(cards: VocabularyCard[]): VocabularyCard[] {
 
 function VocabularyPage() {
   const folders = getVocabularyFolders()
-  const allCards = getAllVocabularyCards()
+  const allCards = folders.flatMap((folder) => folder.cards)
   const chapterGroups = [...new Map(folders.map((folder) => [folder.chapterId, {
     id: folder.chapterId,
     title: folder.chapterTitle,
@@ -914,10 +916,10 @@ function VocabularyPage() {
   }
 
   const shuffleCurrentDeck = () => {
-    setActiveDeck((current) => ({
-      ...current,
-      vocabulary: shuffleVocabularyForMenu(current.vocabulary),
-    }))
+    setActiveDeck({
+      ...activeDeck,
+      vocabulary: shuffleVocabularyForMenu(activeDeck.vocabulary),
+    })
     setDeckVersion((version) => version + 1)
   }
 
