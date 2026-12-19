@@ -1,4 +1,5 @@
 import { expandedA1Lessons } from './expanded-a1-lessons.ts'
+import { standardizeVocabularyGloss } from './vocabulary-glossary.ts'
 
 export type Vocab = {
   spanish: string
@@ -934,4 +935,10 @@ const initialLessons: Lesson[] = [
 ]
 
 
-export const lessons: Lesson[] = [...initialLessons, ...expandedA1Lessons]
+export const lessons: Lesson[] = [...initialLessons, ...expandedA1Lessons].map((lesson) => ({
+  ...lesson,
+  vocabulary: lesson.vocabulary.map((word) => ({
+    ...word,
+    english: standardizeVocabularyGloss(word.spanish, word.english),
+  })),
+}))
