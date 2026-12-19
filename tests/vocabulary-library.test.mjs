@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { lessons } from '../src/data.ts'
+import { normalizeVocabularyLabel } from '../src/vocabulary-glossary.ts'
 import { filterVocabularyCards, getAllVocabularyCards, getVocabularyFolders, sampleVocabularyCards, shuffleVocabularyCards } from '../src/vocabulary-library.ts'
 
 test('vocabulary cards are distributed into non-empty unit folders', () => {
@@ -9,7 +10,11 @@ test('vocabulary cards are distributed into non-empty unit folders', () => {
 
   assert.equal(folders.length, 20)
   assert.ok(folders.every((folder) => folder.cards.length > 0))
-  assert.equal(cards.length, lessons.reduce((count, lesson) => count + lesson.vocabulary.length, 0))
+  const authoredCards = lessons.reduce((count, lesson) => count + lesson.vocabulary.length, 0)
+  const authoredTerms = new Set(lessons.flatMap((lesson) => lesson.vocabulary.map((word) => normalizeVocabularyLabel(word.spanish))))
+  assert.ok(cards.length < authoredCards, 'the standalone library should remove repeated targets')
+  assert.equal(cards.length, authoredTerms.size, 'every distinct authored target should appear once in the library')
+  assert.equal(new Set(cards.map((card) => normalizeVocabularyLabel(card.spanish))).size, cards.length)
   assert.equal(new Set(cards.map((card) => card.id)).size, cards.length)
   assert.equal(new Set(cards.map((card) => card.folderId)).size, folders.length)
   assert.ok(cards.every((card) => card.context && card.chapterTitle && card.folderTitle))
@@ -109,4 +114,57 @@ test('lesson 94 irregular yo forms use separate single-answer vocabulary cards',
   }
 
   assert.ok(cards.every((card) => !card.spanish.includes('→')), 'vocabulary prompts must not combine multiple Spanish answers')
+})
+
+test('repeated vocabulary remains in lessons but appears once in the standalone library', () => {
+  const lesson91 = lessons.find((lesson) => lesson.id === 91)
+  const lesson94 = lessons.find((lesson) => lesson.id === 94)
+  assert.ok(lesson91?.vocabulary.some((word) => word.spanish === 'hago'))
+  assert.ok(lesson94?.vocabulary.some((word) => word.spanish === 'hago'))
+
+  const libraryHago = getAllVocabularyCards().filter((card) => normalizeVocabularyLabel(card.spanish) === 'hago')
+  assert.equal(libraryHago.length, 1)
+  assert.equal(libraryHago[0].lessonId, 91, 'the first curriculum occurrence is retained')
+})
+
+test('repeated Spanish labels share one standardized English gloss', () => {
+  const glossByTarget = new Map()
+  for (const lesson of lessons) {
+    for (const word of lesson.vocabulary) {
+      const key = normalizeVocabularyLabel(word.spanish)
+      const previous = glossByTarget.get(key)
+      if (previous !== undefined) {
+        assert.equal(word.english, previous, 'inconsistent gloss for ' + word.spanish + ' in lesson ' + lesson.id)
+      } else {
+        glossByTarget.set(key, word.english)
+      }
+    }
+  }
+})
+
+test('accented homographs and contextual phrases remain distinct vocabulary cards', () => {
+  const cards = getAllVocabularyCards()
+  const has = (spanish, english) => cards.some((card) => (
+    normalizeVocabularyLabel(card.spanish) === normalizeVocabularyLabel(spanish)
+    && card.english === english
+  ))
+
+  assert.notEqual(normalizeVocabularyLabel('él'), normalizeVocabularyLabel('el'))
+  assert.notEqual(normalizeVocabularyLabel('qué'), normalizeVocabularyLabel('que'))
+  assert.notEqual(normalizeVocabularyLabel('está'), normalizeVocabularyLabel('esta'))
+  assert.ok(has('él', 'he (subject pronoun)'))
+  assert.ok(has('el / la', 'the (masculine / feminine singular article)'))
+  assert.ok(has('qué', 'what (question word)'))
+  assert.ok(has('que', 'than / that (connector)'))
+  assert.ok(has('está', 'is / is located (singular)'))
+  assert.ok(has('esta', 'this (feminine demonstrative)'))
+  assert.ok(has('mañana', 'tomorrow'))
+  assert.ok(has('por la mañana', 'in the morning'))
+  assert.ok(has('ese / s', 'letter S (called ese)'))
+  assert.ok(has('ese', 'that (masculine demonstrative)'))
+})
+
+test('question punctuation is normalized for a single-word label without merging a phrase template', () => {
+  assert.equal(normalizeVocabularyLabel('¿Cuál?'), normalizeVocabularyLabel('cuál'))
+  assert.notEqual(normalizeVocabularyLabel('¿Querés...?'), normalizeVocabularyLabel('querés'))
 })
