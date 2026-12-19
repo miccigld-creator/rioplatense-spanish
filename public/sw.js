@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rioplatense-app-v4'
+const CACHE_NAME = 'rioplatense-app-v5'
 const CACHE_PREFIX = 'rioplatense-app-'
 
 self.addEventListener('install', (event) => {
