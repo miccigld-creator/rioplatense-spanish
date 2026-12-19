@@ -1,10 +1,9 @@
 /** Normalize an answer for beginner-level exact matching.
- * Accents and punctuation are ignored, but word order and vocabulary remain strict.
+ * Case, punctuation and spacing are normalized; Spanish accent marks remain significant.
  */
 export function normalizeAnswer(value: string): string {
   return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .normalize('NFC')
     .toLowerCase()
     .replace(/[¿?¡!.,;:]/g, '')
     .replace(/\s+/g, ' ')
