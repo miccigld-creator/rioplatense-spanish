@@ -53,6 +53,17 @@ export function getAllVocabularyCards(): VocabularyCard[] {
   return getVocabularyFolders().flatMap((folder) => folder.cards)
 }
 
+/** Filter the library by a broad theme (chapter) and/or a specific topic (unit). */
+export function filterVocabularyCards(
+  cards: readonly VocabularyCard[],
+  filters: { chapterId?: string | null; folderId?: string | null } = {},
+): VocabularyCard[] {
+  return cards.filter((card) =>
+    (!filters.chapterId || card.chapterId === filters.chapterId)
+    && (!filters.folderId || card.folderId === filters.folderId),
+  )
+}
+
 /** Return a random sample without replacement, capped at the available card count. */
 export function sampleVocabularyCards<T extends { id: string }>(
   cards: readonly T[],
