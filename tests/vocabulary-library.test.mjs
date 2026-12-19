@@ -51,7 +51,7 @@ test('a single-card folder remains usable and empty folders stay empty', () => {
 test('mixed decks sample a changing subset without duplicates', () => {
   const cards = Array.from({ length: 80 }, (_, index) => ({ id: String(index) }))
   const firstMix = sampleVocabularyCards(cards, 20, null, () => 0)
-  const secondMix = sampleVocabularyCards(cards, 20, firstMix[0].id, () => 0)
+  const secondMix = sampleVocabularyCards(cards, 20, firstMix[0].id, () => 0, firstMix.map((card) => card.id))
 
   assert.equal(firstMix.length, 20)
   assert.equal(new Set(firstMix.map((card) => card.id)).size, 20)
@@ -59,10 +59,18 @@ test('mixed decks sample a changing subset without duplicates', () => {
   assert.notEqual(secondMix[0].id, firstMix[0].id)
   assert.notDeepEqual(secondMix.map((card) => card.id), firstMix.map((card) => card.id))
   assert.ok(secondMix.every((card) => cards.some((source) => source.id === card.id)))
+  assert.ok(secondMix.every((card) => !firstMix.some((previous) => previous.id === card.id)), 'consecutive mixes should not repeat cards when enough unseen cards remain')
 })
 
 test('mix size is capped to the selected folders and zero produces no cards', () => {
   const cards = [{ id: 'one' }, { id: 'two' }, { id: 'three' }]
   assert.equal(sampleVocabularyCards(cards, 10, null, () => 0).length, 3)
   assert.equal(sampleVocabularyCards(cards, 0, null, () => 0).length, 0)
+})
+
+test('a new mix falls back to all cards when the unseen pool is too small', () => {
+  const cards = [{ id: 'a' }, { id: 'b' }, { id: 'c' }]
+  const mix = sampleVocabularyCards(cards, 3, null, () => 0, ['a', 'b', 'c'])
+  assert.equal(mix.length, 3)
+  assert.deepEqual(new Set(mix.map((card) => card.id)), new Set(cards.map((card) => card.id)))
 })
