@@ -1546,3 +1546,7 @@ button:focus-visible, textarea:focus-visible { outline-color: rgba(126, 162, 223
   .word-deck-heading-actions { gap: 5px; }
   .word-deck-shuffle { min-height: 30px !important; padding: 5px 7px !important; }
 }
+
+.vocab-mix-size { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
+.vocab-mix-size select { min-height: 38px; padding: 6px 9px; border: 1px solid var(--line-strong, var(--line)); border-radius: 9px; background: var(--surface, #fff); color: var(--ink); font-size: 13px; }
+@media (max-width: 760px) { .vocab-mix-size { flex: 1 1 100%; justify-content: space-between; } .vocab-mix-size select { flex: 1; max-width: 160px; } }
