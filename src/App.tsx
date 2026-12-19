@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, CircleHelp, GraduationCap, Home, Layers3, Lightbulb, Menu, RotateCcw, Target, Wifi, WifiOff, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, CircleHelp, Folder, FolderOpen, GraduationCap, Home, Layers3, Lightbulb, Menu, RotateCcw, Shuffle, Target, Wifi, WifiOff, X } from 'lucide-react'
 import { lessons, type Exercise, type Lesson, type Vocab } from './data'
 import { checkAnswer, checkVocabularyAnswer } from './answer-check'
 import { emptyProgress, loadProgress, saveProgress, type LessonCheckpoint, type Progress, type ReviewItem } from './storage'
@@ -8,6 +8,7 @@ import { getLessonAnswerTargetTerms, getLessonTargetTerms, splitLessonCopy } fro
 import { CourseOutline } from './CourseOutline'
 import { getExerciseClues } from './exercise-clues'
 import { getLessonSequenceNumber, getNextAvailableLessonId, getOrderedLessonIds, isLessonUnlocked } from './curriculum'
+import { getAllVocabularyCards, getVocabularyFolders, shuffleVocabularyCards, type VocabularyCard } from './vocabulary-library'
 
 type Page = 'home' | 'lesson' | 'vocabulary' | 'progress' | 'review'
 type Feedback = { correct: boolean; explanation: string; expected: string }
@@ -600,13 +601,14 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
   )
 }
 
-type DeckVocab = Vocab & { context?: string }
+type DeckVocab = Vocab & { context?: string; id?: string }
 
-function VocabularyDeck({ vocabulary, title, description, onComplete, lessonId, checkpoint, onCheckpointChange }: {
+function VocabularyDeck({ vocabulary, title, description, onComplete, onShuffle, lessonId, checkpoint, onCheckpointChange }: {
   vocabulary: DeckVocab[]
   title: string
   description: string
   onComplete?: () => void
+  onShuffle?: () => void
   lessonId?: number
   checkpoint?: LessonCheckpoint
   onCheckpointChange?: (lessonId: number, checkpoint: Partial<LessonCheckpoint>) => void
@@ -719,7 +721,10 @@ function VocabularyDeck({ vocabulary, title, description, onComplete, lessonId, 
           <h1>{title}</h1>
           <p>{description}</p>
         </div>
-        <strong>{String(wordIndex + 1).padStart(2, '0')} / {String(vocabulary.length).padStart(2, '0')}</strong>
+        <div className="word-deck-heading-actions">
+          {onShuffle && <button className="secondary-button word-deck-shuffle" onClick={onShuffle}><Shuffle size={15} /> Shuffle</button>}
+          <strong>{String(wordIndex + 1).padStart(2, '0')} / {String(vocabulary.length).padStart(2, '0')}</strong>
+        </div>
       </div>
 
       <div className="word-deck-progress-meta">
@@ -830,19 +835,172 @@ function VocabularyDeck({ vocabulary, title, description, onComplete, lessonId, 
   )
 }
 
+const LAST_VOCABULARY_CARD_KEY = 'rioplatense-vocabulary-last-card'
+
+function shuffleVocabularyForMenu(cards: VocabularyCard[]): VocabularyCard[] {
+  let previousFirstCardId: string | null = null
+  try {
+    previousFirstCardId = window.localStorage.getItem(LAST_VOCABULARY_CARD_KEY)
+  } catch {
+    // Randomization still works when browser storage is unavailable.
+  }
+
+  const shuffled = shuffleVocabularyCards(cards, previousFirstCardId)
+  try {
+    if (shuffled[0]) window.localStorage.setItem(LAST_VOCABULARY_CARD_KEY, shuffled[0].id)
+  } catch {
+    // A persistent last-card marker is an enhancement, not a requirement.
+  }
+  return shuffled
+}
+
 function VocabularyPage() {
-  const vocabulary = lessons.flatMap((lesson) => lesson.vocabulary.map((word) => ({ ...word, context: lesson.title })))
+  const folders = getVocabularyFolders()
+  const allCards = getAllVocabularyCards()
+  const chapterGroups = [...new Map(folders.map((folder) => [folder.chapterId, {
+    id: folder.chapterId,
+    title: folder.chapterTitle,
+  }])).values()]
+  const [selectedFolderIds, setSelectedFolderIds] = useState<string[]>([])
+  const [deckVersion, setDeckVersion] = useState(0)
+  const [activeDeck, setActiveDeck] = useState(() => ({
+    key: 'all',
+    title: 'Mixed vocabulary',
+    description: 'A fresh mix from across the course. The order changes whenever you open Vocabulary Cards.',
+    vocabulary: shuffleVocabularyForMenu(allCards),
+  }))
+
+  const openAllCards = () => {
+    setActiveDeck({
+      key: 'all',
+      title: 'Mixed vocabulary',
+      description: 'A fresh mix from every folder. Cards are shuffled, and the first card changes between sessions.',
+      vocabulary: shuffleVocabularyForMenu(allCards),
+    })
+    setDeckVersion((version) => version + 1)
+  }
+
+  const openFolder = (folderId: string) => {
+    const folder = folders.find((item) => item.id === folderId)
+    if (!folder) return
+    setActiveDeck({
+      key: folder.id,
+      title: folder.title,
+      description: folder.chapterTitle + ' · A shuffled set from this folder.',
+      vocabulary: shuffleVocabularyForMenu(folder.cards),
+    })
+    setDeckVersion((version) => version + 1)
+  }
+
+  const toggleFolderForMix = (folderId: string) => {
+    setSelectedFolderIds((current) =>
+      current.includes(folderId)
+        ? current.filter((id) => id !== folderId)
+        : [...current, folderId],
+    )
+  }
+
+  const mixSelectedFolders = () => {
+    const selectedFolders = folders.filter((folder) => selectedFolderIds.includes(folder.id))
+    const mixedCards = selectedFolders.flatMap((folder) => folder.cards)
+    if (mixedCards.length === 0) return
+    setActiveDeck({
+      key: 'mix-' + selectedFolders.map((folder) => folder.id).sort().join('-'),
+      title: 'Mixed folders',
+      description: selectedFolders.map((folder) => folder.title).join(' · '),
+      vocabulary: shuffleVocabularyForMenu(mixedCards),
+    })
+    setDeckVersion((version) => version + 1)
+  }
+
+  const shuffleCurrentDeck = () => {
+    setActiveDeck((current) => ({
+      ...current,
+      vocabulary: shuffleVocabularyForMenu(current.vocabulary),
+    }))
+    setDeckVersion((version) => version + 1)
+  }
+
   return (
     <>
       <div className="page-heading-row">
         <div>
           <div className="eyebrow"><span className="eyebrow-line" /> BUILD YOUR WORD BANK</div>
           <h1>Vocabulary <em>practice.</em></h1>
-          <p>Work through the words one by one. Recall the Spanish, type it, and turn the card to check.</p>
+          <p>Open a folder to study its words, or select several folders and mix their cards into one shuffled deck.</p>
         </div>
-        <div className="vocab-count-bubble"><strong>{vocabulary.length}</strong><span>WORDS</span></div>
+        <div className="vocab-count-bubble"><strong>{allCards.length}</strong><span>CARDS</span></div>
       </div>
-      <VocabularyDeck vocabulary={vocabulary} title="One word at a time" description="Read the English meaning and type the Spanish word you remember before revealing the answer." />
+
+      <section className="vocab-library">
+        <div className="vocab-library-heading">
+          <div>
+            <span className="eyebrow"><Folder size={14} /> FOLDERS</span>
+            <h2>Course vocabulary</h2>
+            <p>{folders.length} folders · arranged by chapter and unit</p>
+          </div>
+          <div className="vocab-library-actions">
+            <button className="secondary-button" onClick={openAllCards}><Layers3 size={16} /> All cards</button>
+            <button className="primary-button" onClick={mixSelectedFolders} disabled={selectedFolderIds.length === 0}>
+              <Shuffle size={16} /> Mix selected ({selectedFolderIds.length})
+            </button>
+          </div>
+        </div>
+
+        <div className="vocab-folder-groups">
+          {chapterGroups.map((chapter) => {
+            const chapterFolders = folders.filter((folder) => folder.chapterId === chapter.id)
+            const chapterCardCount = chapterFolders.reduce((total, folder) => total + folder.cards.length, 0)
+            return (
+              <section className="vocab-folder-group" key={chapter.id}>
+                <div className="vocab-folder-group-heading">
+                  <h3>{chapter.title}</h3>
+                  <span>{chapterCardCount} cards · {chapterFolders.length} folders</span>
+                </div>
+                <div className="vocab-folder-grid">
+                  {chapterFolders.map((folder) => {
+                    const isSelected = selectedFolderIds.includes(folder.id)
+                    const isActive = activeDeck.key === folder.id
+                    return (
+                      <article className={'vocab-folder' + (isActive ? ' is-active' : '')} key={folder.id}>
+                        <button className="vocab-folder-open" onClick={() => openFolder(folder.id)}>
+                          <FolderOpen size={20} aria-hidden="true" />
+                          <span className="vocab-folder-copy">
+                            <strong>{folder.title}</strong>
+                            <small>{folder.cards.length} cards</small>
+                          </span>
+                          <ArrowRight size={16} aria-hidden="true" />
+                        </button>
+                        <label className="vocab-folder-select">
+                          <input type="checkbox" checked={isSelected} onChange={() => toggleFolderForMix(folder.id)} />
+                          <span>Include in mix</span>
+                        </label>
+                      </article>
+                    )
+                  })}
+                </div>
+              </section>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="vocab-active-deck">
+        <div className="vocab-active-heading">
+          <div>
+            <span className="eyebrow">CURRENT DECK</span>
+            <h2>{activeDeck.title}</h2>
+          </div>
+          <span>{activeDeck.vocabulary.length} cards</span>
+        </div>
+        <VocabularyDeck
+          key={deckVersion}
+          vocabulary={activeDeck.vocabulary}
+          title="One word at a time"
+          description="Read the English meaning, type the Spanish word you remember, then turn the card to check."
+          onShuffle={shuffleCurrentDeck}
+        />
+      </section>
     </>
   )
 }
