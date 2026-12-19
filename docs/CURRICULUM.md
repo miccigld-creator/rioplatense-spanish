@@ -106,18 +106,21 @@ Before merging curriculum changes into `main`:
 - Add or update automated curriculum and review-scheduler tests for new rules.
 
 
-## Buenos Aires IPA convention
+## Buenos Aires phonetic IPA convention
 
-The IPA dictionary is ready for use by the vocabulary deck; after UI integration, display broad IPA when a card is revealed. Use these conventions consistently:
+The app displays contextual phonetic IPA beneath lesson targets. Curated lexical entries and spelling-to-sound rules form a phoneme-level base; the final pass applies predictable surface realizations. Use square brackets `[ ]` for the sounds actually shown to learners. Reserve slashes `/ /` for phonemic categories in explanations.
 
-- Use slash-delimited broad transcriptions and mark primary lexical stress with `ˈ` before the stressed syllable. Represent the stressed-initial-/a/ noun *agua* as /ˈagwa/.
-- Model Argentine seseo: orthographic `s`, `z`, and soft `c` are pronounced /s/; do not use /θ/.
-- Model the common Buenos Aires rehilado realization of written `y` and `ll` as /ʃ/. The voiced postalveolar /ʒ/ is also used by some speakers; do not present either realization as universal.
-- Keep transcriptions broad. Do not encode variable aspiration/deletion of syllable-final /s/ or every connected-speech allophone.
+- The letters `b` and `v` represent the same Spanish phoneme /b/; never teach the English /v/ sound for Spanish `v`.
+- Render /b d ɡ/ as stops [b d̪ ɡ] after a pause or a homorganic nasal; /d/ is also a stop after /l/. In other contexts, render the approximants [β̞ ð̞ ɣ̞].
+- Assimilate nasals in place before voiced stops: [m] before [b], [n̪] before [d̪], and [ŋ] before [ɡ]. Apply connected-speech context across word spaces, but reset it at punctuation breaks.
+- Mark primary lexical stress with `ˈ` before the stressed syllable. The stressed-initial-/a/ noun *agua* is [ˈaɣ̞wa] in the common Buenos Aires teaching model.
+- Model Argentine seseo: orthographic `s`, `z`, and soft `c` are pronounced [s]; do not use [θ].
+- Model the common Buenos Aires rehilado realization of written `y` and `ll` as [ʃ]. The voiced postalveolar [ʒ] is also used by some speakers; do not present either realization as universal.
+- The engine is a practical broad-phonetic teaching model, not narrow transcription of one speaker. It does not encode gradient lenition, final-/d/ deletion, variable coda-/s/ weakening, or full phrase-level intonation and rhythm.
 - Teach the local present-indicative voseo forms and stress: `hablás`, `comés`, `vivís`, `tenés`, `querés`, `podés`. Do not teach `comís` as the standard Buenos Aires target.
-- IPA is a pronunciation aid, not a replacement for listening to local speakers. Add audio only after the recording source and regional reading have been verified.
+- IPA supports pronunciation study but cannot replace listening to local speakers. Add audio only after the recording source and regional reading have been verified.
 
-References: RAE/ASALE, *Diccionario panhispánico de dudas*, entry “voseo” (https://www.rae.es/dpd/voseo); “Argentine Spanish”, *Journal of the International Phonetic Association* (https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/argentine-spanish/2B2B77C73AC33BDC2BBC79F242ADC682).
+References: José Ignacio Hualde, “Consonantes oclusivas,” *Los sonidos del español* (Cambridge University Press, 2013), https://doi.org/10.1017/CBO9780511719943.010; Bethany MacLeod, “Place of articulation asymmetry in the lenition of voiced stops in Buenos Aires Spanish,” *Hispanic Studies Review* 4(2), 2020, https://hispanicstudiesreview.cofc.edu/article/34077-place-of-articulation-asymmetry-in-voiced-stops-in-buenos-aires-spanish; Laura Colantoni et al., “Evidence-Based Design Principles for Spanish Pronunciation Teaching,” *Frontiers in Communication*, 2021, https://doi.org/10.3389/fcomm.2021.639889; RAE/ASALE, *Diccionario panhispánico de dudas*, entry “voseo” (https://www.rae.es/dpd/voseo).
 
 
 See [Curriculum architecture](./CURRICULUM_ARCHITECTURE.md), [Global teaching standards](./TEACHING_STANDARDS.md), and [Curriculum schema](./CURRICULUM_SCHEMA.md) for the course-wide structure and authoring contract.
