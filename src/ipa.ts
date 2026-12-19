@@ -452,12 +452,12 @@ function renderPhoneticIPA(words: PhoneticWord[]): string {
 
 /** Return contextual phonetic IPA for a word, phrase, or slash-separated alternatives. */
 export function ipaForSpanish(value: string): string | null {
-  const alternatives = value.split(/\\s*\\/\\s*/u).map((part) => part.trim()).filter(Boolean)
+  const alternatives = value.split(/\s*\/\s*/u).map((part) => part.trim()).filter(Boolean)
   if (alternatives.length === 0) return null
 
   const transcriptions: string[] = []
   for (const alternative of alternatives) {
-    const rawWords = alternative.toLocaleLowerCase('es-AR').split(/\\s+/u).filter(Boolean)
+    const rawWords = alternative.toLocaleLowerCase('es-AR').split(/\s+/u).filter(Boolean)
     const words: PhoneticWord[] = []
 
     for (const rawWord of rawWords) {
@@ -467,7 +467,7 @@ export function ipaForSpanish(value: string): string | null {
       if (!transcription) return null
       words.push({
         ipa: transcription,
-        pauseAfter: /[,;:.!?][)\\]}»"']*$/u.test(rawWord),
+        pauseAfter: /[,;:.!?][)\]}»"']*$/u.test(rawWord),
       })
     }
 
