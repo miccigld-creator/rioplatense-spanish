@@ -64,4 +64,6 @@ test('assimilates nasals and carries allophonic context across connected words',
   assert.equal(ipaForSpanish('tengo'), '[ˈteŋgo]')
   assert.equal(ipaForSpanish('el día'), '[el ˈd̪ia]')
   assert.equal(ipaForSpanish('hola, buen día'), '[ˈola bwen̪ ˈd̪ia]')
+  assert.equal(ipaForSpanish('un, vaso'), '[un ˈbaso]')
+  assert.equal(ipaForSpanish('la, vida'), '[la ˈbið̞a]')
 })
