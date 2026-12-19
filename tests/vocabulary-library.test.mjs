@@ -87,3 +87,26 @@ test('a new mix falls back to all cards when the unseen pool is too small', () =
   assert.equal(mix.length, 3)
   assert.deepEqual(new Set(mix.map((card) => card.id)), new Set(cards.map((card) => card.id)))
 })
+
+test('lesson 94 irregular yo forms use separate single-answer vocabulary cards', () => {
+  const cards = getAllVocabularyCards().filter((card) => card.lessonId === 94)
+  const expectedCards = [
+    ['tener', 'to have'],
+    ['tengo', 'I have'],
+    ['hacer', 'to do / make'],
+    ['hago', 'I do / make'],
+    ['poner', 'to put'],
+    ['pongo', 'I put'],
+    ['salir', 'to leave'],
+    ['salgo', 'I leave'],
+  ]
+
+  for (const [spanish, english] of expectedCards) {
+    assert.ok(
+      cards.some((card) => card.spanish === spanish && card.english === english),
+      'Missing separate vocabulary card: ' + spanish + ' / ' + english,
+    )
+  }
+
+  assert.ok(cards.every((card) => !card.spanish.includes('→')), 'vocabulary prompts must not combine multiple Spanish answers')
+})
