@@ -2,9 +2,20 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { checkAnswer, checkVocabularyAnswer, normalizeAnswer } from '../src/answer-check.ts'
 
-test('normalizes accents, punctuation, case, and repeated spaces', () => {
-  assert.equal(normalizeAnswer('  ¿VOS   ESTÁS?  '), 'vos estas')
-  assert.equal(normalizeAnswer('Tenés sed.'), 'tenes sed')
+test('normalizes case, punctuation, canonical Unicode and repeated spaces', () => {
+  assert.equal(normalizeAnswer('  ¿VOS   ESTÁS?  '), 'vos estás')
+  assert.equal(normalizeAnswer('Tenés sed.'), 'tenés sed')
+  assert.equal(normalizeAnswer('esta\u0301s'), 'estás')
+})
+
+test('preserves accent marks as meaningful Spanish spelling', () => {
+  assert.equal(checkAnswer('estás', ['estás']), true)
+  assert.equal(checkAnswer('estas', ['estás']), false)
+  assert.equal(checkAnswer('está', ['esta']), false)
+  assert.equal(checkAnswer('él', ['el']), false)
+  assert.equal(checkAnswer('el', ['él']), false)
+  assert.equal(checkAnswer('qué', ['que']), false)
+  assert.equal(checkAnswer('que', ['qué']), false)
 })
 
 test('accepts authored answer variants', () => {
@@ -24,4 +35,5 @@ test('accepts one of the authored vocabulary slash variants', () => {
   assert.equal(checkVocabularyAnswer('la amiga', 'el amigo / la amiga'), true)
   assert.equal(checkVocabularyAnswer('el amigo', 'el amigo / la amiga'), true)
   assert.equal(checkVocabularyAnswer('amigo', 'el amigo / la amiga'), false)
+  assert.equal(checkVocabularyAnswer('esta', 'está'), false)
 })
