@@ -1,5 +1,6 @@
 import { curriculumChapters, curriculumUnits } from './curriculum.ts'
 import { lessons, type Vocab } from './data.ts'
+import { normalizeVocabularyLabel } from './vocabulary-glossary.ts'
 
 export type VocabularyCard = Vocab & {
   id: string
@@ -21,22 +22,28 @@ export type VocabularyFolder = {
 
 /** Build stable unit folders from the course's authored lesson structure. */
 export function getVocabularyFolders(): VocabularyFolder[] {
+  const seenTerms = new Set<string>()
   const chapterById = new Map(curriculumChapters.map((chapter) => [chapter.id, chapter]))
   return curriculumUnits.map((unit) => {
     const chapter = chapterById.get(unit.chapterId)
     const cards = unit.lessonIds.flatMap((lessonId) => {
       const lesson = lessons.find((item) => item.id === lessonId)
       if (!lesson) return []
-      return lesson.vocabulary.map((word, wordIndex) => ({
-        ...word,
-        id: `${lesson.id}:${wordIndex}`,
-        lessonId: lesson.id,
-        context: lesson.title,
-        folderId: unit.id,
-        folderTitle: unit.title,
-        chapterId: unit.chapterId,
-        chapterTitle: chapter?.title ?? 'Other vocabulary',
-      }))
+      return lesson.vocabulary.flatMap((word, wordIndex) => {
+        const termKey = normalizeVocabularyLabel(word.spanish)
+        if (seenTerms.has(termKey)) return []
+        seenTerms.add(termKey)
+        return [{
+          ...word,
+          id: `${lesson.id}:${wordIndex}`,
+          lessonId: lesson.id,
+          context: lesson.title,
+          folderId: unit.id,
+          folderTitle: unit.title,
+          chapterId: unit.chapterId,
+          chapterTitle: chapter?.title ?? 'Other vocabulary',
+        }]
+      })
     })
     return {
       id: unit.id,
@@ -48,7 +55,7 @@ export function getVocabularyFolders(): VocabularyFolder[] {
   })
 }
 
-/** All vocabulary in curriculum order, before shuffling. */
+/** One card per distinct Spanish target, retaining its first curriculum occurrence. */
 export function getAllVocabularyCards(): VocabularyCard[] {
   return getVocabularyFolders().flatMap((folder) => folder.cards)
 }
