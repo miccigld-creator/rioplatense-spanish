@@ -13,7 +13,7 @@ The canonical implementation is maintained directly on `main`; see the current b
 - The source contains 100 A1 lessons, five chapter themes, 20 topic units, and the vocabulary library (460 cards in the current authored content).
 - The standalone Vocabulary page has five chapter-level theme filters, a dependent topic selector, deck-size options (10 / 20 / 40 / all matching cards), and a visible Remix action.
 - The topbar is static, 44px on desktop and 42px on narrow screens. The design-token layer does not apply backdrop blur.
-- The service-worker cache namespace is `rioplatense-app-v3`.
+- The service-worker cache namespace is `rioplatense-app-v4`; increment this version whenever deployed precache contents change so browsers install the new app shell.
 - The standalone vocabulary module uses explicit `.ts` import extensions so Node's native TypeScript test runner can load its curriculum dependencies. The unused `FolderOpen` icon import was removed.
 - The existing `src/ipa.ts` engine is integrated into lesson conjugation rows, lesson examples, and vocabulary-card backs. The English gloss remains visible on the card back.
 - Regression coverage checks the IPA display locations and preservation of the English vocabulary gloss. The test suite and production build must still be run locally against this exact revision before deployment.
