@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, CircleHelp, Folder, FolderOpen, GraduationCap, Home, Layers3, Lightbulb, Menu, RotateCcw, Shuffle, Target, Wifi, WifiOff, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, CircleHelp, Folder, GraduationCap, Home, Layers3, Lightbulb, Menu, RotateCcw, Shuffle, Target, Wifi, WifiOff, X } from 'lucide-react'
 import { lessons, type Exercise, type Lesson, type Vocab } from './data'
 import { checkAnswer, checkVocabularyAnswer } from './answer-check'
 import { emptyProgress, loadProgress, saveProgress, type LessonCheckpoint, type Progress, type ReviewItem } from './storage'
