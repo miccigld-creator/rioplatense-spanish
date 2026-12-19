@@ -164,6 +164,17 @@ test('accented homographs and contextual phrases remain distinct vocabulary card
   assert.ok(has('por la mañana', 'in the morning'))
   assert.ok(has('ese / s', 'letter S (called ese)'))
   assert.ok(has('ese', 'that (masculine demonstrative)'))
+  assert.ok(has('acá', 'here (common in Buenos Aires)'))
+  assert.ok(has('aquí', 'here (also used; acá is more common in Buenos Aires)'))
+  assert.ok(has('el encuentro', 'encounter / meeting'))
+  assert.ok(has('la reunión', 'meeting / gathering'))
+  assert.ok(has('cerca', 'near / nearby'))
+  assert.ok(has('cerca de', 'near / close to (before a place)'))
+  assert.ok(cards.some((card) => card.spanish === 'el libro'))
+  assert.ok(cards.some((card) => card.spanish === 'el libro / los libros'))
+  assert.ok(cards.some((card) => card.spanish === 'un / una'))
+  assert.ok(cards.some((card) => card.spanish === 'un'))
+  assert.ok(cards.some((card) => card.spanish === 'una'))
 })
 
 test('question punctuation is normalized for a single-word label without merging a phrase template', () => {
