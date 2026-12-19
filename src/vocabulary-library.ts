@@ -1,0 +1,81 @@
+import { curriculumChapters, curriculumUnits } from './curriculum'
+import { lessons, type Vocab } from './data'
+
+export type VocabularyCard = Vocab & {
+  id: string
+  lessonId: number
+  context: string
+  folderId: string
+  folderTitle: string
+  chapterId: string
+  chapterTitle: string
+}
+
+export type VocabularyFolder = {
+  id: string
+  title: string
+  chapterId: string
+  chapterTitle: string
+  cards: VocabularyCard[]
+}
+
+/** Build stable unit folders from the course's authored lesson structure. */
+export function getVocabularyFolders(): VocabularyFolder[] {
+  const chapterById = new Map(curriculumChapters.map((chapter) => [chapter.id, chapter]))
+  return curriculumUnits.map((unit) => {
+    const chapter = chapterById.get(unit.chapterId)
+    const cards = unit.lessonIds.flatMap((lessonId) => {
+      const lesson = lessons.find((item) => item.id === lessonId)
+      if (!lesson) return []
+      return lesson.vocabulary.map((word, wordIndex) => ({
+        ...word,
+        id: `${lesson.id}:${wordIndex}`,
+        lessonId: lesson.id,
+        context: lesson.title,
+        folderId: unit.id,
+        folderTitle: unit.title,
+        chapterId: unit.chapterId,
+        chapterTitle: chapter?.title ?? 'Other vocabulary',
+      }))
+    })
+    return {
+      id: unit.id,
+      title: unit.title,
+      chapterId: unit.chapterId,
+      chapterTitle: chapter?.title ?? 'Other vocabulary',
+      cards,
+    }
+  })
+}
+
+/** All vocabulary in curriculum order, before shuffling. */
+export function getAllVocabularyCards(): VocabularyCard[] {
+  return getVocabularyFolders().flatMap((folder) => folder.cards)
+}
+
+/**
+ * Fisher–Yates shuffle. The previous first card is moved away from the top
+ * when another card is available, preventing identical session starts.
+ * The injectable random source makes the function deterministic in tests.
+ */
+export function shuffleVocabularyCards<T extends { id: string }>(
+  cards: readonly T[],
+  previousFirstCardId: string | null = null,
+  random: () => number = Math.random,
+): T[] {
+  const shuffled = [...cards]
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const sample = random()
+    const safeSample = Number.isFinite(sample) ? Math.min(Math.max(sample, 0), 0.999999999) : 0
+    const swapIndex = Math.floor(safeSample * (index + 1))
+    ;[shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]]
+  }
+
+  if (shuffled.length > 1 && shuffled[0].id === previousFirstCardId) {
+    const replacementIndex = shuffled.findIndex((card, index) => index > 0 && card.id !== previousFirstCardId)
+    if (replacementIndex > 0) {
+      ;[shuffled[0], shuffled[replacementIndex]] = [shuffled[replacementIndex], shuffled[0]]
+    }
+  }
+  return shuffled
+}
