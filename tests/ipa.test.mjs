@@ -46,6 +46,8 @@ test('transcribes uncovered vocabulary with Buenos Aires spelling and stress rul
 
 test('renders voiced stops and approximants according to phonetic context', () => {
   assert.equal(ipaForSpanish('vino'), '[ˈbino]')
+  assert.equal(ipaForSpanish('vos'), '[bos]')
+  assert.equal(ipaForSpanish('vivo'), '[ˈbiβ̞o]')
   assert.equal(ipaForSpanish('vida'), '[ˈbið̞a]')
   assert.equal(ipaForSpanish('la vida'), '[la ˈβ̞ið̞a]')
   assert.equal(ipaForSpanish('hablar'), '[aˈβ̞laɾ]')
