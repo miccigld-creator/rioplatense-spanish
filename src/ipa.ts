@@ -1,13 +1,24 @@
 /**
- * Broad IPA reference for the course's Buenos Aires / Rioplatense model.
+ * Contextual phonetic transcription for the course's Buenos Aires /
+ * Rioplatense teaching model.
  *
- * Conventions:
- * - Slashes mark broad phonemic transcriptions, not narrow phonetic detail.
- * - Argentine seseo is represented with /s/; c/z never use /θ/ in this model.
- * - Written y/ll use the common Buenos Aires rehilado /ʃ/ model. Some speakers
- *   use the voiced postalveolar /ʒ/ variant.
+ * Curated entries and the spelling-to-sound fallback first produce a
+ * phoneme-level base. The final pass converts predictable allophones and
+ * returns square-bracketed phonetic IPA:
+ * - /b d ɡ/ become stops [b d̪ ɡ] after a pause or a homorganic nasal; /d/
+ *   is also a stop after /l/. Elsewhere they are [β̞ ð̞ ɣ̞].
+ * - Nasals assimilate in place before these stops: [m] before [b], [n̪]
+ *   before [d̪], and [ŋ] before [ɡ].
+ * - Connected-speech context carries across word spaces and resets at
+ *   punctuation breaks.
+ * - Argentine seseo is represented with [s]; c/z never use [θ].
+ * - Written y/ll use the common Buenos Aires rehilado [ʃ] model. Some speakers
+ *   use the voiced postalveolar [ʒ] variant.
  * - Primary lexical stress is marked with ˈ.
- * - Variable coda-/s/ weakening and connected-speech detail are not encoded.
+ *
+ * This is a pedagogical phonetic model, not a narrow recording of one speaker.
+ * It does not encode variable coda-/s/ weakening, final-/d/ deletion,
+ * gradient lenition, or full phrase-level prosody.
  */
 const ipaByWord: Record<string, string> = {
   'm': 'ˈeme',
@@ -353,23 +364,116 @@ function cleanVocabularyToken(token: string): string {
 }
 
 /** Return IPA for a word, phrase, or slash-separated gender alternatives. */
+type PhoneticWord = {
+  ipa: string
+  pauseAfter: boolean
+}
+
+const voicedStopApproximants: Record<string, string> = {
+  b: 'β̞',
+  d: 'ð̞',
+  g: 'ɣ̞',
+}
+
+function isNasalSound(sound: string | null): boolean {
+  return sound !== null && ['m', 'n', 'ɲ', 'ŋ', 'ɱ', 'ɳ'].includes(sound)
+}
+
+function nextSound(chars: string[], from: number): string | null {
+  for (let index = from + 1; index < chars.length; index += 1) {
+    const char = chars[index]
+    if (char === '‖') return null
+    if (char === ' ' || char === '.' || char === 'ˈ' || char === 'ˌ') continue
+    return char
+  }
+  return null
+}
+
+/**
+ * Convert phoneme-level /b d g/ and adjacent nasals into their predictable
+ * surface realizations. Word spaces remain transparent; prosodic breaks do not.
+ */
+function renderPhoneticIPA(words: PhoneticWord[]): string {
+  const chars: string[] = []
+  words.forEach((word, index) => {
+    if (index > 0) chars.push(' ')
+    chars.push(...Array.from(word.ipa))
+    if (word.pauseAfter && index < words.length - 1) chars.push('‖')
+  })
+
+  const rendered: string[] = []
+  let previousSound: string | null = null
+
+  for (let index = 0; index < chars.length; index += 1) {
+    const char = chars[index]
+
+    if (char === '‖') {
+      previousSound = null
+      continue
+    }
+    if (char === ' ' || char === '.' || char === 'ˈ' || char === 'ˌ') {
+      rendered.push(char)
+      continue
+    }
+
+    const followingSound = nextSound(chars, index)
+
+    // Spanish nasals normally share the place of articulation of a following
+    // homorganic voiced stop, including across an unbroken word boundary.
+    if (isNasalSound(char) && followingSound && ['b', 'd', 'g'].includes(followingSound)) {
+      const assimilatedNasal = followingSound === 'b'
+        ? 'm'
+        : followingSound === 'd'
+          ? 'n̪'
+          : 'ŋ'
+      rendered.push(assimilatedNasal)
+      previousSound = followingSound === 'b' ? 'm' : followingSound === 'd' ? 'n' : 'ŋ'
+      continue
+    }
+
+    if (char === 'b' || char === 'd' || char === 'g') {
+      const isStop = previousSound === null
+        || isNasalSound(previousSound)
+        || (char === 'd' && previousSound === 'l')
+      const realization = isStop
+        ? (char === 'd' ? 'd̪' : char)
+        : voicedStopApproximants[char]
+      rendered.push(realization)
+      previousSound = char
+      continue
+    }
+
+    rendered.push(char)
+    previousSound = char
+  }
+
+  return '[' + rendered.join('') + ']'
+}
+
+/** Return contextual phonetic IPA for a word, phrase, or slash-separated alternatives. */
 export function ipaForSpanish(value: string): string | null {
-  const alternatives = value.split(/\s*\/\s*/u).map((part) => part.trim()).filter(Boolean)
+  const alternatives = value.split(/\\s*\\/\\s*/u).map((part) => part.trim()).filter(Boolean)
   if (alternatives.length === 0) return null
 
   const transcriptions: string[] = []
   for (const alternative of alternatives) {
-    const words = alternative.toLocaleLowerCase('es-AR').split(/\s+/u).filter(Boolean)
-    const phonemes: string[] = []
-    for (const rawWord of words) {
+    const rawWords = alternative.toLocaleLowerCase('es-AR').split(/\\s+/u).filter(Boolean)
+    const words: PhoneticWord[] = []
+
+    for (const rawWord of rawWords) {
       const word = cleanVocabularyToken(rawWord)
       if (!word || word === '+' || word === '→') continue
-      const ipa = ipaByWord[word] ?? transcribeUnknownSpanishWord(word)
-      if (!ipa) return null
-      phonemes.push(ipa)
+      const transcription = ipaByWord[word] ?? transcribeUnknownSpanishWord(word)
+      if (!transcription) return null
+      words.push({
+        ipa: transcription,
+        pauseAfter: /[,;:.!?][)\\]}»"']*$/u.test(rawWord),
+      })
     }
-    if (phonemes.length === 0) return null
-    transcriptions.push('/' + phonemes.join(' ') + '/')
+
+    if (words.length === 0) return null
+    transcriptions.push(renderPhoneticIPA(words))
   }
+
   return transcriptions.join(' · ')
 }
