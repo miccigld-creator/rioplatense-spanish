@@ -1,5 +1,5 @@
-import { curriculumChapters, curriculumUnits } from './curriculum'
-import { lessons, type Vocab } from './data'
+import { curriculumChapters, curriculumUnits } from './curriculum.ts'
+import { lessons, type Vocab } from './data.ts'
 
 export type VocabularyCard = Vocab & {
   id: string
