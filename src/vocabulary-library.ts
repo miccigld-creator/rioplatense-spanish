@@ -53,6 +53,17 @@ export function getAllVocabularyCards(): VocabularyCard[] {
   return getVocabularyFolders().flatMap((folder) => folder.cards)
 }
 
+/** Return a random sample without replacement, capped at the available card count. */
+export function sampleVocabularyCards<T extends { id: string }>(
+  cards: readonly T[],
+  count: number,
+  previousFirstCardId: string | null = null,
+  random: () => number = Math.random,
+): T[] {
+  const size = Math.max(0, Math.min(Math.floor(count), cards.length))
+  return shuffleVocabularyCards(cards, previousFirstCardId, random).slice(0, size)
+}
+
 /**
  * Fisher–Yates shuffle. The previous first card is moved away from the top
  * when another card is available, preventing identical session starts.
