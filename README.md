@@ -101,7 +101,7 @@ Limitations:
 │   ├── exercise-clues.ts     # Progressive clues and practice clue scaffolds
 │   ├── curriculum-validation.ts # Whole-course structure and sequencing validator
 │   ├── CourseOutline.tsx     # Hierarchical course navigation
-│   ├── ipa.ts                # Broad Buenos Aires IPA reference for taught vocabulary/forms
+│   ├── ipa.ts                # Contextual Buenos Aires phonetic IPA engine for taught vocabulary/forms
 │   ├── main.tsx              # Application entry point and SW registration
 │   ├── design-tokens.css     # Semantic visual design tokens and theme
 │   ├── storage.ts            # Local progress persistence
