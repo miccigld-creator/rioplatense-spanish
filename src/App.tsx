@@ -8,7 +8,7 @@ import { getLessonAnswerTargetTerms, getLessonTargetTerms, splitLessonCopy } fro
 import { CourseOutline } from './CourseOutline'
 import { getExerciseClues } from './exercise-clues'
 import { getLessonSequenceNumber, getNextAvailableLessonId, getOrderedLessonIds, isLessonUnlocked } from './curriculum'
-import { getVocabularyFolders, shuffleVocabularyCards, type VocabularyCard } from './vocabulary-library'
+import { getVocabularyFolders, sampleVocabularyCards, shuffleVocabularyCards, type VocabularyCard } from './vocabulary-library'
 
 type Page = 'home' | 'lesson' | 'vocabulary' | 'progress' | 'review'
 type Feedback = { correct: boolean; explanation: string; expected: string }
@@ -605,12 +605,13 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
 
 type DeckVocab = Vocab & { context?: string; id?: string }
 
-function VocabularyDeck({ vocabulary, title, description, onComplete, onShuffle, lessonId, checkpoint, onCheckpointChange }: {
+function VocabularyDeck({ vocabulary, title, description, onComplete, onShuffle, shuffleLabel = 'Shuffle', lessonId, checkpoint, onCheckpointChange }: {
   vocabulary: DeckVocab[]
   title: string
   description: string
   onComplete?: () => void
   onShuffle?: () => void
+  shuffleLabel?: string
   lessonId?: number
   checkpoint?: LessonCheckpoint
   onCheckpointChange?: (lessonId: number, checkpoint: Partial<LessonCheckpoint>) => void
@@ -724,7 +725,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete, onShuffle,
           <p>{description}</p>
         </div>
         <div className="word-deck-heading-actions">
-          {onShuffle && <button className="secondary-button word-deck-shuffle" onClick={onShuffle}><Shuffle size={15} /> Shuffle</button>}
+          {onShuffle && <button className="secondary-button word-deck-shuffle" onClick={onShuffle}><Shuffle size={15} /> {shuffleLabel}</button>}
           <strong>{String(wordIndex + 1).padStart(2, '0')} / {String(vocabulary.length).padStart(2, '0')}</strong>
         </div>
       </div>
@@ -839,7 +840,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete, onShuffle,
 
 const LAST_VOCABULARY_CARD_KEY = 'rioplatense-vocabulary-last-card'
 
-function shuffleVocabularyForMenu(cards: VocabularyCard[]): VocabularyCard[] {
+function shuffleVocabularyForMenu(cards: VocabularyCard[], count?: number): VocabularyCard[] {
   let previousFirstCardId: string | null = null
   try {
     previousFirstCardId = window.localStorage.getItem(LAST_VOCABULARY_CARD_KEY)
@@ -847,7 +848,9 @@ function shuffleVocabularyForMenu(cards: VocabularyCard[]): VocabularyCard[] {
     // Randomization still works when browser storage is unavailable.
   }
 
-  const shuffled = shuffleVocabularyCards(cards, previousFirstCardId)
+  const shuffled = count === undefined
+    ? shuffleVocabularyCards(cards, previousFirstCardId)
+    : sampleVocabularyCards(cards, count, previousFirstCardId)
   try {
     if (shuffled[0]) window.localStorage.setItem(LAST_VOCABULARY_CARD_KEY, shuffled[0].id)
   } catch {
@@ -856,28 +859,46 @@ function shuffleVocabularyForMenu(cards: VocabularyCard[]): VocabularyCard[] {
   return shuffled
 }
 
+type VocabularyMixSize = 10 | 20 | 40 | 'all'
+type VocabularyDeckSelection = {
+  key: string
+  title: string
+  description: string
+  vocabulary: VocabularyCard[]
+  sourceVocabulary: VocabularyCard[]
+  mode: 'mixed' | 'all' | 'folder'
+  mixSize: VocabularyMixSize
+}
+
 function VocabularyPage() {
   const folders = getVocabularyFolders()
   const allCards = folders.flatMap((folder) => folder.cards)
+  const [mixSize, setMixSize] = useState<VocabularyMixSize>(20)
   const chapterGroups = [...new Map(folders.map((folder) => [folder.chapterId, {
     id: folder.chapterId,
     title: folder.chapterTitle,
   }])).values()]
   const [selectedFolderIds, setSelectedFolderIds] = useState<string[]>([])
   const [deckVersion, setDeckVersion] = useState(0)
-  const [activeDeck, setActiveDeck] = useState(() => ({
-    key: 'all',
-    title: 'Mixed vocabulary',
-    description: 'A fresh mix from across the course. The order changes whenever you open Vocabulary Cards.',
-    vocabulary: shuffleVocabularyForMenu(allCards),
+  const [activeDeck, setActiveDeck] = useState<VocabularyDeckSelection>(() => ({
+    key: 'mix-all',
+    title: 'Random mix · 20 cards',
+    description: 'A new sample from across the course. Reopening Vocabulary Cards selects a different mix.',
+    vocabulary: shuffleVocabularyForMenu(allCards, 20),
+    sourceVocabulary: allCards,
+    mode: 'mixed',
+    mixSize: 20,
   }))
 
   const openAllCards = () => {
     setActiveDeck({
       key: 'all',
-      title: 'Mixed vocabulary',
-      description: 'A fresh mix from every folder. Cards are shuffled, and the first card changes between sessions.',
+      title: 'All vocabulary',
+      description: 'Every card from every folder, shuffled into one complete deck.',
       vocabulary: shuffleVocabularyForMenu(allCards),
+      sourceVocabulary: allCards,
+      mode: 'all',
+      mixSize: 'all',
     })
     setDeckVersion((version) => version + 1)
   }
@@ -890,6 +911,9 @@ function VocabularyPage() {
       title: folder.title,
       description: folder.chapterTitle + ' · A shuffled set from this folder.',
       vocabulary: shuffleVocabularyForMenu(folder.cards),
+      sourceVocabulary: folder.cards,
+      mode: 'folder',
+      mixSize: 'all',
     })
     setDeckVersion((version) => version + 1)
   }
@@ -906,19 +930,30 @@ function VocabularyPage() {
     const selectedFolders = folders.filter((folder) => selectedFolderIds.includes(folder.id))
     const mixedCards = selectedFolders.flatMap((folder) => folder.cards)
     if (mixedCards.length === 0) return
+    const count = mixSize === 'all' ? mixedCards.length : mixSize
     setActiveDeck({
       key: 'mix-' + selectedFolders.map((folder) => folder.id).sort().join('-'),
-      title: 'Mixed folders',
+      title: 'Mixed folders · ' + Math.min(count, mixedCards.length) + ' cards',
       description: selectedFolders.map((folder) => folder.title).join(' · '),
-      vocabulary: shuffleVocabularyForMenu(mixedCards),
+      vocabulary: shuffleVocabularyForMenu(mixedCards, count),
+      sourceVocabulary: mixedCards,
+      mode: 'mixed',
+      mixSize,
     })
     setDeckVersion((version) => version + 1)
   }
 
   const shuffleCurrentDeck = () => {
+    const count = activeDeck.mode === 'mixed'
+      ? activeDeck.mixSize === 'all' ? activeDeck.sourceVocabulary.length : activeDeck.mixSize
+      : undefined
+    const nextVocabulary = shuffleVocabularyForMenu(activeDeck.sourceVocabulary, count)
     setActiveDeck({
       ...activeDeck,
-      vocabulary: shuffleVocabularyForMenu(activeDeck.vocabulary),
+      title: activeDeck.mode === 'mixed'
+        ? 'Mixed folders · ' + nextVocabulary.length + ' cards'
+        : activeDeck.title,
+      vocabulary: nextVocabulary,
     })
     setDeckVersion((version) => version + 1)
   }
@@ -943,6 +978,15 @@ function VocabularyPage() {
           </div>
           <div className="vocab-library-actions">
             <button className="secondary-button" onClick={openAllCards}><Layers3 size={16} /> All cards</button>
+            <label className="vocab-mix-size">
+              <span>Mix size</span>
+              <select value={mixSize} onChange={(event) => setMixSize(event.target.value === 'all' ? 'all' : Number(event.target.value) as 10 | 20 | 40)}>
+                <option value={10}>10 cards</option>
+                <option value={20}>20 cards</option>
+                <option value={40}>40 cards</option>
+                <option value="all">All cards</option>
+              </select>
+            </label>
             <button className="primary-button" onClick={mixSelectedFolders} disabled={selectedFolderIds.length === 0}>
               <Shuffle size={16} /> Mix selected ({selectedFolderIds.length})
             </button>
@@ -1001,6 +1045,7 @@ function VocabularyPage() {
           title="One word at a time"
           description="Read the English meaning, type the Spanish word you remember, then turn the card to check."
           onShuffle={shuffleCurrentDeck}
+          shuffleLabel={activeDeck.mode === 'mixed' ? 'New mix' : 'Shuffle'}
         />
       </section>
     </>
