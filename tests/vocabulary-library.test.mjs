@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { lessons } from '../src/data.ts'
-import { getAllVocabularyCards, getVocabularyFolders, shuffleVocabularyCards } from '../src/vocabulary-library.ts'
+import { getAllVocabularyCards, getVocabularyFolders, sampleVocabularyCards, shuffleVocabularyCards } from '../src/vocabulary-library.ts'
 
 test('vocabulary cards are distributed into non-empty unit folders', () => {
   const folders = getVocabularyFolders()
