@@ -250,7 +250,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .topbar {
   background: var(--ds-topbar);
   border-bottom: 1px solid var(--ds-border-subtle);
-  backdrop-filter: blur(16px);
+  backdrop-filter: none;
 }
 .breadcrumb { color: var(--ds-text-muted); }
 .breadcrumb strong { color: var(--ds-text-primary); font-weight: var(--ds-weight-semibold); }
