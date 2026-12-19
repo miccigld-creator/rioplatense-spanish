@@ -101,12 +101,12 @@ test('lesson highlighting is driven by lesson vocabulary and conjugation targets
 
 
 test('Rioplatense IPA is displayed in conjugation tables, examples and vocabulary cards without removing English glosses', () => {
-  assert.match(appSource, /import \\{ ipaForSpanish \\} from '\\.\\/ipa\\.ts'/)
-  assert.match(appSource, /function renderPronunciation\\(copy: string\\)/)
-  assert.match(appSource, /renderPronunciation\\(row\\.form\\)/)
-  assert.match(appSource, /renderPronunciation\\(row\\.person\\)/)
-  assert.match(appSource, /renderPronunciation\\(example\\.spanish\\)/)
-  assert.match(appSource, /renderPronunciation\\(currentWord\\.spanish\\)/)
-  assert.match(appSource, /word-card-english">\\{renderLessonCopy\\(currentWord\\.english\\)\\}/)
-  assert.match(styles, /\\.pronunciation-ipa\\s*\\{/)
+  assert.ok(appSource.includes("import { ipaForSpanish } from './ipa.ts'"))
+  assert.ok(appSource.includes('function renderPronunciation(copy: string)'))
+  assert.ok(appSource.includes('renderPronunciation(row.form)'))
+  assert.ok(appSource.includes('renderPronunciation(row.person)'))
+  assert.ok(appSource.includes('renderPronunciation(example.spanish)'))
+  assert.ok(appSource.includes('renderPronunciation(currentWord.spanish)'))
+  assert.ok(appSource.includes('<span className="word-card-english">{renderLessonCopy(currentWord.english)}</span>'))
+  assert.ok(styles.includes('.pronunciation-ipa {'))
 })
