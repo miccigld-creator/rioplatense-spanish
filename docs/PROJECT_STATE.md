@@ -1,22 +1,24 @@
 # Project state and new-conversation handoff
 
-Updated: 2026-12-18
+Updated: 2026-12-19
 Application version: 0.1.0
 Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
 Canonical branch: main (single-branch policy)
 Current implementation head: see main branch in canonical repository; browser QA and local build still required.
 
-## Latest implementation update — 2026-12-18
+## Latest implementation update — 2026-12-19
 
-Implementation commit: `297da35b8e68abf15a978aca62783f7592acced1` (directly on `main`).
+The canonical implementation is maintained directly on `main`; see the current branch head for the exact commit.
 
-- The source currently contains 100 lessons, five A1 chapter themes, 20 topic units, and the vocabulary library (the UI count shown by the owner is 460 cards).
-- The standalone Vocabulary page now has five chapter-level theme filters, a dependent topic selector, deck-size options (10 / 20 / 40 / all matching cards), and a visible Remix action. The deck is sampled from the selected theme/topic filters and reset when a new mix is applied.
-- The topbar is explicitly static (not sticky), 44px on desktop and 42px on narrow screens. The design-token layer no longer applies backdrop blur.
-- The service-worker cache namespace is now `rioplatense-app-v3`.
-- Theme/topic filter regression tests were added. **The test suite and production build have not yet been run after these changes.** Do not report them as passing until `npm.cmd run check` completes locally.
-- No production deployment has been confirmed. `wrangler.jsonc` configures a separate Worker named `rioplatense-spanish`; `npm.cmd run deploy` publishes that Worker and does not update any other site or existing domain. Do not deploy it as a way to update another website.
-- The local checkout may contain uncommitted pronunciation work in `src/App.tsx`, `src/styles.css`, tests and model files. Inspect local `git status` and preserve those changes before syncing with `origin/main`.
+- The source contains 100 A1 lessons, five chapter themes, 20 topic units, and the vocabulary library (460 cards in the current authored content).
+- The standalone Vocabulary page has five chapter-level theme filters, a dependent topic selector, deck-size options (10 / 20 / 40 / all matching cards), and a visible Remix action.
+- The topbar is static, 44px on desktop and 42px on narrow screens. The design-token layer does not apply backdrop blur.
+- The service-worker cache namespace is `rioplatense-app-v3`.
+- The standalone vocabulary module uses explicit `.ts` import extensions so Node's native TypeScript test runner can load its curriculum dependencies. The unused `FolderOpen` icon import was removed.
+- The existing `src/ipa.ts` engine is integrated into lesson conjugation rows, lesson examples, and vocabulary-card backs. The English gloss remains visible on the card back.
+- Regression coverage checks the IPA display locations and preservation of the English vocabulary gloss. The test suite and production build must still be run locally against this exact revision before deployment.
+- `wrangler.jsonc` configures a separate Worker named `rioplatense-spanish`; `npm.cmd run deploy` publishes only that Worker and does not update another site or existing domain.
+- Preserve any pre-existing local pronunciation prototype stashes until they have been compared with this canonical `src/ipa.ts`-based implementation. Do not apply them blindly or discard them.
 
 
 ## Start here in a new conversation
@@ -44,7 +46,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Lessons 6–11 extend the A1 sequence with definite/indefinite articles and noun gender/number, adjective agreement, question words and negation, regular -AR/-ER/-IR present-tense patterns, and everyday HACER/QUERER/PODER forms. New content continues to use Buenos Aires voseo.
 - The content audit revised all eleven lessons: removed table/example repetition, improved contextual examples, aligned Lesson 1's flashcards with its pronoun topic, eliminated Lesson 5's premature article dependency, clarified the stressed-initial-/a/ article exception for both el agua and un agua, taught feminine adjective agreement with el agua, and added a side-by-side HACER/QUERER/PODER reference.
 - The latest content pass changes translation-only prompts into everyday application situations, removes accepted-answer variants that are identical after accent normalization, varies repeated mixed-test targets, clarifies intonation and interrogative accents, and explicitly teaches querer/poder + infinitive.
-- `src/ipa.ts` provides broad, slash-delimited IPA for every vocabulary label and core verb forms, with a consistent seseo convention and a common voiceless rehilado model; voiced /ʒ/ variation is documented.
+- `src/ipa.ts` provides broad, slash-delimited IPA for vocabulary, lesson examples and core verb forms, using a consistent seseo convention and a common voiceless rehilado model; voiced /ʒ/ variation is documented. The UI renders these transcriptions beneath Spanish targets.
 - `src/curriculum.ts` defines A1–C2 level support, explicit outcomes at level/chapter/unit/lesson level, five current A1 chapters, ten units, the concept inventory, and an explicit plan for each of the eleven lessons.
 - `src/exercise-clues.ts` provides two authored progressive clues for every current mixed-test question and at least one clue for every practice puzzle.
 - Every exercise in `src/data.ts` now has a stable ID. `src/curriculum-validation.ts` validates hierarchy references, lesson placement, prerequisites, concept introductions, cumulative reuse, and clue coverage.
@@ -69,7 +71,7 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - The browser theme color, PWA manifest, and icon are aligned with the graphite/blue palette.
 - Desktop uses a centered content canvas beside navigation; mobile uses a dismissible navigation drawer.
 - Lesson flow has four stages: Learn, Words, Practice, and Test. Review, Vocabulary, and Progress are separate destinations.
-- Vocabulary cards use the sequential 3D deck, with English meaning on the front and Spanish on the back. Keyboard controls: Enter checks; Ctrl+Enter reveals; Enter or ArrowRight advances after check/reveal; ArrowLeft goes back; Space flips the focused card.
+- Vocabulary cards use the sequential 3D deck, with English meaning on the front and Spanish, broad IPA and the English gloss on the back. Keyboard controls: Enter checks; Ctrl+Enter reveals; Enter or ArrowRight advances after check/reveal; ArrowLeft goes back; Space flips the focused card.
 - Term chips are derived from the active lesson's target set and explicit annotations, rather than a hardcoded pronoun list. The renderer is used in lesson copy, expected answers, feedback, spaced review, and recent mistakes. Recognition choices are deliberately plain text so the options remain easy to scan. Ordinary instructional pronouns remain plain.
 - Typography uses local system fonts only. No external font/CDN request is required for the core app.
 - Representative token contrast pairs are documented in docs/UI_RESEARCH.md. Rendered-page contrast, focus, and layout still require browser QA.
@@ -79,10 +81,10 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - The curriculum architecture, stable exercise IDs, clue bank, validator, navigation component, storage metrics and documentation have been written to canonical GitHub `main`.
 - The new curriculum architecture tests are part of `npm.cmd run test`. They cover hierarchy consistency, outcomes at every active hierarchy level, cumulative concept reuse, stable exercise IDs, clue availability, and clue-answer leakage. Static source inspection found 92 unique exercise IDs and 38 test clue ladders with no missing or orphan clue keys; this is not a substitute for running the tests.
 - This update has **not yet been run locally**. Do not claim the test suite, TypeScript build or production build passed until the user runs `npm.cmd run check`.
-- Browser QA remains pending for the collapsible navigation, responsive behavior, clue reveal states, keyboard focus, and the clue-assisted/unaided progress report.
+- Browser QA remains pending for the collapsible navigation, responsive behavior, clue reveal states, keyboard focus, the IPA presentation, and the clue-assisted/unaided progress report.
 - The eleven existing lessons have been assigned to chapters and units; they have not yet been converted to interleaved explain → immediate puzzle → cumulative retrieval screens.
 - Chapter examinations and concept-linked remediation recommendations are not implemented.
-- The user's local uncommitted pronunciation work in `src/App.tsx`, `src/styles.css`, `tests/design-system.test.mjs`, `models/`, `src/pronunciation.ts` and `tests/pronunciation.test.mjs` must be preserved and reconciled after pulling. Do not reset, discard or overwrite those local changes.
+- Earlier local pronunciation prototypes may remain in the user's stash. Preserve those backups and compare them with the canonical `src/ipa.ts` integration before deciding whether any unique work should be migrated. Do not reset or discard the stash.
 - No production deployment has been performed. No automated GitHub Actions workflow is enabled; verification remains manual and local.
 
 ## Known limitations
@@ -97,9 +99,9 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 
 ## Immediate next steps
 
-1. Pull the latest `main` without discarding local pronunciation work.
-2. Run `npm.cmd run check` locally and resolve any test, type or build failures before proceeding.
-3. Complete browser QA of the new chapter/unit navigation and progressive clue interface at desktop, tablet and mobile widths.
-4. Reconcile and verify the user's local IPA/pronunciation component with the canonical `src/ipa.ts`.
-5. Convert the eleven legacy lessons to interleaved teaching cycles; add chapter examinations and concept-linked remediation only after the lesson-cycle model is stable.
+1. Preserve pre-existing local stashes, fetch and fast-forward to the latest `main`, then confirm the local commit matches `origin/main`.
+2. Run `npm.cmd run check` locally and resolve any test, type or build failures before deployment.
+3. Review the IPA display at desktop and mobile widths, including card backs where the English gloss must remain visible.
+4. Deploy the verified revision to the isolated `rioplatense-spanish` Worker and confirm the live vocabulary filters, Remix action, static compact header and IPA display.
+5. Convert the eleven legacy lesson runtimes to interleaved teaching cycles; add chapter examinations and concept-linked remediation only after that model is stable.
 6. Test completion, assisted versus unaided progress, spaced review, PWA installation and offline behavior using the production preview.

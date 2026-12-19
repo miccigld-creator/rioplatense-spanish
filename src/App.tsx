@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, CircleHelp, Folder, GraduationCap, Home, Layers3, Lightbulb, Menu, RotateCcw, Shuffle, Target, Wifi, WifiOff, X } from 'lucide-react'
 import { lessons, type Exercise, type Lesson, type Vocab } from './data'
+import { ipaForSpanish } from './ipa.ts'
 import { checkAnswer, checkVocabularyAnswer } from './answer-check'
 import { emptyProgress, loadProgress, saveProgress, type LessonCheckpoint, type Progress, type ReviewItem } from './storage'
 import { getDueReviewItems, recordReviewResult, scheduleLessonReview } from './review'
@@ -31,6 +32,11 @@ function renderLessonCopy(copy: string, lesson?: Lesson) {
 
 function renderSpanishAnswer(copy: string, lesson?: Lesson) {
   return renderCopyWithTerms(copy, lesson ? getLessonAnswerTargetTerms(lesson) : [])
+}
+
+function renderPronunciation(copy: string) {
+  const transcription = ipaForSpanish(copy)
+  return transcription ? <small className="pronunciation-ipa">{transcription}</small> : null
 }
 
 function App() {
@@ -443,13 +449,22 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                 <div className="lesson-table-row" key={row.person + row.form}>
                   {lesson.title === 'Personal pronouns' ? (
                     <>
-                      <strong>{renderLessonCopy(row.form, lesson)}</strong>
+                      <div className="lesson-term-pronunciation">
+                        <strong>{renderLessonCopy(row.form, lesson)}</strong>
+                        {renderPronunciation(row.form)}
+                      </div>
                       <span>{renderLessonCopy(row.person, lesson)}</span>
                     </>
                   ) : (
                     <>
-                      <span>{renderLessonCopy(row.person, lesson)}</span>
-                      <strong>{renderLessonCopy(row.form, lesson)}</strong>
+                      <div className="lesson-term-pronunciation">
+                        <span>{renderLessonCopy(row.person, lesson)}</span>
+                        {renderPronunciation(row.person)}
+                      </div>
+                      <div className="lesson-term-pronunciation">
+                        <strong>{renderLessonCopy(row.form, lesson)}</strong>
+                        {renderPronunciation(row.form)}
+                      </div>
                     </>
                   )}
                 </div>
@@ -461,7 +476,10 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               <div className="lesson-examples-title">EXAMPLES</div>
               {objective.examples.map((example, index) => (
                 <div className="lesson-example" key={example.spanish + index}>
-                  <strong>{renderLessonCopy(example.spanish, lesson)}</strong>
+                  <div className="lesson-term-pronunciation">
+                    <strong>{renderLessonCopy(example.spanish, lesson)}</strong>
+                    {renderPronunciation(example.spanish)}
+                  </div>
                   <span>{renderLessonCopy(example.english, lesson)}</span>
                 </div>
               ))}
@@ -757,6 +775,7 @@ function VocabularyDeck({ vocabulary, title, description, onComplete, onShuffle,
             <span className="word-card-face word-card-back">
               <span className="word-card-side-label">SPANISH</span>
               <span className="word-card-spanish">{renderLessonCopy(currentWord.spanish)}</span>
+              {renderPronunciation(currentWord.spanish)}
               <span className="word-card-english">{renderLessonCopy(currentWord.english)}</span>
               <span className="word-card-flip-prompt">Press Space to return to the prompt</span>
             </span>

@@ -5,6 +5,7 @@ import test from 'node:test'
 const tokens = readFileSync(new URL('../src/design-tokens.css', import.meta.url), 'utf8')
 const entrypoint = readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8')
 const appSource = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
+const styles = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8')
 const highlighting = readFileSync(new URL('../src/lesson-highlighting.ts', import.meta.url), 'utf8')
 
 function luminance(hex) {
@@ -96,4 +97,16 @@ test('lesson highlighting is driven by lesson vocabulary and conjugation targets
   assert.match(appSource, /renderSpanishAnswer\(mistake\.expected, mistakeLesson\)/)
   assert.match(appSource, /renderLessonCopy\(feedback\.explanation, itemLesson\)/)
   assert.match(appSource, /lesson-term-chip/)
+})
+
+
+test('Rioplatense IPA is displayed in conjugation tables, examples and vocabulary cards without removing English glosses', () => {
+  assert.match(appSource, /import \\{ ipaForSpanish \\} from '\\.\\/ipa\\.ts'/)
+  assert.match(appSource, /function renderPronunciation\\(copy: string\\)/)
+  assert.match(appSource, /renderPronunciation\\(row\\.form\\)/)
+  assert.match(appSource, /renderPronunciation\\(row\\.person\\)/)
+  assert.match(appSource, /renderPronunciation\\(example\\.spanish\\)/)
+  assert.match(appSource, /renderPronunciation\\(currentWord\\.spanish\\)/)
+  assert.match(appSource, /word-card-english">\\{renderLessonCopy\\(currentWord\\.english\\)\\}/)
+  assert.match(styles, /\\.pronunciation-ipa\\s*\\{/)
 })

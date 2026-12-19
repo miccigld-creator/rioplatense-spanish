@@ -8,7 +8,7 @@ The MVP is a client-side React single-page application built with Vite and TypeS
 
 - `src/App.tsx` — navigation, lesson display, card interactions, exercise workflow, and progress reporting.
 - `src/data.ts` — authored curriculum data. Content is code-reviewed and bundled with the app.
-- `src/ipa.ts` — curated broad IPA dictionary for lesson vocabulary and core verb forms; no network service is required.
+- `src/ipa.ts` — curated broad IPA dictionary and spelling-to-sound fallback for lesson vocabulary, examples and core verb forms; the UI displays the transcription without a network service.
 - `src/answer-check.ts` — deterministic normalization and exact matching against authored acceptable answers.
 - `src/storage.ts` — IndexedDB persistence with localStorage fallback, per-objective lesson checkpoints, and spaced-review items.
 - `src/review.ts` — deterministic review scheduling and interval progression.
@@ -23,7 +23,7 @@ The MVP is a client-side React single-page application built with Vite and TypeS
 
 1. App startup reads saved progress from IndexedDB.
 2. The curriculum is loaded from the bundled `lessons` array.
-3. The student reads grammar notes and examples, then works through vocabulary one item at a time. Each card presents the English meaning first; the learner types a Spanish answer or explicitly reveals the answer with a 3D flip.
+3. The student reads grammar notes and examples, then works through vocabulary one item at a time. Each card presents the English meaning first; the learner types a Spanish answer or explicitly reveals the answer with a 3D flip. The Spanish side shows broad Buenos Aires IPA beneath the target and retains the English gloss.
 4. Vocabulary guesses are normalized and checked against authored slash-separated alternatives. Correct answers flip to the Spanish side; incorrect answers can be retried or revealed. The answer field remains editable after a reveal; typing again hides the answer and resets the current word for a fresh attempt. Keyboard flow: Enter checks, Ctrl+Enter reveals, Enter or ArrowRight advances after an answer/reveal, ArrowLeft returns to the previous word, and Space flips the card when it has focus. Focus stays in the answer field between words. Lesson exercises use the same deterministic normalization and exact matching against authored accepted answers.
 5. In lesson Practice, Enter submits the translation, Shift+Enter inserts a newline, and focus moves to Continue after feedback so Enter can advance. Focus returns to the answer field for the next exercise or after retry.
 6. The current lesson ID and a separate checkpoint per lesson are written locally. A checkpoint includes the active stage, current vocabulary card and recall state, current practice question, typed answer, and feedback. Refreshing restores the last active lesson and its exact checkpoint. Completed lessons unlock direct navigation to Rule, Words, and Practice.
