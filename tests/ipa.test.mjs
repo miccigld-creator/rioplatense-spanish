@@ -51,7 +51,7 @@ test('renders voiced stops and approximants according to phonetic context', () =
   assert.equal(ipaForSpanish('vida'), '[ˈbið̞a]')
   assert.equal(ipaForSpanish('la vida'), '[la ˈβ̞ið̞a]')
   assert.equal(ipaForSpanish('hablar'), '[aˈβ̞laɾ]')
-  assert.equal(ipaForSpanish('dado'), '[ˈdað̞o]')
+  assert.equal(ipaForSpanish('dado'), '[ˈd̪að̞o]')
   assert.equal(ipaForSpanish('lodo'), '[ˈloð̞o]')
   assert.equal(ipaForSpanish('aldea'), '[alˈd̪ea]')
   assert.equal(ipaForSpanish('agua'), '[ˈaɣ̞wa]')
