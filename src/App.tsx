@@ -839,22 +839,30 @@ function VocabularyDeck({ vocabulary, title, description, onComplete, onShuffle,
 }
 
 const LAST_VOCABULARY_CARD_KEY = 'rioplatense-vocabulary-last-card'
+const LAST_VOCABULARY_MIX_KEY = 'rioplatense-vocabulary-last-mix'
 
 function shuffleVocabularyForMenu(cards: VocabularyCard[], count?: number): VocabularyCard[] {
   let previousFirstCardId: string | null = null
+  let recentlySeenIds: string[] = []
   try {
     previousFirstCardId = window.localStorage.getItem(LAST_VOCABULARY_CARD_KEY)
+    if (count !== undefined) {
+      const savedMix = window.localStorage.getItem(LAST_VOCABULARY_MIX_KEY)
+      const parsedMix: unknown = savedMix ? JSON.parse(savedMix) : []
+      if (Array.isArray(parsedMix)) recentlySeenIds = parsedMix.filter((id): id is string => typeof id === 'string')
+    }
   } catch {
-    // Randomization still works when browser storage is unavailable.
+    // Randomization still works when browser storage is unavailable or malformed.
   }
 
   const shuffled = count === undefined
     ? shuffleVocabularyCards(cards, previousFirstCardId)
-    : sampleVocabularyCards(cards, count, previousFirstCardId)
+    : sampleVocabularyCards(cards, count, previousFirstCardId, Math.random, recentlySeenIds)
   try {
     if (shuffled[0]) window.localStorage.setItem(LAST_VOCABULARY_CARD_KEY, shuffled[0].id)
+    if (count !== undefined) window.localStorage.setItem(LAST_VOCABULARY_MIX_KEY, JSON.stringify(shuffled.map((card) => card.id)))
   } catch {
-    // A persistent last-card marker is an enhancement, not a requirement.
+    // Persistent rotation markers are an enhancement, not a requirement.
   }
   return shuffled
 }
