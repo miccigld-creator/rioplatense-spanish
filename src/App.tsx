@@ -1043,7 +1043,7 @@ function VocabularyPage() {
           key={deckVersion}
           vocabulary={activeDeck.vocabulary}
           title="One word at a time"
-          description="Read the English meaning, type the Spanish word you remember, then turn the card to check."
+          description={activeDeck.description}
           onShuffle={shuffleCurrentDeck}
           shuffleLabel={activeDeck.mode === 'mixed' ? 'New mix' : 'Shuffle'}
         />
