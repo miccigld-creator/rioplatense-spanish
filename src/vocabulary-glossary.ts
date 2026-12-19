@@ -93,6 +93,11 @@ const canonicalGlosses: Record<string, string> = {
   'el barrio': 'neighbourhood',
   'la plaza': 'public square',
   'cerca': 'near / nearby',
+  'cerca de': 'near / close to (before a place)',
+  'acá': 'here (common in Buenos Aires)',
+  'aquí': 'here (also used; acá is more common in Buenos Aires)',
+  'el encuentro': 'encounter / meeting',
+  'la reunión': 'meeting / gathering',
 
   // Keep the morning meaning separate from the standalone word mañana.
   'por la mañana': 'in the morning',
