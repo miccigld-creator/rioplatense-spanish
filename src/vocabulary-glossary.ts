@@ -1,0 +1,103 @@
+/**
+ * Canonical vocabulary labels and English glosses for the learner-facing library.
+ *
+ * Keys preserve Spanish accent marks: qué and que, él and el, and está and
+ * esta are different words and must never be merged.
+ */
+export function normalizeVocabularyLabel(value: string): string {
+  return value
+    .normalize('NFC')
+    .toLowerCase()
+    .trim()
+    .replace(/^[¿¡]\s*/u, '')
+    .replace(/\s*[?!]\s*$/u, '')
+    .replace(/\s*\/\s*/g, ' / ')
+    .replace(/\s+/g, ' ')
+}
+
+const canonicalGlosses: Record<string, string> = {
+  // Pronouns, articles and short function words.
+  'él': 'he (subject pronoun)',
+  'el / la': 'the (masculine / feminine singular article)',
+  'qué': 'what (question word)',
+  'que': 'than / that (connector)',
+  'quién': 'who',
+  'cuál': 'which / what one',
+  'a': 'to (destination)',
+  'de': 'from / of',
+  'no': 'no / not',
+  'sí': 'yes',
+  'también': 'also / too',
+  'tampoco': 'neither / not either',
+  'te': 'you (informal object / reflexive pronoun)',
+  'se': 'reflexive pronoun (third person / formal)',
+  'hay': 'there is / there are',
+
+  // Forms that are easily confused in writing.
+  'está': 'is / is located (singular)',
+  'esta': 'this (feminine demonstrative)',
+  'este': 'this (masculine demonstrative)',
+  'ese': 'that (masculine demonstrative)',
+  'esa': 'that (feminine demonstrative)',
+  'ese / s': 'letter S (called ese)',
+  'argentina': 'Argentina (the country)',
+
+  // Shared everyday vocabulary: one consistent gloss across lessons.
+  'el diseñador / la diseñadora': 'designer',
+  'ruso / rusa': 'Russian',
+  'argentino / argentina': 'Argentine',
+  'la ciudad': 'city',
+  'por favor': 'please',
+  'nuevo / nueva': 'new',
+  'pequeño / pequeña': 'small',
+  'alto / alta': 'tall / high',
+  'grande': 'big / large',
+  'cómo': 'how',
+  'dónde': 'where',
+  'cuándo': 'when',
+  'hoy': 'today',
+  'mañana': 'tomorrow',
+  'trabajar': 'to work',
+  'estudiar': 'to study',
+  'aprender': 'to learn',
+  'vivir': 'to live',
+  'hacer': 'to do / make',
+  'hago': 'I do / make',
+  'querer': 'to want',
+  'poder': 'can / to be able to',
+  'el número': 'number',
+  'la dirección': 'address / direction',
+  'el supermercado': 'supermarket',
+  'la entrada': 'entrance',
+  'el centro': 'city centre / downtown',
+  'el efectivo': 'cash',
+  'la cuenta': 'bill',
+  'pagar': 'to pay',
+  'nunca': 'never',
+  'salir': 'to leave / go out',
+  'tranquilo / tranquila': 'calm / quiet',
+  'querés...': 'do you want to...',
+
+  // Shared nouns and verbs with more than one useful English rendering.
+  'el trabajo': 'work / job',
+  'la familia': 'family',
+  'el libro': 'book',
+  'la mesa': 'table',
+  'el café': 'coffee',
+  'la estación': 'station',
+  'el agua': 'water',
+  'hablar': 'to speak',
+  'el español': 'Spanish (the language)',
+  'la oficina': 'office',
+  'la comida': 'food / meal',
+  'el barrio': 'neighbourhood',
+  'la plaza': 'public square',
+  'cerca': 'near / nearby',
+
+  // Keep the morning meaning separate from the standalone word mañana.
+  'por la mañana': 'in the morning',
+}
+
+export function standardizeVocabularyGloss(spanish: string, fallback: string): string {
+  return canonicalGlosses[normalizeVocabularyLabel(spanish)] ?? fallback
+}
