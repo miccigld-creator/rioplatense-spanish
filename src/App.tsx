@@ -36,7 +36,15 @@ function renderSpanishAnswer(copy: string, lesson?: Lesson) {
 
 function renderPronunciation(copy: string) {
   const transcription = ipaForSpanish(copy)
-  return transcription ? <small className="pronunciation-ipa">{transcription}</small> : null
+  return transcription ? (
+    <small
+      className="pronunciation-ipa"
+      aria-label={`Phonetic IPA: ${transcription}`}
+      title="Phonetic IPA. Square brackets show the pronounced sounds; β̞, ð̞ and ɣ̞ are the softer B/V, D and G sounds."
+    >
+      {transcription}
+    </small>
+  ) : null
 }
 
 function App() {
