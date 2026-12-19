@@ -8,7 +8,7 @@ The MVP is a client-side React single-page application built with Vite and TypeS
 
 - `src/App.tsx` — navigation, lesson display, card interactions, exercise workflow, and progress reporting.
 - `src/data.ts` — authored curriculum data. Content is code-reviewed and bundled with the app.
-- `src/ipa.ts` — curated broad IPA dictionary and spelling-to-sound fallback for lesson vocabulary, examples and core verb forms; the UI displays the transcription without a network service.
+- `src/ipa.ts` — curated phoneme-level dictionary and spelling-to-sound fallback, followed by contextual phonetic rendering for lesson vocabulary, examples and verb forms; the UI displays square-bracketed surface IPA without a network service.
 - `src/answer-check.ts` — deterministic normalization and exact matching against authored acceptable answers.
 - `src/vocabulary-glossary.ts` — accent-preserving Spanish term keys and canonical English glosses shared across lesson vocabulary records.
 - `src/storage.ts` — IndexedDB persistence with localStorage fallback, per-objective lesson checkpoints, and spaced-review items.
@@ -24,7 +24,7 @@ The MVP is a client-side React single-page application built with Vite and TypeS
 
 1. App startup reads saved progress from IndexedDB.
 2. The curriculum is loaded from the bundled `lessons` array.
-3. The student reads grammar notes and examples, then works through vocabulary one item at a time. Each card presents the English meaning first; the learner types a Spanish answer or explicitly reveals the answer with a 3D flip. The Spanish side shows broad Buenos Aires IPA beneath the target and retains the English gloss.
+3. The student reads grammar notes and examples, then works through vocabulary one item at a time. Each card presents the English meaning first; the learner types a Spanish answer or explicitly reveals the answer with a 3D flip. The Spanish side shows square-bracketed phonetic IPA beneath the target and retains the English gloss. The transcription engine applies the Buenos Aires teaching model's predictable [b d̪ ɡ] versus [β̞ ð̞ ɣ̞] alternation, nasal place assimilation before voiced stops, and context across unbroken word boundaries. Punctuation breaks reset connected-speech context.
    The standalone Vocabulary page keeps one card per distinct Spanish target and retains its first curriculum occurrence. Lesson-specific vocabulary sequences retain repeated teaching appearances.
 4. Vocabulary guesses are checked against authored slash-separated alternatives. Answer normalization ignores case, basic punctuation and repeated whitespace but preserves Spanish accent marks; `esta` and `está`, `el` and `él`, and `que` and `qué` are distinct. Correct answers flip to the Spanish side; incorrect answers can be retried or revealed. The answer field remains editable after a reveal; typing again hides the answer and resets the current word for a fresh attempt. Keyboard flow: Enter checks, Ctrl+Enter reveals, Enter or ArrowRight advances after an answer/reveal, ArrowLeft returns to the previous word, and Space flips the card when it has focus. Focus stays in the answer field between words. Lesson exercises use the same accent-sensitive deterministic matching against authored accepted answers.
 5. In lesson Practice, Enter submits the translation, Shift+Enter inserts a newline, and focus moves to Continue after feedback so Enter can advance. Focus returns to the answer field for the next exercise or after retry.
@@ -86,3 +86,13 @@ The recovery mirror in localStorage uses the same `progress` key and is written 
 - Progress records both clue-assisted attempts and clue-assisted correct answers. The progress screen reports unaided accuracy separately from overall accuracy.
 
 The current eleven lessons are mapped to the hierarchy but retain the legacy staged lesson flow. The target for new content is an interleaved teacher cycle: explain one concept, model it, practise it immediately, then retrieve earlier concepts in a new context. The old lessons still need a separate runtime/content migration to that cycle. Chapter examinations and concept-driven remediation are also future capabilities, not current runtime features.
+
+
+## Phonetic transcription conventions
+
+- The engine stores curated lexical forms and spelling-to-sound output as a phoneme-level base, then applies predictable phonetic rules before display.
+- User-facing output uses square brackets `[ ]` for phonetic realizations. Slashes `/ /` are reserved for phonemic categories in explanatory text; the UI no longer presents every written B/V, D, or G as the same literal stop sound.
+- /b d ɡ/ are rendered as [b d̪ ɡ] utterance-initially and after a homorganic nasal; /d/ is also a stop after /l/. Elsewhere the teaching model renders [β̞ ð̞ ɣ̞].
+- Nasals assimilate to a following voiced stop: [m] before [b], [n̪] before [d̪], and [ŋ] before [ɡ]. Context carries across spaces unless punctuation marks a break.
+- The transcription is a practical broad-phonetic learner model, not narrow phonetic analysis of an individual speaker. Gradient lenition, final-/d/ deletion, variable coda-/s/ weakening, and full intonation/rhythm are not encoded. Buenos Aires speakers show variation in the degree of voiced-stop lenition.
+- References: José Ignacio Hualde, “Consonantes oclusivas,” *Los sonidos del español* (Cambridge University Press, 2013), https://doi.org/10.1017/CBO9780511719943.010; Bethany MacLeod, “Place of articulation asymmetry in the lenition of voiced stops in Buenos Aires Spanish,” *Hispanic Studies Review* 4(2), 2020, pp. 101–120, https://hispanicstudiesreview.cofc.edu/article/34077-place-of-articulation-asymmetry-in-the-lenition-of-voiced-stops-in-buenos-aires-spanish; Laura Colantoni et al., “Evidence-Based Design Principles for Spanish Pronunciation Teaching,” *Frontiers in Communication*, 2021, https://doi.org/10.3389/fcomm.2021.639889.
