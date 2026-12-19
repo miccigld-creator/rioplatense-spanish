@@ -8,7 +8,7 @@ import { getLessonAnswerTargetTerms, getLessonTargetTerms, splitLessonCopy } fro
 import { CourseOutline } from './CourseOutline'
 import { getExerciseClues } from './exercise-clues'
 import { getLessonSequenceNumber, getNextAvailableLessonId, getOrderedLessonIds, isLessonUnlocked } from './curriculum'
-import { getVocabularyFolders, sampleVocabularyCards, shuffleVocabularyCards, type VocabularyCard } from './vocabulary-library'
+import { filterVocabularyCards, getVocabularyFolders, sampleVocabularyCards, shuffleVocabularyCards, type VocabularyCard } from './vocabulary-library'
 
 type Page = 'home' | 'lesson' | 'vocabulary' | 'progress' | 'review'
 type Feedback = { correct: boolean; explanation: string; expected: string }
@@ -869,99 +869,54 @@ function shuffleVocabularyForMenu(cards: VocabularyCard[], count?: number): Voca
 
 type VocabularyMixSize = 10 | 20 | 40 | 'all'
 type VocabularyDeckSelection = {
-  key: string
   title: string
   description: string
   vocabulary: VocabularyCard[]
-  sourceVocabulary: VocabularyCard[]
-  mode: 'mixed' | 'all' | 'folder'
-  mixSize: VocabularyMixSize
 }
 
 function VocabularyPage() {
   const folders = getVocabularyFolders()
   const allCards = folders.flatMap((folder) => folder.cards)
-  const [mixSize, setMixSize] = useState<VocabularyMixSize>(20)
-  const chapterGroups = [...new Map(folders.map((folder) => [folder.chapterId, {
+  const themes = [...new Map(folders.map((folder) => [folder.chapterId, {
     id: folder.chapterId,
     title: folder.chapterTitle,
-  }])).values()]
-  const [selectedFolderIds, setSelectedFolderIds] = useState<string[]>([])
+  }])).values()].map((theme) => ({
+    ...theme,
+    cardCount: folders
+      .filter((folder) => folder.chapterId === theme.id)
+      .reduce((total, folder) => total + folder.cards.length, 0),
+  }))
+  const [selectedThemeId, setSelectedThemeId] = useState('all')
+  const [selectedFolderId, setSelectedFolderId] = useState('all')
+  const [mixSize, setMixSize] = useState<VocabularyMixSize>(20)
   const [deckVersion, setDeckVersion] = useState(0)
   const [activeDeck, setActiveDeck] = useState<VocabularyDeckSelection>(() => ({
-    key: 'mix-all',
     title: 'Random mix · 20 cards',
-    description: 'A new sample from across the course. Reopening Vocabulary Cards selects a different mix.',
+    description: 'All themes · All topics. Reopening Vocabulary Cards selects a different mix.',
     vocabulary: shuffleVocabularyForMenu(allCards, 20),
-    sourceVocabulary: allCards,
-    mode: 'mixed',
-    mixSize: 20,
   }))
 
-  const openAllCards = () => {
-    setActiveDeck({
-      key: 'all',
-      title: 'All vocabulary',
-      description: 'Every card from every folder, shuffled into one complete deck.',
-      vocabulary: shuffleVocabularyForMenu(allCards),
-      sourceVocabulary: allCards,
-      mode: 'all',
-      mixSize: 'all',
-    })
-    setDeckVersion((version) => version + 1)
-  }
+  const topicFolders = selectedThemeId === 'all'
+    ? folders
+    : folders.filter((folder) => folder.chapterId === selectedThemeId)
+  const filteredCards = filterVocabularyCards(allCards, {
+    chapterId: selectedThemeId === 'all' ? null : selectedThemeId,
+    folderId: selectedFolderId === 'all' ? null : selectedFolderId,
+  })
+  const selectedTheme = themes.find((theme) => theme.id === selectedThemeId)
+  const selectedFolder = folders.find((folder) => folder.id === selectedFolderId)
 
-  const openFolder = (folderId: string) => {
-    const folder = folders.find((item) => item.id === folderId)
-    if (!folder) return
+  const remixDeck = () => {
+    if (filteredCards.length === 0) return
+    const vocabulary = mixSize === 'all'
+      ? shuffleVocabularyForMenu(filteredCards)
+      : shuffleVocabularyForMenu(filteredCards, Math.min(mixSize, filteredCards.length))
+    const themeLabel = selectedTheme?.title ?? 'All themes'
+    const topicLabel = selectedFolder?.title ?? 'All topics'
     setActiveDeck({
-      key: folder.id,
-      title: folder.title,
-      description: folder.chapterTitle + ' · A shuffled set from this folder.',
-      vocabulary: shuffleVocabularyForMenu(folder.cards),
-      sourceVocabulary: folder.cards,
-      mode: 'folder',
-      mixSize: 'all',
-    })
-    setDeckVersion((version) => version + 1)
-  }
-
-  const toggleFolderForMix = (folderId: string) => {
-    setSelectedFolderIds((current) =>
-      current.includes(folderId)
-        ? current.filter((id) => id !== folderId)
-        : [...current, folderId],
-    )
-  }
-
-  const mixSelectedFolders = () => {
-    const selectedFolders = folders.filter((folder) => selectedFolderIds.includes(folder.id))
-    const mixedCards = selectedFolders.flatMap((folder) => folder.cards)
-    if (mixedCards.length === 0) return
-    const count = mixSize === 'all' ? mixedCards.length : mixSize
-    setActiveDeck({
-      key: 'mix-' + selectedFolders.map((folder) => folder.id).sort().join('-'),
-      title: 'Mixed folders · ' + Math.min(count, mixedCards.length) + ' cards',
-      description: selectedFolders.map((folder) => folder.title).join(' · '),
-      vocabulary: shuffleVocabularyForMenu(mixedCards, count),
-      sourceVocabulary: mixedCards,
-      mode: 'mixed',
-      mixSize,
-    })
-    setDeckVersion((version) => version + 1)
-  }
-
-  const shuffleCurrentDeck = () => {
-    const count = activeDeck.mode === 'mixed'
-      ? activeDeck.mixSize === 'all' ? activeDeck.sourceVocabulary.length : activeDeck.mixSize
-      : undefined
-    const nextVocabulary = shuffleVocabularyForMenu(activeDeck.sourceVocabulary, count)
-    setActiveDeck({
-      ...activeDeck,
-      title: activeDeck.mode === 'mixed'
-        ? 'Mixed folders · ' + nextVocabulary.length + ' cards'
-        : activeDeck.title,
-      vocabulary: nextVocabulary,
+      title: (mixSize === 'all' ? 'Complete set' : 'Random mix') + ' · ' + vocabulary.length + ' cards',
+      description: themeLabel + ' · ' + topicLabel + ' · Shuffled from ' + filteredCards.length + ' available cards.',
+      vocabulary,
     })
     setDeckVersion((version) => version + 1)
   }
@@ -972,70 +927,72 @@ function VocabularyPage() {
         <div>
           <div className="eyebrow"><span className="eyebrow-line" /> BUILD YOUR WORD BANK</div>
           <h1>Vocabulary <em>practice.</em></h1>
-          <p>Open a folder to study its words, or select several folders and mix their cards into one shuffled deck.</p>
+          <p>Filter by theme or topic, choose a deck size, then remix the cards.</p>
         </div>
         <div className="vocab-count-bubble"><strong>{allCards.length}</strong><span>CARDS</span></div>
       </div>
 
-      <section className="vocab-library">
+      <section className="vocab-library" aria-label="Vocabulary filters">
         <div className="vocab-library-heading">
           <div>
-            <span className="eyebrow"><Folder size={14} /> FOLDERS</span>
-            <h2>Course vocabulary</h2>
-            <p>{folders.length} folders · arranged by chapter and unit</p>
+            <span className="eyebrow"><Folder size={14} /> VOCABULARY LIBRARY</span>
+            <h2>Build a deck</h2>
+            <p>{themes.length} themes · {folders.length} topics · {allCards.length} cards</p>
           </div>
-          <div className="vocab-library-actions">
-            <button className="secondary-button" onClick={openAllCards}><Layers3 size={16} /> All cards</button>
-            <label className="vocab-mix-size">
-              <span>Mix size</span>
-              <select value={mixSize} onChange={(event) => setMixSize(event.target.value === 'all' ? 'all' : Number(event.target.value) as 10 | 20 | 40)}>
-                <option value={10}>10 cards</option>
-                <option value={20}>20 cards</option>
-                <option value={40}>40 cards</option>
-                <option value="all">All cards</option>
-              </select>
-            </label>
-            <button className="primary-button" onClick={mixSelectedFolders} disabled={selectedFolderIds.length === 0}>
-              <Shuffle size={16} /> Mix selected ({selectedFolderIds.length})
-            </button>
+          <div className="vocab-library-card-count">
+            <strong>{filteredCards.length}</strong>
+            <span>CARDS IN FILTER</span>
           </div>
         </div>
 
-        <div className="vocab-folder-groups">
-          {chapterGroups.map((chapter) => {
-            const chapterFolders = folders.filter((folder) => folder.chapterId === chapter.id)
-            const chapterCardCount = chapterFolders.reduce((total, folder) => total + folder.cards.length, 0)
-            return (
-              <section className="vocab-folder-group" key={chapter.id}>
-                <div className="vocab-folder-group-heading">
-                  <h3>{chapter.title}</h3>
-                  <span>{chapterCardCount} cards · {chapterFolders.length} folders</span>
-                </div>
-                <div className="vocab-folder-grid">
-                  {chapterFolders.map((folder) => {
-                    const isSelected = selectedFolderIds.includes(folder.id)
-                    const isActive = activeDeck.key === folder.id
-                    return (
-                      <article className={'vocab-folder' + (isActive ? ' is-active' : '')} key={folder.id}>
-                        <button className="vocab-folder-open" onClick={() => openFolder(folder.id)}>
-                          <FolderOpen size={20} aria-hidden="true" />
-                          <span className="vocab-folder-copy">
-                            <strong>{folder.title}</strong>
-                            <small>{folder.cards.length} cards</small>
-                          </span>
-                          <ArrowRight size={16} aria-hidden="true" />
-                        </button>
-                        <label className="vocab-folder-select">
-                          <input type="checkbox" checked={isSelected} onChange={() => toggleFolderForMix(folder.id)} />
-                          <span>Include in mix</span>
-                        </label>
-                      </article>
-                    )
-                  })}
-                </div>
-              </section>
-            )
-          })}
+        <div className="vocab-theme-filters" role="group" aria-label="Filter vocabulary by theme">
+          <button
+            type="button"
+            className={'vocab-theme-filter' + (selectedThemeId === 'all' ? ' is-active' : '')}
+            aria-pressed={selectedThemeId === 'all'}
+            onClick={() => { setSelectedThemeId('all'); setSelectedFolderId('all') }}
+          >
+            <span>All themes</span><small>{allCards.length}</small>
+          </button>
+          {themes.map((theme) => (
+            <button
+              type="button"
+              key={theme.id}
+              className={'vocab-theme-filter' + (selectedThemeId === theme.id ? ' is-active' : '')}
+              aria-pressed={selectedThemeId === theme.id}
+              onClick={() => { setSelectedThemeId(theme.id); setSelectedFolderId('all') }}
+            >
+              <span>{theme.title}</span><small>{theme.cardCount}</small>
+            </button>
+          ))}
+        </div>
+
+        <div className="vocab-filter-controls">
+          <label className="vocab-filter-field">
+            <span>TOPIC / FOLDER</span>
+            <select value={selectedFolderId} onChange={(event) => setSelectedFolderId(event.target.value)}>
+              <option value="all">All topics</option>
+              {topicFolders.map((folder) => (
+                <option value={folder.id} key={folder.id}>{folder.title} · {folder.cards.length}</option>
+              ))}
+            </select>
+          </label>
+          <label className="vocab-filter-field">
+            <span>DECK SIZE</span>
+            <select value={mixSize} onChange={(event) => setMixSize(event.target.value === 'all' ? 'all' : Number(event.target.value) as 10 | 20 | 40)}>
+              <option value={10}>10 cards</option>
+              <option value={20}>20 cards</option>
+              <option value={40}>40 cards</option>
+              <option value="all">All matching cards</option>
+            </select>
+          </label>
+          <div className="vocab-remix-meta">
+            <strong>{filteredCards.length}</strong>
+            <span>matching cards</span>
+          </div>
+          <button type="button" className="primary-button vocab-remix-button" onClick={remixDeck} disabled={filteredCards.length === 0}>
+            <Shuffle size={16} /> Remix
+          </button>
         </div>
       </section>
 
@@ -1052,8 +1009,6 @@ function VocabularyPage() {
           vocabulary={activeDeck.vocabulary}
           title="One word at a time"
           description={activeDeck.description}
-          onShuffle={shuffleCurrentDeck}
-          shuffleLabel={activeDeck.mode === 'mixed' ? 'New mix' : 'Shuffle'}
         />
       </section>
     </>
