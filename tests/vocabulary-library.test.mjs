@@ -93,8 +93,10 @@ test('a new mix falls back to all cards when the unseen pool is too small', () =
   assert.deepEqual(new Set(mix.map((card) => card.id)), new Set(cards.map((card) => card.id)))
 })
 
-test('lesson 94 irregular yo forms use separate single-answer vocabulary cards', () => {
-  const cards = getAllVocabularyCards().filter((card) => card.lessonId === 94)
+test('lesson 94 irregular yo forms remain in its lesson-specific vocabulary deck', () => {
+  const lesson = lessons.find((item) => item.id === 94)
+  assert.ok(lesson, 'lesson 94 must exist')
+  const cards = lesson.vocabulary
   const expectedCards = [
     ['tener', 'to have'],
     ['tengo', 'I have'],
