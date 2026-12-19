@@ -4,7 +4,7 @@ Updated: 2026-12-19
 Application version: 0.1.0
 Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
 Canonical branch: main (single-branch policy)
-Current implementation head: see main branch in canonical repository; browser QA and local build still required.
+Current functional code commit: `84b8cd80cad6e143f1148c879fa8454b6d432c44` on `main`; browser QA and local build still required.
 
 ## Latest implementation update — 2026-12-19
 
