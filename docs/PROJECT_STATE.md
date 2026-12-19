@@ -13,14 +13,14 @@ The canonical implementation is maintained directly on `main`; see the current b
 - The source contains 100 A1 lessons, five chapter themes, 20 topic units, and 465 authored vocabulary cards across lessons; the standalone library deduplicates these to 399 distinct Spanish targets.
 - The standalone Vocabulary page has five chapter-level theme filters, a dependent topic selector, deck-size options (10 / 20 / 40 / all matching cards), and a visible Remix action.
 - The topbar is static, 44px on desktop and 42px on narrow screens. The design-token layer does not apply backdrop blur.
-- The service-worker cache namespace is `rioplatense-app-v5`; increment this version whenever deployed precache contents change so browsers install the new app shell.
+- The service-worker cache namespace is `rioplatense-app-v6`; increment this version whenever deployed precache contents change so browsers install the new app shell.
 - The standalone vocabulary module uses explicit `.ts` import extensions so Node's native TypeScript test runner can load its curriculum dependencies. The unused `FolderOpen` icon import was removed.
-- The existing `src/ipa.ts` engine is integrated into lesson conjugation rows, lesson examples, and vocabulary-card backs. The English gloss remains visible on the card back.
+- `src/ipa.ts` is integrated into lesson conjugation rows, lesson examples, and vocabulary-card backs. It now displays square-bracketed phonetic IPA, applying contextual [b d̪ ɡ] / [β̞ ð̞ ɣ̞] realizations and nasal place assimilation across connected words. The English gloss remains visible on the card back.
 - Lesson 94 presents each irregular verb infinitive and its `yo` form as separate vocabulary cards; each card has one Spanish answer rather than a combined arrow label.
 - Answer checking now normalizes Unicode, case, punctuation and whitespace while preserving Spanish accent marks; forms such as `qué`/`que`, `él`/`el` and `está`/`esta` remain distinct.
 - Vocabulary glosses are standardized through `src/vocabulary-glossary.ts`. The standalone library contains one card per normalized Spanish target, retaining the first curriculum occurrence; lesson-level vocabulary remains present in every authored lesson.
 - The ambiguous time card is clarified: `mañana` means `tomorrow`; `por la mañana` is a separate card meaning `in the morning`.
-- Regression coverage checks the IPA display locations and preservation of the English vocabulary gloss. The test suite and production build must still be run locally against this exact revision before deployment.
+- IPA regression tests cover the full lesson vocabulary plus word-internal and cross-word allophony, nasal assimilation, stress, and the Buenos Aires seseo/rehilamiento model. The test suite and production build must still be run locally against this exact revision before deployment.
 - `wrangler.jsonc` configures a separate Worker named `rioplatense-spanish`; `npm.cmd run deploy` publishes only that Worker and does not update another site or existing domain.
 - Preserve any pre-existing local pronunciation prototype stashes until they have been compared with this canonical `src/ipa.ts`-based implementation. Do not apply them blindly or discard them.
 
@@ -67,6 +67,14 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - PWA manifest and custom service worker with generated precache manifest.
 - Cloudflare Wrangler configuration for an isolated Worker named rioplatense-spanish, without custom-domain routes.
 - Exact dependency versions and npm install-script approvals for esbuild and workerd are recorded in package files.
+
+## Latest pronunciation update — 2026-12-19
+
+- Replaced the learner-facing slash-delimited broad phonemic rendering with square-bracketed contextual phonetic IPA.
+- The engine applies standard Spanish voiced-stop distribution: [b d̪ ɡ] after a pause or homorganic nasal, and [d̪] after /l/; [β̞ ð̞ ɣ̞] elsewhere.
+- Nasal place assimilation is applied before these stops ([m], [n̪], [ŋ]); unbroken context crosses word spaces and punctuation breaks reset it.
+- This is a broad phonetic teaching model, not narrow transcription of a single Buenos Aires speaker. Gradient place-specific lenition, final-/d/ deletion, coda-/s/ weakening, and prosody remain outside the current implementation.
+- Local test/build status: not yet verified for this revision. Deployment has not been performed.
 
 ## Current UI
 
