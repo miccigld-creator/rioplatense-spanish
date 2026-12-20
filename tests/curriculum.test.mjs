@@ -299,7 +299,7 @@ test('reflexive lessons explain the meaning, subject match and sentence order', 
   assert.match(infinitiveCopy, /-se.*attached to the end/iu)
 
   const pronounCopy = pronouns.objectives.flatMap((objective) => objective.explanation).join(' ')
-  assert.match(pronounCopy, /\\[\\[yo\\]\\] → me.*\\[\\[vos\\]\\] → te.*se.*nos/iu)
+  assert.match(pronounCopy, /\[\[yo\]\] → me.*\[\[vos\]\] → te.*se.*nos/iu)
   assert.match(pronounCopy, /immediately before the conjugated verb/iu)
 
   const routineCopy = routines.objectives.flatMap((objective) => objective.explanation).join(' ')
