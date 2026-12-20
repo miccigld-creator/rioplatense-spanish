@@ -53,7 +53,7 @@ const initialLessons: Lesson[] = [
     id: 1,
     objectives: [
       {
-        title: 'Identify yourself and one other person',
+        title: 'Use yo and vos to refer to one person',
         explanation: [
           'Use [[yo]] when you speak about yourself. It means [[I]].',
           'Use [[vos]] when speaking informally to one person. In Buenos Aires, [[vos]] is the normal informal choice; [[tú]] is not the local default.',
@@ -71,7 +71,7 @@ const initialLessons: Lesson[] = [
 
       },
       {
-        title: 'Talk about groups',
+        title: 'Choose a pronoun for a group',
         explanation: [
           'Use [[nosotros]] or [[nosotras]] for [[we]]. The form depends on the group.',
           'Use [[ustedes]] when speaking to two or more people. Use [[ellos]] or [[ellas]] for [[they]]. In Argentina, [[ustedes]] is standard; [[vosotros]] is not used in everyday speech.',
