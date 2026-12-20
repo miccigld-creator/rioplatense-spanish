@@ -6,6 +6,11 @@ Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
 Canonical branch: main (single-branch policy)
 Current implementation: latest canonical `main`; local test/build verification and browser QA still required.
 
+## Latest local verification feedback — 2026-12-20
+
+- The first local `npm.cmd run check` after the curriculum clarity pass reported 87 passing tests and three failures: unmarked `yo`/`vos` in the first lesson objective title, missing context in Lesson 40's application prompt, and inconsistent glosses for `bajo / baja` in Lessons 67 and 69.
+- All three issues have been corrected on `main`. Re-run `npm.cmd run check` after syncing the latest commit; test/build status for the corrected revision is still unverified.
+
 ## Latest curriculum clarity audit — 2026-12-20
 
 - All 89 expanded A1 lessons (12–100) now have two individually authored, lesson-specific objectives: 178 objectives total. The generated objective fallback has been removed; lesson construction now fails if a plan is missing.
