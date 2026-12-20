@@ -4,7 +4,8 @@
 
 The typed contracts and current manifest live in `src/curriculum.ts`. Existing lesson content is in `src/data.ts`; the 89 additional A1 lessons are authored in `src/expanded-a1-lessons.ts` and combined by the data module. This split is intentional:
 
-- `data.ts` owns the lesson body: objectives, vocabulary, examples, practice and test questions.
+- `data.ts` owns the original eleven lesson bodies; `expanded-a1-lessons.ts` owns the 89 additional A1 lesson bodies and their lesson-specific objective plans.
+- Each expanded lesson's objective plans are keyed by its stable lesson ID in `src/expanded-a1-lessons.ts`; there is no generic objective fallback.
 - `curriculum.ts` owns course structure and pedagogical relationships.
 - `exercise-clues.ts` owns question-specific progressive clue content.
 - `curriculum-validation.ts` checks that these sources agree.
@@ -22,6 +23,14 @@ The typed contracts and current manifest live in `src/curriculum.ts`. Existing l
 | Clue | level, kind, text and source |
 
 Exercise IDs use readable stable identifiers such as `l06-test-02`. Do not use array positions as the identity of a question. Reordering an exercise must not silently attach its clues to a different question.
+
+## Lesson objective requirements
+
+- Every lesson must contain at least two objectives.
+- Each objective title begins with a concrete learner action and identifies a task, not an abstract topic or teaching philosophy.
+- Each explanation uses the lesson's actual grammar, vocabulary or communication situation to describe what the learner will do.
+- Objectives are authored for each lesson. Do not derive them automatically from the lesson title, subtitle or example order.
+- Generic objective fallbacks are prohibited; the test suite checks action-led titles and rejects the retired boilerplate.
 
 ## Concept relationships
 
