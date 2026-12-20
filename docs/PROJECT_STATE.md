@@ -4,7 +4,7 @@ Updated: 2026-12-20
 Application version: 0.1.0
 Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
 Canonical branch: main (single-branch policy)
-Current implementation: canonical `main` at `d4fcad2`; local test/build verification and browser QA still required.
+Current implementation: canonical `main` at `cb7af3f`; local test/build verification and browser QA still required.
 
 ## Latest lesson readability and reflexive-grammar pass — 2026-12-20
 
