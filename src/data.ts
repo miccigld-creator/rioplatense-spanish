@@ -53,7 +53,7 @@ const initialLessons: Lesson[] = [
     id: 1,
     objectives: [
       {
-        title: 'Use yo and vos to refer to one person',
+        title: 'Use [[yo]] and [[vos]] to refer to one person',
         explanation: [
           'Use [[yo]] when you speak about yourself. It means [[I]].',
           'Use [[vos]] when speaking informally to one person. In Buenos Aires, [[vos]] is the normal informal choice; [[tú]] is not the local default.',
