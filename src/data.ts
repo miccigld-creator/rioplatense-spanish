@@ -457,7 +457,7 @@ const initialLessons: Lesson[] = [
         ],
       },
       {
-        title: 'Use un, una, unos or unas to introduce something'
+        title: 'Use un, una, unos or unas to introduce something',
         explanation: [
           'Use un before a masculine noun and una before a feminine noun when introducing one thing: un libro, una mesa.',
           'Use unos or unas before a group: unos libros, unas mesas. Choose the form that matches the noun’s masculine or feminine group.',
@@ -497,8 +497,8 @@ const initialLessons: Lesson[] = [
       { id: 'l06-practice-02', mode: 'recall', prompt: 'Write the plural form of “el libro”.', answers: ['los libros'], explanation: 'Libro ends in a vowel, so add -s and use the plural article los.' },
       { id: 'l06-practice-03', mode: 'apply', prompt: 'At a café, politely order one coffee.', answers: ['un café por favor'], explanation: 'Use un with the masculine noun café. Por favor makes the request polite.' },
       { id: 'l06-practice-04', mode: 'recognize', prompt: 'Which phrase means “some tables”?', choices: ['unas mesas', 'unos mesas', 'una mesas', 'las mesa'], answers: ['unas mesas'], explanation: 'Mesas is feminine plural, so use unas for “some”.' },
-      { id: 'l06-practice-05', mode: 'recognize', prompt: 'Choose the correct phrase for “the water”.', choices: ['el agua', 'la agua', 'los agua', 'el aguas'], answers: ['el agua'], explanation: 'Agua belongs to the feminine group. Use el before it because its first a is strongly pronounced. The word remains feminine.' },
-      { id: 'l06-practice-06', mode: 'recognize', prompt: 'At a café, which form is preferred for one serving of water?', choices: ['un agua', 'una agua', 'unos agua', 'unas aguas'], answers: ['un agua'], explanation: 'Un agua is the preferred form in common contemporary usage. Una agua is also grammatically accepted, but less common. The noun remains feminine; the café context implies one serving of water.' },
+      { id: 'l06-practice-05', mode: 'recognize', prompt: 'Choose the correct phrase for “the water”.', choices: ['el agua', 'la agua', 'los agua', 'el aguas'], answers: ['el agua'], explanation: 'Agua is feminine. Use el before singular agua because its first a is pronounced strongly at the start of the word. The noun stays feminine.' },
+      { id: 'l06-practice-06', mode: 'recognize', prompt: 'At a café, which form is preferred for one serving of water?', choices: ['un agua', 'una agua', 'unos agua', 'unas aguas'], answers: ['un agua'], explanation: 'Use un before agua because the first a is pronounced strongly at the start of the word. Agua remains feminine; in this café request, un agua means one serving of water.' },
     ],
     testExercises: [
       { id: 'l06-test-01', mode: 'recognize', prompt: 'Choose the correct article for ciudad.', choices: ['la ciudad', 'el ciudad', 'las ciudad', 'los ciudad'], answers: ['la ciudad'], explanation: 'Ciudad belongs to the feminine group and names one city, so use la ciudad.' },
@@ -545,7 +545,7 @@ const initialLessons: Lesson[] = [
         ],
       },
       {
-        title: 'Use describing words with the same masculine and feminine form'
+        title: 'Use describing words with the same masculine and feminine form',
         explanation: [
           'Many adjectives ending in -e and many ending in a consonant have the same masculine and feminine form: un libro interesante, una película interesante, un libro grande.',
           'These words still change when the noun names more than one thing: interesante becomes interesantes and grande becomes grandes. In a simple description, the adjective usually follows the noun.',
@@ -559,7 +559,7 @@ const initialLessons: Lesson[] = [
       {
         title: 'Keep the feminine form with el agua',
         explanation: [
-          'The article in el agua has the form el because agua begins with a stressed /a/ sound. The noun itself is still feminine.',
+          'Use el before singular agua because its first a is pronounced strongly at the start of the word. The noun itself is still feminine.',
           'The describing word must therefore use its feminine form: el agua fría. For more than one, say las aguas frías.',
         ],
         examples: [
