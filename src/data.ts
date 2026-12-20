@@ -836,7 +836,7 @@ const initialLessons: Lesson[] = [
     exercises: [
       { id: 'l10-practice-01', mode: 'recognize', prompt: 'Complete: “[[Vos]] ___ en Buenos Aires.”', choices: ['vivís', 'vivo', 'vive', 'viven'], answers: ['vivís'], explanation: 'The [[vos]] form of vivir is vivís.' },
       { id: 'l10-practice-02', mode: 'recall', prompt: 'Write the [[yo]] form of comer.', answers: ['como'], explanation: 'The [[yo]] ending for a regular -ER verb is -o: como.' },
-      { id: 'l10-practice-03', mode: 'apply', prompt: 'Someone asks where you live. Tell them that you live in Buenos Aires.', answers: ['vivimos en buenos aires', 'nosotros vivimos en buenos aires', 'nosotras vivimos en buenos aires'], explanation: 'Nosotros / nosotras takes the regular -IR ending -imos.' },
+      { id: 'l10-practice-03', mode: 'apply', prompt: 'Someone asks where you live. Say that you live in Buenos Aires (answer as yo).', answers: ['vivo en buenos aires', 'yo vivo en buenos aires'], explanation: 'Use vivo, the yo form of vivir, to answer about yourself.' },
       { id: 'l10-practice-04', mode: 'recognize', prompt: 'Choose the [[vos]] form of comer.', choices: ['comés', 'como', 'come', 'comen'], answers: ['comés'], explanation: 'Regular -ER verbs use -és with [[vos]].' },
     ],
     testExercises: [
