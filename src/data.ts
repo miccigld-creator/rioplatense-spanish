@@ -430,10 +430,10 @@ const initialLessons: Lesson[] = [
     rule: 'Use el or la when you mean a specific thing: el libro, la mesa. Use los or las for more than one specific thing. Use un or una when you introduce one non-specific thing, and unos or unas for a group. The article changes to match the noun’s masculine or feminine group and whether it names one thing or more than one.',
     objectives: [
       {
-        title: 'Choose el, la, los or las for a specific thing'
+        title: 'Choose el, la, los or las for a specific thing',
         explanation: [
           'Use el before a masculine noun and la before a feminine noun when talking about a specific thing: el libro, la mesa.',
-          'The masculine or feminine group a noun belongs to is part of its grammar. It does not tell you whether a thing is male or female. Some endings are useful clues, but learn each noun with its article. Agua is a special case: because its first a is strongly pronounced, use el agua (not la agua) and un agua when the article comes directly before it. Agua is still feminine, so the describing word stays feminine: el agua fría, un agua fría, las aguas frías. When another word comes between the article and agua, use la: la misma agua.',
+          'The masculine or feminine group a noun belongs to is part of its grammar. It does not tell you whether a thing is male or female. Some endings are useful clues, but learn each noun with its article. Agua is a special case: because its first a is strongly pronounced, use el agua (not la agua). Agua is still feminine, so the describing word stays feminine: el agua fría and las aguas frías. When another word comes between the article and agua, use la: la misma agua.',
         ],
         examples: [
           { spanish: 'el libro', english: 'the book' },
@@ -441,11 +441,10 @@ const initialLessons: Lesson[] = [
           { spanish: 'el café', english: 'the coffee' },
           { spanish: 'la estación', english: 'the station' },
           { spanish: 'el agua', english: 'the water' },
-          { spanish: 'un agua', english: 'a water (one serving, as in a café order)' },
         ],
       },
       {
-        title: 'Change a noun from one thing to more than one'
+        title: 'Change a noun from one thing to more than one',
         explanation: [
           'Use los before more than one masculine noun and las before more than one feminine noun. The article and noun both show that you mean more than one.',
           'For many nouns ending in a vowel, add -s: libro → libros. For many nouns ending in a consonant, add -es: ciudad → ciudades. For a noun ending in z, change z to c before adding -es: lápiz → lápices.',
@@ -468,6 +467,7 @@ const initialLessons: Lesson[] = [
           { spanish: 'una mesa', english: 'a table' },
           { spanish: 'unos libros', english: 'some books' },
           { spanish: 'unas mesas', english: 'some tables' },
+          { spanish: 'un agua', english: 'one serving of water (as in a café order)' },
         ],
       },
     ],
@@ -511,16 +511,16 @@ const initialLessons: Lesson[] = [
   },
   {
     id: 7,
-    title: 'Describing words: match the noun'
+    title: 'Describing words: match the noun',
     subtitle: 'Describe people and things with words such as nuevo and grande',
     category: 'Grammar foundations',
     duration: '9 min',
     intro: 'An adjective is a describing word, such as nuevo (new), grande (big) or caro (expensive). In Spanish, its form often changes to match the noun it describes. This match is called agreement. The noun’s masculine or feminine group and whether it names one thing or more than one affect the adjective form.',
-    ruleTitle: 'Make the describing word match the noun'
+    ruleTitle: 'Make the describing word match the noun',
     rule: 'Many describing words ending in -o use -o with a masculine noun and -a with a feminine noun. Add -s for more than one: nuevo, nueva, nuevos, nuevas. Words ending in -e and many words ending in a consonant use the same form for masculine and feminine nouns, but still change when the noun names more than one thing. In a simple description, the describing word usually comes after the noun.',
     objectives: [
       {
-        title: 'Match the describing word to a masculine or feminine noun'
+        title: 'Match the describing word to a masculine or feminine noun',
         explanation: [
           'Many adjectives ending in -o use -o with a masculine noun and -a with a feminine noun: un libro nuevo, una mesa nueva.',
           'The describing word matches the noun, not the person speaking. Keep the noun and its describing word together.',
@@ -533,7 +533,7 @@ const initialLessons: Lesson[] = [
         ],
       },
       {
-        title: 'Match the describing word to one thing or more than one'
+        title: 'Match the describing word to one thing or more than one',
         explanation: [
           'With plural nouns, make the adjective plural too. After a vowel, many adjectives add -s: nuevo → nuevos.',
           'The article, noun and describing word all match: los libros nuevos, las mesas nuevas.',
@@ -557,7 +557,7 @@ const initialLessons: Lesson[] = [
         ],
       },
       {
-        title: 'Keep the feminine form with el agua'
+        title: 'Keep the feminine form with el agua',
         explanation: [
           'The article in el agua has the form el because agua begins with a stressed /a/ sound. The noun itself is still feminine.',
           'The describing word must therefore use its feminine form: el agua fría. For more than one, say las aguas frías.',
@@ -571,7 +571,7 @@ const initialLessons: Lesson[] = [
     examples: [
       { spanish: 'El libro es barato.', english: 'The book is inexpensive.' },
       { spanish: 'La película es interesante.', english: 'The movie is interesting.' },
-      { spanish: 'La estudiante es alta.', english: 'The student is tall.' },
+      { spanish: 'La mesa es grande.', english: 'The student is tall.' },
       { spanish: 'El café es caro.', english: 'The coffee is expensive.' },
     ],
     vocabulary: [
