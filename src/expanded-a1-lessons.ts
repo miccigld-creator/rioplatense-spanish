@@ -291,7 +291,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
   ],
 71: [
     O("Ask what something is", "Use qué for an identity or definition: ¿Qué es esto?", "Qué carries a written accent in a direct question."),
-    O("Select one item from a known group", "Use cuál de estos to ask which item: ¿Cuál de estos es tu teléfono?", "Use cuál when choosing among known options; use qué when asking what something is."),
+    O("Ask which item someone means", "Use cuál to ask which item you mean: ¿Cuál es tu teléfono?", "Use cuál when asking someone to identify one item; use qué when asking what something is."),
   ],
 72: [
     O("Ask who one person is", "Use ¿Quién es...? for one person: ¿Quién es ella?", "Quién is singular, so pair it with the singular verb es."),
@@ -326,8 +326,8 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Say what facilities exist and where they are", "Use hay to introduce a facility and estar to locate a specific one: hay un parque; la estación está cerca.", "Choose the verb according to whether you introduce a place or locate a known place."),
   ],
 80: [
-    O("Ask what a word means", "Use ¿Qué significa esta palabra? to ask for the meaning of a word.", "Qué carries an accent in the direct question."),
-    O("Request repetition or slower speech", "Use ¿Otra vez, por favor? to ask for repetition and más despacio, por favor to ask for slower speech.", "Use ¿Cómo se dice? when you want to know how to express something in Spanish."),
+    O("Ask what a word means", "Use ¿Qué significa esta palabra? to ask for the meaning of a word. Significar is the base form meaning “to mean”; it appears as significa in this question.", "Qué carries an accent in the direct question."),
+    O("Request repetition or slower speech", "Use ¿Otra vez, por favor? to ask someone to repeat and más despacio, por favor to ask for slower speech. Repetir is the base form meaning “to repeat”.", "Use ¿Cómo se dice? when you want to know how to express something in Spanish."),
   ],
 81: [
     O("Agree with someone politely", "Use sí, claro or estoy de acuerdo to agree with an opinion.", "Add a short response such as sí, estoy de acuerdo."),
@@ -374,8 +374,8 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Ask someone what they are doing today", "Use ¿Qué hacés hoy? to ask one informal person about today’s activities.", "Use hacés, the local vos form, and hoy for today."),
   ],
 92: [
-    O("State what you want", "Use quiero with yo and querés with vos: quiero aprender español; ¿querés tomar un café? The second action stays in its base form: aprender, tomar.", "Choose the first verb form to match the speaker or listener."),
-    O("Use querer followed by an infinitive", "Keep the second verb in its base form after querer: quiero aprender, querés estudiar.", "Conjugate querer, not both verbs."),
+    O("State what you want", "Use quiero with yo and querés with vos: quiero aprender español; ¿querés tomar un café? The second action stays in its base form: aprender, tomar.", "Choose the verb form for querer to match the person speaking or listening."),
+    O("Use querer followed by another action", "Keep the second action in its base form after querer: quiero aprender, querés estudiar.", "Change querer to match the person; leave the second action in its base form."),
   ],
 93: [
     O("State what you can or cannot do", "Use puedo with yo and podés with vos; place no before the conjugated form for a negative: no puedo venir hoy.", "Poder expresses ability or possibility."),
@@ -386,11 +386,11 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Use an irregular yo form in a complete sentence", "Use tengo una reunión, salgo de casa and pongo el libro en la mesa as complete messages.", "Choose the yo form that matches the intended action."),
   ],
 95: [
-    O("Name languages you speak with HABLAR", "Use hablo for yo and hablás for vos: hablo ruso e inglés; ¿hablás español?", "Use e instead of y before a word beginning with the i sound, as in ruso e inglés."),
-    O("Say what you know how to do with SABER", "Use sé + the base form of an action to say what you know how to do: sé cocinar.", "Keep the action after sé in the infinitive."),
+    O("Name languages you speak with HABLAR", "Use hablo for yo and hablás for vos: hablo ruso e inglés; ¿hablás español? In this sentence, e means “and”; use it instead of y before a word beginning with the i sound.", "Keep the verb form matched to the person speaking or listening."),
+    O("Say what you know how to do with SABER", "Use sé + the base form of an action to say what you know how to do: sé cocinar.", "Keep the action after sé in the base form: cocinar."),
   ],
 96: [
-    O("Form a near-future plan with IR + a + an action", "Use voy a estudiar and vas a salir to say what someone is going to do.", "Change IR to match the person, keep a between the verbs and leave the action in its base form."),
+    O("Form a near-future plan with IR + a + an action", "Use voy a estudiar and vas a salir to say what someone is going to do.", "Change ir to match the person, keep a between the verbs and leave the action in its base form."),
     O("Ask about or state another person’s plan", "Use ¿Vas a trabajar mañana? to ask about a plan and vamos a comer esta noche to state a group plan.", "Use the IR form that matches the person; the action after a stays in its base form."),
   ],
 97: [
@@ -398,7 +398,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Accept or decline an invitation", "Use dale to accept informally and hoy no puedo to decline or say you cannot today.", "Choose a response that fits whether you accept or cannot join."),
   ],
 98: [
-    O("Name days of the week", "Recognize weekday names such as lunes, martes, miércoles, viernes and domingo.", "Days of the week are written in lowercase in Spanish."),
+    O("Name days of the week", "Learn the words lunes, martes, miércoles, viernes and domingo for the days of the week.", "Days of the week are written in lowercase in Spanish."),
     O("Distinguish a recurring day from one specific day", "Use los lunes for an activity repeated every Monday and el lunes for one particular Monday.", "Match the article and singular/plural day form to the meaning."),
   ],
 99: [
