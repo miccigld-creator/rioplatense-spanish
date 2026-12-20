@@ -73,6 +73,22 @@ test('every topic is divided into focused objectives and a separate mixed test',
   }
 })
 
+test('every lesson objective tells the learner what action to perform', () => {
+  const actionLedTitle = /^(Ask|Answer|Build|Choose|Classify|Combine|Compare|Confirm|Conjugate|Describe|Distinguish|End|Express|Form|Give|Greet|Identify|Introduce|Locate|Make|Match|Name|Negate|Open|Order|Pay|Point|Produce|Read|Request|Respond|Return|Say|Select|Sequence|Share|Spell|State|Use|Write)\\b/
+
+  for (const lesson of lessons) {
+    for (const objective of lesson.objectives) {
+      assert.match(objective.title, actionLedTitle, `${lesson.title}: objective title must describe a learner action`)
+      const copy = [objective.title, ...objective.explanation].join(' ')
+      assert.doesNotMatch(
+        copy,
+        /Move from recognizing the pattern to retrieving it without copying the model|Produce a complete response using|Identify the target form or expression in this model/i,
+        `${lesson.title}: generic objective boilerplate must not return`,
+      )
+    }
+  }
+})
+
 test('recognition questions have selectable options matching an accepted answer', () => {
   for (const lesson of lessons) {
     for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
