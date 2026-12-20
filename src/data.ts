@@ -183,9 +183,7 @@ const initialLessons: Lesson[] = [
     vocabulary: [
       { spanish: 'el diseñador / la diseñadora', english: 'the designer', symbol: '✏️', color: 'gold' },
       { spanish: 'el artista / la artista', english: 'the artist', symbol: '🎨', color: 'clay' },
-      { spanish: 'el modelador 3D / la modeladora 3D', english: 'the 3D modeler', symbol: '🧊', color: 'blue' },
-      { spanish: 'ruso / rusa', english: 'Russian', symbol: '🌍', color: 'sage' },
-      { spanish: 'argentino / argentina', english: 'Argentine', symbol: '🇦🇷', color: 'blue' },
+                  { spanish: 'argentino / argentina', english: 'Argentine', symbol: '🇦🇷', color: 'blue' },
       { spanish: 'el amigo / la amiga', english: 'the friend', symbol: '👥', color: 'sage' },
     ],
     exercises: [
@@ -572,6 +570,7 @@ const initialLessons: Lesson[] = [
       { spanish: 'El libro es barato.', english: 'The book is inexpensive.' },
       { spanish: 'La película es interesante.', english: 'The movie is interesting.' },
       { spanish: 'La mesa es grande.', english: 'The table is big.' },
+      { spanish: 'La mesa es alta.', english: 'The table is tall.' },
       { spanish: 'El café es caro.', english: 'The coffee is expensive.' },
     ],
     vocabulary: [
@@ -740,8 +739,7 @@ const initialLessons: Lesson[] = [
       { spanish: 'trabajar', english: 'to work', symbol: '💼', color: 'sage' },
       { spanish: 'estudiar', english: 'to study', symbol: '📚', color: 'gold' },
       { spanish: 'comprar', english: 'to buy', symbol: '🛍️', color: 'clay' },
-      { spanish: 'caminar', english: 'to walk', symbol: '🚶', color: 'blue' },
-      { spanish: 'el trabajo', english: 'the job / work', symbol: '🧰', color: 'gold' },
+            { spanish: 'el trabajo', english: 'the job / work', symbol: '🧰', color: 'gold' },
       { spanish: 'el español', english: 'Spanish (the language)', symbol: '🇦🇷', color: 'sage' },
       { spanish: 'la oficina', english: 'the office', symbol: '🏢', color: 'clay' },
       { spanish: 'el centro', english: 'downtown / the city centre', symbol: '📍', color: 'blue' },
