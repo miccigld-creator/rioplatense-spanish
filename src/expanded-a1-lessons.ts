@@ -170,8 +170,8 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Name a journey’s destination", "Use llegar a + destination: llegar a la estación, llegar al banco.", "A introduces the destination; a + el contracts to al."),
   ],
 41: [
-    O("Direct someone to go straight", "Use the Buenos Aires informal command seguí derecho to tell one person to continue straight.", "Use the local vos imperative form, not a tú command."),
-    O("Give a left or right turn instruction", "Use doblá a la derecha or doblá a la izquierda, then add a landmark such as en la esquina.", "Keep doblá in the local informal command form."),
+    O("Tell one person to go straight", "Use seguí derecho to tell one person to continue straight.", "These are local Buenos Aires commands for one person using vos: seguí and doblá."),
+    O("Tell someone to turn left or right", "Use doblá a la derecha or doblá a la izquierda, then add a place such as en la esquina.", "Keep doblá in the local command form used with vos."),
   ],
 42: [
     O("Ask how to reach a destination", "Use ¿Cómo llego a...? to ask how to get somewhere: ¿Cómo llego al centro?", "Llego is the yo form of llegar; learn it as part of this common route question."),
@@ -242,8 +242,8 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Request the bill", "Use la cuenta, por favor to ask for the bill.", "Do not confuse la cuenta with el pedido, the order."),
   ],
 59: [
-    O("Say that you like one thing", "Use me gusta before a singular noun or a base form: me gusta el café.", "The thing liked controls gusta; it is not the person who likes it."),
-    O("Distinguish gusta, gustan and negative preference", "Use me gustan before a plural noun and no me gusta to make a singular preference negative: no me gusta el té.", "Use no before me gusta; choose gustan when the liked noun is plural."),
+    O("Say that you like one thing", "Use me gusta before a singular noun or a base form: me gusta el café.", "Choose gusta or gustan to match the thing you like, not the person who likes it."),
+    O("Use gustan with several things and make a preference negative", "Use me gustan before more than one thing and no me gusta for a negative preference: no me gusta el té.", "Put no before me gusta. Use gustan when the thing you like is plural (more than one)."),
   ],
 60: [
     O("Order a drink in a café", "Open with a greeting and request an item: hola, un cortado, por favor.", "Use the drink name and a short polite request rather than translating a long English sentence."),
@@ -291,11 +291,11 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
   ],
 71: [
     O("Ask what something is", "Use qué for an identity or definition: ¿Qué es esto?", "Qué carries a written accent in a direct question."),
-    O("Ask which item someone means", "Use cuál to ask which item you mean: ¿Cuál es tu teléfono?", "Use cuál when asking someone to identify one item; use qué when asking what something is."),
+    O("Ask someone to identify one item", "Use cuál when you want someone to point out which item they mean: ¿Cuál es tu teléfono?", "Use cuál for “which?” and qué for “what?”. Both have a written accent in a direct question."),
   ],
 72: [
-    O("Ask who one person is", "Use ¿Quién es...? for one person: ¿Quién es ella?", "Quién is singular, so pair it with the singular verb es."),
-    O("Ask who several people are", "Use ¿Quiénes son...? for a group: ¿Quiénes son tus amigos?", "Quiénes is plural, so pair it with son."),
+    O("Ask who one person is", "Use ¿Quién es...? for one person: ¿Quién es ella?", "Quién is used for one person; es is the form used with ella."),
+    O("Ask who several people are", "Use ¿Quiénes son...? for a group: ¿Quiénes son tus amigos?", "Quiénes is used for more than one person; son is the form used with a group."),
   ],
 73: [
     O("Ask when an event happens", "Use cuándo to ask about time: ¿Cuándo es tu cumpleaños?", "Cuándo has a written accent in a direct question."),
@@ -306,8 +306,8 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Say that something never happens", "Place nunca before the verb: nunca trabajo.", "Use nunca before the verb form that matches the person to say that an action never happens."),
   ],
 75: [
-    O("Agree with an affirmative statement", "Use también to add the same positive information: yo también soy estudiante.", "In a simple beginner sentence, place también before the verb form that matches the person phrase."),
-    O("Agree with a negative statement", "Use tampoco to add negative agreement: yo tampoco tengo café.", "In this pattern, do not add another no after tampoco."),
+    O("Agree with a positive statement", "Use también to add the same positive information: yo también soy estudiante.", "In a simple sentence, put también before the action: yo también soy estudiante."),
+    O("Agree with a negative statement", "Use tampoco to say that something is not true for you either: yo tampoco tengo café.", "In this pattern, do not add another no after tampoco."),
   ],
 76: [
     O("Intensify a description with muy or bastante", "Use muy for very and bastante for quite or fairly: muy grande, bastante caro.", "Place the degree word before the adjective."),
@@ -326,12 +326,12 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Say what facilities exist and where they are", "Use hay to introduce a facility and estar to locate a specific one: hay un parque; la estación está cerca.", "Choose the verb according to whether you introduce a place or locate a known place."),
   ],
 80: [
-    O("Ask what a word means", "Use ¿Qué significa esta palabra? to ask for the meaning of a word. Significar is the base form meaning “to mean”; it appears as significa in this question.", "Qué carries an accent in the direct question."),
-    O("Request repetition or slower speech", "Use ¿Otra vez, por favor? to ask someone to repeat and más despacio, por favor to ask for slower speech. Repetir is the base form meaning “to repeat”.", "Use ¿Cómo se dice? when you want to know how to express something in Spanish."),
+    O("Ask what a word means", "Use ¿Qué significa esta palabra? to ask for the meaning of a word. Significar means “to mean”; it appears as significa in this question.", "Qué carries an accent in the direct question."),
+    O("Ask someone to repeat or speak more slowly", "Use ¿Otra vez, por favor? to ask someone to repeat and más despacio, por favor to ask for slower speech. Repetir means “to repeat”.", "Use ¿Cómo se dice? when you want to know how to say something in Spanish."),
   ],
 81: [
     O("Agree with someone politely", "Use sí, claro or estoy de acuerdo to agree with an opinion.", "Add a short response such as sí, estoy de acuerdo."),
-    O("Disagree without making the exchange unclear", "Use no estoy de acuerdo to disagree politely.", "Keep the disagreement direct and add a reason or alternative idea only when you can express it clearly."),
+    O("Disagree politely", "Use no estoy de acuerdo to say that you have a different opinion.", "Keep the disagreement direct. Add a reason or another idea only when you can express it clearly."),
   ],
 82: [
     O("Answer where you are now", "Use ¿Dónde estás? — Estoy en Buenos Aires to answer a question about your current location.", "Use ESTAR for where you are now; do not answer with soy de, which gives origin."),
@@ -347,23 +347,23 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
   ],
 85: [
     O("Say who does an action and name the action", "Use the person word followed by an action: estudiamos español means “we study Spanish”. The verb is the action word; its ending helps show who does it.", "Keep the action word matched to the person or group."),
-    O("Add where or when the action happens", "Add a place or time after the action: trabajo en casa por la mañana.", "The person word can be omitted when the verb already shows who is doing the action."),
+    O("Add where or when the action happens", "Add a place or time after the action: trabajo en casa por la mañana.", "You can leave out the person word when the action already makes it clear who is doing it."),
   ],
 86: [
-    O("Name common daily routine actions", "Learn the base forms desayunar, almorzar, cenar and descansar; these forms name the actions.", "Almorzar changes its middle vowel from o to ue in some forms, such as yo almuerzo. With vos, use almorzás."),
-    O("Talk about who does a routine action", "Use desayuno with yo and cenamos with nosotros/nosotras.", "With yo, almorzar changes o to ue: almuerzo. With vos, use almorzás."),
+    O("Name common daily routine actions", "Learn the base forms desayunar, almorzar, cenar and descansar; these forms name the actions.", "Most verbs ending in -ar follow the pattern you learned earlier. Almorzar is different: with yo, its middle o changes to ue, giving almuerzo. With vos, use almorzás."),
+    O("Talk about who does a routine action", "Use desayuno with yo and cenamos with nosotros/nosotras.", "With yo, almorzar changes its middle o to ue: almuerzo. With vos, use almorzás."),
   ],
 87: [
     O("Choose a frequency word for a routine", "Use siempre, normalmente, a veces and nunca to say how often an action happens.", "Choose the word that matches the frequency: always, normally, sometimes or never."),
     O("Place frequency words in a simple sentence", "Put the frequency word before the main verb in common beginner patterns: siempre tomo café; a veces trabajo desde casa.", "Use the same present-tense verb pattern while changing the frequency."),
   ],
 88: [
-    O("Recognize base forms ending in -se", "The base form is the form you learn for a verb, such as levantar (“to lift”) or ducharse (“to shower”). When a person does an action to themself, the base form ends in -se: levantarse, ducharse.", "The ending -se tells you to add a short matching word in a sentence. With yo, it becomes me; with vos, it becomes te; with ella, it becomes se.", "You do not use the base form unchanged in a complete sentence: say me levanto when you mean “I get up”."),
+    O("Recognize base forms ending in -se", "The base form is the form shown on a vocabulary card, such as levantar (“to lift”) or ducharse (“to shower”). Some verbs describe an action a person does to themself; their base form ends in -se: levantarse, ducharse.", "A reflexive pronoun is the short word that points back to the person doing the action. With yo, it is me; with vos, te; with ella, se.", "In a sentence, change -se to the matching short word: say me levanto when you mean “I get up”."),
     O("Build a sentence about an action you do to yourself", "With yo, remove -se from levantarse and use me before the action: me levanto (“I get up”).", "With nosotros or nosotras, use nos: nos acostamos (“we go to bed”). Put the short word immediately before the action.", "The short word and the person doing the action refer to the same person or group."),
   ],
 89: [
-    O("Match each reflexive pronoun to its subject", "A reflexive pronoun is a short word that points back to the subject — the person or group doing the action.", "Use this map: yo → me; vos → te; él / ella / usted → se; nosotros / nosotras → nos.", "Why: the subject and pronoun refer to the same person or group. Choose the pronoun from the subject, not from the verb ending."),
-    O("Place reflexive pronouns before verbs changed to match the person or attach them to base forms", "Basic order: (subject) + reflexive pronoun + verb form that matches the person. The subject pronoun is often omitted when the verb ending already makes it clear.", "For informal Buenos Aires vos, say ¿Te levantás temprano? For ella, say Ella se ducha rápido. Te goes with vos; se goes with ella.", "Place the reflexive pronoun immediately before the verb form that matches the person: te levantás, se ducha. With a base form, it stays attached at the end: levantarse."),
+    O("Match each reflexive pronoun to the person doing the action", "A reflexive pronoun is a short word that points back to the person doing the action.", "Use this map: yo → me; vos → te; él / ella / usted → se; nosotros / nosotras → nos.", "Choose the short word for the same person or group that does the action."),
+    O("Place reflexive pronouns before changed verb forms or attach them to base forms", "Basic order: person word (optional) + reflexive pronoun + verb form that matches the person. You can leave out the person word when the verb ending already makes it clear.", "For informal Buenos Aires vos, say ¿Te levantás temprano? For ella, say Ella se ducha rápido. Te goes with vos; se goes with ella.", "Put the reflexive pronoun immediately before the verb form: te levantás, se ducha. With a base form, it stays attached at the end: levantarse."),
   ],
 90: [
     O("Sequence routine actions in a clear order", "Use primero for the first action; después or luego for the next action; and finalmente for the last action.", "A sequence word often begins the sentence. Add a comma after it when it introduces the whole sentence: Primero, me levanto.", "These words help the listener understand which action happens first, next and last."),
@@ -374,24 +374,24 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Ask someone what they are doing today", "Use ¿Qué hacés hoy? to ask one informal person about today’s activities.", "Use hacés, the local vos form, and hoy for today."),
   ],
 92: [
-    O("State what you want", "Use quiero with yo and querés with vos: quiero aprender español; ¿querés tomar un café? The second action stays in its base form: aprender, tomar.", "Choose the verb form for querer to match the person speaking or listening."),
-    O("Use querer followed by another action", "Keep the second action in its base form after querer: quiero aprender, querés estudiar.", "Change querer to match the person; leave the second action in its base form."),
+    O("Say what you want", "Use quiero with yo and querés with vos: quiero aprender español; ¿querés tomar un café? The second action stays in its base form: aprender, tomar.", "Choose quiero for yo and querés for vos."),
+    O("Use querer before another action", "Keep the second action in its base form after querer: quiero aprender, querés estudiar.", "Change querer to match the person; leave the second action in its base form."),
   ],
 93: [
-    O("State what you can or cannot do", "Use puedo with yo and podés with vos; place no before the verb form that matches the person for a negative: no puedo venir hoy.", "Poder expresses ability or possibility."),
-    O("Ask what someone can do with poder", "Use ¿Podés trabajar hoy? Keep trabajar in its base form after podés.", "Change poder to match the person; leave the second action in its base form."),
+    O("Say what you can or cannot do", "Use puedo with yo and podés with vos; put no before the verb form that matches the person for a negative: no puedo venir hoy.", "Poder means “can” or “be able to”."),
+    O("Ask what someone can do", "Use ¿Podés trabajar hoy? Keep trabajar in its base form after podés.", "Change poder to match the person; leave the second action in its base form."),
   ],
 94: [
-    O("Produce the irregular yo forms of four common verbs", "Learn tengo, hago, pongo and salgo for tener, hacer, poner and salir.", "These first-person forms end in -go; remember each form with the base form of its verb."),
-    O("Use an irregular yo form in a complete sentence", "Use tengo una reunión, salgo de casa and pongo el libro en la mesa as complete messages.", "Choose the yo form that matches the intended action."),
+    O("Write the yo forms of four common verbs", "Learn tengo, hago, pongo and salgo for tener, hacer, poner and salir. Each one is a special form that does not follow the usual pattern.", "Remember each form with the base form of its verb."),
+    O("Use these yo forms in a complete sentence", "Use tengo una reunión, salgo de casa and pongo el libro en la mesa as complete messages.", "Choose the yo form that matches the action you want to express."),
   ],
 95: [
-    O("Name languages you speak with HABLAR", "Use hablo for yo and hablás for vos: hablo ruso e inglés; ¿hablás español? In this sentence, e means “and”; use it instead of y before a word beginning with the i sound.", "Keep the verb form matched to the person speaking or listening."),
+    O("Say which languages you speak", "Use hablo for yo and hablás for vos: hablo ruso e inglés; ¿hablás español? In this sentence, e means “and”; use it instead of y before a word beginning with the i sound.", "Choose hablo for yo and hablás for vos."),
     O("Say what you know how to do with SABER", "Use sé + the base form of an action to say what you know how to do: sé cocinar.", "Keep the action after sé in the base form: cocinar."),
   ],
 96: [
-    O("Form a near-future plan with IR + a + an action", "Use voy a estudiar and vas a salir to say what someone is going to do.", "Change ir to match the person, keep a between the verbs and leave the action in its base form."),
-    O("Ask about or state another person’s plan", "Use ¿Vas a trabajar mañana? to ask about a plan and vamos a comer esta noche to state a group plan.", "Use the IR form that matches the person; the action after a stays in its base form."),
+    O("Say what you plan to do soon", "Use voy a estudiar and vas a salir to say what someone is going to do.", "Change ir to match the person, keep a between the verbs and leave the action in its base form."),
+    O("Ask about or state another person’s plan", "Use ¿Vas a trabajar mañana? to ask about a plan and vamos a comer esta noche to state a group plan.", "Use the ir form that matches the person; the action after a stays in its base form."),
   ],
 97: [
     O("Invite one person with ¿Querés + the base form of an action?", "Use ¿Querés ir al cine? or ¿Querés tomar un café? for an informal invitation.", "The second action stays in the form you learn on a vocabulary card: ir, tomar."),
@@ -407,7 +407,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
   ],
 100: [
     O("Ask about someone’s routine or plans for tomorrow", "Use ¿Qué hacés mañana? to ask one person what they are doing tomorrow.", "Use the local vos form hacés and mañana for tomorrow."),
-    O("Invite someone and describe a plan", "Use ¿Querés tomar un café? for an invitation and mañana vamos a estudiar español for a group plan.", "Combine querer + a second action in its base form with IR + a + a base-form action."),
+    O("Invite someone and describe a plan", "Use ¿Querés tomar un café? for an invitation and mañana vamos a estudiar español for a group plan.", "After querer, the second action stays in its base form; after ir, use a before the second action."),
   ],
 }
 
