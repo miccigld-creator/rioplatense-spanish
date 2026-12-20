@@ -140,3 +140,16 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 4. Deploy the verified revision to the isolated `rioplatense-spanish` Worker and confirm the live vocabulary filters, Remix action, static compact header and IPA display.
 5. Convert the eleven legacy lesson runtimes to interleaved teaching cycles; add chapter examinations and concept-linked remediation only after that model is stable.
 6. Test completion, assisted versus unaided progress, spaced review, PWA installation and offline behavior using the production preview.
+
+## Curriculum clarity and sequencing pass — 2026-12-20
+
+- Corrected the alphabet lesson's example: it now demonstrates the relationship between a written letter and its spoken Spanish name directly (M = eme; M-M = doble eme), rather than using an unexplained sentence with empieza and con.
+- Rewrote the alphabet objectives to explain the written symbol versus the spoken letter name in plain English.
+- Removed premature possessives from the spelling and family lessons. Lesson 16 now asks how “the surname” is spelled; Lesson 19 and Lesson 20 use non-possessive examples until Lesson 21 teaches possessives.
+- Clarified the café request in Lesson 25 as a fixed phrase and added it to the vocabulary deck, without implying that the full article system has already been taught.
+- Reworked several city/location examples to use already introduced vocabulary, and added missing vocabulary cards for the terms retained.
+- Added missing cards for the peso, olives/tea, hot, early/late, taking/drinking a beverage, and English as a language. Replaced a demonstrative example using aquel with the already taught ese form.
+- Added regression tests for the alphabet lesson, early possessive usage, and selected example/vocabulary sequencing.
+- GitHub commits: curriculum content d28eb5484d16b913cf9582f7d803b2b33956d04d; regression tests 1cc954069582f3856237a221fa52dec2a741ddf6.
+- Verification status: source files were fetched back from GitHub and inspected after writing. The local npm.cmd run check suite has NOT been run in this session; do not claim tests or build passed. A full beginner-readability audit of all 100 lessons remains necessary; this pass fixes confirmed high-impact examples and adds regression coverage, but it is not a certification that every prompt and example is now pedagogically sound.
+- Next: fetch the latest main, run npm.cmd run check, fix any failures, then continue the manual learner-level review of all lesson objectives, vocabulary cards, examples, prompts, explanations and clues.
