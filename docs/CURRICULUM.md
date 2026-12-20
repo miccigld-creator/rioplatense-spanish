@@ -16,6 +16,14 @@ A beginner whose instruction language is English and whose target is everyday sp
 
 All explanations and task instructions are in English. Spanish is used for target forms and examples.
 
+All grammar and vocabulary explanations should answer four learner questions:
+- **What is it?** Define the term or pattern in plain English before using technical terminology as if it were known.
+- **Who or when uses it?** Identify the subject, person, register or situation.
+- **How does it work?** Show the form, word order and a natural example.
+- **Why this form?** Explain what changes in meaning or agreement if the learner chooses another form.
+
+Use short paragraphs, each with one main idea. Put definitions, form/placement and contrasts in separate paragraphs. Punctuation should clarify the example rather than decorate it.
+
 Each lesson follows this sequence:
 
 1. **Focused objectives:** divide the topic into two or more small teachable ideas. Each objective has one explanation and either the relevant rows of a table or examples that add new information. When a table already gives a conjugation mapping, do not restate bare subject-plus-verb forms beneath it. Lesson-level examples should add context rather than repeat objective examples.
