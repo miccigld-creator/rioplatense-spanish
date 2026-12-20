@@ -87,8 +87,10 @@ export function getLessonTargetTerms(lesson: Lesson): string[] {
 export function getLessonAnswerTargetTerms(lesson: Lesson): string[] {
   const terms = getLessonTargetTerms(lesson)
   for (const item of lesson.vocabulary) {
-    const term = item.spanish.trim()
-    if (/^\p{L}$/u.test(term) && !terms.includes(term)) terms.push(term)
+    for (const variant of item.spanish.split(/\s*\/\s*/u)) {
+      const term = variant.trim()
+      if (/^\p{L}$/u.test(term) && !terms.includes(term)) terms.push(term)
+    }
   }
   return terms.sort((a, b) => b.length - a.length)
 }
