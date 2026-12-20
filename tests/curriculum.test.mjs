@@ -171,6 +171,33 @@ test('examples with newly introduced vocabulary include a vocabulary entry or an
   assert.ok(comparisons?.examples.every((example) => !/\baquel\b/iu.test(example.spanish)))
 })
 
+test('vocabulary cards match phrases actually taught in their lesson', () => {
+  const get = (id) => lessons.find((lesson) => lesson.id === id)
+  assert.ok(!get(2)?.vocabulary.some((word) => /modelador|ruso/iu.test(word.spanish)))
+  assert.ok(get(7)?.examples.some((example) => example.spanish === 'La mesa es alta.'))
+  assert.ok(!get(9)?.vocabulary.some((word) => word.spanish === 'caminar'))
+  assert.ok(get(16)?.vocabulary.some((word) => word.spanish === '¿cómo se escribe el nombre?'))
+  assert.ok(get(18)?.vocabulary.some((word) => word.spanish === '¿de dónde sos?'))
+  assert.ok(get(23)?.vocabulary.some((word) => word.spanish === 'cuál'))
+  assert.ok(get(63)?.vocabulary.some((word) => word.spanish === '¿tenés leche?'))
+  assert.ok(get(65)?.vocabulary.some((word) => word.spanish === '¿tenés un kilo de tomates?'))
+  assert.ok(get(83)?.vocabulary.some((word) => word.spanish === 'enfrente del banco'))
+  assert.ok(!get(88)?.vocabulary.some((word) => word.spanish === 'vestirse'))
+  assert.ok(get(88)?.objectives.some((objective) => objective.explanation.some((paragraph) => paragraph.includes('base form on the vocabulary card is acostarse'))))
+  assert.ok(get(97)?.vocabulary.some((word) => word.spanish === '¿querés ir al cine?'))
+})
+
+test('early lessons explain short grammar words before using technical labels', () => {
+  const get = (id) => lessons.find((lesson) => lesson.id === id)
+  assert.ok(get(17)?.rule.includes('Some nationality words change depending on the person'))
+  assert.ok(!JSON.stringify(get(17)).toLowerCase().includes('adjective'))
+  assert.ok(!JSON.stringify(get(20)).toLowerCase().includes('article'))
+  assert.ok(!JSON.stringify(get(30)).toLowerCase().includes('article'))
+  assert.ok(get(31)?.rule.includes('whether you mention one place or several'))
+  assert.ok(get(41)?.objectives.some((objective) => objective.explanation.some((paragraph) => paragraph.includes('A command tells someone what to do'))))
+  assert.ok(get(85)?.rule.includes('person word followed by the action'))
+})
+
 test('IR lesson teaches the natural destination phrase “a casa”', () => {
   const ir = lessons.find((lesson) => lesson.title === 'IR')
   assert.ok(ir?.vocabulary.some((word) => word.spanish === 'a casa'))
@@ -178,14 +205,14 @@ test('IR lesson teaches the natural destination phrase “a casa”', () => {
 
 test('lesson tables use semantic headers instead of ambiguous PERSON / SPANISH labels', () => {
   const ser = lessons.find((lesson) => lesson.title === 'SER')
-  assert.deepEqual(ser?.tableHeaders, { left: 'SUBJECT PRONOUN', right: 'SER FORM' })
+  assert.deepEqual(ser?.tableHeaders, { left: 'PERSON WORD', right: 'SER FORM' })
 
   const pronouns = lessons.find((lesson) => lesson.title === 'Personal pronouns')
   assert.deepEqual(pronouns?.tableHeaders, { left: 'PRONOUN', right: 'MEANING' })
 
   for (const title of ['ESTAR', 'IR', 'TENER']) {
     const lesson = lessons.find((item) => item.title === title)
-    assert.deepEqual(lesson?.tableHeaders, { left: 'SUBJECT PRONOUN', right: `${title} FORM` })
+    assert.deepEqual(lesson?.tableHeaders, { left: 'PERSON WORD', right: `${title} FORM` })
   }
 })
 
@@ -338,12 +365,12 @@ test('reflexive lessons explain the meaning, subject match and sentence order', 
   assert.match(cardGloss('nos'), /nosotros.*nosotras/iu)
 
   const infinitiveCopy = infinitives.objectives.flatMap((objective) => objective.explanation).join(' ')
-  assert.match(infinitiveCopy, /action refers back to the person doing it/iu)
-  assert.match(infinitiveCopy, /-se.*attached to the end/iu)
+  assert.match(infinitiveCopy, /actions? a person does to themself/iu)
+  assert.match(infinitiveCopy, /base form.*ends in -se/iu)
 
   const pronounCopy = pronouns.objectives.flatMap((objective) => objective.explanation).join(' ')
   assert.match(pronounCopy, /\[\[yo\]\] → me.*\[\[vos\]\] → te.*se.*nos/iu)
-  assert.match(pronounCopy, /immediately before the conjugated verb/iu)
+  assert.match(pronounCopy, /immediately before the action/iu)
 
   const routineCopy = routines.objectives.flatMap((objective) => objective.explanation).join(' ')
   assert.match(routineCopy, /Primero,.*después.*finalmente/iu)
@@ -397,13 +424,13 @@ test('el agua explanation specifies stressed initial /a/ and keeps the noun femi
   const articles = lessons.find((lesson) => lesson.title === 'Articles and nouns')
   assert.ok(articles)
   const explanation = articles.objectives.flatMap((objective) => objective.explanation).join(' ')
-  assert.match(explanation, /feminine singular nouns beginning with a stressed \/a\/ sound/iu)
+  assert.match(explanation, /Use el before singular agua because its first a is pronounced strongly/iu)
   assert.match(explanation, /noun remains feminine/iu)
   assert.match(explanation, /las aguas/iu)
 })
 
 test('adjective agreement explicitly keeps el agua feminine', () => {
-  const adjectives = lessons.find((lesson) => lesson.title === 'Adjective agreement')
+  const adjectives = lessons.find((lesson) => lesson.title === 'Describing words: match the noun')
   assert.ok(adjectives)
   assert.ok(adjectives.vocabulary.some((word) => word.spanish === 'frío / fría'))
   assert.ok(adjectives.objectives.some((objective) =>
@@ -441,7 +468,7 @@ test('TENER practice does not require vocabulary from the later article lesson',
 test('noun plural examples match their stated ending patterns', () => {
   const articles = lessons.find((lesson) => lesson.title === 'Articles and nouns')
   assert.ok(articles)
-  const pluralRule = articles.objectives.find((objective) => objective.title === 'Make nouns plural')
+  const pluralRule = articles.objectives.find((objective) => objective.title === 'Change a noun from one thing to more than one')
   assert.ok(pluralRule)
   const explanation = pluralRule.explanation.join(' ')
   assert.match(explanation, /nouns ending in a vowel, add -s \(libro → libros\)/u)
@@ -559,7 +586,7 @@ test('stressed-initial-a feminine nouns use un in the singular indefinite form',
   const articles = lessons.find((lesson) => lesson.title === 'Articles and nouns')
   assert.ok(articles)
   const explanation = articles.objectives.flatMap((objective) => objective.explanation).join(' ')
-  assert.match(explanation, /preferred form in common contemporary usage; the full feminine form una agua is also grammatically accepted but less common/u)
+  assert.match(explanation, /Use un before agua because the first a is pronounced strongly at the start/iu)
   assert.ok(articles.objectives.some((objective) =>
     objective.examples?.some((example) => example.spanish === 'un agua'),
   ))
