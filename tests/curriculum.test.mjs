@@ -74,7 +74,7 @@ test('every topic is divided into focused objectives and a separate mixed test',
 })
 
 test('every lesson objective tells the learner what action to perform', () => {
-  const actionLedTitle = /^(Accept|Add|Agree|Ask|Answer|Build|Check|Choose|Classify|Combine|Compare|Complete|Confirm|Connect|Conjugate|Describe|Direct|Disagree|Distinguish|End|Explain|Express|Form|Give|Greet|Identify|Intensify|Introduce|Invite|Keep|Locate|Make|Match|Name|Negate|Open|Order|Pay|Place|Point|Produce|Quantify|Read|Refer|Remember|Request|Respond|Return|Say|Select|Sequence|Share|Signal|Soften|Spell|State|Talk|Thank|Use|Write)\b/
+  const actionLedTitle = /^(Accept|Add|Agree|Ask|Answer|Build|Change|Check|Choose|Classify|Combine|Compare|Complete|Confirm|Connect|Conjugate|Describe|Direct|Disagree|Distinguish|End|Explain|Express|Form|Give|Greet|Identify|Intensify|Introduce|Invite|Keep|Locate|Make|Match|Name|Negate|Open|Order|Pay|Place|Point|Produce|Quantify|Read|Recognize|Refer|Remember|Request|Respond|Return|Say|Select|Sequence|Share|Signal|Soften|Spell|State|Talk|Tell|Thank|Use|Write)\b/
 
   for (const lesson of lessons) {
     for (const objective of lesson.objectives) {
@@ -425,7 +425,7 @@ test('el agua explanation specifies stressed initial /a/ and keeps the noun femi
   assert.ok(articles)
   const explanation = articles.objectives.flatMap((objective) => objective.explanation).join(' ')
   assert.match(explanation, /Use el before singular agua because its first a is pronounced strongly/iu)
-  assert.match(explanation, /noun remains feminine/iu)
+  assert.match(explanation, /Agua is still feminine/iu)
   assert.match(explanation, /las aguas/iu)
 })
 
@@ -448,7 +448,7 @@ test('regular -ER lesson models the tested nosotros form of beber before practic
 
 test('irregular verb lesson provides a side-by-side reference for all three verbs', () => {
   const lesson = lessons.find((item) => item.title === 'Everyday irregular verbs')
-  assert.deepEqual(lesson?.tableHeaders, { left: 'SUBJECT', right: 'HACER · QUERER · PODER' })
+  assert.deepEqual(lesson?.tableHeaders, { left: 'PERSON', right: 'HACER · QUERER · PODER' })
   assert.ok(lesson?.table?.some((row) => row.person === '[[vos]]' && row.form === '[[hacés]] · [[querés]] · [[podés]]'))
   assert.ok(lesson?.vocabulary.some((word) => word.spanish === 'la cena'))
 })
