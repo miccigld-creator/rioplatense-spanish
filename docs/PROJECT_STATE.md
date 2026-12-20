@@ -1,10 +1,18 @@
 # Project state and new-conversation handoff
 
-Updated: 2026-12-19
+Updated: 2026-12-20
 Application version: 0.1.0
 Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
 Canonical branch: main (single-branch policy)
-Current functional code commit: `84b8cd80cad6e143f1148c879fa8454b6d432c44` on `main`; browser QA and local build still required.
+Current implementation: latest canonical `main`; local test/build verification and browser QA still required.
+
+## Latest curriculum clarity audit — 2026-12-20
+
+- All 89 expanded A1 lessons (12–100) now have two individually authored, lesson-specific objectives: 178 objectives total. The generated objective fallback has been removed; lesson construction now fails if a plan is missing.
+- The original eleven lessons also use action-led objective titles. A regression test checks that every objective title describes a learner action and rejects the retired generic copy.
+- The full A1 content pass corrected prerequisite and ambiguity problems, including the Spanish alphabet/ñ, HAY versus location with ESTAR, infinitive versus conjugated route verbs, current location versus origin in Lesson 82, number vocabulary used in prices, missing food/payment/shape vocabulary, and mismatched exercise prompts and explanations.
+- Lesson objectives now follow the authoring rules in `docs/TEACHING_STANDARDS.md` and `docs/CURRICULUM_SCHEMA.md`: each one names an action and the actual grammar, vocabulary or communicative task.
+- Local verification status: not yet run for this revision. No production deployment has been performed.
 
 ## Latest implementation update — 2026-12-19
 
