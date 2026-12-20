@@ -274,7 +274,7 @@ const initialLessons: Lesson[] = [
     id: 4,
     objectives: [
       {
-        title: 'Choose IR forms for singular subjects',
+        title: 'Choose the IR form for one person',
         explanation: [
           'IR does not follow the usual pattern. Learn its singular forms as a set: voy, vas, va.',
           'They match [[yo]], [[vos]], and [[él]] / [[ella]] / usted.',
@@ -282,7 +282,7 @@ const initialLessons: Lesson[] = [
         tableRows: [0, 1, 2],
       },
       {
-        title: 'Choose IR forms for plural subjects',
+        title: 'Choose the IR form for a group',
         explanation: [
           'Use vamos with nosotros or nosotras.',
           'Use van with ustedes and ellos or ellas.',
@@ -348,7 +348,7 @@ const initialLessons: Lesson[] = [
     id: 5,
     objectives: [
       {
-        title: 'Use TENER when speaking about one person',
+        title: 'Use TENER for one person',
         explanation: [
           'TENER means to have.',
           'Learn its singular forms together: [[yo]] tengo, [[vos]] tenés, and [[él]] / [[ella]] / usted tiene.',
@@ -356,7 +356,7 @@ const initialLessons: Lesson[] = [
         tableRows: [0, 1, 2],
       },
       {
-        title: 'Use TENER when speaking about a group',
+        title: 'Use TENER for a group',
         explanation: [
           'Use tenemos with nosotros or nosotras.',
           'Use tienen with ustedes and ellos or ellas.',
@@ -422,18 +422,18 @@ const initialLessons: Lesson[] = [
   {
     id: 6,
     title: 'Articles and nouns',
-    subtitle: 'Gender, number and the articles',
+    subtitle: 'Words before nouns: el, la, un and una',
     category: 'Grammar foundations',
     duration: '10 min',
-    intro: 'Spanish nouns have grammatical gender and number. Articles change to match the noun, so learn the article together with each new noun.',
+    intro: 'Spanish names for people and things are called nouns. Before many nouns, you see a short word such as el, la, un or una; this is called an article. Each noun belongs to a masculine or feminine group. This is its grammatical gender, even when the thing itself has no sex. A noun can name one thing (singular) or more than one (plural). Learn the noun with its article.',
     ruleTitle: 'Match the article to the noun',
-    rule: 'Use el / la for one specific masculine / feminine noun and los / las for plural nouns. Use un / una for one non-specific noun and unos / unas for plural groups. The noun determines grammatical gender; do not rely on the final letter alone.',
+    rule: 'Use el or la when you mean a specific thing: el libro, la mesa. Use los or las for more than one specific thing. Use un or una when you introduce one non-specific thing, and unos or unas for a group. The article changes to match the noun’s masculine or feminine group and whether it names one thing or more than one.',
     objectives: [
       {
-        title: 'Choose the definite article',
+        title: 'Choose el, la, los or las for a specific thing'
         explanation: [
-          'A singular masculine noun normally uses el. A singular feminine noun normally uses la: el libro, la mesa.',
-          'Gender is a grammatical feature of the noun, not necessarily the real-world gender of the thing. Endings are clues, not a complete rule, so memorize the noun with its article. A special article rule applies to feminine singular nouns beginning with a stressed /a/ sound (written a- or ha-): when the definite article comes immediately before the noun, use el, as in el agua. The singular indefinite article also uses un before the noun: un agua. This is the preferred form in common contemporary usage; the full feminine form una agua is also grammatically accepted but less common. In a café order, un agua means one serving of water, with the container understood. The noun remains feminine: el agua fría, un agua fría, and las aguas frías. If another word comes between the article and noun, use the feminine article: la misma agua.',
+          'Use el before a masculine noun and la before a feminine noun when talking about a specific thing: el libro, la mesa.',
+          'The masculine or feminine group a noun belongs to is part of its grammar. It does not tell you whether a thing is male or female. Some endings are useful clues, but learn each noun with its article. Agua is a special case: because its first a is strongly pronounced, use el agua (not la agua) and un agua when the article comes directly before it. Agua is still feminine, so the describing word stays feminine: el agua fría, un agua fría, las aguas frías. When another word comes between the article and agua, use la: la misma agua.',
         ],
         examples: [
           { spanish: 'el libro', english: 'the book' },
@@ -445,10 +445,10 @@ const initialLessons: Lesson[] = [
         ],
       },
       {
-        title: 'Make nouns plural',
+        title: 'Change a noun from one thing to more than one'
         explanation: [
-          'Use los with masculine plural nouns and las with feminine plural nouns. The article and the noun both show plural number.',
-          'For many nouns ending in a vowel, add -s (libro → libros). For many nouns ending in a consonant, add -es (ciudad → ciudades). For nouns ending in z, change z to c before -es: lápiz → lápices.',
+          'Use los before more than one masculine noun and las before more than one feminine noun. The article and noun both show that you mean more than one.',
+          'For many nouns ending in a vowel, add -s: libro → libros. For many nouns ending in a consonant, add -es: ciudad → ciudades. For a noun ending in z, change z to c before adding -es: lápiz → lápices.',
         ],
         examples: [
           { spanish: 'los libros', english: 'the books' },
@@ -458,10 +458,10 @@ const initialLessons: Lesson[] = [
         ],
       },
       {
-        title: 'Use indefinite articles',
+        title: 'Use un, una, unos or unas to introduce something'
         explanation: [
-          'Use un or una for one non-specific masculine or feminine noun: un libro, una mesa.',
-          'Use unos or unas for plural groups or an approximate quantity: unos libros, unas mesas. The article still agrees with the noun.',
+          'Use un before a masculine noun and una before a feminine noun when introducing one thing: un libro, una mesa.',
+          'Use unos or unas before a group: unos libros, unas mesas. Choose the form that matches the noun’s masculine or feminine group.',
         ],
         examples: [
           { spanish: 'un café', english: 'a coffee' },
@@ -511,19 +511,19 @@ const initialLessons: Lesson[] = [
   },
   {
     id: 7,
-    title: 'Adjective agreement',
-    subtitle: 'Describe people and things',
+    title: 'Describing words: match the noun'
+    subtitle: 'Describe people and things with words such as nuevo and grande',
     category: 'Grammar foundations',
     duration: '9 min',
-    intro: 'Spanish adjectives usually agree with the noun they describe. Their form can change for gender and number.',
-    ruleTitle: 'Make the adjective agree',
-    rule: 'Many adjectives ending in -o change to -a for a feminine noun and add -s for plural nouns. Adjectives ending in -e and many adjectives ending in a consonant keep the same form for masculine and feminine nouns, but still change for number. In simple descriptive phrases, adjectives commonly follow the noun.',
+    intro: 'An adjective is a describing word, such as nuevo (new), grande (big) or caro (expensive). In Spanish, its form often changes to match the noun it describes. This match is called agreement. The noun’s masculine or feminine group and whether it names one thing or more than one affect the adjective form.',
+    ruleTitle: 'Make the describing word match the noun'
+    rule: 'Many describing words ending in -o use -o with a masculine noun and -a with a feminine noun. Add -s for more than one: nuevo, nueva, nuevos, nuevas. Words ending in -e and many words ending in a consonant use the same form for masculine and feminine nouns, but still change when the noun names more than one thing. In a simple description, the describing word usually comes after the noun.',
     objectives: [
       {
-        title: 'Match adjective gender',
+        title: 'Match the describing word to a masculine or feminine noun'
         explanation: [
           'Many adjectives ending in -o use -o with a masculine noun and -a with a feminine noun: un libro nuevo, una mesa nueva.',
-          'The adjective agrees with the noun, not with the speaker. Keep the noun and adjective together as one phrase.',
+          'The describing word matches the noun, not the person speaking. Keep the noun and its describing word together.',
         ],
         examples: [
           { spanish: 'un libro nuevo', english: 'a new book' },
@@ -533,10 +533,10 @@ const initialLessons: Lesson[] = [
         ],
       },
       {
-        title: 'Match adjective number',
+        title: 'Match the describing word to one thing or more than one'
         explanation: [
           'With plural nouns, make the adjective plural too. After a vowel, many adjectives add -s: nuevo → nuevos.',
-          'The article, noun and adjective should agree together: los libros nuevos, las mesas nuevas.',
+          'The article, noun and describing word all match: los libros nuevos, las mesas nuevas.',
         ],
         examples: [
           { spanish: 'los libros nuevos', english: 'the new books' },
@@ -545,10 +545,10 @@ const initialLessons: Lesson[] = [
         ],
       },
       {
-        title: 'Use adjectives that do not change for gender',
+        title: 'Use describing words with the same masculine and feminine form'
         explanation: [
           'Many adjectives ending in -e and many ending in a consonant have the same masculine and feminine form: un libro interesante, una película interesante, un libro grande.',
-          'These adjectives still change for number: interesante becomes interesantes and grande becomes grandes. In simple descriptive phrases, the adjective commonly follows the noun.',
+          'These words still change when the noun names more than one thing: interesante becomes interesantes and grande becomes grandes. In a simple description, the adjective usually follows the noun.',
         ],
         examples: [
           { spanish: 'un libro interesante', english: 'an interesting book' },
@@ -557,10 +557,10 @@ const initialLessons: Lesson[] = [
         ],
       },
       {
-        title: 'Keep feminine agreement with el agua',
+        title: 'Keep the feminine form with el agua'
         explanation: [
           'The article in el agua has the form el because agua begins with a stressed /a/ sound. The noun itself is still feminine.',
-          'The adjective must therefore be feminine: el agua fría. The plural is las aguas frías.',
+          'The describing word must therefore use its feminine form: el agua fría. For more than one, say las aguas frías.',
         ],
         examples: [
           { spanish: 'el agua fría', english: 'the cold water' },
@@ -586,17 +586,17 @@ const initialLessons: Lesson[] = [
       { spanish: 'la película', english: 'the movie', symbol: '🎬', color: 'clay' },
     ],
     exercises: [
-      { id: 'l07-practice-01', mode: 'recognize', prompt: 'Complete: “La mesa es ___.”', choices: ['nueva', 'nuevo', 'nuevos', 'nuevas'], answers: ['nueva'], explanation: 'Mesa is feminine singular, so the adjective is nueva.' },
+      { id: 'l07-practice-01', mode: 'recognize', prompt: 'Complete: “La mesa es ___.”', choices: ['nueva', 'nuevo', 'nuevos', 'nuevas'], answers: ['nueva'], explanation: 'Mesa belongs to the feminine group and names one thing, so use nueva.' },
       { id: 'l07-practice-02', mode: 'recall', prompt: 'Change pequeño to agree with a feminine singular noun.', answers: ['pequeña'], explanation: 'A feminine singular noun takes pequeña.' },
-      { id: 'l07-practice-03', mode: 'apply', prompt: 'You are describing several books. Say that they are expensive.', answers: ['los libros son caros'], explanation: 'Libros is masculine plural, so caro becomes caros.' },
-      { id: 'l07-practice-04', mode: 'recognize', prompt: 'Which phrase has correct adjective agreement?', choices: ['las mesas nuevas', 'las mesas nuevo', 'los mesas nuevas', 'la mesas nuevos'], answers: ['las mesas nuevas'], explanation: 'Mesas is feminine plural, so both the article and adjective are feminine plural.' },
-      { id: 'l07-practice-05', mode: 'recognize', prompt: 'Complete: “El agua está ___.”', choices: ['fría', 'frío', 'frías', 'fríos'], answers: ['fría'], explanation: 'Agua is feminine, so the adjective is fría even though the singular article is el.' },
+      { id: 'l07-practice-03', mode: 'apply', prompt: 'You are describing several books. Say that they are expensive.', answers: ['los libros son caros'], explanation: 'Libros belongs to the masculine group and names more than one book, so use caros.' },
+      { id: 'l07-practice-04', mode: 'recognize', prompt: 'Which phrase has the correct describing word for the noun?', choices: ['las mesas nuevas', 'las mesas nuevo', 'los mesas nuevas', 'la mesas nuevos'], answers: ['las mesas nuevas'], explanation: 'Mesas belongs to the feminine group and names more than one table, so use las and nuevas.' },
+      { id: 'l07-practice-05', mode: 'recognize', prompt: 'Complete: “El agua está ___.”', choices: ['fría', 'frío', 'frías', 'fríos'], answers: ['fría'], explanation: 'Agua is feminine, so the describing word is fría even though the singular article is el.' },
     ],
     testExercises: [
-      { id: 'l07-test-01', mode: 'recognize', prompt: 'Choose the correct phrase for “a big city”.', choices: ['una ciudad grande', 'un ciudad grande', 'una ciudad grandes', 'unas ciudad grande'], answers: ['una ciudad grande'], explanation: 'Ciudad is feminine, so it takes una. Grande has the same form for masculine and feminine nouns.' },
+      { id: 'l07-test-01', mode: 'recognize', prompt: 'Choose the correct phrase for “a big city”.', choices: ['una ciudad grande', 'un ciudad grande', 'una ciudad grandes', 'unas ciudad grande'], answers: ['una ciudad grande'], explanation: 'Ciudad belongs to the feminine group, so use una. Grande has the same form with masculine and feminine nouns.' },
       { id: 'l07-test-02', mode: 'recall', prompt: 'Write the plural form of interesante.', answers: ['interesantes'], explanation: 'Adjectives ending in a vowel usually add -s for the plural.' },
       { id: 'l07-test-03', mode: 'apply', prompt: 'Translate: “The tables are small.”', answers: ['las mesas son pequeñas'], explanation: 'Mesas is feminine plural, so pequeño becomes pequeñas.' },
-      { id: 'l07-test-04', mode: 'recognize', prompt: 'Choose the correct phrase for “the cold water”.', choices: ['el agua fría', 'el agua frío', 'la agua fría', 'las aguas fría'], answers: ['el agua fría'], explanation: 'El is used before the singular noun agua, but the noun and adjective remain feminine.' },
+      { id: 'l07-test-04', mode: 'recognize', prompt: 'Choose the correct phrase for “the cold water”.', choices: ['el agua fría', 'el agua frío', 'la agua fría', 'las aguas fría'], answers: ['el agua fría'], explanation: 'Use el before singular agua, but keep the noun and describing word feminine.' },
     ],
     takeaway: 'Match adjectives to the noun: gender first, then number. Grande and interesante do not change for gender.',
   },
@@ -700,15 +700,15 @@ const initialLessons: Lesson[] = [
     ],
     objectives: [
       {
-        title: 'Use the singular -AR endings',
+        title: 'Use the -AR forms for one person',
         explanation: [
-          'Remove -ar from hablar and add -o for [[yo]], -ás for [[vos]], and -a for [[él]], [[ella]] or usted.',
-          'The stem stays the same in these regular forms. Learn the accent in the [[vos]] ending: hablás, not hablas.',
+          'Start with the base form hablar, remove -ar, and add -o for [[yo]], -ás for [[vos]], and -a for [[él]], [[ella]] or usted.',
+          'The middle part of the verb stays the same in these forms. Learn the accent in the [[vos]] ending: hablás, not hablas.',
         ],
         tableRows: [0, 1, 2],
       },
       {
-        title: 'Use the plural -AR endings',
+        title: 'Use the -AR forms for a group',
         explanation: [
           'Use -amos with nosotros or nosotras. Use -an with ustedes and ellos or ellas.',
           'The person word is often omitted when the verb ending already makes the subject clear: Hablamos español.',
@@ -767,8 +767,8 @@ const initialLessons: Lesson[] = [
     duration: '12 min',
     intro: 'Regular -ER and -IR verbs share several endings, but the nosotros forms are different. The Buenos Aires [[vos]] endings are -és for -ER and -ís for -IR.',
     ruleTitle: 'Present tense of regular -ER and -IR verbs',
-    rule: 'For regular -ER verbs use -o, -és, -e, -emos, -en. For regular -IR verbs use -o, -ís, -e, -imos, -en. The [[vos]] forms are comés and vivís.',
-    tableHeaders: { left: 'VERB GROUP / SUBJECT', right: 'EXAMPLE FORM' },
+    rule: 'Verbs ending in -er use these endings: -o, -és, -e, -emos, -en. Verbs ending in -ir use -o, -ís, -e, -imos, -en. With [[vos]], the forms are comés and vivís.',
+    tableHeaders: { left: 'VERB GROUP / PERSON', right: 'EXAMPLE FORM' },
     table: [
       { person: '-ER · [[yo]]', form: 'como' },
       { person: '-ER · [[vos]]', form: 'comés' },
@@ -785,7 +785,7 @@ const initialLessons: Lesson[] = [
       {
         title: 'change the verb to match the person regular -ER verbs',
         explanation: [
-          'Remove -er from comer and add -o, -és, -e, -emos or -en, depending on the subject.',
+          'Start with the base form comer, remove -er, and add -o, -és, -e, -emos or -en to match the person.',
           'With [[vos]], the ending is -és: comés. The nosotros form is comemos, without a change in the middle vowel.',
         ],
         tableRows: [0, 1, 2, 3, 4],
@@ -797,7 +797,7 @@ const initialLessons: Lesson[] = [
       {
         title: 'change the verb to match the person regular -IR verbs',
         explanation: [
-          'Remove -ir from vivir and add -o, -ís, -e, -imos or -en.',
+          'Start with the base form vivir, remove -ir, and add -o, -ís, -e, -imos or -en to match the person.',
           'The local [[vos]] form is vivís. Nosotros uses vivimos, while ustedes and ellos / ellas use viven.',
         ],
         tableRows: [5, 6, 7, 8, 9],
@@ -809,7 +809,7 @@ const initialLessons: Lesson[] = [
       {
         title: 'Use regular verbs in context',
         explanation: [
-          'The endings identify the subject, so the pronoun can often be left out: Como en casa, Vivimos acá.',
+          'The verb ending often shows who is speaking, so you can leave out the person word: Como en casa; vivimos acá.',
           'Use the same pattern with other regular verbs such as beber and aprender. The base form names the action; the verb form that matches the person places it in a sentence.',
         ],
         examples: [
@@ -852,10 +852,10 @@ const initialLessons: Lesson[] = [
     subtitle: 'Say what you do, want and can do',
     category: 'Core verbs',
     duration: '12 min',
-    intro: 'Three very common verbs have irregular present-tense forms: hacer, querer and poder. Their Buenos Aires [[vos]] forms are [[hacés]], [[querés]] and [[podés]].',
+    intro: 'Three very common verbs have some forms that do not follow the usual pattern: hacer, querer and poder. Their Buenos Aires [[vos]] forms are [[hacés]], [[querés]] and [[podés]].',
     ruleTitle: 'HACER, QUERER and PODER',
-    rule: 'Learn each verb as a set. Hacer has [[hago]] for [[yo]] and [[hacés]] for [[vos]]. Querer and poder change their stem in several forms ([[quiero]], [[puedo]]), but the local [[vos]] forms are [[querés]] and [[podés]].',
-    tableHeaders: { left: 'SUBJECT', right: 'HACER · QUERER · PODER' },
+    rule: 'Learn each verb as a set. Hacer has [[hago]] with [[yo]] and [[hacés]] with [[vos]]. Querer and poder have a middle-vowel change in some forms: e becomes ie in [[quiero]] and o becomes ue in [[puedo]]. With [[vos]], use [[querés]] and [[podés]].',
+    tableHeaders: { left: 'PERSON', right: 'HACER · QUERER · PODER' },
     table: [
       { person: '[[yo]]', form: '[[hago]] · [[quiero]] · [[puedo]]' },
       { person: '[[vos]]', form: '[[hacés]] · [[querés]] · [[podés]]' },
@@ -867,7 +867,7 @@ const initialLessons: Lesson[] = [
       {
         title: 'Compare the three verb patterns',
         explanation: [
-          'These are three high-frequency verbs with irregular present-tense forms. Learn each row as a set: HACER, QUERER, then PODER.',
+          'These three common verbs have forms that do not follow the usual pattern. Learn each row as a set: HACER, QUERER, then PODER.',
           'The Buenos Aires [[vos]] forms are [[hacés]], [[querés]] and [[podés]]. Use the table as a reference, then learn what each verb means and how it works in a sentence.',
         ],
         tableRows: [0, 1, 2, 3, 4],
