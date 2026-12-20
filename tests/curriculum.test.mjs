@@ -296,8 +296,8 @@ test('reflexive lessons explain the meaning, subject match and sentence order', 
   assert.match(introductionCopy, /me refers to the speaker/iu)
   assert.match(introductionCopy, /My name is Ana/iu)
   const nameQuestionCopy = nameQuestions.objectives.flatMap((objective) => objective.explanation).join(' ')
-  assert.match(nameQuestionCopy, /te matches \\[\\[vos\\]\\]/iu)
-  assert.match(nameQuestionCopy, /se matches \\[\\[usted\\]\\]/iu)
+  assert.match(nameQuestionCopy, /te matches \[\[vos\]\]/iu)
+  assert.match(nameQuestionCopy, /se matches \[\[usted\]\]/iu)
 
   assert.match(cardGloss('me'), /yo.*speaker/iu)
   assert.match(cardGloss('te'), /vos.*person addressed/iu)
