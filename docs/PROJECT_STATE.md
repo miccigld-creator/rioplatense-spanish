@@ -153,3 +153,17 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - GitHub commits: curriculum content d28eb5484d16b913cf9582f7d803b2b33956d04d; regression tests 1cc954069582f3856237a221fa52dec2a741ddf6.
 - Verification status: source files were fetched back from GitHub and inspected after writing. The local npm.cmd run check suite has NOT been run in this session; do not claim tests or build passed. A full beginner-readability audit of all 100 lessons remains necessary; this pass fixes confirmed high-impact examples and adds regression coverage, but it is not a certification that every prompt and example is now pedagogically sound.
 - Next: fetch the latest main, run npm.cmd run check, fix any failures, then continue the manual learner-level review of all lesson objectives, vocabulary cards, examples, prompts, explanations and clues.
+
+## Full beginner-readability and sequencing pass — 2026-12-20
+
+- Reviewed the full 100-lesson A1 sequence in curriculum order: the original eleven lesson bodies plus the 89 expanded lesson bodies.
+- Rewrote confusing alphabet examples to show the written letter and its spoken Spanish name directly; removed the unrelated sentence that relied on unexplained words.
+- Removed premature possessive forms from lessons that occur before the possessive lesson, and rewrote early profession/family/location examples to avoid assuming later grammar.
+- Reworked lesson objectives and explanations to replace unexplained labels such as “target form”, “model”, “infinitive”, “conjugated verb”, “stem-changing”, “complement” and “imperative” with plain instructions at the point of use.
+- Aligned vocabulary cards with phrases actually used in the lesson; removed unused cards and added missing phrase cards where needed. Source inspection found no remaining unused vocabulary items in the current 100-lesson content under the lesson-copy scan used during this pass.
+- Simplified questions and clues that did not identify a clear action, or whose required answer did not answer the prompt. Corrected early examples that assumed later grammar or vocabulary.
+- Changed inline term highlighting so the Learn stage derives highlights from the active objective and the Practice/Test stages derive highlights from the active exercise and revealed clues. Spanish answers use a separate target set that can safely include single-letter vocabulary such as m.
+- Updated regression tests for the alphabet example, premature possessives, vocabulary-card relevance, early grammar terminology, and objective/exercise-scoped highlighting.
+- Updated original lesson terminology and examples, including the explanations of noun groups, articles, describing words, verb base forms and the agua exception.
+- Verification: edited GitHub files were fetched back from `main` after writes and inspected. The local `npm.cmd run check` suite and TypeScript/production build have **not** been run in this session. No test or build pass is claimed. Browser QA of rendered term chips, all lesson stages and mobile layout also remains outstanding.
+- Next: fetch the latest `main` on the Windows development machine, run `npm.cmd run check`, fix any failures, then perform a browser walkthrough of the 100 lessons—especially the actual Learn/Words/Practice/Test flow and objective-scoped highlighting.
