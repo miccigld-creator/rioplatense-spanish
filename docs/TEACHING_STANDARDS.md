@@ -125,3 +125,20 @@ These mechanisms complement each other; one does not replace the others.
 The automated validator must run across the entire curriculum, not only the lesson currently being authored. It checks hierarchy integrity, stable IDs, concept ordering, deliberate cumulative reuse, outcomes, answer/choice integrity and clue coverage.
 
 Human review remains necessary for naturalness, factual grammar accuracy, pedagogical clarity and contextual suitability. For a small edit, review the changed lesson and its dependencies. For a course release, sample lessons across chapters and inspect the complete learning flow.
+
+## 10. Beginner readability gate
+
+Before publishing or revising a lesson, read it in the learner's actual curriculum order, not in isolation. Check every objective, explanation, vocabulary card, example, practice prompt, test prompt, clue and feedback message against what the learner has already been taught.
+
+A lesson passes only when all of the following are true:
+
+- Every Spanish content word in an example or exercise has already been taught, appears in that lesson's vocabulary with a clear English meaning, or is explained immediately before it is used. Proper names and unavoidable function words may be handled in context, but do not assume that a common word is already known.
+- A new grammar construction is explained in plain English before the learner is asked to recognize or use it. Define technical grammar labels only when they are needed; prefer a direct explanation of what the learner should say or write.
+- Examples use previously learned words and constructions, or the lesson explicitly introduces and glosses the new material before the example.
+- Every vocabulary card is used in that lesson's explanation, example, practice, test or a clearly identified learning outcome. Remove cards that serve no purpose in the lesson.
+- Every prompt states a concrete, unambiguous task and gives the situation or information needed to answer it. Avoid generic directions such as “identify the target form” or unexplained references to a “model”.
+- Highlighting marks only the term or phrase being taught in the current objective or exercise. A highlight is a visual cue, not a substitute for an English meaning or explanation.
+- Each objective names an observable learner action and the language needed to perform it.
+- No technical teaching or grammar terminology appears before it is defined in plain English.
+
+Do not approve a lesson because its headings, concept IDs, answer keys or clue counts pass automated validation. Automated checks are necessary but do not establish beginner readability. A human review must follow the full learner sequence and inspect the visible copy.
