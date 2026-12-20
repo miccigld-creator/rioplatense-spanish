@@ -24,6 +24,19 @@ The target pattern for new lessons is:
 
 Do not make the learner wait until the end of a long lesson to use the concept just explained.
 
+## 2a. Lesson objectives and clarity
+
+Every lesson must have at least two individually authored objectives. Objectives are instructions to the learner, not descriptions of the course's teaching philosophy.
+
+- Begin each objective title with a concrete action verb: ask, answer, choose, describe, form, locate, order, compare, write, and so on.
+- Name the actual language task and the lesson's target grammar or vocabulary. “Ask where a place is using ¿Dónde está...?” is useful; “Understand location” is not.
+- Explain what the learner should produce, distinguish, select or say. Use the target forms and words from that lesson in the explanation.
+- Do not use generic objective templates, course-meta language or copy such as “move from recognizing the pattern to retrieving it” or “produce a complete response using [lesson title]”.
+- Do not generate objectives from a lesson title, subtitle or first two examples. Write them for the lesson's real content.
+- Do not use an untaught form as if it were already known. If a useful expression must appear early as a fixed phrase, label it as a memorized chunk and explain its role.
+- Examples should model the objective, not replace the instruction. The objective must still make sense when read without the example.
+
+
 All 100 published A1 lessons currently retain the Learn → Words → Practice → Test runtime flow. They are marked `legacy-staged` in the manifest. The `teacher-cycle` pattern remains the authoring target; converting lesson screens to interleaved explanation → guided practice segments is a separate implementation task and must not be described as already complete.
 
 ## 3. Cumulative learning
