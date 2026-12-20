@@ -359,7 +359,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
   ],
 88: [
     O("Recognize base forms ending in -se", "The base form is the form shown on a vocabulary card, such as levantar (“to lift”) or ducharse (“to shower”). Some verbs describe an action a person does to themself; their base form ends in -se: levantarse, ducharse.", "A reflexive pronoun is the short word that points back to the person doing the action. With yo, it is me; with vos, te; with ella, se.", "In a sentence, change -se to the matching short word: say me levanto when you mean “I get up”."),
-    O("Build a sentence about an action you do to yourself", "With yo, remove -se from levantarse and use me before the action: me levanto (“I get up”).", "With nosotros or nosotras, use nos: nos acostamos (“we go to bed”). Put the short word immediately before the action.", "The short word and the person doing the action refer to the same person or group."),
+    O("Build a sentence about an action you do to yourself", "With yo, remove -se from levantarse and use me before the action: me levanto (“I get up”).", "With nosotros or nosotras, use nos: nos acostamos (“we go to bed”). The base form on the vocabulary card is acostarse. Put the short word immediately before the action.", "The short word and the person doing the action refer to the same person or group."),
   ],
 89: [
     O("Match each reflexive pronoun to the person doing the action", "A reflexive pronoun is a short word that points back to the person doing the action.", "Use this map: yo → me; vos → te; él / ella / usted → se; nosotros / nosotras → nos.", "Choose the short word for the same person or group doing the action."),
