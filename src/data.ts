@@ -53,7 +53,7 @@ const initialLessons: Lesson[] = [
     id: 1,
     objectives: [
       {
-        title: 'Use [[yo]] and [[vos]] to refer to one person',
+        title: 'Choose the person word for yourself or one other person',
         explanation: [
           'Use [[yo]] when you speak about yourself. It means [[I]].',
           'Use [[vos]] when speaking informally to one person. In Buenos Aires, [[vos]] is the normal informal choice; [[tú]] is not the local default.',
@@ -62,7 +62,7 @@ const initialLessons: Lesson[] = [
 
       },
       {
-        title: 'Use [[él]], [[ella]] and usted for one person',
+        title: 'Choose the person word for another person',
         explanation: [
           'Use [[él]] for a man and [[ella]] for a woman.',
           '[[Usted]] is the formal or respectful singular form of [[you]]. Use [[vos]] for informal conversation in Buenos Aires.',
@@ -71,7 +71,7 @@ const initialLessons: Lesson[] = [
 
       },
       {
-        title: 'Choose a pronoun for a group',
+        title: 'Choose the person words for a group',
         explanation: [
           'Use [[nosotros]] or [[nosotras]] for [[we]]. The form depends on the group.',
           'Use [[ustedes]] when speaking to two or more people. Use [[ellos]] or [[ellas]] for [[they]]. In Argentina, [[ustedes]] is standard; [[vosotros]] is not used in everyday speech.',
@@ -82,7 +82,7 @@ const initialLessons: Lesson[] = [
     ],
     testExercises: [
       { id: 'l01-test-01', mode: 'recognize', prompt: 'Which pronoun refers to a woman?', choices: ['ella', 'él', 'usted', 'nosotros'], answers: ['ella'], explanation: 'Use [[ella]] when the person being referred to is a woman.' },
-      { id: 'l01-test-02', mode: 'recall', prompt: 'Write the formal singular pronoun for “you”.', answers: ['usted'], explanation: '[[Usted]] is the formal or respectful singular form. The everyday informal form in Buenos Aires is [[vos]].' },
+      { id: 'l01-test-02', mode: 'recall', prompt: 'Write the formal person word for “you”.', answers: ['usted'], explanation: '[[Usted]] is the formal or respectful singular form. The everyday informal form in Buenos Aires is [[vos]].' },
       { id: 'l01-test-03', mode: 'apply', prompt: 'You are referring to yourself and a mixed group of friends. Which pronoun do you use?', answers: ['nosotros'], explanation: '[[Nosotros]] refers to a mixed-gender group or an all-male group. [[Nosotras]] is used for an all-female group.' },
     ],
     title: 'Personal pronouns',
@@ -90,8 +90,8 @@ const initialLessons: Lesson[] = [
     subtitle: 'Who are we talking about?',
     category: 'Foundations',
     duration: '8 min',
-    intro: 'Spanish pronouns identify who performs an action. In Buenos Aires, the everyday informal “[[you]]” is [[vos]], not [[tú]]. The plural “[[you]]” is [[ustedes]].',
-    ruleTitle: 'The pronouns you need',
+    intro: 'A pronoun is a short word used instead of a person's name. It tells us who is speaking or who we mean. In Buenos Aires, use [[vos]] when speaking informally to one person and [[ustedes]] when speaking to two or more people.',
+    ruleTitle: 'Person words you need',
     rule: 'Use [[vos]] with one person you know or speak to informally. Use [[ustedes]] when speaking to two or more people. [[Vosotros]] is not used in everyday Argentine Spanish.',
     table: [
       { person: '[[I]]', form: '[[yo]]' },
@@ -106,7 +106,7 @@ const initialLessons: Lesson[] = [
     examples: [
       { spanish: '¿Y [[vos]]?', english: 'And you? (one person, informal)', note: 'A common way to return a question to one person.' },
       { spanish: '¿Y [[ustedes]]?', english: 'And you all? (two or more people)', note: 'Use ustedes when addressing a group.' },
-      { spanish: '[[Ella]] y [[yo]]', english: 'She and I', note: 'Subject pronouns can be joined to refer to more than one person.' },
+      { spanish: '[[Ella]] y [[yo]]', english: 'She and I', note: 'person words can be joined to refer to more than one person.' },
     ],
     vocabulary: [
       { spanish: 'yo', english: 'I (the speaker)', symbol: '👤', color: 'sage' },
@@ -119,7 +119,7 @@ const initialLessons: Lesson[] = [
       { spanish: 'ellos / ellas', english: 'they (masculine or mixed / all-feminine group)', symbol: '👥', color: 'clay' },
     ],
     exercises: [
-      { id: 'l01-practice-01', mode: 'recognize', prompt: 'You are speaking informally to one friend. Which subject pronoun do you use?', choices: ['vos', 'tú', 'usted', 'ustedes'], answers: ['vos'], explanation: '[[Vos]] is the everyday informal singular choice in Buenos Aires.' },
+      { id: 'l01-practice-01', mode: 'recognize', prompt: 'You are speaking informally to one friend. Which person word do you use?', choices: ['vos', 'tú', 'usted', 'ustedes'], answers: ['vos'], explanation: '[[Vos]] is the everyday informal singular choice in Buenos Aires.' },
       { id: 'l01-practice-02', mode: 'recall', prompt: 'Write the feminine plural pronoun for “we”.', answers: ['nosotras'], explanation: '[[Nosotras]] refers to an all-feminine group.' },
       { id: 'l01-practice-03', mode: 'apply', prompt: 'You are introducing yourself and a woman to a new group. Write the two pronouns for “she and I”.', answers: ['ella y yo'], explanation: '[[Ella]] means [[she]], [[yo]] means [[I]], and y joins them.' },
     ],
@@ -129,15 +129,15 @@ const initialLessons: Lesson[] = [
     id: 2,
     objectives: [
       {
-        title: 'Use SER with singular subjects',
+        title: 'Use SER when speaking about one person',
         explanation: [
-          'SER changes according to the subject.',
+          'The form of SER changes to match the person.',
           'Learn these singular forms together: [[yo]] soy, [[vos]] sos, and [[él]] / [[ella]] / usted es.',
         ],
         tableRows: [0, 1, 2],
       },
       {
-        title: 'Use SER with plural subjects',
+        title: 'Use SER when speaking about a group',
         explanation: [
           'Use somos with nosotros or nosotras.',
           'Use son with ustedes and ellos or ellas.',
@@ -147,8 +147,8 @@ const initialLessons: Lesson[] = [
       {
         title: 'Use SER for identity and profession',
         explanation: [
-          'Use SER to identify a person or say what their profession is.',
-          'A profession usually appears without an article: Soy diseñador means I am a designer, not I am the designer.',
+          'Use SER to say who someone is or what job they do.',
+          'For a job, say Soy diseñador (“I am a designer”). Do not put un or una before the job word in this sentence.',
         ],
         examples: [{ spanish: 'Soy diseñador.', english: 'I am a designer.' }, { spanish: '[[Ella]] es artista.', english: 'She is an artist.' }, { spanish: 'Somos amigos.', english: 'We are friends.' }],
       },
@@ -159,12 +159,12 @@ const initialLessons: Lesson[] = [
       { id: 'l02-test-03', mode: 'apply', prompt: 'Translate: “They are artists.”', answers: ['son artistas', 'ellos son artistas', 'ellas son artistas'], explanation: 'Ellos and ellas both take son. Artista has the same form for men and women.' },
     ],
     title: 'SER',
-    tableHeaders: { left: 'SUBJECT PRONOUN', right: 'SER FORM' },
+    tableHeaders: { left: 'person word', right: 'SER FORM' },
     subtitle: 'Identity, profession and origin',
     category: 'Core verbs',
     duration: '10 min',
     intro: 'SER describes identity, profession, origin and defining characteristics. It is one of the two main Spanish verbs translated as “to be”.',
-    ruleTitle: 'SER conjugation',
+    ruleTitle: 'SER verb forms',
     rule: 'Use SER for what someone or something is. Professions normally do not take an article after SER: Soy diseñador, not Soy el diseñador, when you simply mean “I am a designer”. For many nouns ending in a vowel, add -s to make the plural: amigo → amigos.',
     table: [
       { person: '[[yo]]', form: 'soy' },
@@ -202,15 +202,15 @@ const initialLessons: Lesson[] = [
     id: 3,
     objectives: [
       {
-        title: 'Use ESTAR with singular subjects',
+        title: 'Use ESTAR when speaking about one person',
         explanation: [
-          'ESTAR changes according to the subject.',
+          'The form of ESTAR changes to match the person.',
           'Match estoy with [[yo]], estás with [[vos]], and está with [[él]] / [[ella]] / usted. Keep the written accents in estás and está.',
         ],
         tableRows: [0, 1, 2],
       },
       {
-        title: 'Use ESTAR with plural subjects',
+        title: 'Use ESTAR when speaking about a group',
         explanation: [
           'Use estamos with nosotros or nosotras.',
           'Use están with ustedes and ellos or ellas.',
@@ -232,12 +232,12 @@ const initialLessons: Lesson[] = [
       { id: 'l03-test-03', mode: 'apply', prompt: 'Translate: “We are at home.”', answers: ['estamos en casa', 'nosotros estamos en casa', 'nosotras estamos en casa'], explanation: 'Nosotros / nosotras takes estamos. The natural phrase is en casa.' },
     ],
     title: 'ESTAR',
-    tableHeaders: { left: 'SUBJECT PRONOUN', right: 'ESTAR FORM' },
+    tableHeaders: { left: 'person word', right: 'ESTAR FORM' },
     subtitle: 'Location and temporary states',
     category: 'Core verbs',
     duration: '10 min',
     intro: 'ESTAR is used for location, feelings and many temporary states. English uses “to be” for both SER and ESTAR, so learn the Spanish distinction.',
-    ruleTitle: 'ESTAR conjugation',
+    ruleTitle: 'ESTAR verb forms',
     rule: 'Use ESTAR to say where someone is or how someone feels. A useful contrast: Soy argentino (identity) but Estoy en Buenos Aires (location).',
     table: [
       { person: '[[yo]]', form: 'estoy' },
@@ -276,7 +276,7 @@ const initialLessons: Lesson[] = [
       {
         title: 'Choose IR forms for singular subjects',
         explanation: [
-          'IR is irregular. Learn its singular forms as a set: voy, vas, va.',
+          'IR does not follow the usual pattern. Learn its singular forms as a set: voy, vas, va.',
           'They match [[yo]], [[vos]], and [[él]] / [[ella]] / usted.',
         ],
         tableRows: [0, 1, 2],
@@ -304,12 +304,12 @@ const initialLessons: Lesson[] = [
       { id: 'l04-test-03', mode: 'apply', prompt: 'A friend asks where your group is heading. Answer: “We are going home.”', answers: ['vamos a casa', 'nosotros vamos a casa', 'nosotras vamos a casa'], explanation: 'Use vamos for nosotros / nosotras. The destination phrase is a casa; keep the preposition a.' },
     ],
     title: 'IR',
-    tableHeaders: { left: 'SUBJECT PRONOUN', right: 'IR FORM' },
+    tableHeaders: { left: 'person word', right: 'IR FORM' },
     subtitle: 'Movement and destinations',
     category: 'Core verbs',
     duration: '8 min',
     intro: 'IR means “to go”. It is irregular, so learn its forms as a set. To name a destination, use IR + [[A]] + place.',
-    ruleTitle: 'IR conjugation',
+    ruleTitle: 'IR verb forms',
     rule: 'The preposition [[a]] means “to” when giving a destination. Say Voy [[a]] Argentina and Vamos [[a]] Buenos Aires. Do not omit the [[a]].',
     table: [
       { person: '[[yo]]', form: 'voy' },
@@ -348,7 +348,7 @@ const initialLessons: Lesson[] = [
     id: 5,
     objectives: [
       {
-        title: 'Use TENER with singular subjects',
+        title: 'Use TENER when speaking about one person',
         explanation: [
           'TENER means to have.',
           'Learn its singular forms together: [[yo]] tengo, [[vos]] tenés, and [[él]] / [[ella]] / usted tiene.',
@@ -356,7 +356,7 @@ const initialLessons: Lesson[] = [
         tableRows: [0, 1, 2],
       },
       {
-        title: 'Use TENER with plural subjects',
+        title: 'Use TENER when speaking about a group',
         explanation: [
           'Use tenemos with nosotros or nosotras.',
           'Use tienen with ustedes and ellos or ellas.',
@@ -380,12 +380,12 @@ const initialLessons: Lesson[] = [
       { id: 'l05-test-05', mode: 'apply', prompt: 'Translate: “We are friends and we have time.”', answers: ['somos amigos y tenemos tiempo', 'nosotros somos amigos y tenemos tiempo', 'somos amigas y tenemos tiempo', 'nosotras somos amigas y tenemos tiempo'], explanation: 'Use somos for identity and tenemos for possession.' },
     ],
     title: 'TENER',
-    tableHeaders: { left: 'SUBJECT PRONOUN', right: 'TENER FORM' },
+    tableHeaders: { left: 'person word', right: 'TENER FORM' },
     subtitle: 'Possession and everyday needs',
     category: 'Core verbs',
     duration: '10 min',
     intro: 'TENER means “to have”. Spanish also uses it for several everyday states that English expresses with “to be”. You say tengo hambre, literally “I have hunger”.',
-    ruleTitle: 'TENER conjugation',
+    ruleTitle: 'TENER verb forms',
     rule: 'Use TENER for possession and common expressions such as hunger, thirst and sleepiness. Do not translate these expressions word for word from English.',
     table: [
       { person: '[[yo]]', form: 'tengo' },
@@ -606,9 +606,9 @@ const initialLessons: Lesson[] = [
     subtitle: 'Ask for information and say no',
     category: 'Everyday communication',
     duration: '10 min',
-    intro: 'Use question words to ask for information, and put no directly before a conjugated verb to make a negative sentence.',
+    intro: 'Use question words to ask for information, and put no directly before a verb form that matches the person to make a negative sentence.',
     ruleTitle: 'Build a clear question or negative',
-    rule: 'Yes/no questions often use the same basic word order as a statement, with question intonation in speech and opening/closing question marks in writing. For a negative statement, place no immediately before the conjugated verb.',
+    rule: 'Yes/no questions often use the same basic word order as a statement, with question intonation in speech and opening/closing question marks in writing. For a negative statement, place no immediately before the verb form that matches the person.',
     objectives: [
       {
         title: 'Ask yes/no questions',
@@ -625,7 +625,7 @@ const initialLessons: Lesson[] = [
         title: 'Choose the right question word',
         explanation: [
           'Use qué for what, quién for who, dónde for where, cuándo for when, and cómo for how.',
-          'Use por qué to ask why. Interrogative words keep their written accent in both direct and indirect questions; the accent distinguishes interrogative qué from the conjunction que.',
+          'Use por qué to ask why. question words keep their written accent in both direct and indirect questions; the accent distinguishes interrogative qué from the joining word que.',
         ],
         examples: [
           { spanish: '¿Qué tenés?', english: 'What do you have?' },
@@ -639,7 +639,7 @@ const initialLessons: Lesson[] = [
       {
         title: 'Make a sentence negative',
         explanation: [
-          'Put no immediately before the conjugated verb: estoy → no estoy, tengo → no tengo, voy → no voy.',
+          'Put no immediately before the verb form that matches the person: estoy → no estoy, tengo → no tengo, voy → no voy.',
           'Do not put no after the verb. The rest of the sentence stays in its usual order: No estoy en casa.',
         ],
         examples: [
@@ -669,12 +669,12 @@ const initialLessons: Lesson[] = [
     ],
     exercises: [
       { id: 'l08-practice-01', mode: 'recognize', prompt: 'Which question word asks about a place?', choices: ['dónde', 'cuándo', 'quién', 'qué'], answers: ['dónde'], explanation: 'Dónde asks where something or someone is.' },
-      { id: 'l08-practice-02', mode: 'recall', prompt: 'Make “tengo tiempo” negative.', answers: ['no tengo tiempo'], explanation: 'Put no immediately before the conjugated verb tengo.' },
-      { id: 'l08-practice-03', mode: 'apply', prompt: 'Ask a friend informally whether they are at home.', answers: ['estás en casa', 'vos estás en casa'], explanation: 'Use the [[vos]] form estás. The subject pronoun is optional; the written question marks show that it is a question.' },
-      { id: 'l08-practice-04', mode: 'recognize', prompt: 'Which sentence says “I am not going today”?', choices: ['No voy hoy.', 'Voy no hoy.', 'No estoy hoy voy.', 'Hoy no voy a casa.'], answers: ['no voy hoy'], explanation: 'No goes directly before the conjugated verb voy.' },
+      { id: 'l08-practice-02', mode: 'recall', prompt: 'Make “tengo tiempo” negative.', answers: ['no tengo tiempo'], explanation: 'Put no immediately before the verb form that matches the person tengo.' },
+      { id: 'l08-practice-03', mode: 'apply', prompt: 'Ask a friend informally whether they are at home.', answers: ['estás en casa', 'vos estás en casa'], explanation: 'Use the [[vos]] form estás. The person word is optional; the written question marks show that it is a question.' },
+      { id: 'l08-practice-04', mode: 'recognize', prompt: 'Which sentence says “I am not going today”?', choices: ['No voy hoy.', 'Voy no hoy.', 'No estoy hoy voy.', 'Hoy no voy a casa.'], answers: ['no voy hoy'], explanation: 'No goes directly before the verb form that matches the person voy.' },
     ],
     testExercises: [
-      { id: 'l08-test-01', mode: 'recognize', prompt: 'Choose the correctly formed negative sentence.', choices: ['No tengo tiempo.', 'Tengo no tiempo.', 'No tiempo tengo.', 'Tengo tiempo no.'], answers: ['no tengo tiempo'], explanation: 'Place no directly before the conjugated verb.' },
+      { id: 'l08-test-01', mode: 'recognize', prompt: 'Choose the correctly formed negative sentence.', choices: ['No tengo tiempo.', 'Tengo no tiempo.', 'No tiempo tengo.', 'Tengo tiempo no.'], answers: ['no tengo tiempo'], explanation: 'Place no directly before the verb form that matches the person.' },
       { id: 'l08-test-02', mode: 'recall', prompt: 'Write the question word meaning “why”.', answers: ['por qué'], explanation: 'Por qué is written as two words with an accent on qué in a direct question.' },
       { id: 'l08-test-03', mode: 'apply', prompt: 'Translate: “What do you have?” (informal, singular)', answers: ['qué tenés'], explanation: 'Qué asks what, and tenés is the Buenos Aires [[vos]] form of tener.' },
     ],
@@ -688,8 +688,8 @@ const initialLessons: Lesson[] = [
     duration: '11 min',
     intro: 'Regular -AR verbs use a predictable set of present-tense endings. In Buenos Aires, the informal singular [[vos]] form ends in -ás.',
     ruleTitle: 'Present tense of regular -AR verbs',
-    rule: 'Remove -ar from the infinitive and add the present-tense ending: -o, -ás, -a, -amos, -an. The [[vos]] form is hablás, trabajás, estudiás; do not use the [[tú]] form for this course.',
-    tableHeaders: { left: 'SUBJECT PRONOUN', right: 'HABLAR FORM' },
+    rule: 'Remove -ar from the base form and add the present-tense ending: -o, -ás, -a, -amos, -an. The [[vos]] form is hablás, trabajás, estudiás; do not use the [[tú]] form for this course.',
+    tableHeaders: { left: 'person word', right: 'HABLAR FORM' },
     table: [
       { person: '[[yo]]', form: 'hablo' },
       { person: '[[vos]]', form: 'hablás' },
@@ -711,7 +711,7 @@ const initialLessons: Lesson[] = [
         title: 'Use the plural -AR endings',
         explanation: [
           'Use -amos with nosotros or nosotras. Use -an with ustedes and ellos or ellas.',
-          'The subject pronoun is often omitted when the verb ending already makes the subject clear: Hablamos español.',
+          'The person word is often omitted when the verb ending already makes the subject clear: Hablamos español.',
         ],
         tableRows: [3, 4, 5],
       },
@@ -719,7 +719,7 @@ const initialLessons: Lesson[] = [
         title: 'Describe everyday activities with regular -AR verbs',
         explanation: [
           'The same endings work with regular verbs such as trabajar, estudiar and comprar.',
-          'Use the infinitive to name the action and the conjugated form to say who does it: trabajo, trabajás, trabajamos.',
+          'Use the base form to name the action and the verb form that matches the person to say who does it: trabajo, trabajás, trabajamos.',
         ],
         examples: [
           { spanish: 'Trabajo en Buenos Aires.', english: 'I work in Buenos Aires.' },
@@ -783,10 +783,10 @@ const initialLessons: Lesson[] = [
     ],
     objectives: [
       {
-        title: 'Conjugate regular -ER verbs',
+        title: 'change the verb to match the person regular -ER verbs',
         explanation: [
           'Remove -er from comer and add -o, -és, -e, -emos or -en, depending on the subject.',
-          'With [[vos]], the ending is -és: comés. The nosotros form is comemos, without a stem change.',
+          'With [[vos]], the ending is -és: comés. The nosotros form is comemos, without a change in the middle vowel.',
         ],
         tableRows: [0, 1, 2, 3, 4],
         examples: [
@@ -795,7 +795,7 @@ const initialLessons: Lesson[] = [
         ],
       },
       {
-        title: 'Conjugate regular -IR verbs',
+        title: 'change the verb to match the person regular -IR verbs',
         explanation: [
           'Remove -ir from vivir and add -o, -ís, -e, -imos or -en.',
           'The local [[vos]] form is vivís. Nosotros uses vivimos, while ustedes and ellos / ellas use viven.',
@@ -810,7 +810,7 @@ const initialLessons: Lesson[] = [
         title: 'Use regular verbs in context',
         explanation: [
           'The endings identify the subject, so the pronoun can often be left out: Como en casa, Vivimos acá.',
-          'Use the same pattern with other regular verbs such as beber and aprender. The infinitive names the action; the conjugated form places it in a sentence.',
+          'Use the same pattern with other regular verbs such as beber and aprender. The base form names the action; the verb form that matches the person places it in a sentence.',
         ],
         examples: [
           { spanish: 'Bebemos agua en casa.', english: 'We drink water at home.' },
@@ -887,8 +887,8 @@ const initialLessons: Lesson[] = [
       {
         title: 'Use QUERER to express what you want',
         explanation: [
-          'Querer means to want. Use [[quiero]] with [[yo]] and [[querés]] with [[vos]]. When querer is followed by another action, keep the second verb in the infinitive: quiero comer. Do not conjugate both verbs.',
-          'The stem changes from e to ie in [[quiero]], [[quiere]] and [[quieren]]. The nosotros and [[vos]] forms are [[queremos]] and [[querés]], without the stem change.',
+          'Querer means to want. Use [[quiero]] with [[yo]] and [[querés]] with [[vos]]. When querer is followed by another action, keep the second verb in the base form: quiero comer. Do not change the first verb to match the person and keep the second verb in its base form.',
+          'The changes in the middle vowel from e to ie in [[quiero]], [[quiere]] and [[quieren]]. The nosotros and [[vos]] forms are [[queremos]] and [[querés]], without the change in the middle vowel.',
         ],
         examples: [
           { spanish: '[[Quiero]] un café.', english: 'I want a coffee.' },
@@ -898,8 +898,8 @@ const initialLessons: Lesson[] = [
       {
         title: 'Use PODER to talk about ability',
         explanation: [
-          'Poder means can or to be able to. Use [[puedo]] with [[yo]] and [[podés]] with [[vos]]. When poder is followed by another action, keep that verb in the infinitive: podés trabajar. Do not conjugate both verbs.',
-          'The stem changes from o to ue in [[puedo]], [[puede]] and [[pueden]]. The nosotros and [[vos]] forms are [[podemos]] and [[podés]], without the stem change.',
+          'Poder means can or to be able to. Use [[puedo]] with [[yo]] and [[podés]] with [[vos]]. When poder is followed by another action, keep that verb in the base form: podés trabajar. Do not change the first verb to match the person and keep the second verb in its base form.',
+          'The changes in the middle vowel from o to ue in [[puedo]], [[puede]] and [[pueden]]. The nosotros and [[vos]] forms are [[podemos]] and [[podés]], without the change in the middle vowel.',
         ],
         examples: [
           { spanish: '¿[[Podés]] trabajar mañana?', english: 'Can you work tomorrow?' },
@@ -926,7 +926,7 @@ const initialLessons: Lesson[] = [
       { id: 'l11-practice-04', mode: 'recognize', prompt: 'Choose the [[vos]] form of querer.', choices: ['querés', 'quiero', 'quiere', 'quieren'], answers: ['querés'], explanation: 'The Buenos Aires [[vos]] form is [[querés]], not the [[tú]] form quieres.' },
     ],
     testExercises: [
-      { id: 'l11-test-01', mode: 'recognize', prompt: 'Which sentence says “We want to eat at home”?', choices: ['Queremos comer en casa.', 'Quieren comer en casa.', 'Queremos comemos en casa.', 'Queremos comer a casa.'], answers: ['queremos comer en casa'], explanation: 'Use queremos with nosotros / nosotras. After querer, the next verb stays in the infinitive: comer.' },
+      { id: 'l11-test-01', mode: 'recognize', prompt: 'Which sentence says “We want to eat at home”?', choices: ['Queremos comer en casa.', 'Quieren comer en casa.', 'Queremos comemos en casa.', 'Queremos comer a casa.'], answers: ['queremos comer en casa'], explanation: 'Use queremos with nosotros / nosotras. After querer, the next verb stays in the base form: comer.' },
       { id: 'l11-test-02', mode: 'recall', prompt: 'Write the [[yo]] form of poder.', answers: ['puedo'], explanation: 'Poder has the irregular [[yo]] form [[puedo]].' },
       { id: 'l11-test-03', mode: 'apply', prompt: 'Translate: “I make dinner at home.”', answers: ['hago la cena en casa', 'yo hago la cena en casa'], explanation: 'Use [[hago]] for [[yo]]. Cena is feminine, so the article is la.' },
     ],
