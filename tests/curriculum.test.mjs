@@ -154,7 +154,7 @@ test('early identity lessons do not use possessives before the possessive lesson
   const earlyLessons = lessons.filter((lesson) => [15, 16, 19, 20].includes(lesson.id))
   for (const lesson of earlyLessons) {
     const visibleCopy = JSON.stringify({ intro: lesson.intro, rule: lesson.rule, examples: lesson.examples, objectives: lesson.objectives, exercises: lesson.exercises, testExercises: lesson.testExercises })
-    assert.doesNotMatch(visibleCopy, /(?<![\\p{L}\\p{N}_])(?:mi|mis|tu|tus|su|sus|nuestro|nuestra|nuestros|nuestras)(?![\\p{L}\\p{N}_])/iu, lesson.title + ': possessive used before Lesson 21')
+    assert.doesNotMatch(visibleCopy, /(?<![\p{L}\p{N}_])(?:mi|mis|tu|tus|su|sus|nuestro|nuestra|nuestros|nuestras)(?![\p{L}\p{N}_])/iu, lesson.title + ': possessive used before Lesson 21')
   }
 })
 
@@ -166,9 +166,9 @@ test('examples with newly introduced vocabulary include a vocabulary entry or an
   const comparisons = lessons.find((lesson) => lesson.id === 77)
   assert.ok(alphabet?.examples.some((example) => example.spanish === 'M = eme.'))
   assert.ok(spelling?.vocabulary.some((word) => word.spanish === 'el apellido'))
-  assert.ok(family?.examples.every((example) => !/\\b(?:mi|mis|tu|tus)\\b/iu.test(example.spanish)))
+  assert.ok(family?.examples.every((example) => !/\b(?:mi|mis|tu|tus)\b/iu.test(example.spanish)))
   assert.ok(prices?.vocabulary.some((word) => word.spanish === 'el peso'))
-  assert.ok(comparisons?.examples.every((example) => !/\\baquel\\b/iu.test(example.spanish)))
+  assert.ok(comparisons?.examples.every((example) => !/\baquel\b/iu.test(example.spanish)))
 })
 
 test('IR lesson teaches the natural destination phrase “a casa”', () => {
