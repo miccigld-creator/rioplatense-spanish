@@ -1,4 +1,4 @@
-import type { Lesson } from './data'
+import type { Exercise, Lesson, LessonObjective } from './data'
 
 export type HighlightPart = {
   text: string
@@ -91,6 +91,57 @@ export function getLessonAnswerTargetTerms(lesson: Lesson): string[] {
     if (/^\p{L}$/u.test(term) && !terms.includes(term)) terms.push(term)
   }
   return terms.sort((a, b) => b.length - a.length)
+}
+
+
+function termsUsedInCopy(copy: string, availableTerms: string[]) {
+  return availableTerms
+    .filter((term) => containsWholeTerm(copy, term))
+    .sort((a, b) => b.length - a.length)
+}
+
+/**
+ * Return only lesson targets used by the active objective. This prevents a
+ * vocabulary item from being highlighted across unrelated explanations or
+ * examples merely because it appears elsewhere in the same lesson.
+ */
+export function getObjectiveTargetTerms(lesson: Lesson, objective: LessonObjective): string[] {
+  const parts = [
+    objective.title,
+    ...objective.explanation,
+    ...(objective.examples ?? []).flatMap((example) => [example.spanish, example.english]),
+    ...(objective.tableRows ?? []).flatMap((index) => {
+      const row = lesson.table?.[index]
+      return row ? [row.person, row.form] : []
+    }),
+  ]
+  return termsUsedInCopy(parts.join(' '), getLessonTargetTerms(lesson))
+}
+
+/**
+ * Return only lesson targets used by the active exercise, including revealed
+ * clues. Recognition choices stay unmarked in the UI by design.
+ */
+export function getExerciseTargetTerms(
+  lesson: Lesson,
+  exercise: Exercise,
+  additionalCopy: string[] = [],
+): string[] {
+  const parts = [
+    exercise.prompt,
+    exercise.explanation,
+    ...(exercise.choices ?? []),
+    ...additionalCopy,
+  ]
+  return termsUsedInCopy(parts.join(' '), getLessonTargetTerms(lesson))
+}
+
+/**
+ * Answer displays contain Spanish only, so single-letter Spanish targets
+ * (for example "a") can be safely highlighted when they occur in an answer.
+ */
+export function getExerciseAnswerTargetTerms(lesson: Lesson, exercise: Exercise): string[] {
+  return termsUsedInCopy(exercise.answers.join(' '), getLessonAnswerTargetTerms(lesson))
 }
 
 function escapeRegExp(value: string) {
