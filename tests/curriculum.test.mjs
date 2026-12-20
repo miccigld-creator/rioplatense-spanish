@@ -138,6 +138,39 @@ test('every exercise has a prompt, at least one accepted answer, and an explanat
   }
 })
 
+test('alphabet lesson teaches written letters and spoken letter names without unrelated grammar', () => {
+  const lesson = lessons.find((item) => item.id === 15)
+  assert.ok(lesson)
+  assert.ok(lesson.examples.some((example) => example.spanish === 'M = eme.'))
+  assert.ok(lesson.examples.some((example) => example.spanish === 'M-M = doble eme.'))
+  assert.ok(!JSON.stringify(lesson).includes('Mi nombre empieza con eme'))
+  assert.ok(!JSON.stringify(lesson).includes('Identify the target form or expression'))
+  assert.ok(lesson.vocabulary.some((word) => word.spanish === 'eme / m'))
+  assert.ok(lesson.vocabulary.some((word) => word.spanish === 'jota / j'))
+  assert.ok(lesson.objectives.some((objective) => objective.explanation.some((paragraph) => paragraph.includes('written letter M') && paragraph.includes('spoken name'))))
+})
+
+test('early identity lessons do not use possessives before the possessive lesson', () => {
+  const earlyLessons = lessons.filter((lesson) => [15, 16, 19, 20].includes(lesson.id))
+  for (const lesson of earlyLessons) {
+    const visibleCopy = JSON.stringify({ intro: lesson.intro, rule: lesson.rule, examples: lesson.examples, objectives: lesson.objectives, exercises: lesson.exercises, testExercises: lesson.testExercises })
+    assert.doesNotMatch(visibleCopy, /(?<![\\p{L}\\p{N}_])(?:mi|mis|tu|tus|su|sus|nuestro|nuestra|nuestros|nuestras)(?![\\p{L}\\p{N}_])/iu, lesson.title + ': possessive used before Lesson 21')
+  }
+})
+
+test('examples with newly introduced vocabulary include a vocabulary entry or an explicit explanation', () => {
+  const alphabet = lessons.find((lesson) => lesson.id === 15)
+  const spelling = lessons.find((lesson) => lesson.id === 16)
+  const family = lessons.find((lesson) => lesson.id === 20)
+  const prices = lessons.find((lesson) => lesson.id === 53)
+  const comparisons = lessons.find((lesson) => lesson.id === 77)
+  assert.ok(alphabet?.examples.some((example) => example.spanish === 'M = eme.'))
+  assert.ok(spelling?.vocabulary.some((word) => word.spanish === 'el apellido'))
+  assert.ok(family?.examples.every((example) => !/\\b(?:mi|mis|tu|tus)\\b/iu.test(example.spanish)))
+  assert.ok(prices?.vocabulary.some((word) => word.spanish === 'el peso'))
+  assert.ok(comparisons?.examples.every((example) => !/\\baquel\\b/iu.test(example.spanish)))
+})
+
 test('IR lesson teaches the natural destination phrase “a casa”', () => {
   const ir = lessons.find((lesson) => lesson.title === 'IR')
   assert.ok(ir?.vocabulary.some((word) => word.spanish === 'a casa'))
