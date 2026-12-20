@@ -58,7 +58,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Open and close a short exchange", "Start with hola or buen día. Use a greeting that fits the time and the person you are addressing.", "Choose a natural greeting for the situation rather than repeating the same phrase in every context."),
   ],
 13: [
-    O("Say your name with me llamo", "Use me llamo + your name to introduce yourself: Me llamo Ana. In everyday English, this means “My name is Ana.”", "How the pieces work: me goes with the speaker (yo); llamo is the yo form of llamarse. Together, they make a natural name-introduction phrase.", "Remember: translate the whole phrase by meaning, not word for word. Soy + name is another simple way to say “I am + name.”"),
+    O("Say your name with me llamo", "Use me llamo + your name to introduce yourself: Me llamo Ana. In everyday English, this means “My name is Ana.”", "How the pieces work: me refers to the speaker (yo); llamo is the speaker’s form of “call”. Together, me llamo is the natural phrase for giving your name.", "Remember: translate the whole phrase by meaning, not word for word. Soy + name is another simple way to say “I am + name.”"),
     O("Introduce yourself with soy and greet a new person", "Use soy + name to identify yourself: Soy Ana. Soy is the yo form of SER and means “I am.”", "When meeting someone, add mucho gusto (“nice to meet you”) or encantado / encantada (“pleased to meet you”).", "Use the greeting after your introduction. It is a social response, not part of your name."),
   ],
 14: [
