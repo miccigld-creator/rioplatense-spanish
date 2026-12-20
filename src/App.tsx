@@ -446,7 +446,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
       {stage === 'learn' && objective && (
         <section className="lesson-stage-card">
           <div className="lesson-stage-kicker"><BookOpen size={17} /> OBJECTIVE {String(objectiveIndex + 1).padStart(2, '0')} / {String(lesson.objectives.length).padStart(2, '0')}</div>
-          <h1>{renderLessonCopy(lesson.title, lesson)}</h1>
+          <h1>{renderLessonCopy(lesson.title, lesson, objectiveTargetTerms)}</h1>
           <h2>{renderLessonCopy(objective.title, lesson, objectiveTargetTerms)}</h2>
           <div className="lesson-rule-copy">
             {objective.explanation.map((paragraph, index) => (
@@ -461,19 +461,19 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                   {lesson.title === 'Personal pronouns' ? (
                     <>
                       <div className="lesson-term-pronunciation">
-                        <strong>{renderLessonCopy(row.form, lesson)}</strong>
+                        <strong>{renderLessonCopy(row.form, lesson, objectiveTargetTerms)}</strong>
                         {renderPronunciation(row.form)}
                       </div>
-                      <span>{renderLessonCopy(row.person, lesson)}</span>
+                      <span>{renderLessonCopy(row.person, lesson, objectiveTargetTerms)}</span>
                     </>
                   ) : (
                     <>
                       <div className="lesson-term-pronunciation">
-                        <span>{renderLessonCopy(row.person, lesson)}</span>
+                        <span>{renderLessonCopy(row.person, lesson, objectiveTargetTerms)}</span>
                         {renderPronunciation(row.person)}
                       </div>
                       <div className="lesson-term-pronunciation">
-                        <strong>{renderLessonCopy(row.form, lesson)}</strong>
+                        <strong>{renderLessonCopy(row.form, lesson, objectiveTargetTerms)}</strong>
                         {renderPronunciation(row.form)}
                       </div>
                     </>
@@ -620,7 +620,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
         <section className="lesson-stage-card lesson-complete-card">
           <div className="lesson-complete-mark"><CheckCircle2 size={42} /></div>
           <div className="lesson-stage-kicker">LESSON COMPLETE</div>
-          <h1>{renderLessonCopy(lesson.title, lesson)}</h1>
+          <h1>{renderLessonCopy(lesson.title, lesson, objectiveTargetTerms)}</h1>
           <p>Practice and the mixed test are finished. A review set is now scheduled for tomorrow.</p>
           <div className="lesson-stage-actions">
             <button className="secondary-button" onClick={onBack}>Course overview</button>
