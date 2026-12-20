@@ -62,7 +62,7 @@ const initialLessons: Lesson[] = [
 
       },
       {
-        title: 'Use él, ella and usted for one person',
+        title: 'Use [[él]], [[ella]] and usted for one person',
         explanation: [
           'Use [[él]] for a man and [[ella]] for a woman.',
           '[[Usted]] is the formal or respectful singular form of [[you]]. Use [[vos]] for informal conversation in Buenos Aires.',
