@@ -289,6 +289,16 @@ test('reflexive lessons explain the meaning, subject match and sentence order', 
   assert.ok(infinitives && pronouns && routines)
 
   const cardGloss = (term) => pronouns.vocabulary.find((word) => word.spanish === term)?.english ?? ''
+  const nameIntroduction = lessons.find((lesson) => lesson.id === 13)
+  const nameQuestions = lessons.find((lesson) => lesson.id === 14)
+  assert.ok(nameIntroduction && nameQuestions)
+  const introductionCopy = nameIntroduction.objectives.flatMap((objective) => objective.explanation).join(' ')
+  assert.match(introductionCopy, /me refers to the speaker/iu)
+  assert.match(introductionCopy, /My name is Ana/iu)
+  const nameQuestionCopy = nameQuestions.objectives.flatMap((objective) => objective.explanation).join(' ')
+  assert.match(nameQuestionCopy, /te matches \\[\\[vos\\]\\]/iu)
+  assert.match(nameQuestionCopy, /se matches \\[\\[usted\\]\\]/iu)
+
   assert.match(cardGloss('me'), /yo.*speaker/iu)
   assert.match(cardGloss('te'), /vos.*person addressed/iu)
   assert.match(cardGloss('se'), /él.*ella.*usted/iu)
