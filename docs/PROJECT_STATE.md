@@ -6,6 +6,15 @@ Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
 Canonical branch: main (single-branch policy)
 Current implementation: latest canonical `main`; local test/build verification and browser QA still required.
 
+## Latest lesson readability and reflexive-grammar pass — 2026-12-20
+
+- Clarified the connected name-introduction and reflexive sequence: Lessons 13–14 explain `me llamo`, informal `te llamás`, and respectful `se llama usted`; Lessons 88–90 explain reflexive infinitives, subject-matched pronouns, sentence position, and daily-routine sequencing.
+- Reflexive vocabulary cards now explain the subject relationship for `me`, `te`, `se`, and `nos`, rather than relying on the label “reflexive pronoun” alone.
+- Reflexive objectives use three short, separate paragraphs to distinguish definition, form/placement, and reason or contrast. Punctuation models sequence boundaries in routine examples.
+- Added regression coverage for the four glosses, the meaning of the `-se` infinitive ending, subject-to-pronoun mapping, word order, and paragraph structure.
+- Added global authoring standards requiring grammar explanations to answer what, who/when, how/where, and why in plain language.
+- Verification status: GitHub content and tests have been updated, but local `npm.cmd run check` has not been run against this revision. Await the learner’s local test/build result; no deployment has been performed.
+
 ## Latest local verification feedback — 2026-12-20
 
 - The first local `npm.cmd run check` after the curriculum clarity pass reported 87 passing tests and three failures: unmarked `yo`/`vos` in the first lesson objective title, missing context in Lesson 40's application prompt, and inconsistent glosses for `bajo / baja` in Lessons 67 and 69.
