@@ -74,7 +74,7 @@ test('every topic is divided into focused objectives and a separate mixed test',
 })
 
 test('every lesson objective tells the learner what action to perform', () => {
-  const actionLedTitle = /^(Ask|Answer|Build|Choose|Classify|Combine|Compare|Confirm|Conjugate|Describe|Distinguish|End|Express|Form|Give|Greet|Identify|Introduce|Keep|Locate|Make|Match|Name|Negate|Open|Order|Pay|Point|Produce|Read|Refer|Request|Respond|Return|Say|Select|Sequence|Share|Spell|State|Talk|Use|Write)\b/
+  const actionLedTitle = /^(Accept|Add|Agree|Ask|Answer|Build|Check|Choose|Classify|Combine|Compare|Complete|Confirm|Connect|Conjugate|Describe|Direct|Disagree|Distinguish|End|Explain|Express|Form|Give|Greet|Identify|Intensify|Introduce|Invite|Keep|Locate|Make|Match|Name|Negate|Open|Order|Pay|Place|Point|Produce|Quantify|Read|Refer|Remember|Request|Respond|Return|Say|Select|Sequence|Share|Signal|Soften|Spell|State|Talk|Thank|Use|Write)\b/
 
   for (const lesson of lessons) {
     for (const objective of lesson.objectives) {
