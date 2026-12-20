@@ -35,6 +35,12 @@ Every lesson must have at least two individually authored objectives. Objectives
 - Do not generate objectives from a lesson title, subtitle or first two examples. Write them for the lesson's real content.
 - Do not use an untaught form as if it were already known. If a useful expression must appear early as a fixed phrase, label it as a memorized chunk and explain its role.
 - Examples should model the objective, not replace the instruction. The objective must still make sense when read without the example.
+- Define a grammar term in plain English before asking the learner to use the label. Do not assume that a term such as “reflexive pronoun” explains itself.
+- For each new grammar pattern, make the explanation answer four practical questions: **What is it?** **Which person or situation uses it?** **How is it formed and where does each part go?** **Why does the learner need to choose this form?**
+- When a form changes with the subject, show the relationship explicitly (for example, `yo → me`, `vos → te`) and explain what the matching form refers to.
+- Vocabulary glosses for short function words must explain their role in the current lesson, not rely on a technical label alone.
+- Keep one idea per paragraph. Use a separate paragraph for a definition, the form or word order, and an important contrast or reason. Use commas, colons, semicolons and arrows to show relationships; do not put several unrelated rules into one long sentence.
+- Put punctuation inside examples where it teaches the learner how to read a sequence, a question or a list. Use a comma after an opening sequence word when it introduces a sentence (for example, `Primero, me levanto.`).
 
 
 All 100 published A1 lessons currently retain the Learn → Words → Practice → Test runtime flow. They are marked `legacy-staged` in the manifest. The `teacher-cycle` pattern remains the authoring target; converting lesson screens to interleaved explanation → guided practice segments is a separate implementation task and must not be described as already complete.
