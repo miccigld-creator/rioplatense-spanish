@@ -7,7 +7,8 @@ The MVP is a client-side React single-page application built with Vite and TypeS
 ## Runtime components
 
 - `src/App.tsx` — navigation, lesson display, card interactions, exercise workflow, and progress reporting.
-- `src/data.ts` — authored curriculum data. Content is code-reviewed and bundled with the app.
+- `src/data.ts` — the original eleven authored lesson bodies. Content is code-reviewed and bundled with the app.
+- `src/expanded-a1-lessons.ts` — the 89 additional A1 lesson bodies and their stable-ID keyed, individually authored objective plans.
 - `src/ipa.ts` — curated phoneme-level dictionary and spelling-to-sound fallback, followed by contextual phonetic rendering for lesson vocabulary, examples and verb forms; the UI displays square-bracketed surface IPA without a network service.
 - `src/answer-check.ts` — deterministic normalization and exact matching against authored acceptable answers.
 - `src/vocabulary-glossary.ts` — accent-preserving Spanish term keys and canonical English glosses shared across lesson vocabulary records.
@@ -23,7 +24,7 @@ The MVP is a client-side React single-page application built with Vite and TypeS
 ## Data flow
 
 1. App startup reads saved progress from IndexedDB.
-2. The curriculum is loaded from the bundled `lessons` array.
+2. The curriculum is loaded from the bundled `lessons` array. The 89 expanded lessons use two individually authored, action-led objectives each; a missing objective plan throws during lesson construction rather than silently generating generic copy.
 3. The student reads grammar notes and examples, then works through vocabulary one item at a time. Each card presents the English meaning first; the learner types a Spanish answer or explicitly reveals the answer with a 3D flip. The Spanish side shows square-bracketed phonetic IPA beneath the target and retains the English gloss. The transcription engine applies the Buenos Aires teaching model's predictable [b d̪ ɡ] versus [β̞ ð̞ ɣ̞] alternation, nasal place assimilation before voiced stops, and context across unbroken word boundaries. Punctuation breaks reset connected-speech context.
    The standalone Vocabulary page keeps one card per distinct Spanish target and retains its first curriculum occurrence. Lesson-specific vocabulary sequences retain repeated teaching appearances.
 4. Vocabulary guesses are checked against authored slash-separated alternatives. Answer normalization ignores case, basic punctuation and repeated whitespace but preserves Spanish accent marks; `esta` and `está`, `el` and `él`, and `que` and `qué` are distinct. Correct answers flip to the Spanish side; incorrect answers can be retried or revealed. The answer field remains editable after a reveal; typing again hides the answer and resets the current word for a fresh attempt. Keyboard flow: Enter checks, Ctrl+Enter reveals, Enter or ArrowRight advances after an answer/reveal, ArrowLeft returns to the previous word, and Space flips the card when it has focus. Focus stays in the answer field between words. Lesson exercises use the same accent-sensitive deterministic matching against authored accepted answers.
