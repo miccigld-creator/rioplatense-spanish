@@ -282,6 +282,38 @@ test('target pronouns are marked in visible curriculum copy, not in checker data
 })
 
 
+test('reflexive lessons explain the meaning, subject match and sentence order', () => {
+  const infinitives = lessons.find((lesson) => lesson.id === 88)
+  const pronouns = lessons.find((lesson) => lesson.id === 89)
+  const routines = lessons.find((lesson) => lesson.id === 90)
+  assert.ok(infinitives && pronouns && routines)
+
+  const cardGloss = (term) => pronouns.vocabulary.find((word) => word.spanish === term)?.english ?? ''
+  assert.match(cardGloss('me'), /yo.*speaker/iu)
+  assert.match(cardGloss('te'), /vos.*person addressed/iu)
+  assert.match(cardGloss('se'), /él.*ella.*usted/iu)
+  assert.match(cardGloss('nos'), /nosotros.*nosotras/iu)
+
+  const infinitiveCopy = infinitives.objectives.flatMap((objective) => objective.explanation).join(' ')
+  assert.match(infinitiveCopy, /action refers back to the person doing it/iu)
+  assert.match(infinitiveCopy, /-se.*attached to the end/iu)
+
+  const pronounCopy = pronouns.objectives.flatMap((objective) => objective.explanation).join(' ')
+  assert.match(pronounCopy, /\\[\\[yo\\]\\] → me.*\\[\\[vos\\]\\] → te.*se.*nos/iu)
+  assert.match(pronounCopy, /immediately before the conjugated verb/iu)
+
+  const routineCopy = routines.objectives.flatMap((objective) => objective.explanation).join(' ')
+  assert.match(routineCopy, /Primero,.*después.*finalmente/iu)
+  assert.match(routineCopy, /me acuesto.*nos acostamos/iu)
+
+  for (const lesson of [infinitives, pronouns, routines]) {
+    for (const objective of lesson.objectives) {
+      assert.ok(objective.explanation.length >= 3, lesson.title + ': separate definition, usage and reason into readable paragraphs')
+      assert.ok(objective.explanation.every((paragraph) => paragraph.trim()), lesson.title + ': explanation contains an empty paragraph')
+    }
+  }
+})
+
 test('practice includes recognition, typed recall, and contextual application in every lesson', () => {
   for (const lesson of lessons) {
     // The app treats an omitted mode as contextual application.
