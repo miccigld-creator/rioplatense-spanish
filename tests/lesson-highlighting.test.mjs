@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { lessons } from '../src/data.ts'
-import { getLessonAnswerTargetTerms, getLessonTargetTerms, splitLessonCopy } from '../src/lesson-highlighting.ts'
+import { getExerciseAnswerTargetTerms, getExerciseTargetTerms, getLessonAnswerTargetTerms, getLessonTargetTerms, getObjectiveTargetTerms, splitLessonCopy } from '../src/lesson-highlighting.ts'
 
 test('lesson target terms come from vocabulary entries and conjugation tables', () => {
   const ser = lessons.find((lesson) => lesson.title === 'SER')
@@ -74,4 +74,56 @@ test('target terms are matched as whole Unicode words, not substrings', () => {
     parts.filter((part) => part.highlighted).map((part) => part.text),
     ['ir'],
   )
+})
+
+
+test('objective highlighting is limited to the concept taught in that objective', () => {
+  const introduction = lessons.find((lesson) => lesson.id === 13)
+  assert.ok(introduction)
+  const [nameObjective, greetingObjective] = introduction.objectives
+  const nameTerms = getObjectiveTargetTerms(introduction, nameObjective)
+  const greetingTerms = getObjectiveTargetTerms(introduction, greetingObjective)
+
+  assert.ok(nameTerms.includes('me llamo'))
+  assert.ok(!nameTerms.includes('mucho gusto'))
+  assert.ok(greetingTerms.includes('mucho gusto'))
+  assert.ok(!greetingTerms.includes('me llamo'))
+
+  const alphabet = lessons.find((lesson) => lesson.id === 15)
+  assert.ok(alphabet)
+  const [letterObjective, spellingObjective] = alphabet.objectives
+  const letterTerms = getObjectiveTargetTerms(alphabet, letterObjective)
+  const spellingTerms = getObjectiveTargetTerms(alphabet, spellingObjective)
+
+  assert.ok(letterTerms.includes('eme'))
+  assert.ok(!letterTerms.includes('doble'))
+  assert.ok(spellingTerms.includes('doble'))
+})
+
+test('exercise highlighting uses only vocabulary present in its prompt, explanation or revealed clues', () => {
+  const alphabet = lessons.find((lesson) => lesson.id === 15)
+  assert.ok(alphabet)
+  const question = alphabet.exercises[0]
+  const terms = getExerciseTargetTerms(alphabet, question)
+
+  assert.ok(terms.includes('eme'))
+  assert.ok(!terms.includes('doble'))
+  assert.ok(!terms.includes('jota'))
+
+  const answerTerms = getExerciseAnswerTargetTerms(alphabet, question)
+  assert.ok(answerTerms.includes('m'))
+  assert.ok(!answerTerms.includes('j'))
+})
+
+test('single-letter answer vocabulary variants are available only for Spanish answers', () => {
+  const alphabet = lessons.find((lesson) => lesson.id === 15)
+  assert.ok(alphabet)
+  const question = alphabet.exercises[0]
+  const answerTerms = getExerciseAnswerTargetTerms(alphabet, question)
+  const parts = splitLessonCopy('m', answerTerms)
+  assert.deepEqual(parts.filter((part) => part.highlighted).map((part) => part.text), ['m'])
+
+  const promptTerms = getExerciseTargetTerms(alphabet, question)
+  const englishParts = splitLessonCopy('A person asks for a letter.', promptTerms)
+  assert.ok(englishParts.every((part) => !part.highlighted))
 })
