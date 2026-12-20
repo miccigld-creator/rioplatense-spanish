@@ -4,7 +4,7 @@ Updated: 2026-12-20
 Application version: 0.1.0
 Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
 Canonical branch: main (single-branch policy)
-Current implementation: latest canonical `main`; local test/build verification and browser QA still required.
+Current implementation: canonical `main` at `d4fcad2`; local test/build verification and browser QA still required.
 
 ## Latest lesson readability and reflexive-grammar pass — 2026-12-20
 
@@ -13,6 +13,7 @@ Current implementation: latest canonical `main`; local test/build verification a
 - Reflexive objectives use three short, separate paragraphs to distinguish definition, form/placement, and reason or contrast. Punctuation models sequence boundaries in routine examples.
 - Added regression coverage for the four glosses, the meaning of the `-se` infinitive ending, subject-to-pronoun mapping, word order, and paragraph structure.
 - Added global authoring standards requiring grammar explanations to answer what, who/when, how/where, and why in plain language.
+- Latest content commit: `d4fcad2` on `main`.
 - Verification status: GitHub content and tests have been updated, but local `npm.cmd run check` has not been run against this revision. Await the learner’s local test/build result; no deployment has been performed.
 
 ## Latest local verification feedback — 2026-12-20
