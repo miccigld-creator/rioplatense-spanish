@@ -5,7 +5,7 @@ import { ipaForSpanish } from './ipa.ts'
 import { checkAnswer, checkVocabularyAnswer } from './answer-check'
 import { emptyProgress, loadProgress, saveProgress, type LessonCheckpoint, type Progress, type ReviewItem } from './storage'
 import { getDueReviewItems, recordReviewResult, scheduleLessonReview } from './review'
-import { getLessonAnswerTargetTerms, getLessonTargetTerms, splitLessonCopy } from './lesson-highlighting'
+import { getExerciseAnswerTargetTerms, getExerciseTargetTerms, getLessonAnswerTargetTerms, getLessonTargetTerms, getObjectiveTargetTerms, splitLessonCopy } from './lesson-highlighting'
 import { CourseOutline } from './CourseOutline'
 import { getExerciseClues } from './exercise-clues'
 import { getLessonSequenceNumber, getNextAvailableLessonId, getOrderedLessonIds, isLessonUnlocked } from './curriculum'
@@ -26,12 +26,12 @@ function renderCopyWithTerms(copy: string, targetTerms: string[]) {
   ))
 }
 
-function renderLessonCopy(copy: string, lesson?: Lesson) {
-  return renderCopyWithTerms(copy, lesson ? getLessonTargetTerms(lesson) : [])
+function renderLessonCopy(copy: string, lesson?: Lesson, targetTerms?: string[]) {
+  return renderCopyWithTerms(copy, targetTerms ?? (lesson ? getLessonTargetTerms(lesson) : []))
 }
 
-function renderSpanishAnswer(copy: string, lesson?: Lesson) {
-  return renderCopyWithTerms(copy, lesson ? getLessonAnswerTargetTerms(lesson) : [])
+function renderSpanishAnswer(copy: string, lesson?: Lesson, targetTerms?: string[]) {
+  return renderCopyWithTerms(copy, targetTerms ?? (lesson ? getLessonAnswerTargetTerms(lesson) : []))
 }
 
 function renderPronunciation(copy: string) {
@@ -317,6 +317,9 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
   const exercise = currentExercises[Math.min(exerciseIndex, Math.max(currentExercises.length - 1, 0))]
   const isTest = stage === 'test'
   const exerciseClues = exercise ? getExerciseClues(isTest ? 'test' : 'practice', exercise) : []
+  const objectiveTargetTerms = objective ? getObjectiveTargetTerms(lesson, objective) : []
+  const exerciseTargetTerms = exercise ? getExerciseTargetTerms(lesson, exercise, exerciseClues.map((clue) => clue.text)) : []
+  const exerciseAnswerTargetTerms = exercise ? getExerciseAnswerTargetTerms(lesson, exercise) : []
 
   useEffect(() => {
     onCheckpointChange(lesson.id, {
@@ -444,10 +447,10 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
         <section className="lesson-stage-card">
           <div className="lesson-stage-kicker"><BookOpen size={17} /> OBJECTIVE {String(objectiveIndex + 1).padStart(2, '0')} / {String(lesson.objectives.length).padStart(2, '0')}</div>
           <h1>{renderLessonCopy(lesson.title, lesson)}</h1>
-          <h2>{renderLessonCopy(objective.title, lesson)}</h2>
+          <h2>{renderLessonCopy(objective.title, lesson, objectiveTargetTerms)}</h2>
           <div className="lesson-rule-copy">
             {objective.explanation.map((paragraph, index) => (
-              <p key={index}>{renderLessonCopy(paragraph, lesson)}</p>
+              <p key={index}>{renderLessonCopy(paragraph, lesson, objectiveTargetTerms)}</p>
             ))}
           </div>
           {objective.tableRows && lesson.table && (
@@ -485,10 +488,10 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               {objective.examples.map((example, index) => (
                 <div className="lesson-example" key={example.spanish + index}>
                   <div className="lesson-term-pronunciation">
-                    <strong>{renderLessonCopy(example.spanish, lesson)}</strong>
+                    <strong>{renderLessonCopy(example.spanish, lesson, objectiveTargetTerms)}</strong>
                     {renderPronunciation(example.spanish)}
                   </div>
-                  <span>{renderLessonCopy(example.english, lesson)}</span>
+                  <span>{renderLessonCopy(example.english, lesson, objectiveTargetTerms)}</span>
                 </div>
               ))}
             </div>
@@ -523,7 +526,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
           </div>
           <div className="practice-stage-track"><span style={{ width: exerciseProgress + '%' }} /></div>
           <div className="lesson-stage-kicker">{isTest ? 'MIXED TEST · OPTIONAL CLUES' : exercise.mode === 'recognize' ? 'RECOGNIZE THE CORRECT FORM' : exercise.mode === 'recall' ? 'RECALL WITHOUT LOOKING' : 'USE IT IN CONTEXT'}</div>
-          <h1 className="practice-question">{renderLessonCopy(exercise.prompt, lesson)}</h1>
+          <h1 className="practice-question">{renderLessonCopy(exercise.prompt, lesson, exerciseTargetTerms)}</h1>
           {exerciseClues.length > 0 && (
             <div className="practice-hint-wrap practice-clues-wrap">
               <button
@@ -540,7 +543,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                   {exerciseClues.slice(0, revealedClueCount).map((clue) => (
                     <li className="practice-clue" key={clue.level}>
                       <span>CLUE {clue.level}</span>
-                      <p>{renderLessonCopy(clue.text, lesson)}</p>
+                      <p>{renderLessonCopy(clue.text, lesson, exerciseTargetTerms)}</p>
                     </li>
                   ))}
                 </ol>
@@ -595,10 +598,10 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               {!feedback.correct && (
                 <div className="practice-correct-answer">
                   <span>Correct answer</span>
-                  <strong>{renderSpanishAnswer(feedback.expected, lesson)}</strong>
+                  <strong>{renderSpanishAnswer(feedback.expected, lesson, exerciseAnswerTargetTerms)}</strong>
                 </div>
               )}
-              <p>{renderLessonCopy(feedback.explanation, lesson)}</p>
+              <p>{renderLessonCopy(feedback.explanation, lesson, exerciseTargetTerms)}</p>
               {revealedClueCount > 0 && <p className="clue-use-note">Solved after using {revealedClueCount} clue{revealedClueCount === 1 ? '' : 's'}.</p>}
               <div className="practice-feedback-actions">
                 {!feedback.correct && <button className="secondary-button" onClick={retry}><RotateCcw size={17} /> Try again</button>}
