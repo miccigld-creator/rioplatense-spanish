@@ -29,8 +29,10 @@ const canonicalGlosses: Record<string, string> = {
   'sí': 'yes',
   'también': 'also / too',
   'tampoco': 'neither / not either',
-  'te': 'you (informal object / reflexive pronoun)',
-  'se': 'reflexive pronoun (third person / formal)',
+  'me': 'me / myself (with yo; points back to the speaker in reflexive verbs)',
+  'te': 'you / yourself (with vos; points back to the person addressed)',
+  'se': 'himself / herself / yourself formal (with él, ella or usted)',
+  'nos': 'us / ourselves (with nosotros or nosotras)',
   'hay': 'there is / there are',
 
   // Forms that are easily confused in writing.
