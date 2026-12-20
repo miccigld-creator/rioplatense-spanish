@@ -62,7 +62,7 @@ const initialLessons: Lesson[] = [
 
       },
       {
-        title: 'Refer to one person',
+        title: 'Use él, ella and usted for one person',
         explanation: [
           'Use [[él]] for a man and [[ella]] for a woman.',
           '[[Usted]] is the formal or respectful singular form of [[you]]. Use [[vos]] for informal conversation in Buenos Aires.',
@@ -716,7 +716,7 @@ const initialLessons: Lesson[] = [
         tableRows: [3, 4, 5],
       },
       {
-        title: 'Talk about everyday activities',
+        title: 'Describe everyday activities with regular -AR verbs',
         explanation: [
           'The same endings work with regular verbs such as trabajar, estudiar and comprar.',
           'Use the infinitive to name the action and the conjugated form to say who does it: trabajo, trabajás, trabajamos.',
