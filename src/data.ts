@@ -129,7 +129,7 @@ const initialLessons: Lesson[] = [
     id: 2,
     objectives: [
       {
-        title: 'Learn the singular forms',
+        title: 'Use SER with singular subjects',
         explanation: [
           'SER changes according to the subject.',
           'Learn these singular forms together: [[yo]] soy, [[vos]] sos, and [[él]] / [[ella]] / usted es.',
@@ -137,7 +137,7 @@ const initialLessons: Lesson[] = [
         tableRows: [0, 1, 2],
       },
       {
-        title: 'Learn the plural forms',
+        title: 'Use SER with plural subjects',
         explanation: [
           'Use somos with nosotros or nosotras.',
           'Use son with ustedes and ellos or ellas.',
@@ -202,7 +202,7 @@ const initialLessons: Lesson[] = [
     id: 3,
     objectives: [
       {
-        title: 'Learn the singular forms',
+        title: 'Use ESTAR with singular subjects',
         explanation: [
           'ESTAR changes according to the subject.',
           'Match estoy with [[yo]], estás with [[vos]], and está with [[él]] / [[ella]] / usted. Keep the written accents in estás and está.',
@@ -210,7 +210,7 @@ const initialLessons: Lesson[] = [
         tableRows: [0, 1, 2],
       },
       {
-        title: 'Learn the plural forms',
+        title: 'Use ESTAR with plural subjects',
         explanation: [
           'Use estamos with nosotros or nosotras.',
           'Use están with ustedes and ellos or ellas.',
@@ -274,7 +274,7 @@ const initialLessons: Lesson[] = [
     id: 4,
     objectives: [
       {
-        title: 'Learn the singular forms',
+        title: 'Choose IR forms for singular subjects',
         explanation: [
           'IR is irregular. Learn its singular forms as a set: voy, vas, va.',
           'They match [[yo]], [[vos]], and [[él]] / [[ella]] / usted.',
@@ -282,7 +282,7 @@ const initialLessons: Lesson[] = [
         tableRows: [0, 1, 2],
       },
       {
-        title: 'Learn the plural forms',
+        title: 'Choose IR forms for plural subjects',
         explanation: [
           'Use vamos with nosotros or nosotras.',
           'Use van with ustedes and ellos or ellas.',
@@ -290,7 +290,7 @@ const initialLessons: Lesson[] = [
         tableRows: [3, 4, 5],
       },
       {
-        title: 'Build a destination phrase',
+        title: 'Name a destination with IR + a',
         explanation: [
           'For a destination, use IR + [[a]] + place: voy [[a]] casa, vas [[a]] Argentina.',
           'Before a masculine noun with el, [[a]] + el contracts to [[al]]: [[al]] trabajo.',
@@ -348,7 +348,7 @@ const initialLessons: Lesson[] = [
     id: 5,
     objectives: [
       {
-        title: 'Learn the singular forms',
+        title: 'Use TENER with singular subjects',
         explanation: [
           'TENER means to have.',
           'Learn its singular forms together: [[yo]] tengo, [[vos]] tenés, and [[él]] / [[ella]] / usted tiene.',
@@ -356,7 +356,7 @@ const initialLessons: Lesson[] = [
         tableRows: [0, 1, 2],
       },
       {
-        title: 'Learn the plural forms',
+        title: 'Use TENER with plural subjects',
         explanation: [
           'Use tenemos with nosotros or nosotras.',
           'Use tienen with ustedes and ellos or ellas.',
