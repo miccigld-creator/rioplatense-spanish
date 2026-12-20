@@ -159,13 +159,13 @@ const initialLessons: Lesson[] = [
       { id: 'l02-test-03', mode: 'apply', prompt: 'Translate: “They are artists.”', answers: ['son artistas', 'ellos son artistas', 'ellas son artistas'], explanation: 'Ellos and ellas both take son. Artista has the same form for men and women.' },
     ],
     title: 'SER',
-    tableHeaders: { left: 'person word', right: 'SER FORM' },
+    tableHeaders: { left: 'PERSON WORD', right: 'SER FORM' },
     subtitle: 'Identity, profession and origin',
     category: 'Core verbs',
     duration: '10 min',
-    intro: 'SER describes identity, profession, origin and defining characteristics. It is one of the two main Spanish verbs translated as “to be”.',
+    intro: 'SER tells who someone is, their job, where they come from and other defining information. English uses “to be” for both SER and ESTAR, so learn when Spanish uses each one.',
     ruleTitle: 'SER verb forms',
-    rule: 'Use SER for what someone or something is. Professions normally do not take an article after SER: Soy diseñador, not Soy el diseñador, when you simply mean “I am a designer”. For many nouns ending in a vowel, add -s to make the plural: amigo → amigos.',
+    rule: 'Use SER to say who someone is or what job they do. For a job, say soy diseñador (“I am a designer”); do not put un or una before the job word. For many words ending in a vowel, add -s to talk about more than one: amigo → amigos.',
     table: [
       { person: '[[yo]]', form: 'soy' },
       { person: '[[vos]]', form: 'sos' },
@@ -191,7 +191,7 @@ const initialLessons: Lesson[] = [
     exercises: [
 { id: 'l02-practice-01', mode: 'recognize', prompt: 'Complete: “[[Vos]] ___ argentino.”', choices: ['sos', 'soy', 'es', 'son'], answers: ['sos'], explanation: 'The [[vos]] form of SER is sos.' },
       { id: 'l02-practice-02', mode: 'recall', prompt: 'Write the [[vos]] form of SER.', answers: ['sos'], explanation: '[[Vos]] takes sos.' },
-            { id: 'l02-practice-03', prompt: 'At a first meeting, tell someone that you are a designer.', hint: 'A profession after SER normally has no article.', answers: ['soy diseñador', 'yo soy diseñador', 'soy diseñadora', 'yo soy diseñadora'], explanation: 'Soy is the [[yo]] form of SER. Use diseñador for a man and diseñadora for a woman.' },
+            { id: 'l02-practice-03', prompt: 'At a first meeting, tell someone that you are a designer.', hint: 'Say soy + the job word. Do not put un or una before the job word.', answers: ['soy diseñador', 'yo soy diseñador', 'soy diseñadora', 'yo soy diseñadora'], explanation: 'Soy is the [[yo]] form of SER. Use diseñador for a man and diseñadora for a woman.' },
       { id: 'l02-practice-04', prompt: 'Translate: “You are Argentine.”', hint: 'Use [[vos]] and the Argentine form of SER.', answers: ['vos sos argentino', 'sos argentino', 'vos sos argentina', 'sos argentina'], explanation: '[[Vos]] takes sos. Argentine nationality changes with the person: argentino or argentina.' },
       { id: 'l02-practice-05', prompt: 'Translate: “We are friends.”', answers: ['somos amigos', 'nosotros somos amigos', 'somos amigas', 'nosotras somos amigas'], explanation: 'Nosotros takes somos. Use amigos for a masculine or mixed group, amigas for an all-feminine group.' },
       { id: 'l02-practice-06', prompt: 'Translate: “She is an artist.”', answers: ['ella es artista', 'es artista'], explanation: '[[Ella]] takes es. Artista has the same form for men and women.' },
@@ -232,7 +232,7 @@ const initialLessons: Lesson[] = [
       { id: 'l03-test-03', mode: 'apply', prompt: 'Translate: “We are at home.”', answers: ['estamos en casa', 'nosotros estamos en casa', 'nosotras estamos en casa'], explanation: 'Nosotros / nosotras takes estamos. The natural phrase is en casa.' },
     ],
     title: 'ESTAR',
-    tableHeaders: { left: 'person word', right: 'ESTAR FORM' },
+    tableHeaders: { left: 'PERSON WORD', right: 'ESTAR FORM' },
     subtitle: 'Location and temporary states',
     category: 'Core verbs',
     duration: '10 min',
@@ -251,7 +251,7 @@ const initialLessons: Lesson[] = [
       { spanish: 'Estoy ocupado.', english: 'I am busy.' },
       { spanish: '¿[[Vos]] estás cansada?', english: 'Are you tired? (to a woman)' },
       { spanish: '[[Ella]] está ocupada.', english: 'She is busy.' },
-      { spanish: 'Están acá.', english: 'They are here.' },
+      { spanish: 'Están en Buenos Aires.', english: 'They are in Buenos Aires.' },
     ],
     vocabulary: [
       { spanish: 'cansado / cansada', english: 'tired', symbol: '😴', color: 'blue' },
@@ -299,18 +299,18 @@ const initialLessons: Lesson[] = [
       },
     ],
     testExercises: [
-      { id: 'l04-test-01', mode: 'recognize', prompt: 'Which phrase is correct for “to the workplace”?', choices: ['al trabajo', 'a el trabajo', 'a la trabajo', 'el trabajo a'], answers: ['al trabajo'], explanation: 'The preposition [[a]] and masculine article el contract to [[al]].' },
+      { id: 'l04-test-01', mode: 'recognize', prompt: 'Which phrase is correct for “to the workplace”?', choices: ['al trabajo', 'a el trabajo', 'a la trabajo', 'el trabajo a'], answers: ['al trabajo'], explanation: 'The short word [[a]] joins el to make [[al]] before a masculine noun.' },
       { id: 'l04-test-02', mode: 'recall', prompt: 'Write the ustedes form of IR.', answers: ['van'], explanation: 'Ustedes takes van.' },
       { id: 'l04-test-03', mode: 'apply', prompt: 'A friend asks where your group is heading. Answer: “We are going home.”', answers: ['vamos a casa', 'nosotros vamos a casa', 'nosotras vamos a casa'], explanation: 'Use vamos for nosotros / nosotras. The destination phrase is a casa; keep the preposition a.' },
     ],
     title: 'IR',
-    tableHeaders: { left: 'person word', right: 'IR FORM' },
+    tableHeaders: { left: 'PERSON WORD', right: 'IR FORM' },
     subtitle: 'Movement and destinations',
     category: 'Core verbs',
     duration: '8 min',
     intro: 'IR means “to go”. It is irregular, so learn its forms as a set. To name a destination, use IR + [[A]] + place.',
     ruleTitle: 'IR verb forms',
-    rule: 'The preposition [[a]] means “to” when giving a destination. Say Voy [[a]] Argentina and Vamos [[a]] Buenos Aires. Do not omit the [[a]].',
+    rule: 'The short word [[a]] means “to” when you say where someone is going. Say Voy [[a]] Argentina and Vamos [[a]] Buenos Aires. Do not omit the [[a]].',
     table: [
       { person: '[[yo]]', form: 'voy' },
       { person: '[[vos]]', form: 'vas' },
@@ -369,7 +369,7 @@ const initialLessons: Lesson[] = [
           'Use TENER for possession and everyday expressions such as tener hambre, tener sed, and tener sueño.',
           'Spanish says have hunger; English says I am hungry. Learn the Spanish expression rather than translating it word for word.',
         ],
-        examples: [{ spanish: 'Tengo hambre.', english: 'I am hungry.' }, { spanish: 'Tenés sed.', english: 'You are thirsty.' }, { spanish: 'Tenemos tiempo.', english: 'We have time.' }, { spanish: '[[Ella]] tiene familia.', english: 'She has family.' }],
+        examples: [{ spanish: 'Tengo hambre.', english: 'I am hungry.' }, { spanish: 'Tenés sed.', english: 'You are thirsty.' }, { spanish: 'Tenemos tiempo.', english: 'We have time.' }, { spanish: '[[Ella]] tiene sueño.', english: 'She is sleepy.' }],
       },
     ],
     testExercises: [
@@ -380,7 +380,7 @@ const initialLessons: Lesson[] = [
       { id: 'l05-test-05', mode: 'apply', prompt: 'Translate: “We are friends and we have time.”', answers: ['somos amigos y tenemos tiempo', 'nosotros somos amigos y tenemos tiempo', 'somos amigas y tenemos tiempo', 'nosotras somos amigas y tenemos tiempo'], explanation: 'Use somos for identity and tenemos for possession.' },
     ],
     title: 'TENER',
-    tableHeaders: { left: 'person word', right: 'TENER FORM' },
+    tableHeaders: { left: 'PERSON WORD', right: 'TENER FORM' },
     subtitle: 'Possession and everyday needs',
     category: 'Core verbs',
     duration: '10 min',
@@ -406,7 +406,7 @@ const initialLessons: Lesson[] = [
       { spanish: 'sed', english: 'thirst', symbol: '🥛', color: 'blue' },
       { spanish: 'sueño', english: 'sleepiness', symbol: '🌙', color: 'sage' },
       { spanish: 'tiempo', english: 'time', symbol: '⏳', color: 'clay' },
-      { spanish: 'la familia', english: 'the family', symbol: '👨‍👩‍👧', color: 'blue' },
+      
     ],
     exercises: [
 { id: 'l05-practice-01', mode: 'recognize', prompt: 'Complete: “[[Vos]] ___ sed.”', choices: ['tenés', 'tengo', 'tiene', 'tienen'], answers: ['tenés'], explanation: 'The [[vos]] form of TENER is tenés.' },
@@ -497,14 +497,14 @@ const initialLessons: Lesson[] = [
       { id: 'l06-practice-02', mode: 'recall', prompt: 'Write the plural form of “el libro”.', answers: ['los libros'], explanation: 'Libro ends in a vowel, so add -s and use the plural article los.' },
       { id: 'l06-practice-03', mode: 'apply', prompt: 'At a café, politely order one coffee.', answers: ['un café por favor'], explanation: 'Use un with the masculine noun café. Por favor makes the request polite.' },
       { id: 'l06-practice-04', mode: 'recognize', prompt: 'Which phrase means “some tables”?', choices: ['unas mesas', 'unos mesas', 'una mesas', 'las mesa'], answers: ['unas mesas'], explanation: 'Mesas is feminine plural, so use unas for “some”.' },
-      { id: 'l06-practice-05', mode: 'recognize', prompt: 'Choose the correct singular phrase for “the water”.', choices: ['el agua', 'la agua', 'los agua', 'el aguas'], answers: ['el agua'], explanation: 'Agua is feminine, but the definite article el is used immediately before this singular noun because it begins with stressed /a/. The noun is not masculine.' },
-      { id: 'l06-practice-06', mode: 'recognize', prompt: 'At a café, which singular indefinite article form is preferred for one serving of water?', choices: ['un agua', 'una agua', 'unos agua', 'unas aguas'], answers: ['un agua'], explanation: 'Un agua is the preferred form in common contemporary usage. Una agua is also grammatically accepted, but less common. The noun remains feminine; the café context implies one serving of water.' },
+      { id: 'l06-practice-05', mode: 'recognize', prompt: 'Choose the correct singular phrase for “the water”.', choices: ['el agua', 'la agua', 'los agua', 'el aguas'], answers: ['el agua'], explanation: 'Agua is feminine, but the word el or la el is used immediately before this singular noun because it begins with stressed /a/. The noun is not masculine.' },
+      { id: 'l06-practice-06', mode: 'recognize', prompt: 'At a café, which singular word un or una form is preferred for one serving of water?', choices: ['un agua', 'una agua', 'unos agua', 'unas aguas'], answers: ['un agua'], explanation: 'Un agua is the preferred form in common contemporary usage. Una agua is also grammatically accepted, but less common. The noun remains feminine; the café context implies one serving of water.' },
     ],
     testExercises: [
-      { id: 'l06-test-01', mode: 'recognize', prompt: 'Choose the correct definite article for ciudad.', choices: ['la ciudad', 'el ciudad', 'las ciudad', 'los ciudad'], answers: ['la ciudad'], explanation: 'Ciudad is feminine singular. Its ending is a reminder that noun gender must be learned with the noun.' },
+      { id: 'l06-test-01', mode: 'recognize', prompt: 'Choose the correct word el or la for ciudad.', choices: ['la ciudad', 'el ciudad', 'las ciudad', 'los ciudad'], answers: ['la ciudad'], explanation: 'Ciudad is feminine singular. Its ending is a reminder that noun gender must be learned with the noun.' },
       { id: 'l06-test-02', mode: 'recall', prompt: 'Write the plural form of “la estación”.', answers: ['las estaciones'], explanation: 'Estación ends in a consonant, so add -es and use las.' },
       { id: 'l06-test-03', mode: 'recall', prompt: 'Write the plural form of “el lápiz”.', answers: ['los lápices'], explanation: 'A noun ending in z changes z to c before -es: lápiz becomes lápices.' },
-      { id: 'l06-test-04', mode: 'apply', prompt: 'At the station, label one city on a map as “the city”.', answers: ['la ciudad'], explanation: 'Ciudad is feminine singular, so use the definite article la.' },
+      { id: 'l06-test-04', mode: 'apply', prompt: 'At the station, label one city on a map as “the city”.', answers: ['la ciudad'], explanation: 'Ciudad is feminine singular, so use the word el or la la.' },
       { id: 'l06-test-05', mode: 'recognize', prompt: 'Choose the correct plural phrase for “the waters”.', choices: ['las aguas', 'los aguas', 'las agua', 'el aguas'], answers: ['las aguas'], explanation: 'The plural article is las because agua remains feminine.' },
     ],
     takeaway: 'Learn every noun with its article. Match both the article and the noun to singular or plural.',
@@ -608,13 +608,13 @@ const initialLessons: Lesson[] = [
     duration: '10 min',
     intro: 'Use question words to ask for information, and put no directly before a verb form that matches the person to make a negative sentence.',
     ruleTitle: 'Build a clear question or negative',
-    rule: 'Yes/no questions often use the same basic word order as a statement, with question intonation in speech and opening/closing question marks in writing. For a negative statement, place no immediately before the verb form that matches the person.',
+    rule: 'A yes/no question often uses the same word order as a statement. When speaking, your voice shows that it is a question; in writing, use an opening inverted question mark and a closing question mark. To make a statement negative, put no immediately before the verb form that matches the person.',
     objectives: [
       {
         title: 'Ask yes/no questions',
         explanation: [
-          'A yes/no question can keep the familiar verb and subject order: ¿Tenés tiempo? Intonation marks it as a question; the pitch contour varies by speaker, emphasis and context, so do not rely on one fixed rise.',
-          'In writing, Spanish uses an opening inverted question mark and a closing question mark. The question mark does not change the verb form.',
+          'A yes/no question can keep the same word order as a statement: ¿Tenés tiempo? When you speak, your voice helps show that it is a question. The voice pattern can vary, so do not rely on one fixed rise.',
+          'In writing, put ¿ at the beginning and ? at the end of a question. The marks do not change the verb form.',
         ],
         examples: [
           { spanish: '¿Estás en casa?', english: 'Are you at home?' },
@@ -625,7 +625,7 @@ const initialLessons: Lesson[] = [
         title: 'Choose the right question word',
         explanation: [
           'Use qué for what, quién for who, dónde for where, cuándo for when, and cómo for how.',
-          'Use por qué to ask why. question words keep their written accent in both direct and indirect questions; the accent distinguishes interrogative qué from the joining word que.',
+          'Use por qué to ask why. Keep the written accent in question words such as qué, quién, dónde, cuándo and cómo. The accent helps distinguish a question word such as qué from que, which joins parts of a sentence.',
         ],
         examples: [
           { spanish: '¿Qué tenés?', english: 'What do you have?' },
@@ -688,8 +688,8 @@ const initialLessons: Lesson[] = [
     duration: '11 min',
     intro: 'Regular -AR verbs use a predictable set of present-tense endings. In Buenos Aires, the informal singular [[vos]] form ends in -ás.',
     ruleTitle: 'Present tense of regular -AR verbs',
-    rule: 'Remove -ar from the base form and add the present-tense ending: -o, -ás, -a, -amos, -an. The [[vos]] form is hablás, trabajás, estudiás; do not use the [[tú]] form for this course.',
-    tableHeaders: { left: 'person word', right: 'HABLAR FORM' },
+    rule: 'A base form is the form shown on a vocabulary card, before it changes to fit a person: hablar. To use it in a sentence, remove -ar and add an ending: -o, -ás, -a, -amos or -an. With [[vos]], use hablás, trabajás and estudiás; do not use the [[tú]] form in this course.',
+    tableHeaders: { left: 'PERSON WORD', right: 'HABLAR FORM' },
     table: [
       { person: '[[yo]]', form: 'hablo' },
       { person: '[[vos]]', form: 'hablás' },
@@ -703,7 +703,7 @@ const initialLessons: Lesson[] = [
         title: 'Use the -AR forms for one person',
         explanation: [
           'Start with the base form hablar, remove -ar, and add -o for [[yo]], -ás for [[vos]], and -a for [[él]], [[ella]] or usted.',
-          'The middle part of the verb stays the same in these forms. Learn the accent in the [[vos]] ending: hablás, not hablas.',
+          'The middle part of the verb stays the same in these forms. Keep the accent in the [[vos]] ending: hablás, not hablas.',
         ],
         tableRows: [0, 1, 2],
       },
@@ -711,7 +711,7 @@ const initialLessons: Lesson[] = [
         title: 'Use the -AR forms for a group',
         explanation: [
           'Use -amos with nosotros or nosotras. Use -an with ustedes and ellos or ellas.',
-          'The person word is often omitted when the verb ending already makes the subject clear: Hablamos español.',
+          'You can often leave out the person word when the verb ending already shows who is speaking: Hablamos español.',
         ],
         tableRows: [3, 4, 5],
       },
@@ -783,7 +783,7 @@ const initialLessons: Lesson[] = [
     ],
     objectives: [
       {
-        title: 'change the verb to match the person regular -ER verbs',
+        title: 'Use the -ER forms for each person',
         explanation: [
           'Start with the base form comer, remove -er, and add -o, -és, -e, -emos or -en to match the person.',
           'With [[vos]], the ending is -és: comés. The nosotros form is comemos, without a change in the middle vowel.',
@@ -795,7 +795,7 @@ const initialLessons: Lesson[] = [
         ],
       },
       {
-        title: 'change the verb to match the person regular -IR verbs',
+        title: 'Use the -IR forms for each person',
         explanation: [
           'Start with the base form vivir, remove -ir, and add -o, -ís, -e, -imos or -en to match the person.',
           'The local [[vos]] form is vivís. Nosotros uses vivimos, while ustedes and ellos / ellas use viven.',
@@ -809,7 +809,7 @@ const initialLessons: Lesson[] = [
       {
         title: 'Use regular verbs in context',
         explanation: [
-          'The verb ending often shows who is speaking, so you can leave out the person word: Como en casa; vivimos acá.',
+          'The verb ending often shows who is speaking, so you can leave out the person word: Como en casa; vivimos en Buenos Aires.',
           'Use the same pattern with other regular verbs such as beber and aprender. The base form names the action; the verb form that matches the person places it in a sentence.',
         ],
         examples: [
