@@ -1084,7 +1084,7 @@ const lessonStoryBeats: Record<number, string> = {
   98: "Your manager prepares next week's work schedule. You say which days you work and when the next meeting is.",
   99: "At the end of the week, you tell Ana what you normally do on weekdays and Sundays.",
   100: "On your last day of the course, Ana asks about your work, routine and plans. You have a longer conversation using the Spanish you have learned.",
-}
+};
 
 function buildLesson(draft: Draft): Lesson {
   const story = lessonStoryBeats[draft.id]
