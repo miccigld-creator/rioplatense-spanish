@@ -432,7 +432,7 @@ const initialLessons: Lesson[] = [
         title: 'Choose el, la, los or las for a specific thing',
         explanation: [
           'Use el before a masculine noun and la before a feminine noun when talking about a specific thing: el libro, la mesa.',
-          'The masculine or feminine group a noun belongs to is part of its grammar. It does not tell you whether a thing is male or female. Some endings are useful clues, but learn each noun with its article. Agua is a special case: because its first a is strongly pronounced, use el agua (not la agua). Agua is still feminine, so the describing word stays feminine: el agua fría and las aguas frías. When another word comes between the article and agua, use la: la misma agua.',
+          'The masculine or feminine group a noun belongs to is part of its grammar. It does not tell you whether a thing is male or female. Some endings are useful clues, but learn each noun with its article. Use el before singular agua because its first a is pronounced strongly at the start of the word. Agua is still feminine, so the describing word stays feminine: el agua fría and las aguas frías. When another word comes between the article and agua, use la: la misma agua.',
         ],
         examples: [
           { spanish: 'el libro', english: 'the book' },
@@ -446,7 +446,7 @@ const initialLessons: Lesson[] = [
         title: 'Change a noun from one thing to more than one',
         explanation: [
           'Use los before more than one masculine noun and las before more than one feminine noun. The article and noun both show that you mean more than one.',
-          'For many nouns ending in a vowel, add -s: libro → libros. For many nouns ending in a consonant, add -es: ciudad → ciudades. For a noun ending in z, change z to c before adding -es: lápiz → lápices.',
+          'For nouns ending in a vowel, add -s (libro → libros). For nouns ending in a consonant, add -es (ciudad → ciudades). For nouns ending in z, change z to c before adding -es: lápiz → lápices.',
         ],
         examples: [
           { spanish: 'los libros', english: 'the books' },
@@ -459,7 +459,7 @@ const initialLessons: Lesson[] = [
         title: 'Use un, una, unos or unas to introduce something',
         explanation: [
           'Use un before a masculine noun and una before a feminine noun when introducing one thing: un libro, una mesa.',
-          'Use unos or unas before a group: unos libros, unas mesas. Choose the form that matches the noun’s masculine or feminine group.',
+          'Use un before agua because the first a is pronounced strongly at the start of the word. Agua remains feminine; in a café request, un agua means one serving of water. Use unos or unas before a group: unos libros, unas mesas. Choose the form that matches the noun’s masculine or feminine group.',
         ],
         examples: [
           { spanish: 'un café', english: 'a coffee' },
