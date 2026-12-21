@@ -78,7 +78,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
       ],
       examples: [
         ["Martina: ¿Cómo se escribe tu apellido?", "Martina: How do you spell your surname?"],
-        ["Se escribe M-A-S-S-A.", "It is spelled M-A-S-S-A."],
+        ["Se escribe el apellido Massa: M-A-S-S-A.", "The surname Massa is spelled M-A-S-S-A."],
       ],
     },
     {
@@ -88,7 +88,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
         "Use [[con doble erre]] for RR, as in Herrera. R is the written letter; [[erre]] is its spoken name. The word [[doble]] means writing it twice, side by side.",
       ],
       examples: [
-        ["Se escribe M-A-S-S-A, con doble ese.", "It is spelled M-A-S-S-A, with a double S."],
+        ["Massa: M-A-S-S-A, con doble ese.", "Massa: M-A-S-S-A, with a double S."],
         ["Herrera: H-E-R-R-E-R-A, con doble erre.", "Herrera: H-E-R-R-E-R-A, with a double R."],
       ],
     },
