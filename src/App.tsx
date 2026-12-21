@@ -574,7 +574,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
             <span>{exerciseProgress}%</span>
           </div>
           <div className="practice-stage-track"><span style={{ width: exerciseProgress + '%' }} /></div>
-          <div className="lesson-stage-kicker">{isTest ? 'MIXED TEST · OPTIONAL CLUES' : exercise.mode === 'recognize' ? 'RECOGNIZE THE CORRECT FORM' : exercise.mode === 'build' ? 'BUILD FROM THE WORD BANK' : exercise.mode === 'recall' ? 'RECALL WITHOUT LOOKING' : 'USE IT IN CONTEXT'}</div>
+          <div className="lesson-stage-kicker">{isTest ? (exercise.mode === 'build' ? 'MIXED TEST · BUILD FROM THE WORD BANK' : 'MIXED TEST · OPTIONAL CLUES') : exercise.mode === 'recognize' ? 'RECOGNIZE THE CORRECT FORM' : exercise.mode === 'build' ? 'BUILD FROM THE WORD BANK' : exercise.mode === 'recall' ? 'RECALL WITHOUT LOOKING' : 'USE IT IN CONTEXT'}</div>
           <h1 className="practice-question">{renderLessonCopy(exercise.prompt, lesson, exerciseTargetTerms)}</h1>
           {exerciseClues.length > 0 && (
             <div className="practice-hint-wrap practice-clues-wrap">
