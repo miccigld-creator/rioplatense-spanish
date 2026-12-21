@@ -178,6 +178,7 @@ test('high-risk lesson scenarios match the objective and its application answer'
   const cases = [
     { id: 12, objective: 1, scenario: /greet them when you arrive|say goodbye when you leave/iu, answer: 'hola' },
     { id: 13, objective: 1, scenario: /tell them your name with soy|first meet/iu, answer: 'soy ana' },
+    { id: 15, objective: 1, scenario: /initials M-A|spell the initials/iu, answer: 'eme, a' },
     { id: 21, objective: 1, scenario: /shared book collection|our book/iu, answer: 'nuestro libro' },
     { id: 25, objective: 1, scenario: /thank the server|attention/iu, answer: 'disculpá' },
     { id: 34, objective: 1, scenario: /bathrooms|where they are/iu, answer: '¿dónde están los baños?' },
