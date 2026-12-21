@@ -393,6 +393,51 @@ test('nationality vocabulary specifies gender when Spanish forms change', () => 
     'Do not combine masculine and feminine forms behind one gender-neutral English prompt.')
 })
 
+test('application prompts remove ambiguity about perspective, gender and required details', () => {
+  const exercise = (lessonId, exerciseId, phase = 'exercises') => {
+    const lesson = lessons.find((item) => item.id === lessonId)
+    assert.ok(lesson, 'Missing lesson ' + lessonId)
+    const item = lesson[phase].find((candidate) => candidate.id === exerciseId)
+    assert.ok(item, 'Missing exercise ' + exerciseId)
+    return item
+  }
+
+  assert.match(exercise(1, 'l01-test-02', 'testExercises').prompt, /formal singular/iu)
+  assert.deepEqual(
+    exercise(2, 'l02-test-03', 'testExercises').answers,
+    ['son artistas', 'ellos son artistas'],
+    'A mixed group cannot be referred to with ellas.',
+  )
+  assert.match(exercise(2, 'l02-practice-04').prompt, /addressing them as \\[\\[vos\\]\\]/u)
+  assert.match(exercise(3, 'l03-practice-06').prompt, /“You are happy today”/u)
+  assert.match(exercise(4, 'l04-practice-04').prompt, /Argentina/iu)
+  assert.match(exercise(4, 'l04-practice-05').prompt, /addressing her as \\[\\[vos\\]\\]/u)
+  assert.match(exercise(5, 'l05-practice-04').prompt, /“You are thirsty”/u)
+  assert.match(exercise(5, 'l05-test-03', 'testExercises').prompt, /designer.*Buenos Aires/iu)
+  assert.match(exercise(5, 'l05-test-04', 'testExercises').prompt, /“You are going home and you are thirsty”/u)
+  assert.match(exercise(8, 'l08-test-03', 'testExercises').prompt, /“What do you have”/u)
+  assert.match(exercise(9, 'l09-test-03', 'testExercises').prompt, /“You work downtown today”/u)
+  assert.match(exercise(10, 'l10-test-03', 'testExercises').prompt, /“Where do you live”/u)
+
+  assert.match(exercise(22, 'l22-practice-03').prompt, /grandfather and grandmother/iu)
+  assert.match(exercise(28, 'l28-test-02', 'testExercises').prompt, /feminine form médica/iu)
+  assert.match(exercise(67, 'l67-practice-03').prompt, /phrase.*a small house/iu)
+  assert.match(exercise(70, 'l70-test-02', 'testExercises').prompt, /mixed-gender group/iu)
+  assert.match(exercise(71, 'l71-practice-03').prompt, /friend/iu)
+  assert.match(exercise(71, 'l71-test-02', 'testExercises').prompt, /your friend/iu)
+  assert.match(exercise(72, 'l72-practice-03').prompt, /group includes men and women/iu)
+  assert.match(exercise(73, 'l73-practice-03').prompt, /Ask a friend/iu)
+  assert.doesNotMatch(exercise(73, 'l73-practice-03').hint, /reunión/iu)
+  assert.match(exercise(73, 'l73-practice-03').hint, /cumpleaños/iu)
+  assert.match(exercise(79, 'l79-test-02', 'testExercises').prompt, /the neighborhood/iu)
+  assert.match(exercise(83, 'l83-test-02', 'testExercises').prompt, /need to find the square/iu)
+  assert.doesNotMatch(exercise(87, 'l87-practice-03').hint, /Sundays/iu)
+  assert.match(exercise(96, 'l96-practice-03').prompt, /you and your friend.*together/iu)
+
+  assert.doesNotMatch(exercise(23, 'l23-practice-03').hint, /his or her|your/iu)
+  assert.match(exercise(23, 'l23-practice-03').hint, /mi/iu)
+})
+
 test('early lessons explain short grammar words before using technical labels', () => {
   const get = (id) => lessons.find((lesson) => lesson.id === id)
   assert.ok(get(17)?.rule.includes('Some nationality words change depending on the person'))
