@@ -618,7 +618,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                           setAnswer(nextIndexes.map((index) => exercise.wordBank?.[index] ?? '').join(' '))
                         }}
                       >
-                        {exercise.wordBank?.[bankIndex]} <X size={13} />
+                        {renderLessonCopy(exercise.wordBank?.[bankIndex] ?? '', lesson, exerciseTargetTerms)} <X size={13} />
                       </button>
                     ))}
                   </div>
@@ -635,13 +635,13 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                           setAnswer(nextIndexes.map((bankIndex) => exercise.wordBank?.[bankIndex] ?? '').join(' '))
                         }}
                       >
-                        {word}
+                        {renderLessonCopy(word, lesson, exerciseTargetTerms)}
                       </button>
                     ))}
                   </div>
                   <div className="word-build-footer">
                     <span>Tap a selected word to remove it.</span>
-                    <button type="button" className="word-build-clear" onClick={() => setAnswer('')} disabled={!buildAnswerReady}>Clear</button>
+                    <button type="button" className="word-build-clear" onClick={() => setAnswer('')} disabled={!answer.trim()}>Clear</button>
                   </div>
                 </div>
               ) : exercise.mode === 'recognize' ? (
