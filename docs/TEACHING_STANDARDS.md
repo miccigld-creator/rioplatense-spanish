@@ -29,6 +29,21 @@ The target pattern for new lessons is:
 
 Do not make the learner wait until the end of a long lesson to use the concept just explained.
 
+## 2b. Progressive exercise difficulty across A1
+
+Difficulty must follow the learner-facing course order, not numeric lesson IDs. The same grammar and vocabulary goals remain in the curriculum; only the way learners are asked to retrieve and produce them changes.
+
+- **Early A1 (course sequence 1–20):** begin with recognition, choosing a single word, and recalling one word or a short phrase. Use a small word bank to build short expressions. Do not ask learners to translate or independently write complete English sentences in Spanish.
+- **Guided construction (sequence 21–60):** continue building contextual answers from a small bank of words or natural word chunks. Both practice and mixed tests use this support for sentence-level tasks. Keep banks focused: normally 3–8 options, with every correct word available and a small number of plausible distractors drawn from current or earlier material.
+- **Consolidation (sequence 61–80):** keep guided word-bank construction in practice, but begin requiring short independent answers in mixed tests. The independent task must use vocabulary and patterns already taught.
+- **Independent A1 production (sequence 81–100):** practise and test short independent answers in familiar contexts. Reuse the same Buenos Aires vocabulary, voseo and story; do not turn the task into an unrelated long translation exercise.
+- Every phase keeps a mix of recognition, short recall and contextual production. Multiple-choice recognition alone is insufficient; learners must progressively retrieve and arrange words themselves.
+- Generated recall questions ask for one vocabulary item or a short phrase, never a full example sentence. A full-sentence translation prompt is not an acceptable substitute for a lesson-specific communicative task.
+- The English instruction may describe a situation, but it must be short and direct. The amount of Spanish the learner must produce must match what has already been taught.
+- A word bank is not a disguise for premature translation. It should let the learner practise known Spanish building blocks in a meaningful situation, not decode a long unfamiliar English sentence.
+
+The stage boundaries are implemented using the order returned by `getOrderedLessonIds()`. Regression tests enforce the mode progression, word-bank completeness and the ban on full-sentence translation prompts in the first 60 lessons.
+
 ## 2a. Lesson objectives and clarity
 
 Every lesson must have at least two individually authored objectives. Objectives are instructions to the learner, not descriptions of the course's teaching philosophy.
