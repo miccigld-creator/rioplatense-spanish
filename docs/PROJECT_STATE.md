@@ -179,3 +179,14 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Clarified multi-part expressions and their use in Lessons 39, 41, 47, 64, 77, 80, 81 and 96 (transport phrases, direction commands, route descriptions, payment choices, comparisons, clarification, agreement and near-future plans). Added explicit target highlighting for these phrases and regression coverage.
 - The source and tests were fetched back from GitHub after the updates. The local `npm.cmd run check` suite, TypeScript build, production build and browser walkthrough have **not** been run for this revision. No passing test/build or deployment is claimed.
 - This is a scenario-first clarity pass, not a certification that every individual Spanish word, example, clue and feedback message is flawless. A final human learner-level review of each rendered lesson remains necessary.
+
+## Learner-level content and lesson-screen review — 2026-12-20
+
+- Added a separate `scenario` field to every lesson objective: 11 foundation lessons and 89 expanded A1 lessons. The Learn screen renders this as a labelled SITUATION block before the grammar explanation, rather than hiding the scene in a teaching paragraph.
+- Objective highlighting now includes the situation text. Long highlighted target phrases can wrap across lines instead of being forced onto one unbroken line.
+- Reviewed application tasks against their objective and situation, correcting mismatches in Lessons 12, 15, 21, 25, 34–36, 38–39, 42, 47, 50, 53, 57, 61, 63, 65, 69–71, 73–74, 78, 81, 83 and 97. This included the plural question in Lesson 34, the `lápiz → lápices` spelling change in Lesson 50, route instructions in Lesson 47, and price/payment steps in Lesson 65.
+- Corrected the Spanish article error `el plaza` to `la plaza` in the Lesson 35 example and exercises.
+- Replaced unnecessary labels such as “first-person”, “third-person”, “preposition”, “noun phrase” and “grammatical gender” with direct learner instructions where they were not needed.
+- Rewrote the foundation Test clues in plain English and added regression checks against those grammar labels. Added targeted tests for scenario/objective/application alignment, phrase-card coverage, and lesson-specific corrections.
+- Source-level renderer inspection confirms the situation block is placed before the explanation and uses the same highlighting renderer. The phrase-chip CSS permits wrapping. **A live browser review with screenshots has NOT been performed**: no running preview URL or browser connection was available in this session. Visual spacing, contrast, keyboard/focus behavior, mobile breakpoints and real rendered vocabulary/feedback states still require browser QA.
+- The latest GitHub source was fetched back after writes. The local `npm.cmd run check`, TypeScript build, production build and deployment have **not** been executed for this revision. No passing test/build or deployment is claimed.
