@@ -167,3 +167,14 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Updated original lesson terminology and examples, including the explanations of noun groups, articles, describing words, verb base forms and the agua exception.
 - Verification: edited GitHub files were fetched back from `main` after writes and inspected. The local `npm.cmd run check` suite and TypeScript/production build have **not** been run in this session. No test or build pass is claimed. Browser QA of rendered term chips, all lesson stages and mobile layout also remains outstanding.
 - Next: fetch the latest `main` on the Windows development machine, run `npm.cmd run check`, fix any failures, then perform a browser walkthrough of the 100 lessons—especially the actual Learn/Words/Practice/Test flow and objective-scoped highlighting.
+
+## Scenario-first lesson clarity pass — 2026-12-20
+
+- Added a specific, lesson-relevant situation at the start of every objective across all 100 published A1 lessons: the original eleven foundation lessons and the 89 expanded lessons. Lesson 16 retains its dedicated hotel check-in spelling scenario.
+- Added a separate, topic-level situation to application tasks that previously began with context-free commands such as “say”, “write” or “translate”. Prompts that already identify a clear speaker/listener or setting are retained.
+- Converted the remaining foundation-lesson “Translate:” application prompts into direct speaking tasks inside an everyday situation. Older application exercises without an explicit mode are now marked as application tasks during lesson construction.
+- Kept objective scenarios separate from application-task scenarios so an exercise does not inherit a contradictory setting from a different objective.
+- Updated the global teaching standards: every objective must establish a situation; every application prompt must preserve it; new multi-part expressions must be explained part by part before use; lesson highlighting must use the app's explicit target markup rather than Markdown bold.
+- Added a course-wide regression test that checks the opening situation of every objective and the context of every application exercise across the 100 lessons. Updated the spelling-specific tests for the hotel/repeated-letter example.
+- The source and tests were fetched back from GitHub after the updates. The local `npm.cmd run check` suite, TypeScript build, production build and browser walkthrough have **not** been run for this revision. No passing test/build or deployment is claimed.
+- This is a scenario-first clarity pass, not a certification that every individual Spanish word, example, clue and feedback message is flawless. A final human learner-level review of each rendered lesson remains necessary.
