@@ -78,7 +78,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
       ],
       examples: [
         ["Martina: ¿Cómo se escribe el apellido?", "Martina: How is the surname spelled?"],
-        ["Vos: Se escribe M-A-S-S-A.", "You: It is spelled M-A-S-S-A."],
+        ["Se escribe M-A-S-S-A.", "It is spelled M-A-S-S-A."],
       ],
     },
     {
