@@ -24,6 +24,17 @@ The typed contracts and current manifest live in `src/curriculum.ts`. Existing l
 
 Exercise IDs use readable stable identifiers such as `l06-test-02`. Do not use array positions as the identity of a question. Reordering an exercise must not silently attach its clues to a different question.
 
+## Lesson story requirements
+
+Every lesson has a required learner-facing `story` string. It is separate from the objective-specific `scenario`:
+
+- `story` advances the same learner's life in Buenos Aires, with recurring people and places across the course.
+- `scenario` gives the immediate speaking or writing task for the current objective.
+- The story appears first; the objective task follows it. They must describe the same moment, not two unrelated situations.
+- Story beats use simple English and do not introduce untaught Spanish words.
+- A new lesson adds a real event, need, decision or result. Repeating a generic setting is not a story beat.
+- Character names, relationships and locations must remain consistent across later lessons.
+
 ## Lesson objective requirements
 
 - Every lesson must contain at least two objectives.
