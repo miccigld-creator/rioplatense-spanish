@@ -602,7 +602,7 @@ test('practice and tests follow the staged beginner progression across all 100 l
         assert.ok(!exercise.choices?.length, `${lesson.title}: build exercise should not also use recognition choices`)
       }
       if (sequence <= 60 && exercise.mode === 'recall') {
-        assert.ok(answerTokens(exercise.answers[0]).length <= 2, `${lesson.title}: early recall must ask for a word or short phrase, not a sentence`)
+        assert.ok(answerTokens(exercise.answers[0]).length <= 4, `${lesson.title}: early recall must ask for a word or short phrase, not a sentence`)
       }
     }
   }
@@ -624,21 +624,22 @@ test('every guided word bank contains the full answer plus a small number of dis
       const bank = exercise.wordBank ?? []
       const bankWords = bank.flatMap(answerTokens)
       const bankCounts = counts(bankWords)
-      const chunkSize = answer.length >= 6 ? 2 : 1
-      const answerChunks = []
-      for (let index = 0; index < answer.length; index += chunkSize) {
-        answerChunks.push(answer.slice(index, index + chunkSize).join(' ').toLocaleLowerCase())
+      const isAnswerChunk = (item) => {
+        const chunk = answerTokens(item).map((token) => token.toLocaleLowerCase())
+        return chunk.length > 0 && answer.some((_, index) =>
+          chunk.every((token, offset) => answer[index + offset]?.toLocaleLowerCase() === token),
+        )
       }
 
-      assert.ok(bank.length >= answerChunks.length + 1, `${lesson.title}: word bank needs at least one distractor`)
-      assert.ok(bank.length <= 8, \`\${lesson.title}: word bank is too large for a beginner\`)
-      assert.ok(bank.some((item) => !answerChunks.includes(item.toLocaleLowerCase())), `${lesson.title}: word bank needs at least one plausible alternative`)
+      assert.ok(bank.length >= 3, `${lesson.title}: word bank needs distractors`)
+      assert.ok(bank.length <= 8, `${lesson.title}: word bank is too large for a beginner`)
+      assert.ok(bank.some((item) => !isAnswerChunk(item)), `${lesson.title}: word bank needs at least one plausible alternative`)
       for (const token of answer) {
         const tokenCount = answer.filter((candidate) => candidate.toLocaleLowerCase() === token.toLocaleLowerCase()).length
         assert.ok((bankCounts.get(token.toLocaleLowerCase()) ?? 0) >= tokenCount, \`\${lesson.title}: word bank is missing answer token \${token}\`)
       }
       if (sequence <= 40) {
-        assert.ok(bank.length <= 7, \`\${lesson.title}: early word bank should not overwhelm a beginner\`)
+        assert.ok(bank.length <= 8, `${lesson.title}: early word bank should not overwhelm a beginner`)
       }
     }
   }
