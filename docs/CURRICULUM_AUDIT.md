@@ -71,5 +71,8 @@ The global teaching standards now require authors to state the exact form scope,
 
 - All 99 in-scope lesson records were reviewed in the GitHub source and the correction set was committed to `main`.
 - Regression tests were added and source changes were fetched back for static inspection.
-- The learner's last reported local run before this audit was 115/116 tests; later fixes were not yet run locally when this document was written. The production build did not run during that failing test run.
-- Run `npm.cmd run check` after pulling the latest `main`. Do not deploy until that command passes and the browser has been checked.
+- The first local run on the audit revision (`5428633`) did not reach the test assertions in six test modules: all six reported the same TypeScript syntax error at Lesson 69. The cause was an unescaped apostrophe in two single-quoted explanation strings (`someone's`), which prematurely ended the strings. Both phrases have been rewritten without the apostrophe.
+- The same output showed 16 tests passing before the module-load failures. This was a parser failure, not evidence of six independent curriculum defects.
+- While reviewing the latest changes, one new Lesson 65 regression assertion was found to omit the final question mark from the exact expected answer. The assertion now includes the punctuation used by the answer key.
+- The syntax and assertion fixes are committed after `5428633`; the corrected revision has not yet been run locally. The production build did not run because `npm.cmd run check` stopped during the test stage.
+- Pull the latest `main` and rerun `npm.cmd run check`. Do not deploy until that command passes and the browser has been checked.
