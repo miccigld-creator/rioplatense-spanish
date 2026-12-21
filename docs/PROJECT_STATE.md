@@ -14,6 +14,7 @@ Application version: 0.1.0
 - Bank generation uses phrases already seen in current or earlier lesson material where possible; otherwise it keeps words separate. Distractors come first from current exercise choices and lesson vocabulary, then nearby prior lessons. Banks are shuffled deterministically.
 - Replaced all remaining `Translate:` prompts in the foundation lessons with short, scene-based communicative instructions. Removed the old code that merely relabelled “Translate” as “Say”.
 - Reworked the early multi-detail introduction task into shorter steps: first state an origin, then connect an origin and a role with `y`, rather than producing a three-part introduction in one answer.
+- Updated Lesson 28's explanations and progressive clues to match those shorter tasks; they no longer tell the learner to begin with a name when the task is about origin and profession.
 - Restoring a saved word-bank answer now normalizes Spanish punctuation before matching tiles, so a previous typed answer with punctuation can be represented in the new builder.
 - Replaced the expanded lesson generator's full-example sentence-recall question with a short vocabulary item or phrase. No exercise prompt in the current 100-lesson source is framed as translation.
 - Spaced-review records now retain the exercise mode and word bank. Existing stored practice/test review items can recover the current mode and bank through their stable lesson/exercise IDs.
