@@ -70,9 +70,14 @@ The global teaching standards now require authors to state the exact form scope,
 ## Verification status
 
 - All 99 in-scope lesson records were reviewed in the GitHub source and the correction set was committed to `main`.
-- Regression tests were added and source changes were fetched back for static inspection.
-- The first local run on the audit revision (`5428633`) did not reach the test assertions in six test modules: all six reported the same TypeScript syntax error at Lesson 69. The cause was an unescaped apostrophe in two single-quoted explanation strings (`someone's`), which prematurely ended the strings. Both phrases have been rewritten without the apostrophe.
-- The same output showed 16 tests passing before the module-load failures. This was a parser failure, not evidence of six independent curriculum defects.
-- While reviewing the latest changes, one new Lesson 65 regression assertion was found to omit the final question mark from the exact expected answer. The assertion now includes the punctuation used by the answer key.
-- The syntax and assertion fixes are committed after `5428633`; the corrected revision has not yet been run locally. The production build did not run because `npm.cmd run check` stopped during the test stage.
-- Pull the latest `main` and rerun `npm.cmd run check`. Do not deploy until that command passes and the browser has been checked.
+- The separate Lesson 08 / source ID 17 review confirms that the Brazilian-woman task asks for `ella + es` and accepts `ella es brasileña`.
+- Regression tests cover the corrected grammar, scope, answer variants, sequencing, lesson scenarios and the Lesson 65 output length.
+- The first local run on the audit revision (`5428633`) did not reach the test assertions in six test modules: all six reported the same TypeScript syntax error at Lesson 69. The cause was an unescaped apostrophe in two single-quoted explanation strings (`someone's`), which prematurely ended the strings. Both phrases were rewritten without the apostrophe.
+- The next local run, on commit `3e12e3d`, loaded the modules and executed all 131 tests: **128 passed and 3 failed**. The production build did not run because the test stage failed.
+- The three failures exposed two scenario-alignment defects and one test assumption:
+  - Lesson 68's scenario did not match the continuing story: Ana, not an unnamed friend, is the person who cannot see the photograph clearly.
+  - Lesson 65's independent Test was shortened to one price question, but its objective scenario and regression expectation still described the old multi-part order/price/card exchange.
+  - The Lesson 08 regression test searched only for `mode === 'apply'`. The course intentionally turns early-course independent applications into guided `build` puzzles, so the Brazilian-woman task was not found even though its wording and accepted answer were correct.
+- Corrected the Lesson 68 scenario to match Ana's story; split Lesson 65's objectives into product/card request and price question, and aligned its second scenario and accepted-answer expectation with the shorter price question; updated the Lesson 08 regression test to recognize both guided `build` and independent `apply` modes.
+- These fixes are committed to `main`: source commit `e5c2e5e2d47260140c9696684c676313a7ced220`; test commit `fa1b54327ff27de5305faf37ad420c94f80a0724`. The edited files were fetched back from GitHub and statically inspected; this revision has **not** yet been run locally.
+- The next step is to pull the latest `main` and rerun `npm.cmd run check`. Do not deploy until the tests and production build pass and the browser has been checked.
