@@ -447,10 +447,16 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
         <section className="lesson-stage-card">
           <div className="lesson-stage-kicker"><BookOpen size={17} /> OBJECTIVE {String(objectiveIndex + 1).padStart(2, '0')} / {String(lesson.objectives.length).padStart(2, '0')}</div>
           <h1>{renderLessonCopy(lesson.title, lesson, objectiveTargetTerms)}</h1>
+          {lesson.story && (
+            <aside className="lesson-situation lesson-story" aria-label="Course story">
+              <span>STORY SO FAR</span>
+              <p>{renderLessonCopy(lesson.story, lesson, objectiveTargetTerms)}</p>
+            </aside>
+          )}
           <h2>{renderLessonCopy(objective.title, lesson, objectiveTargetTerms)}</h2>
           {objective.scenario && (
-            <aside className="lesson-situation" aria-label="Situation">
-              <span>SITUATION</span>
+            <aside className="lesson-situation" aria-label="Task">
+              <span>YOUR TASK</span>
               <p>{renderLessonCopy(objective.scenario, lesson, objectiveTargetTerms)}</p>
             </aside>
           )}
