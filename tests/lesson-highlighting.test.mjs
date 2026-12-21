@@ -118,6 +118,46 @@ test('spelling objectives visibly highlight the phrases being taught', () => {
   assert.ok(highlighted.includes('con doble ese'))
 })
 
+test('new multi-part lesson phrases are highlighted in their active objectives', () => {
+  const cases = [
+    { lessonId: 39, objectiveIndex: 0, phrases: ['en colectivo', 'en tren', 'en subte', 'a pie'] },
+    { lessonId: 41, objectiveIndex: 0, phrases: ['seguí derecho'] },
+    { lessonId: 41, objectiveIndex: 1, phrases: ['doblá a la derecha', 'doblá a la izquierda'] },
+    { lessonId: 47, objectiveIndex: 1, phrases: ['en subte'] },
+    { lessonId: 64, objectiveIndex: 0, phrases: ['¿Efectivo o tarjeta?', '¿Aceptan tarjeta?'] },
+    { lessonId: 64, objectiveIndex: 1, phrases: ['en efectivo', 'con tarjeta'] },
+    { lessonId: 77, objectiveIndex: 0, phrases: ['más caro que'] },
+    { lessonId: 77, objectiveIndex: 1, phrases: ['menos caro que'] },
+    { lessonId: 80, objectiveIndex: 1, phrases: ['¿Cómo se dice?'] },
+    { lessonId: 81, objectiveIndex: 0, phrases: ['estoy de acuerdo'] },
+    { lessonId: 96, objectiveIndex: 0, phrases: ['voy a estudiar'] },
+    { lessonId: 96, objectiveIndex: 1, phrases: ['¿Vas a trabajar mañana?'] },
+  ]
+
+  for (const item of cases) {
+    const lesson = lessons.find((candidate) => candidate.id === item.lessonId)
+    assert.ok(lesson, `Missing lesson ${item.lessonId}`)
+    const objective = lesson.objectives[item.objectiveIndex]
+    assert.ok(objective)
+    const terms = getObjectiveTargetTerms(lesson, objective)
+    const copy = [
+      objective.title,
+      ...objective.explanation,
+      ...(objective.examples ?? []).flatMap((example) => [example.spanish, example.english]),
+    ].join(' ')
+    const highlighted = splitLessonCopy(copy, terms)
+      .filter((part) => part.highlighted)
+      .map((part) => part.text.toLocaleLowerCase())
+
+    for (const phrase of item.phrases) {
+      assert.ok(
+        highlighted.includes(phrase.toLocaleLowerCase()),
+        `Lesson ${item.lessonId}: target phrase “${phrase}” is not highlighted`,
+      )
+    }
+  }
+})
+
 test('exercise highlighting uses only vocabulary present in its prompt, explanation or revealed clues', () => {
   const alphabet = lessons.find((lesson) => lesson.id === 15)
   assert.ok(alphabet)
