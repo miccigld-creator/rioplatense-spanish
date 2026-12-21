@@ -91,7 +91,7 @@ const initialLessons: Lesson[] = [
     subtitle: 'Who are we talking about?',
     category: 'Foundations',
     duration: '8 min',
-    intro: 'A pronoun is a short word used instead of a person's name. It tells us who is speaking or who we mean. In Buenos Aires, use [[vos]] when speaking informally to one person and [[ustedes]] when speaking to two or more people.',
+    intro: "A pronoun is a short word used instead of a person's name. It tells us who is speaking or who we mean. In Buenos Aires, use [[vos]] when speaking informally to one person and [[ustedes]] when speaking to two or more people.",
     ruleTitle: 'Person words you need',
     rule: 'Use [[vos]] with one person you know or speak to informally. Use [[ustedes]] when speaking to two or more people. [[Vosotros]] is not used in everyday Argentine Spanish.',
     table: [
