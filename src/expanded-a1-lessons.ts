@@ -73,7 +73,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     {
       title: "Ask how a surname is spelled",
       explanation: [
-        "At the language school, Martina asks: ¿Cómo se escribe el apellido? This means “How do you spell the surname?”",
+        "At the language school, Martina asks: ¿Cómo [[se escribe]] el apellido? This means “How do you spell the surname?”",
         "Answer with [[se escribe]] (“It is spelled...”). Then say the letters in order. Use the same phrase for a first name or a surname.",
       ],
       examples: [
