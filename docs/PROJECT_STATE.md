@@ -7,11 +7,11 @@ Application version: 0.1.0
 
 - Completed a manual source-level content review of the 99 active A1 lessons other than source ID 17 (course Lesson 08, “Nationalities”). Coverage is listed by published unit in `docs/CURRICULUM_AUDIT.md`.
 - The review compared the lesson's objectives, grammar explanations, examples, vocabulary, story beat, objective scenarios, Practice and Test prompts, accepted answers, explanations and progressive clues against Buenos Aires Rioplatense usage, learner level and prerequisite sequence.
-- Confirmed corrections include the reversed finite-verb/infinitive instruction in Lesson 11; missing gender guidance for `encantado/encantada`; a not-yet-taught `la pareja` reference in Lesson 20; missing plural `nuestros/nuestras` teaching and the omitted “their” meaning of `su/sus` in Lesson 21; scenario/story mismatches in Lessons 12, 23 and 68; an overbroad singular/plural claim in Lesson 51; an unmodelled `algunas` in Lesson 52; the incorrect plural rule for `azul` in Lesson 66; missing complete modelling of `cuáles` in Lesson 71; the ambiguous `nunca` word order in Lessons 74 and 87; and the incomplete “action word” definition of a verb in Lesson 85.
+- Confirmed corrections include the reversed finite-verb/infinitive instruction in Lesson 11; missing gender guidance for `encantado/encantada`; a not-yet-taught `la pareja` reference in Lesson 20; missing plural `nuestros/nuestras` teaching and the omitted “their” meaning of `su/sus` in Lesson 21; scenario/story mismatches in Lessons 12, 23 and 68; an overbroad singular/plural claim in Lesson 51; an unmodelled `algunas` in Lesson 52; the incorrect plural rule for `azul` in Lesson 66; missing complete modelling of `cuáles` in Lesson 71; ambiguous `nunca` order in Lessons 74 and 87; the incomplete verb definition in Lesson 85; an untaught time-expression distractor in Lesson 84; and an overlong three-part independent shopping task in Lesson 65.
 - Lesson 69 now models the common `tiene el pelo largo` form and accepts both that form and the grammatical `tiene pelo largo` alternative.
 - Lesson 08 / source ID 17 was checked separately after the Brazilian-nationality report. The task now explicitly instructs `ella + es`; the answer key accepts `ella es brasileña`, not `soy brasileña`.
-- Added twelve curriculum regression tests, including answer-key coverage for both Lesson 69 hair forms. Updated `docs/TEACHING_STANDARDS.md` with grammar-scope rules for finite verbs, infinitives, plural forms and gender agreement.
-- Audit document commit: `d2038cf9b176399ccdc33fb8be62a8b1e3bea039` on `main`.
+- Added fifteen curriculum regression tests, including answer-key coverage for both Lesson 69 hair forms, and fetched the updated source and test files back from GitHub for static inspection. Updated `docs/TEACHING_STANDARDS.md` with grammar-scope rules for finite verbs, infinitives, plural forms and gender agreement.
+- Final audit document commit: `b31e26f54831ab97e2ae6799ce3cc85283edefce` on `main`.
 
 ### Verification status after audit
 
@@ -26,7 +26,7 @@ Application version: 0.1.0
 - Replaced the incomplete “action word” definition in Lesson 85 with a definition covering actions and states.
 - Extended the expanded-lesson Test draft helper to accept more than one correct answer, used in Lesson 69 to accept both `mi hermana tiene el pelo largo` and `mi hermana tiene pelo largo`.
 - The Lesson 08 regression check now accounts for the UI's [[ella]] highlighting in its prompt and explanation.
-- These latest source/test changes are committed on main, but still await the learner's local `npm.cmd run check`.
+- Further audit corrections now also cover the Lesson 53 `cien/ciento` ranges; Lesson 65's shorter price question; Lesson 84's taught-only time distractors; Lesson 85's verb-recognition wording; and Lesson 87's explicit `normalmente` word order. The regression suite includes coverage for these changes. All source and test changes are committed on `main`, but still await the learner's local `npm.cmd run check`.
 
 ## Lesson 08 nationality perspective check — 2026-12-21
 
