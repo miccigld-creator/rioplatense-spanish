@@ -3,6 +3,14 @@
 Updated: 2026-12-21
 Application version: 0.1.0
 
+## Local verification follow-up — 2026-12-21 (quoted prompt assertions)
+
+- The learner reran `npm.cmd run check` after the previous vocabulary-key fix: 115/116 tests passed. The only failure was in the application-prompt ambiguity regression test for Lesson 5, where the authored prompt correctly ends the quoted sentence with a period (`“You are thirsty.”`) but the test expected the closing quote immediately after `thirsty`.
+- Confirmed the lesson wording is correct and still specifies direct address to Ana using `vos`; no curriculum copy or accepted answer needed changing.
+- Updated the five quote-based assertions in `tests/curriculum.test.mjs` to check the complete quoted wording, including final periods or question marks. This also covers the nearby Lesson 5, 8, 9 and 10 assertions rather than leaving similar punctuation gaps.
+- Test-only commit: `0d1c59d2d1e3d5685d1b61a69f6378ecddef0df3`.
+- Verification status: the test and documentation changes are committed on `main`. The learner must pull and rerun `npm.cmd run check`; this revision has not yet been run locally. The production build did not execute during the 115/116 run because the test stage failed. No test pass, build pass, browser QA or deployment is claimed.
+
 ## Local verification follow-up — 2026-12-21
 
 - The learner pulled the full-course ambiguity audit and ran `npm.cmd run check`: 114/116 tests passed. The build stage did not run because the test stage failed.
