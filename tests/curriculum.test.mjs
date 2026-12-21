@@ -3,6 +3,7 @@ import test from 'node:test'
 import { lessons } from '../src/data.ts'
 import { emptyProgress, normalizeProgress } from '../src/storage.ts'
 import { checkAnswer } from '../src/answer-check.ts'
+import { getExerciseClues } from '../src/exercise-clues.ts'
 import { getOrderedLessonIds, getNextAvailableLessonId, isLessonUnlocked } from '../src/curriculum.ts'
 
 test('A1 contains 100 lessons in curriculum order and preserves stable lesson IDs', () => {
@@ -218,6 +219,27 @@ test('fixed phrases used in explanations are available in the vocabulary deck', 
         `Lesson ${id}: missing vocabulary card for ${phrase}`,
       )
     }
+  }
+})
+
+test('foundation test clues use plain explanations instead of grammar labels', () => {
+  const earlyLessons = lessons.filter((lesson) => lesson.id >= 1 && lesson.id <= 11)
+  const visibleClues = earlyLessons.flatMap((lesson) =>
+    lesson.testExercises.flatMap((exercise) =>
+      getExerciseClues('test', exercise).map((clue) => clue.text),
+    ),
+  ).join(' ')
+
+  for (const jargon of [
+    /third[- ]person/iu,
+    /first[- ]person/iu,
+    /subject pronoun/iu,
+    /preposition/iu,
+    /noun phrase/iu,
+    /infinitive/iu,
+    /conjugated verb/iu,
+  ]) {
+    assert.doesNotMatch(visibleClues, jargon)
   }
 })
 
