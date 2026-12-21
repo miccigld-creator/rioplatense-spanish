@@ -890,8 +890,8 @@ const initialLessons: Lesson[] = [
       {
         title: 'Use QUERER to express what you want',
         explanation: [
-          'Querer means to want. Use [[quiero]] with [[yo]] and [[querés]] with [[vos]]. When querer is followed by another action, keep the second verb in the base form: quiero comer. Do not change the first verb to match the person and keep the second verb in its base form.',
-          'The changes in the middle vowel from e to ie in [[quiero]], [[quiere]] and [[quieren]]. The nosotros and [[vos]] forms are [[queremos]] and [[querés]], without the change in the middle vowel.',
+          'Querer means to want. Use [[quiero]] with [[yo]] and [[querés]] with [[vos]]. When querer is followed by another action, change querer to match the person and keep the second verb in the base form: quiero comer, querés comer.',
+          'The stem vowel e changes to ie in some forms: [[quiero]], [[quiere]] and [[quieren]]. The nosotros and [[vos]] forms are [[queremos]] and [[querés]], without the change in the middle vowel.',
         ],
         examples: [
           { spanish: '[[Quiero]] un café.', english: 'I want a coffee.' },
@@ -901,8 +901,8 @@ const initialLessons: Lesson[] = [
       {
         title: 'Use PODER to talk about ability',
         explanation: [
-          'Poder means can or to be able to. Use [[puedo]] with [[yo]] and [[podés]] with [[vos]]. When poder is followed by another action, keep that verb in the base form: podés trabajar. Do not change the first verb to match the person and keep the second verb in its base form.',
-          'The changes in the middle vowel from o to ue in [[puedo]], [[puede]] and [[pueden]]. The nosotros and [[vos]] forms are [[podemos]] and [[podés]], without the change in the middle vowel.',
+          'Poder means can or to be able to. Use [[puedo]] with [[yo]] and [[podés]] with [[vos]]. When poder is followed by another action, change poder to match the person and keep the second verb in the base form: puedo trabajar, podés trabajar.',
+          'The stem vowel o changes to ue in some forms: [[puedo]], [[puede]] and [[pueden]]. The nosotros and [[vos]] forms are [[podemos]] and [[podés]], without the change in the middle vowel.',
         ],
         examples: [
           { spanish: '¿[[Podés]] trabajar mañana?', english: 'Can you work tomorrow?' },
