@@ -170,6 +170,52 @@ test('every objective has a separately rendered situation and every application 
   }
 })
 
+test('high-risk lesson scenarios match the objective and its application answer', () => {
+  const get = (id) => lessons.find((lesson) => lesson.id === id)
+  const applyAnswer = (lesson) => lesson.testExercises.find((exercise) => exercise.mode === 'apply')?.answers[0]
+
+  const cases = [
+    { id: 21, objective: 1, scenario: /shared book collection|our book/iu, answer: 'nuestro libro' },
+    { id: 25, objective: 1, scenario: /thank the server|attention/iu, answer: 'disculpá' },
+    { id: 42, objective: 0, scenario: /reach the station|passerby/iu, answer: '¿cómo llego a la farmacia?' },
+    { id: 46, objective: 0, scenario: /junction|which path/iu, answer: '¿es por acá?' },
+    { id: 53, objective: 1, scenario: /exactly 100 pesos/iu, answer: 'cien' },
+    { id: 57, objective: 1, scenario: /finished your coffee|bill/iu, answer: 'la cuenta por favor' },
+    { id: 69, objective: 1, scenario: /sister's hair|long hair/iu, answer: 'mi hermana tiene pelo largo' },
+    { id: 70, objective: 1, scenario: /friends|group/iu, answer: 'mis amigos son tranquilos' },
+    { id: 73, objective: 1, scenario: /office|where/iu, answer: '¿dónde está la oficina?' },
+    { id: 78, objective: 1, scenario: /hot or cold|weather/iu, answer: 'hace frío hoy' },
+    { id: 81, objective: 1, scenario: /do not support|disagree/iu, answer: 'no estoy de acuerdo' },
+    { id: 83, objective: 1, scenario: /cannot find the square|where it is/iu, answer: '¿dónde está la plaza?' },
+    { id: 97, objective: 1, scenario: /invited you|accept/iu, answer: 'dale' },
+  ]
+
+  for (const item of cases) {
+    const lesson = get(item.id)
+    assert.ok(lesson, `Missing lesson ${item.id}`)
+    assert.match(lesson.objectives[item.objective].scenario, item.scenario, `Lesson ${item.id}: scenario does not match its objective`)
+    assert.equal(applyAnswer(lesson), item.answer, `Lesson ${item.id}: application answer does not practise the scenario`)
+  }
+})
+
+test('fixed phrases used in explanations are available in the vocabulary deck', () => {
+  const get = (id) => lessons.find((lesson) => lesson.id === id)
+  for (const [id, phrases] of [
+    [64, ['o', 'aceptan']],
+    [81, ['estoy de acuerdo', 'no estoy de acuerdo']],
+    [97, ['hoy no puedo']],
+  ]) {
+    const lesson = get(id)
+    assert.ok(lesson)
+    for (const phrase of phrases) {
+      assert.ok(
+        lesson.vocabulary.some((word) => word.spanish === phrase),
+        `Lesson ${id}: missing vocabulary card for ${phrase}`,
+      )
+    }
+  }
+})
+
 test('alphabet lesson teaches written letters and spoken letter names without unrelated grammar', () => {
   const lesson = lessons.find((item) => item.id === 15)
   assert.ok(lesson)
