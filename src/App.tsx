@@ -1171,6 +1171,16 @@ function ProgressPage({ progress, accuracy, onReset, onOpenLesson }: { progress:
   </>
 }
 
+function findSourceReviewExercise(item: ReviewItem | null): Exercise | undefined {
+  if (!item) return undefined
+  const match = /^(\\d+):(practice|test):(\\d+)$/u.exec(item.id)
+  if (!match) return undefined
+  const lesson = lessons.find((candidate) => candidate.id === Number(match[1]))
+  const index = Number(match[3])
+  if (!lesson || !Number.isInteger(index)) return undefined
+  return match[2] === 'practice' ? lesson.exercises[index] : lesson.testExercises[index]
+}
+
 function ReviewPage({ items, onResult }: {
   items: ReviewItem[]
   onResult: (itemId: string, correct: boolean) => void
@@ -1181,19 +1191,32 @@ function ReviewPage({ items, onResult }: {
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [reviewedCount, setReviewedCount] = useState(0)
   const answerRef = useRef<HTMLTextAreaElement>(null)
+  const firstReviewWordRef = useRef<HTMLButtonElement>(null)
   const item = items.find((candidate) => candidate.id === activeId) ?? null
   const itemLesson = item ? lessons.find((lesson) => lesson.id === item.lessonId) : undefined
+  const sourceExercise = findSourceReviewExercise(item)
+  const reviewMode = item?.mode ?? sourceExercise?.mode
+  const reviewWordBank = item?.wordBank ?? sourceExercise?.wordBank ?? []
+  const selectedReviewBankIndexes = reviewMode === 'build'
+    ? selectedWordBankIndexes(answer, reviewWordBank)
+    : []
+  const selectedReviewBankIndexSet = new Set(selectedReviewBankIndexes)
+  const reviewAnswerReady = reviewMode === 'build'
+    ? selectedReviewBankIndexes.length > 0
+    : Boolean(answer.trim())
 
   useEffect(() => {
     if (!activeId && dueItems.length > 0) setActiveId(dueItems[0].id)
   }, [activeId, dueItems])
 
   useEffect(() => {
-    if (item && !feedback) answerRef.current?.focus()
-  }, [activeId, item, feedback])
+    if (!item || feedback) return
+    if (reviewMode === 'build') firstReviewWordRef.current?.focus()
+    else answerRef.current?.focus()
+  }, [activeId, item, feedback, reviewMode])
 
   const submit = () => {
-    if (!item || !answer.trim() || feedback) return
+    if (!item || !reviewAnswerReady || feedback) return
     const correct = checkAnswer(answer, item.answers)
     setFeedback({ correct, explanation: item.explanation, expected: item.answers[0] })
     onResult(item.id, correct)
@@ -1251,25 +1274,72 @@ function ReviewPage({ items, onResult }: {
             <span>ITEM {String(reviewedCount + 1).padStart(2, '0')} · {lessons.find((lesson) => lesson.id === item.lessonId)?.title ?? 'COURSE'}</span>
             <span>{dueItems.length} DUE</span>
           </div>
-          <div className="lesson-stage-kicker">RECALL WITHOUT HINTS</div>
+          <div className="lesson-stage-kicker">{reviewMode === 'build' ? 'BUILD FROM THE WORD BANK' : 'RECALL WITHOUT HINTS'}</div>
           <h1 className="practice-question">{renderLessonCopy(item.prompt, itemLesson)}</h1>
-          <textarea
-            ref={answerRef}
-            className="practice-answer-input"
-            value={answer}
-            onChange={(event) => setAnswer(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' && !event.shiftKey && !event.repeat) {
-                event.preventDefault()
-                submit()
-              }
-            }}
-            placeholder="Type your answer from memory…"
-            rows={2}
-            aria-label="Your review answer"
-          />
-          <p className="practice-keyboard-hint">Press Enter to check · Shift+Enter for a new line</p>
-          <button className="primary-button practice-submit" disabled={!answer.trim()} onClick={submit}>Check answer <ArrowRight size={19} /></button>
+          {reviewMode === 'build' ? (
+            <div className="word-build" role="group" aria-label="Build the review answer from the word bank">
+              <div className="word-build-heading">Your answer</div>
+              <div className="word-build-selected" aria-live="polite">
+                {selectedReviewBankIndexes.length === 0 ? (
+                  <span className="word-build-empty">Choose the words in order.</span>
+                ) : selectedReviewBankIndexes.map((bankIndex) => (
+                  <button
+                    key={bankIndex}
+                    type="button"
+                    className="word-build-selected-token"
+                    aria-label={'Remove ' + (reviewWordBank[bankIndex] ?? 'word')}
+                    onClick={() => {
+                      const nextIndexes = selectedReviewBankIndexes.filter((index) => index !== bankIndex)
+                      setAnswer(nextIndexes.map((index) => reviewWordBank[index] ?? '').join(' '))
+                    }}
+                  >
+                    {renderLessonCopy(reviewWordBank[bankIndex] ?? '', itemLesson)} <X size={13} />
+                  </button>
+                ))}
+              </div>
+              <div className="word-build-heading">Word bank</div>
+              <div className="word-build-options">
+                {reviewWordBank.map((word, index) => selectedReviewBankIndexSet.has(index) ? null : (
+                  <button
+                    key={index}
+                    ref={selectedReviewBankIndexes.length === 0 && index === reviewWordBank.findIndex((_, candidateIndex) => !selectedReviewBankIndexSet.has(candidateIndex)) ? firstReviewWordRef : undefined}
+                    type="button"
+                    className="word-build-option"
+                    onClick={() => {
+                      const nextIndexes = [...selectedReviewBankIndexes, index]
+                      setAnswer(nextIndexes.map((bankIndex) => reviewWordBank[bankIndex] ?? '').join(' '))
+                    }}
+                  >
+                    {renderLessonCopy(word, itemLesson)}
+                  </button>
+                ))}
+              </div>
+              <div className="word-build-footer">
+                <span>Tap a selected word to remove it.</span>
+                <button type="button" className="word-build-clear" onClick={() => setAnswer('')} disabled={!answer.trim()}>Clear</button>
+              </div>
+            </div>
+          ) : (
+            <>
+              <textarea
+                ref={answerRef}
+                className="practice-answer-input"
+                value={answer}
+                onChange={(event) => setAnswer(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' && !event.shiftKey && !event.repeat) {
+                    event.preventDefault()
+                    submit()
+                  }
+                }}
+                placeholder="Type your answer from memory…"
+                rows={2}
+                aria-label="Your review answer"
+              />
+              <p className="practice-keyboard-hint">Press Enter to check · Shift+Enter for a new line</p>
+            </>
+          )}
+          <button className="primary-button practice-submit" disabled={!reviewAnswerReady} onClick={submit}>Check answer <ArrowRight size={19} /></button>
         </section>
       ) : (
         <section className="lesson-stage-card review-session-card review-empty-card">
