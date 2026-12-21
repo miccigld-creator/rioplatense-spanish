@@ -293,7 +293,12 @@ function HomePage({ progress, progressPercent, dueReviewCount, onOpenLesson, onN
 type LessonStage = 'learn' | 'words' | 'practice' | 'test' | 'complete'
 
 function selectedWordBankIndexes(answer: string, wordBank: string[]): number[] {
-  const answerTokens = answer.trim().split(/\s+/u).filter(Boolean)
+  const answerTokens = answer
+    .normalize('NFC')
+    .replace(/[¿?¡!.,;:()[\]]/gu, ' ')
+    .trim()
+    .split(/\s+/u)
+    .filter(Boolean)
   const used = new Set<number>()
   const result: number[] = []
   let position = 0
