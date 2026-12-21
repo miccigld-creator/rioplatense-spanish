@@ -1115,14 +1115,18 @@ function buildLesson(draft: Draft): Lesson {
 
   const testExercises = draft.tests.map((item, index) => exercise('test', item, index))
   if (!testExercises.some((item) => item.mode === 'recall')) {
-    const recallExample = draft.examples[1] ?? draft.examples[0]
+    const recallVocabulary = draft.vocabulary.find(([spanish]) =>
+      spanish.split(/\\s*\\/\\s*/u)[0].trim().split(/\\s+/u).length <= 2,
+    ) ?? draft.vocabulary[0]
+    const recallTarget = recallVocabulary[0].split(/\\s*\\/\\s*/u)[0].trim()
+    const recallMeaning = recallVocabulary[1]
     const recallTest: TestDraft = {
       mode: 'recall',
-      prompt: 'Write the Spanish version of: "' + recallExample[1] + '"',
-      answer: recallExample[0],
-      explanation: 'Recall the expression from the lesson examples and reproduce its spelling and word order.',
-      clue1: 'Recall the corresponding expression shown in the lesson examples.',
-      clue2: 'Rebuild the expression using the vocabulary and pattern introduced in this lesson.',
+      prompt: 'Write the Spanish word or short phrase for “' + recallMeaning + '”.',
+      answer: recallTarget,
+      explanation: recallTarget + ' means “' + recallMeaning + '”.',
+      clue1: 'Think of the Spanish vocabulary item for “' + recallMeaning + '”.',
+      clue2: 'Use the short word or phrase from this lesson’s vocabulary list.',
     }
     testExercises.push(exercise('test', recallTest, testExercises.length))
   }
