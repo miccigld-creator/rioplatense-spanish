@@ -624,10 +624,15 @@ test('every guided word bank contains the full answer plus a small number of dis
       const bank = exercise.wordBank ?? []
       const bankWords = bank.flatMap(answerTokens)
       const bankCounts = counts(bankWords)
+      const chunkSize = answer.length >= 6 ? 2 : 1
+      const answerChunks = []
+      for (let index = 0; index < answer.length; index += chunkSize) {
+        answerChunks.push(answer.slice(index, index + chunkSize).join(' ').toLocaleLowerCase())
+      }
 
-      assert.ok(bank.length >= 3, \`\${lesson.title}: word bank needs distractors\`)
+      assert.ok(bank.length >= answerChunks.length + 1, `${lesson.title}: word bank needs at least one distractor`)
       assert.ok(bank.length <= 8, \`\${lesson.title}: word bank is too large for a beginner\`)
-      assert.ok(bank.some((item) => !answer.includes(item)), \`\${lesson.title}: word bank needs at least one plausible alternative\`)
+      assert.ok(bank.some((item) => !answerChunks.includes(item.toLocaleLowerCase())), `${lesson.title}: word bank needs at least one plausible alternative`)
       for (const token of answer) {
         const tokenCount = answer.filter((candidate) => candidate.toLocaleLowerCase() === token.toLocaleLowerCase()).length
         assert.ok((bankCounts.get(token.toLocaleLowerCase()) ?? 0) >= tokenCount, \`\${lesson.title}: word bank is missing answer token \${token}\`)
