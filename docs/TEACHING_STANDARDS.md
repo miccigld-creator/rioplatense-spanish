@@ -10,6 +10,11 @@ These standards apply to every lesson in the Buenos Aires Spanish course. Lesson
 - Explanations and instructions are in English. Target-language material is in Spanish.
 - Prefer natural, useful language over artificial sentences designed only to demonstrate a rule.
 - Label regional, formal or context-specific alternatives when they matter.
+- Treat Buenos Aires usage as the target, not as one option among equally weighted national variants. Use local everyday words such as `colectivo`, `subte`, `vereda`, `cuadra` and `departamento` when they fit the scene.
+- Keep local voseo in target speech: `vos`, `sos`, `tenés`, `estás`, `podés`, `querés`, and voseo commands such as `vení`, `seguí` and `doblá`. Use `ustedes` for a group.
+- Remember that `vos` normally uses `te` and possessives such as `tu/tus`; these are not signs that the course has switched to `tú`.
+- Do not present pan-Hispanic forms as Buenos Aires targets. A form such as `tienes`, `quieres`, `puedes`, `autobús` or `vosotros` may appear only when the lesson clearly labels it as a contrast or a deliberately incorrect recognition choice.
+- Use the Argentine letter names taught locally: `ve corta` for V, `be` or `be larga` when distinguishing B from V, `doble ve` for W, and `i griega` for Y. Label alternatives such as `uve` or `ye` as names used in other regions, not as the Buenos Aires model.
 
 ## 2. Teach in small cycles
 
@@ -53,6 +58,18 @@ Every lesson must have at least two individually authored objectives. Objectives
 
 
 All 100 published A1 lessons currently retain the Learn → Words → Practice → Test runtime flow. They are marked `legacy-staged` in the manifest. The `teacher-cycle` pattern remains the authoring target; converting lesson screens to interleaved explanation → guided practice segments is a separate implementation task and must not be described as already complete.
+
+## 2b. One continuing story across the course
+
+The learner follows one everyday life in Buenos Aires rather than visiting unrelated textbook scenes.
+
+- Every published lesson has a short, visible story beat. The story follows the learner from a first day at a language school through meeting classmates, finding a home, using local services, shopping, working and making plans.
+- Reuse a small cast consistently. Keep names, relationships, locations and objects stable unless the story explicitly explains a change.
+- A new lesson must move the story forward: a person arrives, a new need appears, a decision is made, or an earlier problem is resolved. Do not use a generic scene that could be copied into any lesson.
+- Show the continuing story separately from the immediate objective task. The story explains what is happening in the learner's life; the task says what the learner must say or do in that moment.
+- The objective task must belong inside the story scene. Do not introduce a hotel, clinic, showroom or unrelated tourist unless that person or place is already part of the story or the lesson explains why it appears.
+- Reuse earlier language in the story and tasks. A later lesson should feel like the next step in the same life, not a fresh textbook chapter with new strangers.
+- Keep story copy in simple English. Keep target Spanish in the examples, vocabulary and tasks, and introduce every new Spanish word before requiring it.
 
 ## 3. Cumulative learning
 
