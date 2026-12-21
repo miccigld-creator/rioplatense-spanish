@@ -17,7 +17,10 @@ The canonical hierarchy is:
 - **Chapter/theme:** a meaningful communication or grammar domain within a level. A chapter has a clear cumulative outcome.
 - **Unit:** a small, coherent group of lessons within a chapter. Units are semantic groupings inside a chapter; the chapter is the only expandable navigation level.
 - **Lesson:** a focused teaching event with explicit learning outcomes, prerequisites, new concepts and reused concepts.
+- **Story beat:** a short scene in the learner's continuing Buenos Aires life. It carries the same people and places across lessons and gives the language task a reason to happen.
 - **Learning segment:** one short teaching cycle. The target pattern is explanation → example → guided puzzle → cumulative retrieval.
+
+The A1 course also has a continuing story arc. Each lesson displays its story beat separately from the objective-specific task. The learner moves through a language school, a neighbourhood, a home, local shops and cafés, work and social plans with a recurring group of people. The story is not decoration: the objective task must be a plausible action inside that scene, and later lessons must retrieve language already used in the story.
 
 A published chapter must contain at least 20 lessons. The current A1 design uses 20 lessons per chapter, organized into four units of five lessons. A unit is a coherent learning sequence, not a wrapper created merely to reach a count. If a future level needs a different number of units, preserve the chapter minimum and the instructional logic.
 
@@ -70,6 +73,7 @@ Chapter and unit progress are computed from their lesson IDs. Do not store dupli
 - `src/curriculum.ts` contains levels, chapters, units, concepts and lesson plans.
 - `src/data.ts` combines the original lessons with the generated A1 lesson objects. `getOrderedLessonIds()` in the curriculum manifest defines pedagogical order independently of the preserved storage IDs.
 - `src/expanded-a1-lessons.ts` authors the 89 additional A1 lessons and their stable exercise IDs, examples, vocabulary and inline clue ladders.
+- `src/expanded-a1-lessons.ts` also authors the connected story beats for Lessons 12–100; `src/data.ts` authors the story beats for the original eleven lessons. `Lesson.story` is rendered separately from each objective's immediate task.
 - `src/exercise-clues.ts` contains progressively revealed exercise clues.
 - `src/curriculum-validation.ts` checks hierarchy, prerequisites, cumulative reuse and clue coverage.
 - `src/CourseOutline.tsx` renders expandable chapters, non-interactive unit headings and continuous display numbers for lesson rows.
