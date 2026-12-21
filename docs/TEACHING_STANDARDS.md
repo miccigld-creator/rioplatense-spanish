@@ -29,7 +29,7 @@ The target pattern for new lessons is:
 
 Do not make the learner wait until the end of a long lesson to use the concept just explained.
 
-## 2b. Progressive exercise difficulty across A1
+## 2a. Progressive exercise difficulty across A1
 
 Difficulty must follow the learner-facing course order, not numeric lesson IDs. The same grammar and vocabulary goals remain in the curriculum; only the way learners are asked to retrieve and produce them changes.
 
@@ -44,7 +44,7 @@ Difficulty must follow the learner-facing course order, not numeric lesson IDs. 
 
 The stage boundaries are implemented using the order returned by `getOrderedLessonIds()`. Regression tests enforce the mode progression, word-bank completeness and the ban on full-sentence translation prompts in the first 60 lessons.
 
-## 2a. Lesson objectives and clarity
+## 2b. Lesson objectives and clarity
 
 Every lesson must have at least two individually authored objectives. Objectives are instructions to the learner, not descriptions of the course's teaching philosophy.
 
@@ -74,7 +74,7 @@ Every lesson must have at least two individually authored objectives. Objectives
 
 All 100 published A1 lessons currently retain the Learn → Words → Practice → Test runtime flow. They are marked `legacy-staged` in the manifest. The `teacher-cycle` pattern remains the authoring target; converting lesson screens to interleaved explanation → guided practice segments is a separate implementation task and must not be described as already complete.
 
-## 2b. One continuing story across the course
+## 2c. One continuing story across the course
 
 The learner follows one everyday life in Buenos Aires rather than visiting unrelated textbook scenes.
 
