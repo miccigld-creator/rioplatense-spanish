@@ -1025,7 +1025,7 @@ for (const lesson of initialLessons) {
         if (item.mode !== 'apply') return item;
         const needsScene = !/^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your )/iu.test(item.prompt);
         const scene = needsScene ? exerciseScene + ' ' : '';
-        const task = item.prompt.replace(/^Translate:\\s*/iu, 'Say: ');
+        const task = item.prompt.replace(/^Translate:\s*/iu, 'Say: ');
         applyIndex += 1;
         return { ...item, prompt: scene + task };
       });
