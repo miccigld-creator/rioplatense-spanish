@@ -193,8 +193,8 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Name a journey’s destination", "Use llegar a + destination: llegar a la estación, llegar al banco.", "A introduces the destination; a + el contracts to al."),
   ],
 41: [
-    O("Tell one person to go straight", "Use [[seguí derecho]] to tell one person to continue straight. This is a direction, not a statement about what you do. When you give an instruction to one person as vos, use seguí rather than seguís.", "A command is a direct instruction telling someone what to do. The local Buenos Aires forms in this lesson are seguí and doblá."),
-    O("Tell someone to turn left or right", "Use [[doblá a la derecha]] or [[doblá a la izquierda]] to tell one person which way to turn. A la derecha means “to the right”; a la izquierda means “to the left”.", "Use doblá when giving the instruction to one person as vos. Doblás describes what that person does; doblá tells them what to do."),
+    O("Tell one person to go straight", "Use [[seguí derecho]] to tell one person to continue straight. This is a direction, not a statement. When you give an instruction to one person as vos, use the complete phrase seguí derecho.", "A command is a direct instruction telling someone what to do. The local Buenos Aires direction forms in this lesson are seguí and doblá."),
+    O("Tell someone to turn left or right", "Use [[doblá a la derecha]] or [[doblá a la izquierda]] to tell one person which way to turn. A la derecha means “to the right”; a la izquierda means “to the left”.", "Use doblá when giving a direction to one person as vos. Learn it as the local command for “turn”."),
   ],
 42: [
     O("Ask how to reach a destination", "Use ¿Cómo llego a...? to ask how to get somewhere: ¿Cómo llego al centro?", "Llego is the yo form of llegar; learn it as part of this common route question."),
@@ -286,7 +286,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
   ],
 64: [
     O("Ask which payment methods a shop accepts", "Use [[¿Efectivo o tarjeta?]] to offer two payment options. The word o means “or”. Use [[¿Aceptan tarjeta?]] to ask whether the shop accepts cards. Aceptar means “to accept”; aceptan is the form used when asking the business or its staff.", "Pagar means “to pay”. Use pagar for the action of paying, and aceptan when asking what the business accepts."),
-    O("Choose cash or card", "Use [[en efectivo]] for “in cash” and [[con tarjeta]] for “by card”. Learn these as complete payment phrases: en efectivo, por favor; pago con tarjeta.", "Use the phrase that matches how you will pay. Con means “with”, but the complete expression con tarjeta is naturally translated as “by card”."),
+    O("Choose cash or card", "Use [[en efectivo]] for “in cash” and [[con tarjeta]] for “by card”. Learn these as complete payment phrases: en efectivo, por favor; con tarjeta, por favor.", "Use the phrase that matches how you will pay. Con means “with”, but the complete expression con tarjeta is naturally translated as “by card”."),
   ],
 65: [
     O("Complete a simple product request", "Ask ¿Tenés un kilo de tomates? to check whether the shop has the product and quantity.", "Use tenés for the informal seller question and un kilo de + product for the quantity."),
