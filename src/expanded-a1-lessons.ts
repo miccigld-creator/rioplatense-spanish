@@ -1116,9 +1116,9 @@ function buildLesson(draft: Draft): Lesson {
   const testExercises = draft.tests.map((item, index) => exercise('test', item, index))
   if (!testExercises.some((item) => item.mode === 'recall')) {
     const recallVocabulary = draft.vocabulary.find(([spanish]) =>
-      spanish.split(/\\s*\\/\\s*/u)[0].trim().split(/\\s+/u).length <= 2,
+      spanish.split(/\s*\/\s*/u)[0].trim().split(/\s+/u).length <= 2,
     ) ?? draft.vocabulary[0]
-    const recallTarget = recallVocabulary[0].split(/\\s*\\/\\s*/u)[0].trim()
+    const recallTarget = recallVocabulary[0].split(/\s*\/\s*/u)[0].trim()
     const recallMeaning = recallVocabulary[1]
     const recallTest: TestDraft = {
       mode: 'recall',
