@@ -1022,12 +1022,13 @@ for (const lesson of initialLessons) {
     const addScene = (items: Exercise[]) => {
       let applyIndex = 0;
       return items.map((item) => {
-        if (item.mode !== 'apply') return item;
+        const isApplication = item.mode === 'apply' || (item.mode === undefined && !item.choices?.length);
+        if (!isApplication) return item;
         const needsScene = !/^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your )/iu.test(item.prompt);
         const scene = needsScene ? exerciseScene + ' ' : '';
         const task = item.prompt.replace(/^Translate:\s*/iu, 'Say: ');
         applyIndex += 1;
-        return { ...item, prompt: scene + task };
+        return { ...item, mode: 'apply', prompt: scene + task };
       });
     };
     lesson.exercises = addScene(lesson.exercises);
