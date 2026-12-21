@@ -21,6 +21,28 @@ test('lesson completion schedules every practice and test item one day later', (
   assert.equal(getDueReviewItems(scheduled, now + DAY).length, scheduled.length)
 })
 
+test('scheduled exercise reviews retain guided word banks', () => {
+  const lesson = lessons.find((candidate) =>
+    candidate.exercises.some((exercise) => exercise.mode === 'build') &&
+    candidate.testExercises.some((exercise) => exercise.mode === 'build'),
+  )
+  assert.ok(lesson, 'the course should include a lesson with guided practice and test exercises')
+
+  const now = 1_800_000_000_000
+  const scheduled = scheduleLessonReview([], lesson, now)
+
+  for (const [phase, exercises] of [['practice', lesson.exercises], ['test', lesson.testExercises]]) {
+    const index = exercises.findIndex((exercise) => exercise.mode === 'build')
+    const exercise = exercises[index]
+    const review = scheduled.find((item) => item.id === `${lesson.id}:${phase}:${index}`)
+
+    assert.ok(review, `${phase} build exercise should be scheduled`)
+    assert.equal(review.mode, 'build')
+    assert.deepEqual(review.wordBank, exercise.wordBank)
+    assert.deepEqual(review.answers, exercise.answers)
+  }
+})
+
 test('scheduling a completed lesson again does not duplicate or reset existing review items', () => {
   const lesson = lessons[1]
   const first = scheduleLessonReview([], lesson, 1_800_000_000_000)
