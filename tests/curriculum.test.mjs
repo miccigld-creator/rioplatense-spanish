@@ -367,6 +367,32 @@ test('vocabulary cards match phrases actually taught in their lesson', () => {
   assert.ok(get(97)?.vocabulary.some((word) => word.spanish === '¿querés ir al cine?'))
 })
 
+test('nationality vocabulary specifies gender when Spanish forms change', () => {
+  const ser = lessons.find((lesson) => lesson.id === 2)
+  const nationalities = lessons.find((lesson) => lesson.id === 17)
+  assert.ok(ser && nationalities)
+
+  const hasCard = (lesson, spanish, english) => lesson.vocabulary.some((word) =>
+    word.spanish === spanish && word.english === english,
+  )
+  assert.ok(hasCard(ser, 'argentino', 'Argentine man'))
+  assert.ok(hasCard(ser, 'argentina', 'Argentine woman'))
+
+  for (const [spanish, english] of [
+    ['argentino', 'Argentine man'],
+    ['argentina', 'Argentine woman'],
+    ['ruso', 'Russian man'],
+    ['rusa', 'Russian woman'],
+    ['brasileño', 'Brazilian man'],
+    ['brasileña', 'Brazilian woman'],
+  ]) {
+    assert.ok(hasCard(nationalities, spanish, english), nationalities.title + ': missing ' + english)
+  }
+
+  assert.ok(!nationalities.vocabulary.some((word) => /\\//u.test(word.spanish)),
+    'Do not combine masculine and feminine forms behind one gender-neutral English prompt.')
+})
+
 test('early lessons explain short grammar words before using technical labels', () => {
   const get = (id) => lessons.find((lesson) => lesson.id === id)
   assert.ok(get(17)?.rule.includes('Some nationality words change depending on the person'))
