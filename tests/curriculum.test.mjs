@@ -171,6 +171,26 @@ test('examples with newly introduced vocabulary include a vocabulary entry or an
   assert.ok(comparisons?.examples.every((example) => !/\baquel\b/iu.test(example.spanish)))
 })
 
+test('spelling lesson explains who needs the spelling and how repeated letters are described', () => {
+  const spelling = lessons.find((lesson) => lesson.id === 16)
+  assert.ok(spelling)
+  const objectiveText = JSON.stringify(spelling.objectives)
+
+  assert.match(objectiveText, /hotel/i)
+  assert.match(objectiveText, /receptionist/i)
+  assert.doesNotMatch(objectiveText, /Give a spelling/)
+  assert.ok(spelling.objectives[0].explanation.some((paragraph) => paragraph.includes('¿Cómo [[se escribe]] el apellido?')))
+  assert.ok(spelling.objectives[1].explanation.some((paragraph) =>
+    paragraph.includes('[[con doble ese]]')
+    && paragraph.includes('[[con]]')
+    && paragraph.includes('[[doble]]')
+    && paragraph.includes('[[ese]]')
+  ))
+  assert.ok(spelling.objectives[1].examples?.some((example) => example.spanish.includes('M-A-S-S-A')))
+  assert.ok(spelling.vocabulary.some((word) => word.spanish === 'con doble ese'))
+  assert.ok(spelling.vocabulary.some((word) => word.spanish === 'con doble erre'))
+})
+
 test('vocabulary cards match phrases actually taught in their lesson', () => {
   const get = (id) => lessons.find((lesson) => lesson.id === id)
   assert.ok(!get(2)?.vocabulary.some((word) => /modelador|ruso/iu.test(word.spanish)))
