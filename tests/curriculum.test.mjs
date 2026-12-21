@@ -966,3 +966,75 @@ test('stressed-initial-a feminine nouns use un in the singular indefinite form',
     exercise.choices?.includes('un agua') && exercise.answers.includes('un agua'),
   ))
 })
+
+
+test('QUERER and PODER conjugate the first verb before an infinitive', () => {
+  const lesson = lessons.find((item) => item.id === 11)
+  assert.ok(lesson)
+  const copy = lesson.objectives.flatMap((objective) => objective.explanation).join(' ')
+  assert.match(copy, /change querer to match the person and keep the second verb in the base form/iu)
+  assert.match(copy, /change poder to match the person and keep the second verb in the base form/iu)
+  assert.match(copy, /stem vowel e changes to ie/iu)
+  assert.match(copy, /stem vowel o changes to ue/iu)
+  assert.doesNotMatch(copy, /do not change the first verb to match the person/iu)
+})
+
+test('singular demonstrative lesson does not claim to teach plural forms', () => {
+  const lesson = lessons.find((item) => item.id === 51)
+  assert.ok(lesson)
+  assert.match(lesson.rule, /These four forms are singular/iu)
+  assert.ok(lesson.vocabulary.some((word) => word.spanish === 'este'))
+  assert.ok(lesson.vocabulary.some((word) => word.spanish === 'esta'))
+  assert.ok(lesson.vocabulary.some((word) => word.spanish === 'ese'))
+  assert.ok(lesson.vocabulary.some((word) => word.spanish === 'esa'))
+  assert.ok(!lesson.vocabulary.some((word) => /^(estos|estas|esos|esas)$/u.test(word.spanish)))
+})
+
+test('color lesson distinguishes azul and verde plural spelling', () => {
+  const lesson = lessons.find((item) => item.id === 66)
+  assert.ok(lesson)
+  assert.match(lesson.rule, /verde adds -s \(verdes\), while azul adds -es \(azules\)/u)
+  assert.ok(lesson.exercises.some((exercise) =>
+    exercise.answers.includes('azules') && /plural of azul/iu.test(exercise.prompt),
+  ))
+})
+
+test('possessive lesson models and practises plural nuestro forms', () => {
+  const lesson = lessons.find((item) => item.id === 21)
+  assert.ok(lesson)
+  assert.ok(lesson.vocabulary.some((word) => word.spanish === 'nuestros / nuestras'))
+  assert.ok(lesson.examples.some((example) => example.spanish === 'Nuestros libros.'))
+  assert.ok(lesson.examples.some((example) => example.spanish === 'Nuestras mesas.'))
+  assert.ok(lesson.exercises.some((exercise) =>
+    exercise.answers.includes('nuestros libros') && /our books/iu.test(exercise.prompt),
+  ))
+})
+
+test('plural cuál is modelled with a complete question', () => {
+  const lesson = lessons.find((item) => item.id === 71)
+  assert.ok(lesson)
+  assert.ok(lesson.vocabulary.some((word) => word.spanish === 'cuáles'))
+  assert.ok(lesson.examples.some((example) => example.spanish === '¿Cuáles son tus libros?'))
+})
+
+test('first-meeting greeting explains speaker agreement in encantado and encantada', () => {
+  const lesson = lessons.find((item) => item.id === 13)
+  assert.ok(lesson)
+  const copy = lesson.objectives.flatMap((objective) => objective.explanation).join(' ')
+  assert.match(copy, /encantado if the speaker is male and encantada if the speaker is female/iu)
+})
+
+test('contact-detail exercises stay within the class group-chat story', () => {
+  const lesson = lessons.find((item) => item.id === 23)
+  assert.ok(lesson)
+  assert.match(lesson.story, /group chat/iu)
+  assert.ok(lesson.exercises.some((exercise) => /group chat/iu.test(exercise.prompt)))
+  assert.ok(lesson.testExercises.some((exercise) => /group chat/iu.test(exercise.prompt)))
+})
+
+test('object-description task matches the photo story', () => {
+  const lesson = lessons.find((item) => item.id === 68)
+  assert.ok(lesson)
+  assert.match(lesson.story, /photo/iu)
+  assert.ok(lesson.exercises.some((exercise) => /photo clearly/iu.test(exercise.prompt)))
+})
