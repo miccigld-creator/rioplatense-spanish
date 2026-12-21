@@ -730,7 +730,7 @@ const objectiveScenarios: Record<number, [string, string]> = {
   ],
   57: [
     "You are at a Buenos Aires café and the server is ready to take your order. Ask for one cortado politely.",
-    "You have finished your coffee and are ready to pay. Ask the server for the bill.",
+    "You are choosing drinks and pastries at a café. Recognize la medialuna on the menu; after your coffee, ask the server for the bill.",
   ],
   58: [
     "You are at a sandwich shop and the person at the counter is waiting for your order. Ask for one sandwich politely.",
