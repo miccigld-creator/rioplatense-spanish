@@ -3,6 +3,19 @@
 Updated: 2026-12-20
 Application version: 0.1.0
 
+## Latest progressive beginner-exercise revision — 2026-12-20
+
+- Applied a course-wide exercise progression to all 100 A1 lessons, based on learner-facing sequence from `getOrderedLessonIds()`, without changing the 100-lesson order, story, lesson IDs, core grammar topics, vocabulary scope or Buenos Aires Spanish model.
+- Added a selectable word-bank builder. Learners assemble Spanish answers from word or short-phrase chunks instead of typing a complete sentence before they have learned how to produce it independently.
+- Sequence 1–60: contextual production tasks in practice and mixed tests use guided word banks. Long early recall answers are also converted to guided construction.
+- Sequence 61–80: guided word-bank construction remains in practice; mixed tests begin checking short independent answers.
+- Sequence 81–100: practice and mixed tests require short independent production in familiar contexts.
+- Removed the expanded-lesson generator that automatically asked learners to “write the Spanish version” of a complete example sentence. Its replacement asks for one vocabulary word or short phrase.
+- Added checks for the progression across all 100 lessons, short early recall, word-bank answer completeness and size, and the absence of full-sentence translation prompts in the first 60 lessons.
+- Updated the teaching standards and curriculum schema. This is a change to exercise delivery, not a replacement of course topics or Rioplatense targets.
+- Verification status: GitHub source has been updated and fetched back for inspection. The new automated tests, TypeScript check and production build have **not yet been run locally**. No passing test/build, browser QA or deployment is claimed.
+
+
 ## Latest connected-story and Buenos Aires language revision — 2026-12-20
 
 - Added an authored story beat to all 100 A1 lessons. The learner now moves through one Buenos Aires life: joining a language school, meeting Ana and Martina, finding a room, learning the neighbourhood, shopping, working and making plans with recurring characters.
