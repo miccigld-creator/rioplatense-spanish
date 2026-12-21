@@ -100,6 +100,24 @@ test('objective highlighting is limited to the concept taught in that objective'
   assert.ok(spellingTerms.includes('doble'))
 })
 
+test('spelling objectives visibly highlight the phrases being taught', () => {
+  const spelling = lessons.find((lesson) => lesson.id === 16)
+  assert.ok(spelling)
+  const [askObjective, repeatedLetterObjective] = spelling.objectives
+  const askTerms = getObjectiveTargetTerms(spelling, askObjective)
+  const repeatedTerms = getObjectiveTargetTerms(spelling, repeatedLetterObjective)
+
+  assert.ok(askTerms.includes('se escribe'))
+  assert.ok(repeatedTerms.includes('se escribe'))
+  assert.ok(repeatedTerms.includes('con doble ese'))
+  assert.ok(repeatedTerms.includes('con doble erre'))
+
+  const parts = splitLessonCopy('Se escribe con doble ese: M-A-S-S-A.', repeatedTerms)
+  const highlighted = parts.filter((part) => part.highlighted).map((part) => part.text)
+  assert.ok(highlighted.includes('Se escribe'))
+  assert.ok(highlighted.includes('con doble ese'))
+})
+
 test('exercise highlighting uses only vocabulary present in its prompt, explanation or revealed clues', () => {
   const alphabet = lessons.find((lesson) => lesson.id === 15)
   assert.ok(alphabet)
