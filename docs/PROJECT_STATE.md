@@ -14,6 +14,17 @@ Application version: 0.1.0
 - Source-level audit: all 100 lesson story entries are present and unique; Ana, Martina and Tomás recur. The accepted answers inspected contain no `tú` present-tense forms.
 - Verification status: this revision has **not** been run locally. The previous local check (106/106 tests plus a successful TypeScript/Vite build) was performed before this revision. Run `npm.cmd run check` after pulling the latest commit. Do not deploy this revision until it passes. No browser QA or deployment of this revision is claimed.
 
+## Latest post-pull regression fixes — 2026-12-20
+
+- The learner's local `npm.cmd run check` on the previous story/alphabet revision reported 101/108 passing tests. Seven failures were traced to Lesson 15/16 content changes conflicting with objective-situation, example-uniqueness and highlighting expectations.
+- Lesson 16's second objective scene now begins with a concrete language-school front-desk situation. The current story is Martina correcting the surname on the class list; the test now checks that scene rather than the retired hotel scenario.
+- The repeated-letter explanation explicitly separates the written letter `S` from its spoken name `ese`, and defines `con` and `doble` separately before combining them as `con doble ese`.
+- Lesson 16 objective examples are now distinct from lesson-level examples. Lesson 15 practice recognizes `eme`/M, while its mixed-test question asks what to write when someone says `ve corta`; this restores exercise-specific highlighting and removes the duplicate prompt.
+- Lesson 15's first objective contains letter names only; `doble` is taught in the repeated-letter objective, preserving objective-scoped highlighting.
+- Updated the spelling-context regression to assert the language-school/class-list story rather than the former hotel/receptionist scene.
+- Latest source fix commit: `d56f5b5` on `main`.
+- Verification status: the full suite has **not yet been rerun** after these fixes. The 101/108 result belongs to the prior commit, not this revision. Ask the learner to pull and run `npm.cmd run check`; do not claim a pass or deploy until the new result is available. No browser QA or deployment is claimed.
+
 Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
 Canonical branch: main (single-branch policy)
 Current implementation: latest canonical `main`; local test/build verification and browser QA still required.
