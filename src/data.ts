@@ -160,7 +160,7 @@ const initialLessons: Lesson[] = [
     testExercises: [
       { id: 'l02-test-01', mode: 'recognize', prompt: 'Which sentence correctly introduces two friends?', choices: ['Son amigos.', 'Sos amigos.', 'Es amigos.', 'Somos amigo.'], answers: ['son amigos'], explanation: 'Use son with ellos or ellas. Amigos is the masculine or mixed-group plural of amigo.' },
       { id: 'l02-test-02', mode: 'recall', prompt: 'Write the nosotros form of SER.', answers: ['somos'], explanation: 'Nosotros / nosotras takes somos.' },
-      { id: 'l02-test-03', mode: 'apply', prompt: 'Translate: “They are artists.”', answers: ['son artistas', 'ellos son artistas', 'ellas son artistas'], explanation: 'Ellos and ellas both take son. Artista has the same form for men and women.' },
+      { id: 'l02-test-03', mode: 'apply', prompt: 'At the gallery, introduce a mixed group of artists.', answers: ['son artistas', 'ellos son artistas', 'ellas son artistas'], explanation: 'Ellos and ellas both take son. Artista has the same form for men and women.' },
     ],
     title: 'SER',
     tableHeaders: { left: 'PERSON WORD', right: 'SER FORM' },
@@ -194,9 +194,9 @@ const initialLessons: Lesson[] = [
 { id: 'l02-practice-01', mode: 'recognize', prompt: 'Complete: “[[Vos]] ___ argentino.”', choices: ['sos', 'soy', 'es', 'son'], answers: ['sos'], explanation: 'The [[vos]] form of SER is sos.' },
       { id: 'l02-practice-02', mode: 'recall', prompt: 'Write the [[vos]] form of SER.', answers: ['sos'], explanation: '[[Vos]] takes sos.' },
             { id: 'l02-practice-03', prompt: 'At a first meeting, tell someone that you are a designer.', hint: 'Say soy + the job word. Do not put un or una before the job word.', answers: ['soy diseñador', 'yo soy diseñador', 'soy diseñadora', 'yo soy diseñadora'], explanation: 'Soy is the [[yo]] form of SER. Use diseñador for a man and diseñadora for a woman.' },
-      { id: 'l02-practice-04', prompt: 'Translate: “You are Argentine.”', hint: 'Use [[vos]] and the Argentine form of SER.', answers: ['vos sos argentino', 'sos argentino', 'vos sos argentina', 'sos argentina'], explanation: '[[Vos]] takes sos. Argentine nationality changes with the person: argentino or argentina.' },
-      { id: 'l02-practice-05', prompt: 'Translate: “We are friends.”', answers: ['somos amigos', 'nosotros somos amigos', 'somos amigas', 'nosotras somos amigas'], explanation: 'Nosotros takes somos. Use amigos for a masculine or mixed group, amigas for an all-feminine group.' },
-      { id: 'l02-practice-06', prompt: 'Translate: “She is an artist.”', answers: ['ella es artista', 'es artista'], explanation: '[[Ella]] takes es. Artista has the same form for men and women.' },
+      { id: 'l02-practice-04', prompt: 'Tell a classmate that you are Argentine. Use vos.', hint: 'Use [[vos]] and the Argentine form of SER.', answers: ['vos sos argentino', 'sos argentino', 'vos sos argentina', 'sos argentina'], explanation: '[[Vos]] takes sos. Argentine nationality changes with the person: argentino or argentina.' },
+      { id: 'l02-practice-05', prompt: 'Introduce your group as friends.', answers: ['somos amigos', 'nosotros somos amigos', 'somos amigas', 'nosotras somos amigas'], explanation: 'Nosotros takes somos. Use amigos for a masculine or mixed group, amigas for an all-feminine group.' },
+      { id: 'l02-practice-06', prompt: 'Point to Ana and identify her as an artist.', answers: ['ella es artista', 'es artista'], explanation: '[[Ella]] takes es. Artista has the same form for men and women.' },
     ],
     takeaway: 'SER = identity, profession, origin and defining characteristics. Remember: [[yo]] soy, [[vos]] sos, nosotros somos.',
   },
@@ -231,7 +231,7 @@ const initialLessons: Lesson[] = [
     testExercises: [
       { id: 'l03-test-01', mode: 'recognize', prompt: 'Choose the natural sentence for “I am in Buenos Aires.”', choices: ['Estoy en Buenos Aires.', 'Soy en Buenos Aires.', 'Está en Buenos Aires.', 'Estoy Buenos Aires.'], answers: ['estoy en buenos aires'], explanation: 'Use ESTAR for location: Estoy en Buenos Aires.' },
       { id: 'l03-test-02', mode: 'recall', prompt: 'Write the ustedes form of ESTAR, including its written accent.', answers: ['están'], explanation: 'Ustedes takes están, with a written accent on the á.' },
-      { id: 'l03-test-03', mode: 'apply', prompt: 'Translate: “We are at home.”', answers: ['estamos en casa', 'nosotros estamos en casa', 'nosotras estamos en casa'], explanation: 'Nosotros / nosotras takes estamos. The natural phrase is en casa.' },
+      { id: 'l03-test-03', mode: 'apply', prompt: 'Tell Ana that your group is at home.', answers: ['estamos en casa', 'nosotros estamos en casa', 'nosotras estamos en casa'], explanation: 'Nosotros / nosotras takes estamos. The natural phrase is en casa.' },
     ],
     title: 'ESTAR',
     tableHeaders: { left: 'PERSON WORD', right: 'ESTAR FORM' },
@@ -266,9 +266,9 @@ const initialLessons: Lesson[] = [
 { id: 'l03-practice-01', mode: 'recognize', prompt: 'Complete: “[[Vos]] ___ en casa.”', choices: ['estás', 'estoy', 'está', 'están'], answers: ['estás'], explanation: 'The [[vos]] form of ESTAR is estás.' },
       { id: 'l03-practice-02', mode: 'recall', prompt: 'Write the [[vos]] form of ESTAR.', answers: ['estás'], explanation: '[[Vos]] takes estás, with an accent on the á.' },
             { id: 'l03-practice-03', prompt: 'You get home after a long day. Tell a friend that you are tired.', answers: ['estoy cansado', 'yo estoy cansado', 'estoy cansada', 'yo estoy cansada'], explanation: 'Use estoy for [[yo]] + ESTAR. Cansado/cansada agrees with the person speaking.' },
-      { id: 'l03-practice-04', prompt: 'Translate: “She is at home.”', answers: ['ella está en casa', 'está en casa'], explanation: '[[Ella]] takes está. The natural expression is en casa, without an article.' },
-      { id: 'l03-practice-05', prompt: 'Translate: “We are in Buenos Aires.”', answers: ['estamos en buenos aires', 'nosotros estamos en buenos aires', 'nosotras estamos en buenos aires'], explanation: 'Nosotros takes estamos. Use estar for location.' },
-      { id: 'l03-practice-06', prompt: 'Translate: “You are happy.” ([[vos]])', answers: ['vos estás feliz', 'estás feliz'], explanation: '[[Vos]] takes estás. Feliz has the same form for masculine and feminine.' },
+      { id: 'l03-practice-04', prompt: 'Point to Ana and say that she is at home.', answers: ['ella está en casa', 'está en casa'], explanation: '[[Ella]] takes está. The natural expression is en casa, without an article.' },
+      { id: 'l03-practice-05', prompt: 'Tell the teacher where you and your group are.', answers: ['estamos en buenos aires', 'nosotros estamos en buenos aires', 'nosotras estamos en buenos aires'], explanation: 'Nosotros takes estamos. Use estar for location.' },
+      { id: 'l03-practice-06', prompt: 'Tell Ana how you feel today. Use vos.', answers: ['vos estás feliz', 'estás feliz'], explanation: '[[Vos]] takes estás. Feliz has the same form for masculine and feminine.' },
     ],
     takeaway: 'ESTAR = location and states. Remember: estoy, estás, está, estamos, están.',
   },
@@ -340,9 +340,9 @@ const initialLessons: Lesson[] = [
 { id: 'l04-practice-01', mode: 'recognize', prompt: 'Complete: “[[Vos]] ___ a casa.”', choices: ['vas', 'voy', 'va', 'vamos'], answers: ['vas'], explanation: 'The [[vos]] form of IR is vas.' },
       { id: 'l04-practice-02', mode: 'recall', prompt: 'Write the [[vos]] form of IR.', answers: ['vas'], explanation: '[[Vos]] takes vas.' },
             { id: 'l04-practice-03', prompt: 'Your friend asks where you are going. Say that you are going to Buenos Aires.', answers: ['voy a buenos aires', 'yo voy a buenos aires'], explanation: 'Voy is the [[yo]] form of IR. Keep the short word [[a]] before the destination.' },
-      { id: 'l04-practice-04', prompt: 'Translate: “We are going to Argentina.”', answers: ['vamos a argentina', 'nosotros vamos a argentina', 'nosotras vamos a argentina'], explanation: 'Nosotros takes vamos. The destination needs [[a]]: vamos [[a]] Argentina.' },
-      { id: 'l04-practice-05', prompt: 'Translate: “You are going home.” ([[vos]])', answers: ['vos vas a casa', 'vas a casa'], explanation: '[[Vos]] takes vas. The destination phrase is [[a]] casa.' },
-      { id: 'l04-practice-06', prompt: 'Translate: “They are going to work.”', answers: ['ellos van al trabajo', 'van al trabajo', 'ellas van al trabajo'], explanation: 'Ellos/ellas take van. [[A]] + el contracts to [[al]]: [[al]] trabajo.' },
+      { id: 'l04-practice-04', prompt: 'Tell Ana where your group is going next.', answers: ['vamos a argentina', 'nosotros vamos a argentina', 'nosotras vamos a argentina'], explanation: 'Nosotros takes vamos. The destination needs [[a]]: vamos [[a]] Argentina.' },
+      { id: 'l04-practice-05', prompt: 'Tell Ana you are going home. Use vos.', answers: ['vos vas a casa', 'vas a casa'], explanation: '[[Vos]] takes vas. The destination phrase is [[a]] casa.' },
+      { id: 'l04-practice-06', prompt: 'Point to two colleagues leaving for work.', answers: ['ellos van al trabajo', 'van al trabajo', 'ellas van al trabajo'], explanation: 'Ellos/ellas take van. [[A]] + el contracts to [[al]]: [[al]] trabajo.' },
     ],
     takeaway: 'IR = movement. For a destination, remember the pattern: IR + [[A]] + place.',
   },
@@ -377,9 +377,9 @@ const initialLessons: Lesson[] = [
     testExercises: [
       { id: 'l05-test-01', mode: 'recognize', prompt: 'Choose the correct sentence for “You are hungry” in everyday Buenos Aires Spanish.', choices: ['Tenés hambre.', 'Tengo hambre.', 'Tiene hambre.', 'Tienen hambre.'], answers: ['tenés hambre'], explanation: 'Spanish uses tener hambre. The [[vos]] form is tenés.' },
       { id: 'l05-test-02', mode: 'recall', prompt: 'Write the [[yo]] form of TENER.', answers: ['tengo'], explanation: 'The [[yo]] form is tengo.' },
-      { id: 'l05-test-03', mode: 'apply', prompt: 'Translate: “I am a designer and I am in Buenos Aires.”', answers: ['soy diseñador y estoy en buenos aires', 'yo soy diseñador y estoy en buenos aires', 'soy diseñadora y estoy en buenos aires', 'yo soy diseñadora y estoy en buenos aires'], explanation: 'Use SER for profession (soy diseñador/diseñadora) and ESTAR for location (estoy en Buenos Aires).' },
-      { id: 'l05-test-04', mode: 'apply', prompt: 'Translate: “You are going home and you are thirsty.” ([[vos]])', answers: ['vas a casa y tenés sed', 'vos vas a casa y tenés sed'], explanation: 'Use vas a casa for the destination and tenés sed for the everyday state.' },
-      { id: 'l05-test-05', mode: 'apply', prompt: 'Translate: “We are friends and we have time.”', answers: ['somos amigos y tenemos tiempo', 'nosotros somos amigos y tenemos tiempo', 'somos amigas y tenemos tiempo', 'nosotras somos amigas y tenemos tiempo'], explanation: 'Use somos for identity and tenemos for possession.' },
+      { id: 'l05-test-03', mode: 'apply', prompt: 'At a gallery introduction, state your profession and the city where you are.', answers: ['soy diseñador y estoy en buenos aires', 'yo soy diseñador y estoy en buenos aires', 'soy diseñadora y estoy en buenos aires', 'yo soy diseñadora y estoy en buenos aires'], explanation: 'Use SER for profession (soy diseñador/diseñadora) and ESTAR for location (estoy en Buenos Aires).' },
+      { id: 'l05-test-04', mode: 'apply', prompt: 'Tell Ana you are going home and feel thirsty. Use vos.', answers: ['vas a casa y tenés sed', 'vos vas a casa y tenés sed'], explanation: 'Use vas a casa for the destination and tenés sed for the everyday state.' },
+      { id: 'l05-test-05', mode: 'apply', prompt: 'Introduce your group as friends, then say you have time.', answers: ['somos amigos y tenemos tiempo', 'nosotros somos amigos y tenemos tiempo', 'somos amigas y tenemos tiempo', 'nosotras somos amigas y tenemos tiempo'], explanation: 'Use somos for identity and tenemos for possession.' },
     ],
     title: 'TENER',
     tableHeaders: { left: 'PERSON WORD', right: 'TENER FORM' },
@@ -414,9 +414,9 @@ const initialLessons: Lesson[] = [
 { id: 'l05-practice-01', mode: 'recognize', prompt: 'Complete: “[[Vos]] ___ sed.”', choices: ['tenés', 'tengo', 'tiene', 'tienen'], answers: ['tenés'], explanation: 'The [[vos]] form of TENER is tenés.' },
       { id: 'l05-practice-02', mode: 'recall', prompt: 'Write the [[vos]] form of TENER.', answers: ['tenés'], explanation: '[[Vos]] takes tenés, with an accent on the é.' },
             { id: 'l05-practice-03', prompt: 'Before lunch, tell a friend that you are hungry.', answers: ['tengo hambre', 'yo tengo hambre'], explanation: 'Spanish uses tener hambre, literally “to have hunger”. Tengo is the [[yo]] form.' },
-      { id: 'l05-practice-04', prompt: 'Translate: “You are thirsty.” ([[vos]])', answers: ['tenés sed', 'vos tenés sed'], explanation: '[[Vos]] takes tenés. The natural expression is tener sed.' },
-      { id: 'l05-practice-05', prompt: 'Translate: “We have time.”', answers: ['tenemos tiempo', 'nosotros tenemos tiempo', 'nosotras tenemos tiempo'], explanation: 'Nosotros takes tenemos.' },
-      { id: 'l05-practice-06', mode: 'apply', prompt: 'Translate: “She is sleepy.”', answers: ['ella tiene sueño', 'tiene sueño'], explanation: 'Use tiene with [[ella]]. Spanish uses tener sueño to describe sleepiness.' },
+      { id: 'l05-practice-04', prompt: 'Tell Ana you are thirsty. Use vos.', answers: ['tenés sed', 'vos tenés sed'], explanation: '[[Vos]] takes tenés. The natural expression is tener sed.' },
+      { id: 'l05-practice-05', prompt: 'Tell Ana that your group has time.', answers: ['tenemos tiempo', 'nosotros tenemos tiempo', 'nosotras tenemos tiempo'], explanation: 'Nosotros takes tenemos.' },
+      { id: 'l05-practice-06', mode: 'apply', prompt: 'Explain that Ana is sleepy.', answers: ['ella tiene sueño', 'tiene sueño'], explanation: 'Use tiene with [[ella]]. Spanish uses tener sueño to describe sleepiness.' },
     ],
     takeaway: 'TENER = to have. Learn the everyday expressions: tengo hambre, tenés sed, tenemos sueño.',
   },
@@ -598,7 +598,7 @@ const initialLessons: Lesson[] = [
     testExercises: [
       { id: 'l07-test-01', mode: 'recognize', prompt: 'Choose the correct phrase for “a big city”.', choices: ['una ciudad grande', 'un ciudad grande', 'una ciudad grandes', 'unas ciudad grande'], answers: ['una ciudad grande'], explanation: 'Ciudad belongs to the feminine group, so use una. Grande has the same form with masculine and feminine nouns.' },
       { id: 'l07-test-02', mode: 'recall', prompt: 'Write the plural form of interesante.', answers: ['interesantes'], explanation: 'Adjectives ending in a vowel usually add -s for the plural.' },
-      { id: 'l07-test-03', mode: 'apply', prompt: 'Translate: “The tables are small.”', answers: ['las mesas son pequeñas'], explanation: 'Mesas is feminine plural, so pequeño becomes pequeñas.' },
+      { id: 'l07-test-03', mode: 'apply', prompt: 'Describe the tables at the café.', answers: ['las mesas son pequeñas'], explanation: 'Mesas is feminine plural, so pequeño becomes pequeñas.' },
       { id: 'l07-test-04', mode: 'recognize', prompt: 'Choose the correct phrase for “the cold water”.', choices: ['el agua fría', 'el agua frío', 'la agua fría', 'las aguas fría'], answers: ['el agua fría'], explanation: 'Use el before singular agua, but keep the noun and describing word feminine.' },
     ],
     takeaway: 'Match adjectives to the noun: gender first, then number. Grande and interesante do not change for gender.',
@@ -679,7 +679,7 @@ const initialLessons: Lesson[] = [
     testExercises: [
       { id: 'l08-test-01', mode: 'recognize', prompt: 'Choose the correctly formed negative sentence.', choices: ['No tengo tiempo.', 'Tengo no tiempo.', 'No tiempo tengo.', 'Tengo tiempo no.'], answers: ['no tengo tiempo'], explanation: 'Place no directly before the verb form that matches the person.' },
       { id: 'l08-test-02', mode: 'recall', prompt: 'Write the question word meaning “why”.', answers: ['por qué'], explanation: 'Por qué is written as two words with an accent on qué in a direct question.' },
-      { id: 'l08-test-03', mode: 'apply', prompt: 'Translate: “What do you have?” (informal, singular)', answers: ['qué tenés'], explanation: 'Qué asks what, and tenés is the Buenos Aires [[vos]] form of tener.' },
+      { id: 'l08-test-03', mode: 'apply', prompt: 'Ask Ana what she has. Use vos.', answers: ['qué tenés'], explanation: 'Qué asks what, and tenés is the Buenos Aires [[vos]] form of tener.' },
     ],
     takeaway: 'Ask with a question word or question intonation. To negate a verb, put no immediately before it.',
   },
@@ -757,7 +757,7 @@ const initialLessons: Lesson[] = [
     testExercises: [
       { id: 'l09-test-01', mode: 'recognize', prompt: 'Complete: “¿Qué ___ [[vos]]?”', choices: ['estudiás', 'estudio', 'estudia', 'estudian'], answers: ['estudiás'], explanation: 'The [[vos]] form of estudiar is estudiás.' },
       { id: 'l09-test-02', mode: 'recall', prompt: 'Write the nosotros form of comprar.', answers: ['compramos'], explanation: 'Nosotros / nosotras takes -amos: compramos.' },
-      { id: 'l09-test-03', mode: 'apply', prompt: 'Translate: “You work downtown today.” (informal, singular)', answers: ['trabajás en el centro hoy', 'vos trabajás en el centro hoy'], explanation: 'Use the local [[vos]] form trabajás and the phrase en el centro.' },
+      { id: 'l09-test-03', mode: 'apply', prompt: 'Tell the manager you work downtown today. Use vos.', answers: ['trabajás en el centro hoy', 'vos trabajás en el centro hoy'], explanation: 'Use the local [[vos]] form trabajás and the phrase en el centro.' },
     ],
     takeaway: 'Regular -AR verbs use -o, -ás, -a, -amos and -an. In Buenos Aires, remember the [[vos]] accent: trabajás.',
   },
@@ -844,7 +844,7 @@ const initialLessons: Lesson[] = [
     testExercises: [
       { id: 'l10-test-01', mode: 'recognize', prompt: 'Which pair gives the nosotros forms of comer and vivir in that order?', choices: ['comemos / vivimos', 'comemos / vivís', 'comen / vivimos', 'comemos / vive'], answers: ['comemos / vivimos'], explanation: 'The regular -ER nosotros ending is -emos; the regular -IR nosotros ending is -imos.' },
       { id: 'l10-test-02', mode: 'recall', prompt: 'Write the nosotros form of beber.', answers: ['bebemos'], explanation: 'Regular -ER verbs use -emos with nosotros and nosotras.' },
-      { id: 'l10-test-03', mode: 'apply', prompt: 'Translate: “Where do you live?” (informal, singular)', answers: ['dónde vivís'], explanation: 'Use dónde for where and vivís for the Buenos Aires [[vos]] form of vivir.' },
+      { id: 'l10-test-03', mode: 'apply', prompt: 'Ask Ana where she lives. Use vos.', answers: ['dónde vivís'], explanation: 'Use dónde for where and vivís for the Buenos Aires [[vos]] form of vivir.' },
     ],
     takeaway: 'Remember the local forms: comés with -ER verbs and vivís with -IR verbs.',
   },
@@ -930,7 +930,7 @@ const initialLessons: Lesson[] = [
     testExercises: [
       { id: 'l11-test-01', mode: 'recognize', prompt: 'Which sentence says “We want to eat at home”?', choices: ['Queremos comer en casa.', 'Quieren comer en casa.', 'Queremos comemos en casa.', 'Queremos comer a casa.'], answers: ['queremos comer en casa'], explanation: 'Use queremos with nosotros / nosotras. After querer, the next verb stays in the base form: comer.' },
       { id: 'l11-test-02', mode: 'recall', prompt: 'Write the [[yo]] form of poder.', answers: ['puedo'], explanation: 'Poder has the irregular [[yo]] form [[puedo]].' },
-      { id: 'l11-test-03', mode: 'apply', prompt: 'Translate: “I make dinner at home.”', answers: ['hago la cena en casa', 'yo hago la cena en casa'], explanation: 'Use [[hago]] for [[yo]]. Cena is feminine, so the article is la.' },
+      { id: 'l11-test-03', mode: 'apply', prompt: 'Tell Ana what you make for dinner at home.', answers: ['hago la cena en casa', 'yo hago la cena en casa'], explanation: 'Use [[hago]] for [[yo]]. Cena is feminine, so the article is la.' },
     ],
     takeaway: 'Learn the everyday forms as complete pairs: [[hago]] / [[hacés]], [[quiero]] / [[querés]], [[puedo]] / [[podés]].',
   },
@@ -1043,7 +1043,7 @@ for (const lesson of initialLessons) {
         if (!isApplication) return item;
         const needsScene = !/^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your |Ask (?:a |an |the |someone|your )|Tell (?:a |an |the |someone|your )|Invite (?:a |an |the |someone|your ))/iu.test(item.prompt);
         const scene = needsScene ? exerciseScene + ' ' : '';
-        const task = item.prompt.replace(/^Translate:\s*/iu, 'Say: ');
+        const task = item.prompt;
         return { ...item, mode: 'apply', prompt: scene + task };
       });
     };
