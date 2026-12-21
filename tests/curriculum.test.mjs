@@ -36,7 +36,7 @@ test('every A1 lesson advances one visible story with recurring people and place
 })
 
 test('accepted answers use Buenos Aires voseo rather than tú conjugations', () => {
-  const nonLocalPresentForms = /\\b(?:tienes|quieres|puedes|eres|haces|vienes|dices|sabes|hablas|comes|vives|escribes|trabajas|estudias)\\b/iu
+  const nonLocalPresentForms = /\b(?:tienes|quieres|puedes|eres|haces|vienes|dices|sabes|hablas|comes|vives|escribes|trabajas|estudias)\b/iu
   for (const lesson of lessons) {
     for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
       for (const answer of exercise.answers) {
