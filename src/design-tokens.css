@@ -439,8 +439,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 
 /* Explicitly tagged curriculum terms */
 .lesson-term-chip {
-  display: inline-flex;
-  align-items: center;
+  display: inline;
   margin: 0 .08em;
   padding: .04em .4em .08em;
   border: 1px solid var(--ds-accent-border);
@@ -451,7 +450,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   font-weight: var(--ds-weight-bold);
   line-height: 1.42;
   vertical-align: baseline;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* Vocabulary learning deck */
