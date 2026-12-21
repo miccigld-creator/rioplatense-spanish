@@ -5,13 +5,14 @@ Application version: 0.1.0
 
 ## Full-course exercise ambiguity correction — 2026-12-21
 
-- Audited all 537 authored Practice and Test exercises across the 100 A1 lessons, comparing prompts with accepted answers, choices and hints.
-- Corrected foundation tasks that omitted a destination or profession/location, confused first-person reporting with direct address using `vos`, or failed to state a singular/formal reference.
-- Corrected group and gender constraints: mixed-group pronouns, the photographed grandfather/grandmother, the feminine profession form, mixed-gender friends and the group referenced by `quiénes`.
-- Clarified short noun-phrase production, friend/formality contexts, a birthday question and a contradictory square-location scenario.
-- Fixed stale or misleading hints on the phone-number, birthday and frequency questions.
-- Added a regression test for perspective, gender/group constraints, missing task details and hint relevance. Added a teaching-standard rule requiring these details to be explicit or all valid variants to be accepted.
-- Verification status: the updated source, tests and documentation are committed on `main` and have been fetched back for static inspection. The local Windows `npm.cmd run check`, production build and browser QA have not been run in this connected session. Run them after pulling; no test/build pass or deployment is claimed.
+- Audited all 537 authored Practice and Test exercises across the 100 A1 lessons, comparing prompts with accepted answers, choices, explanations and hints.
+- Corrected foundation tasks that omitted a destination or profession/location, confused first-person reporting with direct address using `vos`, or failed to state singular/formal address.
+- Corrected group and gender constraints: mixed-group pronouns, male-friend recognition, the photographed grandfather/grandmother, the feminine profession form, mixed-gender friends and the group referenced by `quiénes`.
+- Clarified short noun-phrase production, friend/formality contexts, a birthday question and an illogical square-location scenario.
+- Narrowed questions where multiple constructions are valid: `soy` versus `me llamo`, `¿Cómo llego a...?` versus other route questions, explicit local forms `acá`/`allá`, and the taught weather expression `hay sol`.
+- Made optional subject-pronoun use explicit where the key requires `yo`. Fixed stale or misleading hints on the phone-number, birthday and frequency questions.
+- Added regression coverage for perspective, gender/group constraints, missing task details, chosen grammatical patterns and hint relevance. Added a teaching-standard rule requiring these details to be explicit or all valid variants to be accepted.
+- Verification status: updated source, tests and documentation were fetched back from `main` and inspected. The local Windows `npm.cmd run check`, production build and browser QA have not been run in this connected session. Run them after pulling; no test/build pass or deployment is claimed.
 
 
 ## Lesson 8 nationality vocabulary correction — 2026-12-21
