@@ -1020,14 +1020,12 @@ for (const lesson of initialLessons) {
   const exerciseScene = foundationExerciseSituations[lesson.id];
   if (exerciseScene) {
     const addScene = (items: Exercise[]) => {
-      let applyIndex = 0;
       return items.map((item) => {
         const isApplication = item.mode === 'apply' || (item.mode === undefined && !item.choices?.length);
         if (!isApplication) return item;
         const needsScene = !/^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your |Ask (?:a |an |the |someone|your )|Tell (?:a |an |the |someone|your )|Invite (?:a |an |the |someone|your ))/iu.test(item.prompt);
         const scene = needsScene ? exerciseScene + ' ' : '';
         const task = item.prompt.replace(/^Translate:\s*/iu, 'Say: ');
-        applyIndex += 1;
         return { ...item, mode: 'apply', prompt: scene + task };
       });
     };
