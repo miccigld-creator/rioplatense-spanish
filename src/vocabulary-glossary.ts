@@ -19,6 +19,7 @@ const canonicalGlosses: Record<string, string> = {
   // Pronouns, articles and short function words.
   'él': 'he (subject pronoun)',
   'el / la': 'the (masculine / feminine singular article)',
+  'un / una': 'a / an (masculine / feminine)',
   'qué': 'what (question word)',
   'que': 'than / that (connector)',
   'quién': 'who',
