@@ -180,9 +180,14 @@ test('high-risk lesson scenarios match the objective and its application answer'
     { id: 13, objective: 1, scenario: /tell them your name with soy|first meet/iu, answer: 'soy ana' },
     { id: 21, objective: 1, scenario: /shared book collection|our book/iu, answer: 'nuestro libro' },
     { id: 25, objective: 1, scenario: /thank the server|attention/iu, answer: 'disculpá' },
+    { id: 34, objective: 1, scenario: /bathrooms|where they are/iu, answer: '¿dónde están los baños?' },
+    { id: 35, objective: 1, scenario: /bank.*between|between.*pharmacy/iu, answer: 'el banco está entre la farmacia y la plaza' },
+    { id: 36, objective: 1, scenario: /pharmacy exists|where it is/iu, answer: 'la farmacia está cerca de casa' },
+    { id: 38, objective: 1, scenario: /local transport words|underground railway/iu, answer: 'el subte' },
+    { id: 39, objective: 1, scenario: /you and a friend travel|two of you/iu, answer: 'vamos en colectivo' },
     { id: 42, objective: 0, scenario: /reach the station|passerby/iu, answer: '¿cómo llego a la farmacia?' },
     { id: 46, objective: 0, scenario: /junction|which path/iu, answer: '¿es por acá?' },
-    { id: 47, objective: 1, scenario: /subway line|entrance is in relation to the square/iu, answer: 'seguí derecho y doblá a la izquierda' },
+    { id: 47, objective: 1, scenario: /subway line|entrance is in relation to the square/iu, answer: 'en subte, línea B; la entrada está enfrente de la plaza' },
     { id: 50, objective: 1, scenario: /pencils|plural form of lápiz/iu, answer: 'dos lápices' },
     { id: 53, objective: 1, scenario: /exactly 100 pesos/iu, answer: 'cien' },
     { id: 57, objective: 1, scenario: /finished your coffee|bill/iu, answer: 'la cuenta por favor' },
@@ -193,7 +198,11 @@ test('high-risk lesson scenarios match the objective and its application answer'
     { id: 81, objective: 1, scenario: /do not support|disagree/iu, answer: 'no estoy de acuerdo' },
     { id: 83, objective: 1, scenario: /cannot find the square|where it is/iu, answer: '¿dónde está la plaza?' },
     { id: 97, objective: 1, scenario: /invited you|accept/iu, answer: 'dale' },
+    { id: 61, objective: 1, scenario: /bookshop|where it is|nearby/iu, answer: 'la librería está cerca' },
+    { id: 63, objective: 1, scenario: /shopkeeper says they have rice|one packet/iu, answer: 'un paquete de arroz por favor' },
     { id: 65, objective: 1, scenario: /half a kilo of cheese|price|pay by card/iu, answer: 'medio kilo de queso ¿cuánto cuesta? ¿aceptan tarjeta?' },
+    { id: 71, objective: 1, scenario: /several phones|which one/iu, answer: '¿cuál es tu teléfono?' },
+    { id: 74, objective: 1, scenario: /work every day|never work/iu, answer: 'nunca trabajo' },
   ]
 
   for (const item of cases) {
