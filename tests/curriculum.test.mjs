@@ -138,15 +138,19 @@ test('every exercise has a prompt, at least one accepted answer, and an explanat
   }
 })
 
-test('every lesson gives objectives and application tasks a concrete situation', () => {
+test('every objective has a separately rendered situation and every application task is contextual', () => {
   for (const lesson of lessons) {
     for (const objective of lesson.objectives) {
-      assert.ok(objective.explanation.length > 0, `Lesson ${lesson.id}: objective has no explanation`)
-      const opening = objective.explanation[0]
+      assert.ok(objective.scenario?.trim(), `Lesson ${lesson.id}: objective has no separate situation: ${objective.title}`)
       assert.match(
-        opening,
+        objective.scenario,
         /^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your |Imagine |Ask (?:a |an |the |someone|your )|Tell (?:a |an |the |someone|your )|Invite (?:a |an |the |someone|your ))/iu,
-        `Lesson ${lesson.id}: objective does not establish a situation: ${objective.title}`,
+        `Lesson ${lesson.id}: objective situation does not establish a scene: ${objective.title}`,
+      )
+      assert.ok(objective.explanation.length >= 2, `Lesson ${lesson.id}: objective needs separate teaching paragraphs`)
+      assert.ok(
+        !objective.explanation[0].startsWith(objective.scenario),
+        `Lesson ${lesson.id}: situation has been duplicated inside the explanation`,
       )
     }
 
@@ -429,7 +433,8 @@ test('reflexive lessons explain the meaning, subject match and sentence order', 
 
   for (const lesson of [infinitives, pronouns, routines]) {
     for (const objective of lesson.objectives) {
-      assert.ok(objective.explanation.length >= 3, lesson.title + ': separate definition, usage and reason into readable paragraphs')
+      assert.ok(objective.explanation.length >= 2, lesson.title + ': separate definition, usage and reason into readable paragraphs')
+      assert.ok(objective.scenario?.trim(), lesson.title + ': add a separate situation before teaching')
       assert.ok(objective.explanation.every((paragraph) => paragraph.trim()), lesson.title + ': explanation contains an empty paragraph')
     }
   }
