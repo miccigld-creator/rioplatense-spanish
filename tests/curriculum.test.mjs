@@ -138,6 +138,34 @@ test('every exercise has a prompt, at least one accepted answer, and an explanat
   }
 })
 
+test('every lesson gives objectives and application tasks a concrete situation', () => {
+  for (const lesson of lessons) {
+    for (const objective of lesson.objectives) {
+      assert.ok(objective.explanation.length > 0, `Lesson ${lesson.id}: objective has no explanation`)
+      const opening = objective.explanation[0]
+      assert.match(
+        opening,
+        /^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your |Imagine )/iu,
+        `Lesson ${lesson.id}: objective does not establish a situation: ${objective.title}`,
+      )
+    }
+
+    for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
+      if (exercise.mode !== 'apply') continue
+      assert.match(
+        exercise.prompt,
+        /^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your |Imagine )/iu,
+        `Lesson ${lesson.id}: application prompt is context-free: ${exercise.prompt}`,
+      )
+      assert.doesNotMatch(
+        exercise.prompt,
+        /^Translate:/iu,
+        `Lesson ${lesson.id}: application prompt still uses a bare translation command`,
+      )
+    }
+  }
+})
+
 test('alphabet lesson teaches written letters and spoken letter names without unrelated grammar', () => {
   const lesson = lessons.find((item) => item.id === 15)
   assert.ok(lesson)
