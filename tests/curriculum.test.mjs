@@ -18,6 +18,23 @@ test('A1 contains 100 lessons in curriculum order and preserves stable lesson ID
   assert.ok(lessons.some((lesson) => lesson.id === 100))
 })
 
+test('every A1 lesson advances one visible story with recurring people and places', () => {
+  assert.ok(lessons.every((lesson) => typeof lesson.story === 'string' && lesson.story.trim().length >= 40))
+  assert.equal(new Set(lessons.map((lesson) => lesson.story)).size, lessons.length)
+
+  const countMentions = (name) => lessons.filter((lesson) => lesson.story.includes(name)).length
+  assert.ok(countMentions('Ana') >= 20)
+  assert.ok(countMentions('Martina') >= 2)
+  assert.ok(countMentions('Tomás') >= 3)
+
+  const spelling = lessons.find((lesson) => lesson.id === 16)
+  const directions = lessons.find((lesson) => lesson.id === 42)
+  const finalLesson = lessons.find((lesson) => lesson.id === 100)
+  assert.match(spelling.story, /Martina.*surname|surname.*Martina/iu)
+  assert.match(directions.story, /Ana|station|street/iu)
+  assert.match(finalLesson.story, /Ana.*work|work.*Ana/iu)
+})
+
 test('new lessons unlock sequentially only after every previous lesson is passed', () => {
   const ids = getOrderedLessonIds()
 
@@ -262,6 +279,12 @@ test('alphabet lesson teaches written letters and spoken letter names without un
   assert.ok(!JSON.stringify(lesson).includes('Identify the target form or expression'))
   assert.ok(lesson.vocabulary.some((word) => word.spanish === 'eme / m'))
   assert.ok(lesson.vocabulary.some((word) => word.spanish === 'jota / j'))
+  assert.ok(lesson.vocabulary.some((word) => word.spanish === 've corta / v'))
+  assert.ok(lesson.vocabulary.some((word) => word.spanish === 'be larga / b'))
+  assert.ok(lesson.vocabulary.some((word) => word.spanish === 'doble ve / w'))
+  assert.ok(lesson.vocabulary.some((word) => word.spanish === 'i griega / y'))
+  assert.ok(lesson.rule.includes('V is usually ve corta'))
+  assert.ok(!lesson.rule.includes('V is uve'))
   assert.ok(lesson.objectives.some((objective) => objective.explanation.some((paragraph) => paragraph.includes('written letter M') && paragraph.includes('spoken name'))))
 })
 
