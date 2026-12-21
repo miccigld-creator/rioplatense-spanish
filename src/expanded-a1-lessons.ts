@@ -66,7 +66,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Ask one person their name respectfully", "Use ¿Cómo se llama usted? when speaking respectfully or formally to one person.", "How it works: se matches usted; use se llama with usted. Put se immediately before llama; you can include usted for clarity or leave it out when the situation makes it clear who you are speaking to.", "Choose the pair that matches the situation: te llamás for informal vos; se llama for respectful usted."),
   ],
 15: [
-    O("Say the Buenos Aires name for a written letter", "A written letter has a name that you say aloud. M is eme, S is ese and R is erre. In Buenos Aires, V is usually ve corta. B is be; say be larga when you need to make clear that you mean B, not V.", "For W, use doble ve. For Y, i griega is the familiar name in Argentina. You may hear uve or ye in other places, but this course teaches the names used in Buenos Aires."),
+    O("Say the Buenos Aires name for a written letter", "The written letter M has the spoken name eme. S has the spoken name ese, and R has the spoken name erre. In Buenos Aires, V is usually ve corta. B is be; say be larga when you need to make clear that you mean B, not V.", "For W, use doble ve. For Y, i griega is the familiar name in Argentina. You may hear uve or ye in other places, but this course teaches the names used in Buenos Aires."),
     O("Spell letters in the order they are written", "For M-A, say eme, then a. If the same letter appears twice side by side, say doble before its name: M-M is doble eme.", "RR is two R letters written together. It is not a separate letter of the alphabet; when spelling it aloud, say doble erre."),
   ],
   16: [
