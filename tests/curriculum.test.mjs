@@ -1062,3 +1062,26 @@ test('never-frequency exercises specify the taught nunca-before-verb order', () 
   assert.match(negativeTask.prompt, /Put nunca before trabajo/iu)
   assert.match(frequencyTask.prompt, /Put nunca before trabajo/iu)
 })
+
+test('possessive su and sus include the meaning their', () => {
+  const lesson = lessons.find((item) => item.id === 21)
+  assert.ok(lesson)
+  assert.match(lesson.rule, /his.*her.*their.*formal.*your/iu)
+  assert.ok(lesson.vocabulary.some((word) =>
+    word.spanish === 'su / sus' && /their/iu.test(word.english),
+  ))
+  const herFriends = lesson.testExercises.find((exercise) => exercise.answers.includes('sus amigos'))
+  assert.ok(herFriends)
+  assert.match(herFriends.explanation, /their/iu)
+})
+
+test('verb definition includes states as well as actions', () => {
+  const lesson = lessons.find((item) => item.id === 85)
+  assert.ok(lesson)
+  const copy = lesson.objectives.flatMap((objective) => objective.explanation).join(' ')
+  assert.match(copy, /A verb tells what someone does or what is happening/iu)
+  assert.ok(lesson.vocabulary.some((word) =>
+    word.spanish === 'el verbo' && /action or state word/iu.test(word.english),
+  ))
+  assert.doesNotMatch(copy, /The verb is the action word/iu)
+})
