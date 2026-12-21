@@ -1084,4 +1084,21 @@ test('verb definition includes states as well as actions', () => {
     word.spanish === 'el verbo' && /action or state word/iu.test(word.english),
   ))
   assert.doesNotMatch(copy, /The verb is the action word/iu)
+  const verbTask = lesson.exercises.find((exercise) => exercise.prompt.includes('Which Spanish word is the verb'))
+  assert.ok(verbTask)
+  assert.match(verbTask.explanation, /Trabajo is the verb/iu)
+})
+
+
+test('time-expression distractors and frequency tasks use only taught wording', () => {
+  const time = lessons.find((item) => item.id === 84)
+  const frequency = lessons.find((item) => item.id === 87)
+  assert.ok(time && frequency)
+  const tomorrow = time.testExercises.find((exercise) => /can mean “tomorrow”/iu.test(exercise.prompt))
+  assert.ok(tomorrow)
+  assert.ok(tomorrow.choices.includes('todos los días'))
+  assert.ok(!tomorrow.choices.includes('ayer'))
+  const normally = frequency.testExercises.find((exercise) => exercise.answers.includes('normalmente estudio por la mañana'))
+  assert.ok(normally)
+  assert.match(normally.prompt, /Place normalmente before estudio/iu)
 })
