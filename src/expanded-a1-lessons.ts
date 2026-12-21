@@ -73,7 +73,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     {
       title: "Ask how a name or surname is written",
       explanation: [
-        "Imagine you are checking into a hotel. The receptionist is entering a guest's details and needs to know how to write the name or surname. Ask ¿Cómo [[se escribe]] el nombre? for the first name, or ¿Cómo [[se escribe]] el apellido? for the surname.",
+        "Ask ¿Cómo [[se escribe]] el nombre? for a first name, or ¿Cómo [[se escribe]] el apellido? for a surname.",
         "[[Se escribe]] means “it is written” or “it is spelled”. Use this phrase to ask how something is written and to begin your answer with the spelling. [[Deletrear]] means to spell aloud by saying the letter names in order.",
       ],
       examples: [
@@ -85,7 +85,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     {
       title: "Tell someone when a letter appears twice",
       explanation: [
-        "Imagine the receptionist has heard the surname “Massa” but needs to know whether it has one S or two. The spelling is M-A-S-S-A, with the two S letters next to each other.",
+        "The surname for this example is “Massa”: M-A-S-S-A. The two S letters are next to each other.",
         "Say [[con doble ese]] to explain that S appears twice in a row. [[Con]] means “with”; [[doble]] means “double”; [[ese]] is the spoken Spanish name of the written letter S. Together, [[con doble ese]] means “with a double S”.",
         "Use [[con doble erre]] in the same way when R appears twice. [[Erre]] is the spoken Spanish name of the written letter R. These phrases tell the receptionist which letter to write twice next to itself.",
       ],
@@ -548,6 +548,10 @@ const markVisiblePronouns = (value: string): string =>
   )
 
 const objectiveScenarios: Record<number, [string, string]> = {
+  16: [
+    "Imagine you are checking into a hotel. The receptionist needs to know how to write the guest's name or surname.",
+    "The receptionist has heard the surname “Massa” but needs to know whether it has one S or two.",
+  ],
   12: [
     "You enter a Buenos Aires café in the morning. The person behind the counter is waiting for your greeting.",
     "You are leaving a friend's home after a visit. Choose a natural farewell before you go.",
@@ -1046,12 +1050,10 @@ function buildLesson(draft: Draft): Lesson {
     category: draft.unitId,
     duration: '7 min',
     intro: markVisiblePronouns(draft.rule),
-    objectives: objectiveDrafts.map((objective) => ({
+    objectives: objectiveDrafts.map((objective, index) => ({
       title: markVisiblePronouns(objective.title),
-      explanation: [
-        ...(objectiveScenarios[draft.id] ? [objectiveScenarios[draft.id][objectivePlans[draft.id].indexOf(objective) % 2]] : []),
-        ...objective.explanation.map(markVisiblePronouns),
-      ],
+      scenario: objectiveScenarios[draft.id]?.[index],
+      explanation: objective.explanation.map(markVisiblePronouns),
       ...(objective.examples ? {
         examples: objective.examples.map(([spanish, english]) => ({
           spanish: markVisiblePronouns(spanish),
