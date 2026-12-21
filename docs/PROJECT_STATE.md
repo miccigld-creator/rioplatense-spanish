@@ -3,6 +3,14 @@
 Updated: 2026-12-21
 Application version: 0.1.0
 
+## Lesson 7 mixed-test prompt correction — 2026-12-21
+
+- Corrected test item `l07-test-03`: its former prompt asked the learner to “Describe the tables at the café” while accepting only `las mesas son pequeñas`. It did not specify that the tables were small, so the required adjective could not be inferred.
+- The prompt now says “Say that the tables are small,” making the required meaning explicit.
+- Added a regression assertion that the prompt names the required adjective and retains the intended accepted answer.
+- Verification status: the source and regression test are committed on `main`. This connected session cannot run the local Windows `npm.cmd run check` command or browser QA; those remain to be run after pulling.
+
+
 ## Latest vocabulary filter and remix correction — 2026-12-21
 
 - The Vocabulary Cards sidebar count now uses the standalone library's actual distinct-card count, not the sum of repeated lesson vocabulary entries.
