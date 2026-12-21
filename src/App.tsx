@@ -293,7 +293,7 @@ function HomePage({ progress, progressPercent, dueReviewCount, onOpenLesson, onN
 type LessonStage = 'learn' | 'words' | 'practice' | 'test' | 'complete'
 
 function selectedWordBankIndexes(answer: string, wordBank: string[]): number[] {
-  const answerTokens = answer.trim().split(/\\s+/u).filter(Boolean)
+  const answerTokens = answer.trim().split(/\s+/u).filter(Boolean)
   const used = new Set<number>()
   const result: number[] = []
   let position = 0
@@ -302,7 +302,7 @@ function selectedWordBankIndexes(answer: string, wordBank: string[]): number[] {
     const match = wordBank
       .map((word, index) => ({
         index,
-        tokens: word.trim().split(/\\s+/u).filter(Boolean),
+        tokens: word.trim().split(/\s+/u).filter(Boolean),
       }))
       .filter(({ index, tokens }) =>
         !used.has(index) &&
