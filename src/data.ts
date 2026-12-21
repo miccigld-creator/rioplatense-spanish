@@ -598,7 +598,7 @@ const initialLessons: Lesson[] = [
     testExercises: [
       { id: 'l07-test-01', mode: 'recognize', prompt: 'Choose the correct phrase for “a big city”.', choices: ['una ciudad grande', 'un ciudad grande', 'una ciudad grandes', 'unas ciudad grande'], answers: ['una ciudad grande'], explanation: 'Ciudad belongs to the feminine group, so use una. Grande has the same form with masculine and feminine nouns.' },
       { id: 'l07-test-02', mode: 'recall', prompt: 'Write the plural form of interesante.', answers: ['interesantes'], explanation: 'Adjectives ending in a vowel usually add -s for the plural.' },
-      { id: 'l07-test-03', mode: 'apply', prompt: 'Describe the tables at the café.', answers: ['las mesas son pequeñas'], explanation: 'Mesas is feminine plural, so pequeño becomes pequeñas.' },
+      { id: 'l07-test-03', mode: 'apply', prompt: 'Say that the tables are small.', answers: ['las mesas son pequeñas'], explanation: 'Mesas is feminine plural, so pequeño becomes pequeñas.' },
       { id: 'l07-test-04', mode: 'recognize', prompt: 'Choose the correct phrase for “the cold water”.', choices: ['el agua fría', 'el agua frío', 'la agua fría', 'las aguas fría'], answers: ['el agua fría'], explanation: 'Use el before singular agua, but keep the noun and describing word feminine.' },
     ],
     takeaway: 'Match adjectives to the noun: gender first, then number. Grande and interesante do not change for gender.',
