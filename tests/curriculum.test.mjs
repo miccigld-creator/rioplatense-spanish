@@ -145,7 +145,7 @@ test('every lesson gives objectives and application tasks a concrete situation',
       const opening = objective.explanation[0]
       assert.match(
         opening,
-        /^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your |Imagine )/iu,
+        /^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your |Imagine |Ask (?:a |an |the |someone|your )|Tell (?:a |an |the |someone|your )|Invite (?:a |an |the |someone|your ))/iu,
         `Lesson ${lesson.id}: objective does not establish a situation: ${objective.title}`,
       )
     }
