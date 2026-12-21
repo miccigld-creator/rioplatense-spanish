@@ -66,15 +66,15 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Ask one person their name respectfully", "Use ¿Cómo se llama usted? when speaking respectfully or formally to one person.", "How it works: se matches usted; use se llama with usted. Put se immediately before llama; you can include usted for clarity or leave it out when the situation makes it clear who you are speaking to.", "Choose the pair that matches the situation: te llamás for informal vos; se llama for respectful usted."),
   ],
 15: [
-    O("Say the Buenos Aires name for a written letter", "The written letter M has the spoken name eme. S has the spoken name ese, and R has the spoken name erre. In Buenos Aires, V is usually ve corta. B is be; say be larga when you need to make clear that you mean B, not V.", "For W, use doble ve. For Y, i griega is the familiar name in Argentina. You may hear uve or ye in other places, but this course teaches the names used in Buenos Aires."),
+    O("Say the Buenos Aires name for a written letter", "The written letter M has the spoken name eme. The written letter S is called ese; the written letter R is called erre. In Buenos Aires, V is usually called ve corta. B is called be. Say be larga when you need to show that you mean B, not V.", "For W, say doble ve. For Y, say i griega. You may hear uve or ye in other parts of the Spanish-speaking world, but this course uses the Buenos Aires names."),
     O("Spell letters in the order they are written", "For M-A, say eme, then a. If the same letter appears twice side by side, say doble before its name: M-M is doble eme.", "RR is two R letters written together. It is not a separate letter of the alphabet; when spelling it aloud, say doble erre."),
   ],
   16: [
     {
       title: "Ask how a surname is spelled",
       explanation: [
-        "At the language school, Martina asks: ¿Cómo se escribe el apellido? This means “How is the surname spelled?”",
-        "Answer with [[se escribe]] (“It is spelled...”), then say the letters in order. You do not need to change this phrase for a first name or a surname.",
+        "At the language school, Martina asks: ¿Cómo se escribe el apellido? This means “How do you spell the surname?”",
+        "Answer with [[se escribe]] (“It is spelled...”). Then say the letters in order. Use the same phrase for a first name or a surname.",
       ],
       examples: [
         ["Martina: ¿Cómo se escribe el apellido?", "Martina: How is the surname spelled?"],
@@ -85,7 +85,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
       title: "Say when a letter appears twice",
       explanation: [
         "In M-A-S-S-A, S is the written letter. Its spoken name is [[ese]]. Say [[con doble ese]] to tell Martina to write SS.",
-        "Use [[con doble erre]] for RR, as in Herrera. [[Erre]] is the spoken name of the written letter R. [[Doble]] means that the letter is written twice side by side.",
+        "Use [[con doble erre]] for RR, as in Herrera. [[Erre]] is the spoken name of the written letter R. [[Doble]] means writing the letter twice, side by side.",
       ],
       examples: [
         ["Se escribe M-A-S-S-A, con doble ese.", "It is spelled M-A-S-S-A, with a double S."],
