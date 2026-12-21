@@ -85,6 +85,7 @@ const canonicalGlosses: Record<string, string> = {
   'el trabajo': 'work / job',
   'la familia': 'family',
   'el libro': 'book',
+  'el peso': 'Argentine peso',
   'la mesa': 'table',
   'el café': 'coffee',
   'la estación': 'station',
