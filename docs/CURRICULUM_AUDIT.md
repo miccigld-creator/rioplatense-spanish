@@ -44,7 +44,7 @@ The course order is grouped below by its published units. The lesson IDs are sta
 - **Lesson 12 — greetings:** narrowed the application description to greetings. Farewells are taught later and should not be implied as part of this lesson.
 - **Lesson 13 — introductions:** removed translation-method boilerplate from the objective. Clarified that `encantado` agrees with a male speaker and `encantada` with a female speaker.
 - **Lesson 20 — immediate family:** removed `la pareja` from the objective because the term is introduced in a later family lesson, not in this lesson's vocabulary.
-- **Lesson 21 — possessives:** added the plural forms `nuestros / nuestras`, examples for both masculine and feminine plural nouns, and a recognition task for `nuestros libros`. The objective already described these plural forms, but the vocabulary and model had not taught them.
+- **Lesson 21 — possessives:** added the plural forms `nuestros / nuestras`, examples for both masculine and feminine plural nouns, and a recognition task for `nuestros libros`. Clarified that `su/sus` can also mean “their”, in the rule, vocabulary gloss and exercise explanation. The objective already described plural `nuestro` forms, but the vocabulary and model had not taught them.
 - **Lesson 23 — personal details:** aligned the scenarios and application tasks with the continuing class group-chat story. The contact-detail tasks now describe exchanging numbers for that group chat rather than switching to an unrelated clinic registration.
 - **Lesson 24 — countries, cities and languages:** narrowed the scenario to the actual names and language vocabulary used in the lesson.
 - **Lesson 51 — demonstratives:** restricted the rule to the four singular forms actually taught (`este`, `esta`, `ese`, `esa`). Removed the inaccurate statement that those forms also match plural nouns.
@@ -53,11 +53,13 @@ The course order is grouped below by its published units. The lesson IDs are sta
 - **Lesson 68 — object descriptions:** aligned the application task with the photo-based story; the task no longer moves unexpectedly to a bookshop.
 - **Lesson 69 — physical appearance:** changed the model sentence to the common `tener el pelo largo` form. The answer key accepts both `mi hermana tiene el pelo largo` and `mi hermana tiene pelo largo`; omitting the article is grammatical too.
 - **Lesson 71 — qué / cuál:** added a complete model question for plural `cuáles` (`¿Cuáles son tus libros?`) before asking learners to recall that form.
+- **Lesson 74 and Lesson 87 — frequency and negation:** made both “I never work” tasks explicitly require `nunca` before the verb. This tests the taught pattern without silently marking the also-grammatical `no trabajo nunca` order wrong.
+- **Lesson 85 — sentence building:** replaced the incomplete definition of a verb as an “action word” with a plain definition that also covers states; updated the vocabulary gloss to match.
 - **Lesson 08 / source ID 17 — separate targeted fix:** explicitly required `ella + es` in the Brazilian-woman task. The intended sentence is `ella es brasileña`, not `soy brasileña`.
 
 ## Regression coverage
 
-New regression tests cover the corrected QUERER/PODER rule, the singular-only demonstrative scope, the different plural endings of azul and verde, the plural possessive vocabulary and examples, the full plural cuál example, speaker-gender agreement in encantado/encantada, the group-chat and photo-story alignment, and both valid hair-description variants. The existing nationality regression test now also checks that the Lesson 08 prompt explicitly requires `ella + es`.
+Twelve new regression tests cover the corrected QUERER/PODER rule, singular-only demonstratives, azul/verde plural spelling, plural possessives, the full plural cuál example, speaker-gender agreement in encantado/encantada, story/task alignment, both valid hair-description variants, the taught nunca word order, the full meaning of su/sus and the definition of a verb. The existing nationality regression test now also checks that the Lesson 08 prompt explicitly requires `ella + es`.
 
 The global teaching standards now require authors to state the exact form scope, conjugate finite verbs correctly before infinitives, distinguish spelling patterns rather than overgeneralizing, model less frequent forms before isolated recall, and identify whose gender controls an adjective ending.
 
