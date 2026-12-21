@@ -1,3 +1,5 @@
+import type { ExerciseMode } from './data'
+
 export type Mistake = {
   lessonId: number
   prompt: string
@@ -30,6 +32,8 @@ export type ReviewItem = {
   prompt: string
   answers: string[]
   explanation: string
+  mode?: ExerciseMode
+  wordBank?: string[]
   dueAt: number
   intervalDays: number
   repetitions: number
