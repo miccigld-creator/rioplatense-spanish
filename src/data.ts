@@ -300,7 +300,7 @@ const initialLessons: Lesson[] = [
     testExercises: [
       { id: 'l04-test-01', mode: 'recognize', prompt: 'Which phrase is correct for “to the workplace”?', choices: ['al trabajo', 'a el trabajo', 'a la trabajo', 'el trabajo a'], answers: ['al trabajo'], explanation: 'The short word [[a]] joins el to make [[al]] before a masculine noun.' },
       { id: 'l04-test-02', mode: 'recall', prompt: 'Write the ustedes form of IR.', answers: ['van'], explanation: 'Ustedes takes van.' },
-      { id: 'l04-test-03', mode: 'apply', prompt: 'A friend asks where your group is heading. Answer: “We are going home.”', answers: ['vamos a casa', 'nosotros vamos a casa', 'nosotras vamos a casa'], explanation: 'Use vamos for nosotros / nosotras. The destination phrase is a casa; keep the preposition a.' },
+      { id: 'l04-test-03', mode: 'apply', prompt: 'A friend asks where your group is heading. Answer: “We are going home.”', answers: ['vamos a casa', 'nosotros vamos a casa', 'nosotras vamos a casa'], explanation: 'Use vamos for nosotros / nosotras. The destination phrase is a casa; keep the short word a.' },
     ],
     title: 'IR',
     tableHeaders: { left: 'PERSON WORD', right: 'IR FORM' },
@@ -336,7 +336,7 @@ const initialLessons: Lesson[] = [
     exercises: [
 { id: 'l04-practice-01', mode: 'recognize', prompt: 'Complete: “[[Vos]] ___ a casa.”', choices: ['vas', 'voy', 'va', 'vamos'], answers: ['vas'], explanation: 'The [[vos]] form of IR is vas.' },
       { id: 'l04-practice-02', mode: 'recall', prompt: 'Write the [[vos]] form of IR.', answers: ['vas'], explanation: '[[Vos]] takes vas.' },
-            { id: 'l04-practice-03', prompt: 'Your friend asks where you are going. Say that you are going to Buenos Aires.', answers: ['voy a buenos aires', 'yo voy a buenos aires'], explanation: 'Voy is the [[yo]] form of IR. Keep the preposition [[a]] before the destination.' },
+            { id: 'l04-practice-03', prompt: 'Your friend asks where you are going. Say that you are going to Buenos Aires.', answers: ['voy a buenos aires', 'yo voy a buenos aires'], explanation: 'Voy is the [[yo]] form of IR. Keep the short word [[a]] before the destination.' },
       { id: 'l04-practice-04', prompt: 'Translate: “We are going to Argentina.”', answers: ['vamos a argentina', 'nosotros vamos a argentina', 'nosotras vamos a argentina'], explanation: 'Nosotros takes vamos. The destination needs [[a]]: vamos [[a]] Argentina.' },
       { id: 'l04-practice-05', prompt: 'Translate: “You are going home.” ([[vos]])', answers: ['vos vas a casa', 'vas a casa'], explanation: '[[Vos]] takes vas. The destination phrase is [[a]] casa.' },
       { id: 'l04-practice-06', prompt: 'Translate: “They are going to work.”', answers: ['ellos van al trabajo', 'van al trabajo', 'ellas van al trabajo'], explanation: 'Ellos/ellas take van. [[A]] + el contracts to [[al]]: [[al]] trabajo.' },
@@ -424,7 +424,7 @@ const initialLessons: Lesson[] = [
     subtitle: 'Words before nouns: el, la, un and una',
     category: 'Grammar foundations',
     duration: '10 min',
-    intro: 'Spanish names for people and things are called nouns. Before many nouns, you see a short word such as el, la, un or una; this is called an article. Each noun belongs to a masculine or feminine group. This is its grammatical gender, even when the thing itself has no sex. A noun can name one thing (singular) or more than one (plural). Learn the noun with its article.',
+    intro: 'Spanish names for people and things are called nouns. Before many nouns, you see a short word such as el, la, un or una; this is called an article. Each noun belongs to a masculine or feminine group. This masculine or feminine group is part of how Spanish words work; it does not tell you whether the thing itself is male or female. A noun can name one thing (singular) or more than one (plural). Learn the noun with its article.',
     ruleTitle: 'Match the article to the noun',
     rule: 'Use el or la when you mean a specific thing: el libro, la mesa. Use los or las for more than one specific thing. Use un or una when you introduce one non-specific thing, and unos or unas for a group. The article changes to match the noun’s masculine or feminine group and whether it names one thing or more than one.',
     objectives: [
