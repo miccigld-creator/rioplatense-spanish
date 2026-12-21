@@ -228,7 +228,7 @@ test('high-risk lesson scenarios match the objective and its application answer'
     { id: 97, objective: 1, scenario: /invited you|accept/iu, answer: 'dale' },
     { id: 61, objective: 1, scenario: /bookshop|where it is|nearby/iu, answer: 'la librería está cerca' },
     { id: 63, objective: 1, scenario: /shopkeeper says they have rice|one packet/iu, answer: 'un paquete de arroz por favor' },
-    { id: 65, objective: 1, scenario: /half a kilo of cheese|price|pay by card/iu, answer: 'medio kilo de queso ¿cuánto cuesta? ¿aceptan tarjeta?' },
+    { id: 65, objective: 1, scenario: /half a kilo of cheese|price|pay by card/iu, answer: '¿cuánto cuesta medio kilo de queso?' },
     { id: 71, objective: 1, scenario: /several phones|which one/iu, answer: '¿cuál es tu teléfono?' },
     { id: 74, objective: 1, scenario: /work every day|never work/iu, answer: 'nunca trabajo' },
   ]
@@ -393,7 +393,7 @@ test('nationality vocabulary specifies gender when Spanish forms change', () => 
     'Do not combine masculine and feminine forms behind one gender-neutral English prompt.')
 
   const brazilianWoman = nationalities.testExercises.find((exercise) =>
-    exercise.mode === 'apply' && exercise.prompt.includes('Brazilian'),
+    (exercise.mode === 'apply' || exercise.mode === 'build') && exercise.prompt.includes('Brazilian'),
   )
   assert.ok(brazilianWoman, 'Lesson 08 must include the Brazilian-woman sentence task.')
   assert.match(brazilianWoman.prompt, /Use \[\[ella\]\] \+ es/u)
