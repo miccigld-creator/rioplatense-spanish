@@ -407,6 +407,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   font-size: var(--ds-text-base);
   line-height: var(--ds-leading-readable);
 }
+.lesson-story {
+  background: var(--ds-surface-1);
+  border-left-color: var(--ds-blue-300);
+}
+.lesson-story > span {
+  color: var(--ds-blue-300);
+}
 .lesson-rule-copy {
   max-width: var(--ds-reading-max);
   color: var(--ds-text-body);
