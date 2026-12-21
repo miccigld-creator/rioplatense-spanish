@@ -110,6 +110,7 @@ function termsUsedInCopy(copy: string, availableTerms: string[]) {
 export function getObjectiveTargetTerms(lesson: Lesson, objective: LessonObjective): string[] {
   const parts = [
     objective.title,
+    objective.scenario ?? '',
     ...objective.explanation,
     ...(objective.examples ?? []).flatMap((example) => [example.spanish, example.english]),
     ...(objective.tableRows ?? []).flatMap((index) => {
