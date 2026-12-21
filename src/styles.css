@@ -1572,3 +1572,95 @@ button:focus-visible, textarea:focus-visible { outline-color: rgba(126, 162, 223
   color: var(--ds-text-secondary);
   font-size: var(--ds-text-sm);
 }
+
+
+/* Guided phrase construction: select word chunks in order instead of typing
+   a full sentence before the learner is ready. */
+.word-build {
+  display: grid;
+  gap: 11px;
+  margin: 22px 0 8px;
+}
+.word-build-heading {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.word-build-selected {
+  display: flex;
+  min-height: 62px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 13px;
+  background: var(--surface-soft);
+}
+.word-build-empty {
+  padding: 5px 7px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.word-build-selected-token,
+.word-build-option {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.word-build-selected-token {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+.word-build-option:hover {
+  border-color: var(--green);
+  background: var(--surface-soft);
+}
+.word-build-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.word-build-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.word-build-clear {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.word-build-clear:disabled {
+  cursor: default;
+  opacity: .45;
+}
+.word-build-selected-token:focus-visible,
+.word-build-option:focus-visible,
+.word-build-clear:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .word-build-selected-token,
+  .word-build-option { min-height: 42px; padding: 8px 11px; font-size: 14px; }
+  .word-build-footer { align-items: flex-start; }
+}
