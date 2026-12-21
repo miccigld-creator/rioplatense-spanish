@@ -36,6 +36,15 @@ Application version: 0.1.0
 - The run reported 16 tests passing before the module-load failures. The corrected revision has not yet been run locally. The build did not start because the test stage failed.
 - The syntax fix is in commit `64edf99d61d23523abbdae77a9adbb91b45eea70`; the exact-answer assertion fix is in commit `3c28136addf4cb868bc4d017680e8a0ed58231e9`. The audit report records the issue and current verification status.
 
+## Second local check after curriculum audit — 2026-12-21
+
+- The learner pulled commit `3e12e3d` and ran `npm.cmd run check`: all test modules loaded and **128 of 131 tests passed**. The three failures were in the objective-situation prefix test, the Lesson 65 scenario/application-answer check, and the Lesson 08 nationality regression. The production build did not run because the test stage failed.
+- Lesson 68's first objective scenario began with the named character Ana, which the test's narrow opening-phrase pattern did not recognize. More importantly, its wording said a friend could not see the photo, while the lesson story says Ana cannot see it. The scenario now begins “When Ana cannot see a photo clearly...” and matches the story.
+- Lesson 65's independent Test was intentionally shortened to the single question `¿cuánto cuesta medio kilo de queso?`, but the second objective still described the previous three-part exchange. Its objectives are now separated more accurately: the first covers requesting a product and asking about card payment; the second covers asking the price of a quantity. The second scenario and high-risk regression answer now match the price-only question.
+- The Lesson 08 nationality source was correct. Because this lesson occurs in the guided part of the course, its application test is converted from `apply` to `build` by the normal progression logic. The regression now looks for either mode and still requires the exact answer `ella es brasileña`.
+- Source changes: `e5c2e5e2d47260140c9696684c676313a7ced220`. Test changes: `fa1b54327ff27de5305faf37ad420c94f80a0724`. Both were committed to `main` and fetched back for static inspection.
+- The learner must pull the latest `main` and rerun `npm.cmd run check`. The latest corrections have not yet been run locally; no test or build pass is claimed. No browser QA or deployment has been performed.
+
 ## Lesson 08 nationality perspective check — 2026-12-21
 
 - Reviewed the current Lesson 08 source (lesson ID 17, “Nationalities”) after the learner questioned the task about a Brazilian woman.
