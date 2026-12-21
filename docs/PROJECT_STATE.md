@@ -16,14 +16,13 @@ Application version: 0.1.0
 
 ## Latest post-pull regression fixes — 2026-12-20
 
-- The learner's local `npm.cmd run check` on the previous story/alphabet revision reported 101/108 passing tests. Seven failures were traced to Lesson 15/16 content changes conflicting with objective-situation, example-uniqueness and highlighting expectations.
-- Lesson 16's second objective scene now begins with a concrete language-school front-desk situation. The current story is Martina correcting the surname on the class list; the test now checks that scene rather than the retired hotel scenario.
-- The repeated-letter explanation explicitly separates the written letter `S` from its spoken name `ese`, and defines `con` and `doble` separately before combining them as `con doble ese`.
-- Lesson 16 objective examples are now distinct from lesson-level examples. Lesson 15 practice recognizes `eme`/M, while its mixed-test question asks what to write when someone says `ve corta`; this restores exercise-specific highlighting and removes the duplicate prompt.
-- Lesson 15's first objective contains letter names only; `doble` is taught in the repeated-letter objective, preserving objective-scoped highlighting.
-- Updated the spelling-context regression to assert the language-school/class-list story rather than the former hotel/receptionist scene.
-- Latest source fix commit: `d56f5b5` on `main`.
-- Verification status: the full suite has **not yet been rerun** after these fixes. The 101/108 result belongs to the prior commit, not this revision. Ask the learner to pull and run `npm.cmd run check`; do not claim a pass or deploy until the new result is available. No browser QA or deployment is claimed.
+- The learner's local `npm.cmd run check` after the Lesson 15/16 alignment changes reported 105/108 passing tests. The three remaining failures all pointed to Lesson 16 wording: one application prompt lacked a scene-setting opening, one example used the possessive `tu` before the possessive lesson, and the repeated-letter objective did not include `se escribe` in its highlighted target set.
+- Lesson 16's remaining test application now begins with the language-school front-desk scene.
+- Removed `tu` from the Lesson 16 example; the course now asks how “the surname” is spelled without introducing a possessive before Lesson 21.
+- The repeated-letter objective explicitly teaches and marks `se escribe`, alongside `con doble ese` and `con doble erre`, so all three phrases are highlighted in that objective.
+- Earlier Lesson 15 fixes remain: the first objective teaches letter names without `doble`; practice recognizes `eme`/M; the mixed test uses a distinct `ve corta` prompt.
+- Latest source fix commit: `fdf5f5e` on `main`.
+- Verification status: the 105/108 result belongs to the commit before `fdf5f5e`. The full test suite and production build have **not yet been rerun** after the latest source change. Pull the latest `main` and run `npm.cmd run check`; do not deploy until it passes. No browser QA or deployment is claimed.
 
 Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
 Canonical branch: main (single-branch policy)
