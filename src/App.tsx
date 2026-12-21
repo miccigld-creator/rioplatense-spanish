@@ -292,6 +292,36 @@ function HomePage({ progress, progressPercent, dueReviewCount, onOpenLesson, onN
 
 type LessonStage = 'learn' | 'words' | 'practice' | 'test' | 'complete'
 
+function selectedWordBankIndexes(answer: string, wordBank: string[]): number[] {
+  const answerTokens = answer.trim().split(/\\s+/u).filter(Boolean)
+  const used = new Set<number>()
+  const result: number[] = []
+  let position = 0
+
+  while (position < answerTokens.length) {
+    const match = wordBank
+      .map((word, index) => ({
+        index,
+        tokens: word.trim().split(/\\s+/u).filter(Boolean),
+      }))
+      .filter(({ index, tokens }) =>
+        !used.has(index) &&
+        tokens.length > 0 &&
+        tokens.every((token, tokenIndex) =>
+          answerTokens[position + tokenIndex]?.toLocaleLowerCase() === token.toLocaleLowerCase(),
+        ),
+      )
+      .sort((left, right) => right.tokens.length - left.tokens.length)[0]
+
+    if (!match) return []
+    used.add(match.index)
+    result.push(match.index)
+    position += match.tokens.length
+  }
+
+  return result
+}
+
 function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onComplete, onRecord, onBack, onNext }: {
   lesson: Lesson
   completed: boolean
@@ -316,6 +346,13 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
   const currentExercises = stage === 'test' ? lesson.testExercises : lesson.exercises
   const exercise = currentExercises[Math.min(exerciseIndex, Math.max(currentExercises.length - 1, 0))]
   const isTest = stage === 'test'
+  const selectedBankIndexes = exercise?.mode === 'build'
+    ? selectedWordBankIndexes(answer, exercise.wordBank ?? [])
+    : []
+  const selectedBankIndexSet = new Set(selectedBankIndexes)
+  const buildAnswerReady = exercise?.mode === 'build'
+    ? selectedBankIndexes.length > 0
+    : Boolean(answer.trim())
   const exerciseClues = exercise ? getExerciseClues(isTest ? 'test' : 'practice', exercise) : []
   const objectiveTargetTerms = objective ? getObjectiveTargetTerms(lesson, objective) : []
   const exerciseTargetTerms = exercise ? getExerciseTargetTerms(lesson, exercise, exerciseClues.map((clue) => clue.text)) : []
@@ -336,7 +373,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
   useEffect(() => {
     if (stage !== 'practice' && stage !== 'test') return
     if (feedback) practiceContinueRef.current?.focus()
-    else if (exercise?.mode === 'recognize') firstChoiceRef.current?.focus()
+    else if (exercise?.mode === 'recognize' || exercise?.mode === 'build') firstChoiceRef.current?.focus()
     else practiceAnswerRef.current?.focus()
   }, [stage, exerciseIndex, feedback, exercise?.mode])
 
@@ -537,7 +574,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
             <span>{exerciseProgress}%</span>
           </div>
           <div className="practice-stage-track"><span style={{ width: exerciseProgress + '%' }} /></div>
-          <div className="lesson-stage-kicker">{isTest ? 'MIXED TEST · OPTIONAL CLUES' : exercise.mode === 'recognize' ? 'RECOGNIZE THE CORRECT FORM' : exercise.mode === 'recall' ? 'RECALL WITHOUT LOOKING' : 'USE IT IN CONTEXT'}</div>
+          <div className="lesson-stage-kicker">{isTest ? 'MIXED TEST · OPTIONAL CLUES' : exercise.mode === 'recognize' ? 'RECOGNIZE THE CORRECT FORM' : exercise.mode === 'build' ? 'BUILD FROM THE WORD BANK' : exercise.mode === 'recall' ? 'RECALL WITHOUT LOOKING' : 'USE IT IN CONTEXT'}</div>
           <h1 className="practice-question">{renderLessonCopy(exercise.prompt, lesson, exerciseTargetTerms)}</h1>
           {exerciseClues.length > 0 && (
             <div className="practice-hint-wrap practice-clues-wrap">
@@ -564,7 +601,50 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
           )}
           {!feedback ? (
             <>
-              {exercise.mode === 'recognize' ? (
+              {exercise.mode === 'build' ? (
+                <div className="word-build" role="group" aria-label="Build the answer from the word bank">
+                  <div className="word-build-heading">Your answer</div>
+                  <div className="word-build-selected" aria-live="polite">
+                    {selectedBankIndexes.length === 0 ? (
+                      <span className="word-build-empty">Choose the words in order.</span>
+                    ) : selectedBankIndexes.map((bankIndex) => (
+                      <button
+                        key={bankIndex}
+                        type="button"
+                        className="word-build-selected-token"
+                        aria-label={'Remove ' + (exercise.wordBank?.[bankIndex] ?? 'word')}
+                        onClick={() => {
+                          const nextIndexes = selectedBankIndexes.filter((index) => index !== bankIndex)
+                          setAnswer(nextIndexes.map((index) => exercise.wordBank?.[index] ?? '').join(' '))
+                        }}
+                      >
+                        {exercise.wordBank?.[bankIndex]} <X size={13} />
+                      </button>
+                    ))}
+                  </div>
+                  <div className="word-build-heading">Word bank</div>
+                  <div className="word-build-options">
+                    {(exercise.wordBank ?? []).map((word, index) => selectedBankIndexSet.has(index) ? null : (
+                      <button
+                        key={index}
+                        ref={selectedBankIndexes.length === 0 && index === (exercise.wordBank ?? []).findIndex((_, candidateIndex) => !selectedBankIndexSet.has(candidateIndex)) ? firstChoiceRef : undefined}
+                        type="button"
+                        className="word-build-option"
+                        onClick={() => {
+                          const nextIndexes = [...selectedBankIndexes, index]
+                          setAnswer(nextIndexes.map((bankIndex) => exercise.wordBank?.[bankIndex] ?? '').join(' '))
+                        }}
+                      >
+                        {word}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="word-build-footer">
+                    <span>Tap a selected word to remove it.</span>
+                    <button type="button" className="word-build-clear" onClick={() => setAnswer('')} disabled={!buildAnswerReady}>Clear</button>
+                  </div>
+                </div>
+              ) : exercise.mode === 'recognize' ? (
                 <div className="exercise-choice-list" role="group" aria-label="Answer choices">
                   {exercise.choices?.map((choice, index) => (
                     <button
@@ -600,7 +680,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                   <p className="practice-keyboard-hint" id="practice-keyboard-hint">Press Enter to check · Shift+Enter for a new line</p>
                 </>
               )}
-              <button className="primary-button practice-submit" disabled={!answer.trim()} onClick={submit}>Check answer <ArrowRight size={19} /></button>
+              <button className="primary-button practice-submit" disabled={!buildAnswerReady} onClick={submit}>Check answer <ArrowRight size={19} /></button>
             </>
           ) : (
             <div className={'practice-feedback ' + (feedback.correct ? 'is-correct' : 'is-incorrect')} role="status">
