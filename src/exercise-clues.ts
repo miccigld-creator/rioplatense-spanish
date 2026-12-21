@@ -49,7 +49,6 @@ const authoredTestClues: Record<string, Omit<ExerciseClue, 'source'>[]> = {
   'l11-test-02': [{ level: 1, kind: 'context', text: 'You are talking about yourself.' }, { level: 2, kind: 'rule', text: 'PODER has a special “I can” form; it starts with pued- and ends in -o.' }],
   'l11-test-03': [{ level: 1, kind: 'context', text: 'You are saying what you do at home.' }, { level: 2, kind: 'rule', text: 'HACER has a special “I do / make” form. Dinner is named with la cena.' }],
 }
-}
 
 export function getExerciseClues(phase: ExercisePhase, exercise: Exercise): ExerciseClue[] {
   if (exercise.clues?.length) {
