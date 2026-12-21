@@ -410,7 +410,7 @@ test('application prompts remove ambiguity about perspective, gender and require
     'A mixed group cannot be referred to with ellas.',
   )
   assert.ok(exercise(2, 'l02-practice-04').prompt.includes('addressing them as [[vos]]'))
-  assert.match(exercise(3, 'l03-practice-06').prompt, /“You are happy today”/u)
+  assert.ok(exercise(3, 'l03-practice-06').prompt.includes('“You are happy today.”'))
   assert.match(exercise(4, 'l04-practice-04').prompt, /Argentina/iu)
   assert.ok(exercise(4, 'l04-practice-05').prompt.includes('addressing her as [[vos]]'))
   assert.match(exercise(5, 'l05-practice-04').prompt, /“You are thirsty”/u)
