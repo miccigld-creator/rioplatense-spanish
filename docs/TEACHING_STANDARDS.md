@@ -86,6 +86,14 @@ The learner follows one everyday life in Buenos Aires rather than visiting unrel
 - Reuse earlier language in the story and tasks. A later lesson should feel like the next step in the same life, not a fresh textbook chapter with new strangers.
 - Keep story copy in simple English. Keep target Spanish in the examples, vocabulary and tasks, and introduce every new Spanish word before requiring it.
 
+## 2d. Form scope and grammar accuracy
+
+- State the exact grammatical scope being taught. If a lesson teaches only singular forms, do not describe those forms as matching singular and plural nouns.
+- In verb + infinitive patterns, the finite verb still changes to match its subject; only the following infinitive stays in its base form. Model both parts together (for example, `quiero comer`, `querés comer`).
+- Do not generalize a spelling or inflection rule beyond the forms it covers. When endings behave differently, show the distinction explicitly (for example, `verde → verdes`, `azul → azules`).
+- Model a new plural, irregular or less frequent form in a complete phrase or sentence before asking the learner to recall it in isolation.
+- When a word changes according to the speaker's gender or another unstated personal feature, explain whose feature controls the form (for example, `encantado/encantada` agrees with the speaker).
+
 ## 3. Cumulative learning
 
 Learning is cumulative, not a sequence of isolated topics.
