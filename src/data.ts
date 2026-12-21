@@ -1019,8 +1019,8 @@ for (const lesson of initialLessons) {
 
   const exerciseScene = foundationExerciseSituations[lesson.id];
   if (exerciseScene) {
-    const addScene = (items: Exercise[]) => {
-      return items.map((item) => {
+    const addScene = (items: Exercise[]): Exercise[] => {
+      return items.map((item): Exercise => {
         const isApplication = item.mode === 'apply' || (item.mode === undefined && !item.choices?.length);
         if (!isApplication) return item;
         const needsScene = !/^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your |Ask (?:a |an |the |someone|your )|Tell (?:a |an |the |someone|your )|Invite (?:a |an |the |someone|your ))/iu.test(item.prompt);
