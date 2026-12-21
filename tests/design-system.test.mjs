@@ -80,7 +80,12 @@ test('personal pronoun table displays the Spanish target before the English mean
   const branchEnd = appSource.indexOf(': (', branchStart)
   assert.ok(branchStart >= 0, 'pronoun-specific table branch must exist')
   const branch = appSource.slice(branchStart, branchEnd)
-  assert.ok(branch.indexOf('renderLessonCopy(row.form, lesson)') < branch.indexOf('renderLessonCopy(row.person, lesson)'))
+  assert.ok(
+    /renderLessonCopy\(row\.form, lesson(?:, [^)]+)?\)/.test(branch) &&
+      /renderLessonCopy\(row\.person, lesson(?:, [^)]+)?\)/.test(branch) &&
+      branch.indexOf('row.form') < branch.indexOf('row.person'),
+    'the Spanish pronoun form must appear before its English meaning',
+  )
 })
 
 test('lesson highlighting is driven by lesson vocabulary and conjugation targets', () => {
