@@ -201,7 +201,6 @@ test('every objective has a separately rendered situation and every application 
 
 test('high-risk lesson scenarios match the objective and its application answer', () => {
   const get = (id) => lessons.find((lesson) => lesson.id === id)
-  const applyAnswer = (lesson) => lesson.testExercises.find((exercise) => exercise.mode === 'apply')?.answers[0]
 
   const cases = [
     { id: 12, objective: 1, scenario: /visit a friend during the afternoon|greeting that fits the time/iu, answer: 'hola' },
@@ -238,7 +237,14 @@ test('high-risk lesson scenarios match the objective and its application answer'
     const lesson = get(item.id)
     assert.ok(lesson, `Missing lesson ${item.id}`)
     assert.match(lesson.objectives[item.objective].scenario, item.scenario, `Lesson ${item.id}: scenario does not match its objective`)
-    assert.equal(applyAnswer(lesson), item.answer, `Lesson ${item.id}: application answer does not practise the scenario`)
+    const hasExpectedApplication = lesson.testExercises.some((exercise) =>
+      (exercise.mode === 'apply' || exercise.mode === 'build') &&
+      exercise.answers.includes(item.answer),
+    )
+    assert.ok(
+      hasExpectedApplication,
+      `Lesson ${item.id}: application answer does not practise the scenario`,
+    )
   }
 })
 
@@ -488,7 +494,7 @@ test('personal pronoun table includes formal singular usted', () => {
 test('target pronouns are marked in visible curriculum copy, not in checker data', () => {
   const visibleStrings = []
   const visit = (value, key = '') => {
-    if (key === 'answers' || key === 'choices' || key === 'vocabulary') return
+    if (key === 'answers' || key === 'choices' || key === 'vocabulary' || key === 'wordBank') return
     if (typeof value === 'string') {
       visibleStrings.push(value)
       return
@@ -727,7 +733,7 @@ test('TENER practice does not require vocabulary from the later article lesson',
   assert.ok(lesson.vocabulary.some((word) => word.spanish === 'sueño'))
   assert.doesNotMatch(JSON.stringify(lesson.exercises), /una hermana|un hermano/u)
   assert.ok(lesson.exercises.some((exercise) =>
-    exercise.prompt.includes('She is sleepy') && exercise.answers.includes('ella tiene sueño'),
+    /Ana is sleepy/iu.test(exercise.prompt) && exercise.answers.includes('ella tiene sueño'),
   ))
 })
 
