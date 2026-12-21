@@ -1102,3 +1102,20 @@ test('time-expression distractors and frequency tasks use only taught wording', 
   assert.ok(normally)
   assert.match(normally.prompt, /Place normalmente before estudio/iu)
 })
+
+test('number lesson limits cien and ciento to the correct ranges', () => {
+  const lesson = lessons.find((item) => item.title === 'Numbers from 31 to 100')
+  assert.ok(lesson)
+  assert.match(lesson.rule, /Cien means exactly one hundred/iu)
+  assert.match(lesson.rule, /Ciento is used from 101 to 199/iu)
+  assert.match(lesson.rule, /From 200, the hundreds have forms such as doscientos/iu)
+})
+
+test('Lesson 65 purchase test asks for one manageable price question', () => {
+  const lesson = lessons.find((item) => item.id === 65)
+  assert.ok(lesson)
+  const task = lesson.testExercises.find((exercise) => exercise.answers.includes('¿cuánto cuesta medio kilo de queso'))
+  assert.ok(task)
+  assert.match(task.prompt, /how much half a kilo of cheese costs/iu)
+  assert.ok(!/check whether you can pay by card/iu.test(task.prompt))
+})
