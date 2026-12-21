@@ -327,8 +327,10 @@ test('spelling lesson explains who needs the spelling and how repeated letters a
   assert.ok(spelling)
   const objectiveText = JSON.stringify(spelling.objectives)
 
-  assert.match(objectiveText, /hotel/i)
-  assert.match(objectiveText, /receptionist/i)
+  assert.match(objectiveText, /language school/i)
+  assert.match(objectiveText, /Martina/i)
+  assert.match(objectiveText, /class list/i)
+  assert.doesNotMatch(objectiveText, /hotel|receptionist/i)
   assert.doesNotMatch(objectiveText, /Give a spelling/)
   assert.ok(spelling.objectives[0].explanation.some((paragraph) => paragraph.includes('¿Cómo [[se escribe]] el apellido?')))
   assert.ok(spelling.objectives[1].explanation.some((paragraph) =>
