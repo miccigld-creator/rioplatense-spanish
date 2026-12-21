@@ -3,6 +3,14 @@
 Updated: 2026-12-21
 Application version: 0.1.0
 
+## Lesson 8 nationality vocabulary correction — 2026-12-21
+
+- Split gender-changing nationality cards into separate, unambiguous targets: `Argentine man → argentino`, `Argentine woman → argentina`, `Russian man → ruso`, `Russian woman → rusa`, `Brazilian man → brasileño`, and `Brazilian woman → brasileña`.
+- Applied the Argentine split to the earlier SER lesson as well, so the standalone vocabulary library does not retain an ambiguous duplicate from the first occurrence.
+- Added a curriculum regression test requiring the six gender-specific cards and rejecting combined slash-form nationality cards in Lesson 8.
+- Verification status: source and test changes are committed on `main`. The local Windows `npm.cmd run check` and browser QA have not been run in this connected session; pull and verify before deployment.
+
+
 ## Lesson 7 mixed-test prompt correction — 2026-12-21
 
 - Corrected test item `l07-test-03`: its former prompt asked the learner to “Describe the tables at the café” while accepting only `las mesas son pequeñas`. It did not specify that the tables were small, so the required adjective could not be inferred.
