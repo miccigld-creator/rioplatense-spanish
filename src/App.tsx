@@ -1173,7 +1173,7 @@ function ProgressPage({ progress, accuracy, onReset, onOpenLesson }: { progress:
 
 function findSourceReviewExercise(item: ReviewItem | null): Exercise | undefined {
   if (!item) return undefined
-  const match = /^(\\d+):(practice|test):(\\d+)$/u.exec(item.id)
+  const match = /^(\d+):(practice|test):(\d+)$/u.exec(item.id)
   if (!match) return undefined
   const lesson = lessons.find((candidate) => candidate.id === Number(match[1]))
   const index = Number(match[3])
