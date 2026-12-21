@@ -448,6 +448,12 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
           <div className="lesson-stage-kicker"><BookOpen size={17} /> OBJECTIVE {String(objectiveIndex + 1).padStart(2, '0')} / {String(lesson.objectives.length).padStart(2, '0')}</div>
           <h1>{renderLessonCopy(lesson.title, lesson, objectiveTargetTerms)}</h1>
           <h2>{renderLessonCopy(objective.title, lesson, objectiveTargetTerms)}</h2>
+          {objective.scenario && (
+            <aside className="lesson-situation" aria-label="Situation">
+              <span>SITUATION</span>
+              <p>{renderLessonCopy(objective.scenario, lesson, objectiveTargetTerms)}</p>
+            </aside>
+          )}
           <div className="lesson-rule-copy">
             {objective.explanation.map((paragraph, index) => (
               <p key={index}>{renderLessonCopy(paragraph, lesson, objectiveTargetTerms)}</p>
