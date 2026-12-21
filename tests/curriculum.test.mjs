@@ -1038,3 +1038,14 @@ test('object-description task matches the photo story', () => {
   assert.match(lesson.story, /photo/iu)
   assert.ok(lesson.exercises.some((exercise) => /photo clearly/iu.test(exercise.prompt)))
 })
+
+test('hair description accepts the common article form and the grammatical articleless form', () => {
+  const lesson = lessons.find((item) => item.id === 69)
+  assert.ok(lesson)
+  const exercise = lesson.testExercises.find((item) => item.prompt.includes('My sister has long hair'))
+  assert.ok(exercise)
+  assert.deepEqual(exercise.answers, [
+    'mi hermana tiene el pelo largo',
+    'mi hermana tiene pelo largo',
+  ])
+})
