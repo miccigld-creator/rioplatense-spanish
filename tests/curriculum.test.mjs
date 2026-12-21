@@ -647,7 +647,7 @@ test('every guided word bank contains the full answer plus a small number of dis
 
 test('the first 60 lessons do not ask beginners to translate full English sentences', () => {
   const sequenceById = new Map(getOrderedLessonIds().map((id, index) => [id, index + 1]))
-  const sentenceTranslationPrompt = /\\btranslate\\b|write the spanish version|write (?:this|the following) (?:sentence|text|paragraph) in spanish/iu
+  const sentenceTranslationPrompt = /\btranslate\b|write the spanish version|write (?:this|the following) (?:sentence|text|paragraph) in spanish/iu
 
   for (const lesson of lessons) {
     if ((sequenceById.get(lesson.id) ?? 999) > 60) continue
