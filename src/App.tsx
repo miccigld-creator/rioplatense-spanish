@@ -1202,7 +1202,7 @@ function ReviewPage({ items, onResult }: {
     : []
   const selectedReviewBankIndexSet = new Set(selectedReviewBankIndexes)
   const reviewAnswerReady = reviewMode === 'build'
-    ? selectedReviewBankIndexes.length > 0 && Boolean(item?.answers[0]) && checkAnswer(answer, [item.answers[0]])
+    ? selectedReviewBankIndexes.length > 0 && Boolean(item?.answers[0]) && checkAnswer(answer, [item?.answers[0] ?? ''])
     : Boolean(answer.trim())
 
   useEffect(() => {
