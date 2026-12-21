@@ -28,6 +28,14 @@ Application version: 0.1.0
 - The Lesson 08 regression check now accounts for the UI's [[ella]] highlighting in its prompt and explanation.
 - Further audit corrections now also cover the Lesson 53 `cien/ciento` ranges; Lesson 65's shorter price question; Lesson 84's taught-only time distractors; Lesson 85's verb-recognition wording; and Lesson 87's explicit `normalmente` word order. The regression suite includes coverage for these changes. All source and test changes are committed on `main`, but still await the learner's local `npm.cmd run check`.
 
+## First local check after curriculum audit — 2026-12-21
+
+- The learner ran `npm.cmd run check` after pulling commit `5428633`. Six test modules could not load because a Lesson 69 explanation string contained an unescaped ASCII apostrophe in a single-quoted TypeScript literal (`someone's`). All six modules reported the same parser error at source line 499; this was one syntax defect, not six independent test failures.
+- Corrected both Lesson 69 explanation strings to remove the apostrophe. The Test draft helper continues to accept the answer array required for both valid hair-description variants.
+- Static review also caught that the Lesson 65 regression test omitted the question mark from its exact expected answer. Corrected the assertion to match `¿cuánto cuesta medio kilo de queso?`.
+- The run reported 16 tests passing before the module-load failures. The corrected revision has not yet been run locally. The build did not start because the test stage failed.
+- The syntax fix is in commit `64edf99d61d23523abbdae77a9adbb91b45eea70`; the exact-answer assertion fix is in commit `3c28136addf4cb868bc4d017680e8a0ed58231e9`. The audit report records the issue and current verification status.
+
 ## Lesson 08 nationality perspective check — 2026-12-21
 
 - Reviewed the current Lesson 08 source (lesson ID 17, “Nationalities”) after the learner questioned the task about a Brazilian woman.
