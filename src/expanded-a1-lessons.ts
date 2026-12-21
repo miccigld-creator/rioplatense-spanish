@@ -67,7 +67,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
   ],
 15: [
     O("Name the spoken form of a written letter", "Each written letter has a spoken name. La letra means “letter”; el alfabeto means “alphabet”. The written letter M is called eme; J is called jota; V is called uve; and Ñ is called eñe.", "Say the Spanish letter name when you spell aloud. M is the written symbol; eme is the name you say."),
-    O("Spell a short sequence of letters aloud", "Say each written letter in order: M-A is eme, a. When the same letter appears twice, say doble before its name: M-M is doble eme.", "Use the letter names in Spanish, not the English names."),
+    O("Spell a short sequence of letters aloud", "When you spell M-A aloud, say eme, then a. When the same letter appears twice in a row, say doble before its Spanish name: M-M is doble eme.", "Use the letter names in Spanish, not the English names."),
   ],
 16: [
     {
@@ -547,6 +547,361 @@ const markVisiblePronouns = (value: string): string =>
     (term) => '[[' + term + ']]',
   )
 
+const objectiveScenarios: Record<number, [string, string]> = {
+  12: [
+    "You enter a Buenos Aires café in the morning. The person behind the counter is waiting for your greeting.",
+    "You are leaving a friend's home after a visit. Choose a natural farewell before you go.",
+  ],
+  13: [
+    "You are at your first Spanish class. A classmate you have just met asks your name.",
+    "You have introduced yourself to someone at a social event. Add the polite phrase people use when they first meet.",
+  ],
+  14: [
+    "You meet another person at a friend's gathering and want to ask their name in the usual informal Buenos Aires way.",
+    "You are speaking to an older stranger or a hotel receptionist. Ask their name respectfully.",
+  ],
+  15: [
+    "A friend is writing down a name after hearing it aloud and asks what the written letter M is called in Spanish.",
+    "You are spelling a short name over the phone. Say each Spanish letter name in order; when a letter appears twice, say doble before its name.",
+  ],
+  17: [
+    "At an international welcome meeting, you introduce a male guest from Canada and need to describe his nationality.",
+    "You are introducing a female guest from Brazil to the group. Say where she is from.",
+  ],
+  18: [
+    "You are chatting with a new friend in Buenos Aires. Ask where they come from.",
+    "A friend asks about your hometown. Tell them you are from Buenos Aires.",
+  ],
+  19: [
+    "A new colleague asks what you do for work during your first meeting. Answer with your profession.",
+    "You are introducing two people at work and need the job word that matches the person you are describing.",
+  ],
+  20: [
+    "You are filling in a family information form. Choose the correct Spanish name for each close relative.",
+    "A friend asks who is in a family photograph. Identify one relative with a short Spanish sentence.",
+  ],
+  21: [
+    "You are showing a neighbour a family photograph. Say which person is your sister and which people are your friends.",
+    "You are labelling your belongings before a move. Choose the word for my, your or their to match each item.",
+  ],
+  22: [
+    "At a family gathering, you introduce your grandparents, aunt, uncle and cousins to a new friend.",
+    "Your friend asks how Ana is related to you. Explain the relationship in one sentence.",
+  ],
+  23: [
+    "You are registering at a clinic. The receptionist asks for your phone number and email address.",
+    "You need to call a new classmate. Ask for their phone number politely but informally.",
+  ],
+  24: [
+    "You are meeting someone at a language exchange. They ask which countries, cities and languages you know.",
+    "A new friend asks where you come from. Give your country of origin in Spanish.",
+  ],
+  25: [
+    "You are ordering at a Buenos Aires café. Ask the server for one coffee politely.",
+    "You need to get a stranger's attention before asking a question. Choose a natural local expression.",
+  ],
+  26: [
+    "You arrive at a neighbour's home and start a casual conversation. Choose a natural opening.",
+    "You are leaving a friend's home. Choose a natural way to say goodbye and indicate when you might meet again.",
+  ],
+  27: [
+    "You are in a noisy café and miss the name someone has just said. Ask them to repeat it.",
+    "A person at the counter is speaking too quickly. Ask them politely to speak more slowly.",
+  ],
+  28: [
+    "At the first meeting of a course, a classmate asks for your name, origin and role. Introduce yourself.",
+    "You are joining a conversation and want to connect your name, where you are from and your role in one introduction.",
+  ],
+  29: [
+    "Someone introduces themselves and asks you a question. Return the question to them using the local informal form.",
+    "You have just met someone who says mucho gusto. Respond naturally, then continue the conversation.",
+  ],
+  30: [
+    "A visitor at a train station asks where to find common city services. Name the place they need.",
+    "A visitor already knows which bank they need. Tell them where that specific bank is.",
+  ],
+  31: [
+    "A visitor asks what facilities exist near your apartment. Tell them which shops or services are in the area.",
+    "You are describing a neighbourhood map and need to say how many stations or shops exist there.",
+  ],
+  32: [
+    "A visitor asks whether there is a pharmacy in the area. Introduce its existence.",
+    "The visitor now knows which pharmacy you mean and asks where it is. Give its location.",
+  ],
+  33: [
+    "A tourist is standing outside the station and asks where the bank is. Explain its position relative to the pharmacy.",
+    "You are giving a friend directions to a square. Locate it in relation to a nearby station.",
+  ],
+  34: [
+    "You are in a public building and cannot find the station. Ask where that one place is.",
+    "You are in a shopping centre and need to find the bathrooms. Ask where they are.",
+  ],
+  35: [
+    "A visitor wants to know whether the station is close to the city centre. Describe the distance.",
+    "You are explaining a simple street map. Locate the bank between two clearly named places.",
+  ],
+  36: [
+    "A new neighbour asks what facilities are in your area. Mention a place that exists there.",
+    "The neighbour knows the pharmacy exists and asks where it is. Give its location.",
+  ],
+  37: [
+    "A tourist is trying to find the museum. Use a familiar landmark to explain where it is.",
+    "You are giving directions near a street corner. Tell the visitor where the bus stop is.",
+  ],
+  38: [
+    "A visitor is planning a journey around Buenos Aires and asks which public transport options are available.",
+    "You are explaining local transport to someone who has just arrived in the city. Distinguish the bus, underground railway, train and bicycle.",
+  ],
+  39: [
+    "A visitor asks how you usually travel across Buenos Aires. Tell them which transport you use.",
+    "You are describing how you and a friend travel together. Say how the two of you get around.",
+  ],
+  40: [
+    "You are completing the first part of a route plan. Name the starting point using the phrase “to leave home”.",
+    "You are completing the destination field on the same route plan. Name the action “to arrive at the bank”.",
+  ],
+  41: [
+    "A friend is lost near your street and asks which way to go. Tell them to continue straight.",
+    "Your friend reaches a corner and needs the next instruction. Tell them whether to turn left or right.",
+  ],
+  42: [
+    "A visitor stops you on the street and asks how to reach the station. Ask for the route politely.",
+    "You are helping someone find a pharmacy. Ask how to get there using its name as the destination.",
+  ],
+  43: [
+    "You are guiding a visitor who is standing beside you. Tell them that the station is here.",
+    "The bank is farther away from both of you. Point it out as being over there.",
+  ],
+  44: [
+    "A taxi driver asks for the address of your destination. Give the street name and number in the usual order.",
+    "You are calling a delivery service and need the courier to confirm your address. Ask for the address.",
+  ],
+  45: [
+    "A visitor arrives at your office building and asks which floor your office is on.",
+    "The visitor is inside the building and cannot find the lift. Explain where it is in relation to the stairs.",
+  ],
+  46: [
+    "You are walking with a visitor who wants to know whether the museum is far away. Ask about the distance.",
+    "You and a visitor reach a junction and are unsure which path is correct. Check whether the route goes this way.",
+  ],
+  47: [
+    "A tourist wants to reach the museum and asks for a route. Give a useful transport and landmark reference.",
+    "You are guiding the same tourist through the last streets of the journey. Give a clear instruction using direction words.",
+  ],
+  48: [
+    "You are adding Spanish labels to objects in a shared storage room. Learn each noun together with el or la.",
+    "You find two unusual nouns on a list: problema and mano. Check their correct articles before labelling them.",
+  ],
+  49: [
+    "A customer is buying one item at a furniture shop. Choose the correct short word for “a” before the noun.",
+    "You are writing a shopping request for one table. Put the correct short word before mesa.",
+  ],
+  50: [
+    "A shop assistant asks how many books to prepare for an order. Give the plural form.",
+    "You are updating a stock list and need the plural form of ciudad.",
+  ],
+  51: [
+    "You are standing beside a table and pointing to it. Name the object as this table.",
+    "A book is farther from you and closer to the person listening. Point to it as that book.",
+  ],
+  52: [
+    "A visitor asks whether your area has many shops. Explain that there are only a few.",
+    "You are telling a colleague that you have very little time before an appointment.",
+  ],
+  53: [
+    "At a market cash desk, the cashier asks you to write the amount 68 in Spanish words.",
+    "You are writing a price label for an item that costs 95 pesos. Write the number in Spanish.",
+  ],
+  54: [
+    "You are looking at a café menu and want to know the price of one coffee. Ask the server.",
+    "You are buying several tickets at a station. Ask the clerk how much they cost.",
+  ],
+  55: [
+    "At checkout, the cashier asks how much cash you have available. Answer with the amount in pesos.",
+    "A customer asks the price of an item. Tell them that it costs one thousand pesos.",
+  ],
+  56: [
+    "A guest asks what drinks and food are available in your kitchen. Tell them what is there.",
+    "You are checking the kitchen before shopping. Say which basic foods are available.",
+  ],
+  57: [
+    "You are at a Buenos Aires café and the server is ready to take your order. Ask for one cortado politely.",
+    "The server asks what you would like. Order a coffee with milk, using a short polite phrase.",
+  ],
+  58: [
+    "You are at a sandwich shop and the person at the counter is waiting for your order. Ask for one sandwich politely.",
+    "You have finished eating and want to pay. Ask the server for the bill.",
+  ],
+  59: [
+    "A friend is choosing drinks for the table and asks which one you like. Say that you like coffee.",
+    "Your friend offers you tea, but you do not like it. Say so clearly and politely.",
+  ],
+  60: [
+    "You are at a café. First order a drink; after finishing it, ask the server for the bill.",
+    "You are checking the menu before ordering. Ask the price of one coffee, then ask for the bill when you are done.",
+  ],
+  61: [
+    "A tourist asks where they can buy groceries in your neighbourhood. Locate the supermarket.",
+    "You are telling a new neighbour which shops are available nearby. Mention that there is a bookshop in the area.",
+  ],
+  62: [
+    "At a verdulería, the shopkeeper is waiting for your order. Ask for one kilo of tomatoes politely.",
+    "At a cheese counter, ask the shopkeeper for half a kilo of cheese.",
+  ],
+  63: [
+    "You are shopping for dinner. Ask the shopkeeper whether the store has olive oil.",
+    "The shopkeeper says they have rice. Ask for one packet politely.",
+  ],
+  64: [
+    "You are at checkout and need to know whether the shop accepts card payments. Ask the cashier.",
+    "The cashier asks how you will pay. Offer the two options: cash or card.",
+  ],
+  65: [
+    "You are buying groceries at a verdulería. Ask for a kilo of tomatoes and check whether the shop accepts cards.",
+    "You are at a cheese counter. Ask for half a kilo of cheese, then ask its price.",
+  ],
+  66: [
+    "A customer at a car showroom asks you to identify a car's colour. Describe a red car.",
+    "You are describing furniture in a shop to a customer. Name a green table.",
+  ],
+  67: [
+    "A property agent asks you to describe the size of a house. Say that it is small.",
+    "You are helping a furniture buyer choose a table. Describe its round shape.",
+  ],
+  68: [
+    "A friend cannot see the objects in a room and asks you to describe a book. Say that it is small and blue.",
+    "You are describing a house from a photograph. Say that it is large and green.",
+  ],
+  69: [
+    "You are describing your family to a new friend. Tell them that your brother is tall.",
+    "Your friend asks about your sister's appearance. Tell them that she is tall.",
+  ],
+  70: [
+    "At a family gathering, someone asks what your sisters are like. Describe their friendly character.",
+    "You are introducing a woman to a colleague and want to say that she is kind.",
+  ],
+  71: [
+    "You are looking at several phones on a table. Ask the owner to identify which phone is theirs.",
+    "You find an unfamiliar object in a room and ask someone to identify it.",
+  ],
+  72: [
+    "You are looking at a photograph with one unfamiliar person. Ask who that person is.",
+    "Several new people arrive at a gathering. Ask your host who they are.",
+  ],
+  73: [
+    "You are filling in a calendar with a new classmate. Ask when their birthday is.",
+    "A colleague mentions a meeting but not its date. Ask when it takes place.",
+  ],
+  74: [
+    "Someone assumes you are at home, but you are not. Correct them with a negative sentence.",
+    "Your housemate asks whether there is coffee. Explain that you do not have any.",
+  ],
+  75: [
+    "A classmate says they are a student. Tell them that the same is true of you.",
+    "A friend says they do not have coffee. Explain that you do not have coffee either.",
+  ],
+  76: [
+    "You are commenting on a coffee at a café. Say that it is quite hot, but not extremely hot.",
+    "A friend asks about a room in an apartment. Say that it is a little small.",
+  ],
+  77: [
+    "You are comparing two houses with a friend before deciding which one to rent. Say that one is bigger than the other.",
+    "You are comparing prices on a café menu. Say that tea is less expensive than coffee.",
+  ],
+  78: [
+    "A colleague asks about today's weather before you leave work. Say that it is sunny.",
+    "You are describing the weather in a message to a friend. Say that today is cloudy.",
+  ],
+  79: [
+    "A visitor is considering moving to your neighbourhood and asks what it is like. Describe it and mention a park.",
+    "The visitor asks about public transport nearby. Describe the neighbourhood and locate the station.",
+  ],
+  80: [
+    "You are at a busy station and did not understand the announcement. Ask the person beside you to repeat it.",
+    "A shopkeeper is speaking too quickly while explaining a product. Ask them to speak more slowly.",
+  ],
+  81: [
+    "A friend suggests an idea during a discussion. Agree politely with their opinion.",
+    "You are discussing a plan with a colleague. Give a positive response and say that it is a good idea.",
+  ],
+  82: [
+    "A new neighbour sees you outside and asks where you are right now. Answer with your current location.",
+    "The neighbour asks where you come from. Answer with your place of origin, not your current location.",
+  ],
+  83: [
+    "A visitor is deciding whether to stay in your neighbourhood. Describe its general character.",
+    "You are visiting a friend's area and want to know what it is like. Ask them to describe it.",
+  ],
+  84: [
+    "A colleague asks what you are doing today. Give a short answer with today's activity.",
+    "Your manager asks about your normal work schedule. Say that you work every day.",
+  ],
+  85: [
+    "A colleague asks what you study and where you study today. Give one complete sentence.",
+    "You are telling your team what the group studies and how often. Give one complete sentence.",
+  ],
+  86: [
+    "A colleague asks what you usually do in the morning. Say when you have breakfast.",
+    "You are describing dinner at home to a friend. Say that you and your family have dinner at home.",
+  ],
+  87: [
+    "A colleague asks how often you work. Use the word for never in your reply.",
+    "Your classmate asks about your study habits. Say that you normally study in the morning.",
+  ],
+  88: [
+    "A friend asks about your morning routine. Tell them when you shower.",
+    "You and a friend are comparing wake-up times. Say that you both get up early.",
+  ],
+  89: [
+    "You are checking a friend's morning routine. Ask whether they get up early.",
+    "A friend asks what your sister does after waking up. Say that she showers quickly.",
+  ],
+  90: [
+    "A friend asks you to describe your morning. Put getting up and having breakfast in the right order.",
+    "You are explaining your evening routine. Say which action comes first and which follows.",
+  ],
+  91: [
+    "A colleague at the gym asks what exercise you do and how often. Tell them that you exercise every day.",
+    "You meet a friend in the afternoon and want to know what they are doing today.",
+  ],
+  92: [
+    "You are at a café with a friend. Ask whether they want to drink coffee.",
+    "A classmate asks what you want to learn this year. Say that you want to learn Spanish.",
+  ],
+  93: [
+    "A friend invites you to meet today, but you are unavailable. Explain that you cannot come.",
+    "Your friend asks whether you can come tomorrow. Tell them that you can.",
+  ],
+  94: [
+    "You are explaining your morning commute to a colleague. Say that you leave home at eight.",
+    "A friend asks where you put the book. Say that you put it on the table.",
+  ],
+  95: [
+    "At a language exchange, someone asks which languages you speak. Answer with the languages you know.",
+    "Your new classmate asks what skills you have. Say that you know how to cook.",
+  ],
+  96: [
+    "A friend suggests dinner tonight. Reply with your plan to eat tonight.",
+    "Your colleague asks about tomorrow's work schedule. Say that you are going to work tomorrow.",
+  ],
+  97: [
+    "You are planning the weekend with a friend. Invite them to go to the cinema.",
+    "You are meeting a friend after work. Ask whether they want to have a coffee.",
+  ],
+  98: [
+    "A colleague is preparing the work rota and asks which day you work every week. Answer with a recurring weekday.",
+    "Your colleague asks when the next meeting is. Name one specific Monday.",
+  ],
+  99: [
+    "A classmate asks what you do during the week. Combine your study and work routine in one answer.",
+    "You are telling a friend about your Sundays. Say how often you study at home.",
+  ],
+  100: [
+    "You meet a friend and want to discuss tomorrow's plans. Ask what they are doing, then suggest coffee.",
+    "Your study group is arranging its next session. Say that tomorrow you are all going to study Spanish.",
+  ],
+};
+
 function buildLesson(draft: Draft): Lesson {
   const prefix = 'l' + String(draft.id).padStart(2, '0')
 
@@ -554,7 +909,13 @@ function buildLesson(draft: Draft): Lesson {
     id: prefix + '-' + phase + '-' + String(index + 1).padStart(2, '0'),
     mode: item.mode,
     choices: item.choices,
-    prompt: markVisiblePronouns(item.prompt),
+    prompt: markVisiblePronouns(
+      item.mode === 'apply'
+        && !/^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your )/iu.test(item.prompt)
+        && objectiveScenarios[draft.id]
+        ? objectiveScenarios[draft.id][index % 2] + ' ' + item.prompt
+        : item.prompt,
+    ),
     hint: phase === 'practice' ? markVisiblePronouns((item as PracticeDraft).hint) : undefined,
     answers: [item.answer],
     explanation: markVisiblePronouns(item.explanation),
@@ -596,7 +957,10 @@ function buildLesson(draft: Draft): Lesson {
     intro: markVisiblePronouns(draft.rule),
     objectives: objectiveDrafts.map((objective) => ({
       title: markVisiblePronouns(objective.title),
-      explanation: objective.explanation.map(markVisiblePronouns),
+      explanation: [
+        ...(objectiveScenarios[draft.id] ? [objectiveScenarios[draft.id][objectivePlans[draft.id].indexOf(objective) % 2]] : []),
+        ...objective.explanation.map(markVisiblePronouns),
+      ],
       ...(objective.examples ? {
         examples: objective.examples.map(([spanish, english]) => ({
           spanish: markVisiblePronouns(spanish),
