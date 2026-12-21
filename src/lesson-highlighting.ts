@@ -134,6 +134,7 @@ export function getExerciseTargetTerms(
     exercise.prompt,
     exercise.explanation,
     ...(exercise.choices ?? []),
+    ...(exercise.wordBank ?? []),
     ...additionalCopy,
   ]
   return termsUsedInCopy(parts.join(' '), getLessonTargetTerms(lesson))
