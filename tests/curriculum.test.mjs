@@ -1050,3 +1050,15 @@ test('hair description accepts the common article form and the grammatical artic
     'mi hermana tiene pelo largo',
   ])
 })
+
+test('never-frequency exercises specify the taught nunca-before-verb order', () => {
+  const negation = lessons.find((item) => item.id === 74)
+  const frequency = lessons.find((item) => item.id === 87)
+  assert.ok(negation && frequency)
+  const negativeTask = negation.testExercises.find((exercise) => exercise.answers.includes('nunca trabajo'))
+  const frequencyTask = frequency.exercises.find((exercise) => exercise.answers.includes('nunca trabajo'))
+  assert.ok(negativeTask)
+  assert.ok(frequencyTask)
+  assert.match(negativeTask.prompt, /Put nunca before trabajo/iu)
+  assert.match(frequencyTask.prompt, /Put nunca before trabajo/iu)
+})
