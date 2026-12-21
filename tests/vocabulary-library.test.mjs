@@ -61,6 +61,24 @@ test('the first card differs from the previous session when alternatives exist',
   assert.deepEqual(new Set(secondSession.map((card) => card.id)), new Set(cards.map((card) => card.id)))
 })
 
+test('remixing a filtered deck changes order without changing its card membership', () => {
+  const allCards = getAllVocabularyCards()
+  const filteredCards = filterVocabularyCards(allCards, { chapterId: 'people-identity' })
+  const deck = sampleVocabularyCards(filteredCards, 20, null, () => 0)
+  const remixed = shuffleVocabularyCards(deck, null, () => 0.5)
+
+  assert.equal(remixed.length, deck.length)
+  assert.deepEqual(
+    new Set(remixed.map((card) => card.id)),
+    new Set(deck.map((card) => card.id)),
+  )
+  assert.ok(remixed.every((card) => filteredCards.some((candidate) => candidate.id === card.id)))
+  assert.notDeepEqual(
+    remixed.map((card) => card.id),
+    deck.map((card) => card.id),
+  )
+})
+
 test('a single-card folder remains usable and empty folders stay empty', () => {
   assert.deepEqual(shuffleVocabularyCards([{ id: 'only' }], 'only', () => 0), [{ id: 'only' }])
   assert.deepEqual(shuffleVocabularyCards([], null, () => 0), [])
