@@ -5,14 +5,17 @@
  * esta are different words and must never be merged.
  */
 export function normalizeVocabularyLabel(value: string): string {
-  return value
-    .normalize('NFC')
+  const trimmed = value.normalize('NFC').trim()
+  const normalized = trimmed
     .toLowerCase()
-    .trim()
     .replace(/^[¿¡]\s*/u, '')
     .replace(/\s*[?!]\s*$/u, '')
     .replace(/\s*\/\s*/g, ' / ')
     .replace(/\s+/g, ' ')
+
+  // Capitalization distinguishes the country Argentina from the feminine
+  // nationality word argentina. Keep both as separate vocabulary targets.
+  return trimmed === 'Argentina' ? 'proper: argentina' : normalized
 }
 
 const canonicalGlosses: Record<string, string> = {
@@ -43,11 +46,13 @@ const canonicalGlosses: Record<string, string> = {
   'ese': 'that (masculine demonstrative)',
   'esa': 'that (feminine demonstrative)',
   'ese / s': 'letter S (called ese)',
-  'argentina': 'Argentina (the country)',
+  'proper: argentina': 'Argentina',
+  'argentina': 'Argentine woman',
 
   // Shared everyday vocabulary: one consistent gloss across lessons.
   'el diseñador / la diseñadora': 'designer',
   'ruso / rusa': 'Russian',
+  'argentino': 'Argentine man',
   'argentino / argentina': 'Argentine',
   'la ciudad': 'city',
   'por favor': 'please',
