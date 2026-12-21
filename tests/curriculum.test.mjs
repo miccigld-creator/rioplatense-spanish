@@ -403,6 +403,7 @@ test('application prompts remove ambiguity about perspective, gender and require
   }
 
   assert.match(exercise(1, 'l01-test-02', 'testExercises').prompt, /formal singular/iu)
+  assert.match(exercise(2, 'l02-test-01', 'testExercises').prompt, /male friends/iu)
   assert.deepEqual(
     exercise(2, 'l02-test-03', 'testExercises').answers,
     ['son artistas', 'ellos son artistas'],
@@ -418,6 +419,17 @@ test('application prompts remove ambiguity about perspective, gender and require
   assert.match(exercise(8, 'l08-test-03', 'testExercises').prompt, /“What do you have”/u)
   assert.match(exercise(9, 'l09-test-03', 'testExercises').prompt, /“You work downtown today”/u)
   assert.match(exercise(10, 'l10-test-03', 'testExercises').prompt, /“Where do you live”/u)
+  assert.match(exercise(13, 'l13-test-02', 'testExercises').prompt, /soy \\+ name/iu)
+  assert.match(exercise(29, 'l29-test-02', 'testExercises').prompt, /Me llamo Ana/iu)
+  assert.match(exercise(18, 'l18-practice-03').prompt, /using soy de/iu)
+  assert.match(exercise(24, 'l24-test-02', 'testExercises').prompt, /Use soy de/iu)
+  assert.match(exercise(42, 'l42-practice-03').prompt, /using ¿Cómo llego a/iu)
+  assert.match(exercise(42, 'l42-test-02', 'testExercises').prompt, /Use ¿Cómo llego a/iu)
+  assert.match(exercise(43, 'l43-practice-03').prompt, /local word acá/iu)
+  assert.match(exercise(43, 'l43-test-02', 'testExercises').prompt, /Use allá/iu)
+  assert.match(exercise(75, 'l75-practice-03').prompt, /Include yo/iu)
+  assert.match(exercise(75, 'l75-test-02', 'testExercises').prompt, /Include yo/iu)
+  assert.match(exercise(78, 'l78-practice-03').prompt, /Use hay sol/iu)
 
   assert.match(exercise(22, 'l22-practice-03').prompt, /grandfather and grandmother/iu)
   assert.match(exercise(28, 'l28-test-02', 'testExercises').prompt, /feminine form médica/iu)
