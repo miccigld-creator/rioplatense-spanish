@@ -384,6 +384,29 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .lesson-stage-card { padding: var(--ds-card-padding); }
 .lesson-stage-card > h1 { color: var(--ds-text-primary); }
 .lesson-stage-card > h2 { color: var(--ds-blue-300); font-size: var(--ds-text-2xl); line-height: var(--ds-leading-tight); }
+.lesson-situation {
+  display: grid;
+  gap: 7px;
+  max-width: 710px;
+  margin: 18px 0 22px;
+  padding: 13px 16px;
+  border: 1px solid var(--ds-border);
+  border-left: 3px solid var(--ds-accent);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-2);
+}
+.lesson-situation > span {
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-xs);
+  font-weight: var(--ds-weight-bold);
+  letter-spacing: .09em;
+}
+.lesson-situation > p {
+  margin: 0;
+  color: var(--ds-text-body);
+  font-size: var(--ds-text-base);
+  line-height: var(--ds-leading-readable);
+}
 .lesson-rule-copy {
   max-width: var(--ds-reading-max);
   color: var(--ds-text-body);
