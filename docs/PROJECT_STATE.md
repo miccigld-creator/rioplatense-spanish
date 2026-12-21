@@ -5,15 +5,19 @@ Application version: 0.1.0
 
 ## Latest progressive beginner-exercise revision — 2026-12-20
 
-- Applied a course-wide exercise progression to all 100 A1 lessons, based on learner-facing sequence from `getOrderedLessonIds()`, without changing the 100-lesson order, story, lesson IDs, core grammar topics, vocabulary scope or Buenos Aires Spanish model.
-- Added a selectable word-bank builder. Learners assemble Spanish answers from word or short-phrase chunks instead of typing a complete sentence before they have learned how to produce it independently.
-- Sequence 1–60: contextual production tasks in practice and mixed tests use guided word banks. Long early recall answers are also converted to guided construction.
-- Sequence 61–80: guided word-bank construction remains in practice; mixed tests begin checking short independent answers.
+- Reworked exercise delivery across all 100 A1 lessons using the actual learner-facing order returned by `getOrderedLessonIds()`. The existing lesson IDs, order, units, objectives, story, core grammar, vocabulary scope and Buenos Aires Rioplatense model remain intact.
+- Replaced the old default of translating a full English example sentence with four explicit exercise modes: recognition, short recall, guided word-bank construction and independent application.
+- Sequence 1–60: contextual production in practice and mixed tests is built from a selectable bank of 3–8 Spanish words or previously taught phrase chunks. Early recall stays at one word or a short phrase.
+- Sequence 61–80: guided word-bank construction remains in practice; mixed tests begin requiring short independent answers.
 - Sequence 81–100: practice and mixed tests require short independent production in familiar contexts.
-- Removed the expanded-lesson generator that automatically asked learners to “write the Spanish version” of a complete example sentence. Its replacement asks for one vocabulary word or short phrase.
-- Added checks for the progression across all 100 lessons, short early recall, word-bank answer completeness and size, and the absence of full-sentence translation prompts in the first 60 lessons.
-- Updated the teaching standards and curriculum schema. This is a change to exercise delivery, not a replacement of course topics or Rioplatense targets.
-- Verification status: GitHub source has been updated and fetched back for inspection. The new automated tests, TypeScript check and production build have **not yet been run locally**. No passing test/build, browser QA or deployment is claimed.
+- Added a word-bank builder to the lesson UI. Learners select and arrange tiles, can remove or clear selections, and can submit only when the complete target answer has been assembled. The same interaction is available in spaced review.
+- Bank generation uses phrases already seen in current or earlier lesson material where possible; otherwise it keeps words separate. Distractors come first from current exercise choices and lesson vocabulary, then nearby prior lessons. Banks are shuffled deterministically.
+- Replaced all remaining `Translate:` prompts in the foundation lessons with short, scene-based communicative instructions. Removed the old code that merely relabelled “Translate” as “Say”.
+- Replaced the expanded lesson generator's full-example sentence-recall question with a short vocabulary item or phrase. No exercise prompt in the current 100-lesson source is framed as translation.
+- Spaced-review records now retain the exercise mode and word bank. Existing stored practice/test review items can recover the current mode and bank through their stable lesson/exercise IDs.
+- Added regression coverage for the staged exercise progression, short early recall, translation-free prompts, word-bank completeness and distractors, word-bank highlighting, and persistence of guided review modes.
+- Static source audit: 100 ordered lessons (11 foundation + 89 expanded); 154 guided tasks; bank size 3–8; no missing answer tokens or distractors; no build task retaining recognition choices; no early recall answer longer than four words; no remaining translation-framed prompts.
+- Verification status: source and regression tests have been fetched back from GitHub and statically audited. The new local test suite, TypeScript check and production build have **not yet been run**. No passing test/build, browser QA or deployment is claimed.
 
 
 ## Latest connected-story and Buenos Aires language revision — 2026-12-20
