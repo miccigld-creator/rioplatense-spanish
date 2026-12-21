@@ -186,7 +186,7 @@ test('high-risk lesson scenarios match the objective and its application answer'
     { id: 36, objective: 1, scenario: /pharmacy exists|where it is/iu, answer: 'la farmacia está cerca de casa' },
     { id: 38, objective: 1, scenario: /local transport words|underground railway/iu, answer: 'el subte' },
     { id: 39, objective: 1, scenario: /you and a friend travel|two of you/iu, answer: 'vamos en colectivo' },
-    { id: 42, objective: 0, scenario: /reach the station|passerby/iu, answer: '¿cómo llego a la farmacia?' },
+    { id: 42, objective: 1, scenario: /pharmacy/iu, answer: '¿cómo llego a la farmacia?' },
     { id: 46, objective: 0, scenario: /junction|which path/iu, answer: '¿es por acá?' },
     { id: 47, objective: 1, scenario: /subway line|entrance is in relation to the square/iu, answer: 'en subte, línea B; la entrada está enfrente de la plaza' },
     { id: 50, objective: 1, scenario: /pencils|plural form of lápiz/iu, answer: 'dos lápices' },
