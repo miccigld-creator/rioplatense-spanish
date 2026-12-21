@@ -391,6 +391,15 @@ test('nationality vocabulary specifies gender when Spanish forms change', () => 
 
   assert.ok(!nationalities.vocabulary.some((word) => word.spanish.includes('/')),
     'Do not combine masculine and feminine forms behind one gender-neutral English prompt.')
+
+  const brazilianWoman = nationalities.testExercises.find((exercise) =>
+    exercise.mode === 'apply' && exercise.prompt.includes('Brazilian'),
+  )
+  assert.ok(brazilianWoman, 'Lesson 08 must include the Brazilian-woman sentence task.')
+  assert.deepEqual(brazilianWoman.answers, ['ella es brasileña'])
+  assert.match(brazilianWoman.explanation, /ella \+ es \+ brasileña/u)
+  assert.ok(!brazilianWoman.answers.includes('soy brasileña'),
+    'Soy brasileña means “I am Brazilian”, not “She is Brazilian”.')
 })
 
 test('application prompts remove ambiguity about perspective, gender and required details', () => {
