@@ -351,7 +351,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
     : []
   const selectedBankIndexSet = new Set(selectedBankIndexes)
   const buildAnswerReady = exercise?.mode === 'build'
-    ? selectedBankIndexes.length > 0
+    ? selectedBankIndexes.length > 0 && checkAnswer(answer, [exercise.answers[0]])
     : Boolean(answer.trim())
   const exerciseClues = exercise ? getExerciseClues(isTest ? 'test' : 'practice', exercise) : []
   const objectiveTargetTerms = objective ? getObjectiveTargetTerms(lesson, objective) : []
@@ -1202,7 +1202,7 @@ function ReviewPage({ items, onResult }: {
     : []
   const selectedReviewBankIndexSet = new Set(selectedReviewBankIndexes)
   const reviewAnswerReady = reviewMode === 'build'
-    ? selectedReviewBankIndexes.length > 0
+    ? selectedReviewBankIndexes.length > 0 && Boolean(item?.answers[0]) && checkAnswer(answer, [item.answers[0]])
     : Boolean(answer.trim())
 
   useEffect(() => {
