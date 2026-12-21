@@ -61,7 +61,7 @@ const canonicalGlosses: Record<string, string> = {
   'cuánto cuesta': 'how much does it cost? (singular)',
   'cuándo': 'when',
   'hoy': 'today',
-  'mañana': 'tomorrow / morning',
+  'mañana': 'tomorrow',
   'trabajar': 'to work',
   'estudiar': 'to study',
   'aprender': 'to learn',
