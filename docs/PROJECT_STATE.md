@@ -3,6 +3,14 @@
 Updated: 2026-12-21
 Application version: 0.1.0
 
+## Local verification follow-up — 2026-12-21 (Lesson 75 pronoun marker assertions)
+
+- The learner reran `npm.cmd run check`: 115/116 tests passed. The Lesson 13 task correction and earlier punctuation assertions now pass.
+- The remaining failure was in the Lesson 75 ambiguity regression test. The lesson source says “Include yo”; the lesson renderer correctly wraps the taught pronoun as `[[yo]]` in the runtime prompt so the UI can highlight it. Both the practice and mixed-test assertions incorrectly expected the unmarked form.
+- Updated both assertions to check the rendered `Include [[yo]]` form. No lesson content or accepted answer changed.
+- Test-only commit: `7165420b3ac138ee7d0f4654fb69a414db928d3e`.
+- Verification status: test change committed on `main`; the learner must pull and rerun `npm.cmd run check`. The build did not run during the 115/116 test run. No passing suite, production build, browser QA or deployment is claimed.
+
 ## Local verification follow-up — 2026-12-21 (Lesson 13 introduction prompt)
 
 - The learner reran `npm.cmd run check`: 115/116 tests passed. The prior punctuation regressions now pass; the remaining failure identified an actual ambiguity in Lesson 13's second mixed-test prompt.
