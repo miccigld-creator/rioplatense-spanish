@@ -3,6 +3,15 @@
 Updated: 2026-12-21
 Application version: 0.1.0
 
+## Local verification follow-up — 2026-12-21 (Lesson 13 introduction prompt)
+
+- The learner reran `npm.cmd run check`: 115/116 tests passed. The prior punctuation regressions now pass; the remaining failure identified an actual ambiguity in Lesson 13's second mixed-test prompt.
+- The prompt asked the learner to introduce themself as Ana but accepted only `soy ana`, even though the lesson also teaches `me llamo + name` as a valid way to introduce a name.
+- Changed the task to explicitly require `soy + name`: “Use soy + name to introduce yourself as Ana.” Kept the intended answer `soy ana`.
+- Strengthened the regression test to check both the required pattern and its exact accepted answer.
+- Source commit: `d11d40224369e62e536b7809f274de2dc4ef14bc`; test commit: `8b26fd452ae27ca6a6f97b5be51c39fa14e994df`.
+- Verification status: source and test updates are committed on `main` and await local verification. The learner's latest test run stopped at 115/116, so the build did not run. No pass, browser QA or deployment is claimed.
+
 ## Local verification follow-up — 2026-12-21 (quoted prompt assertions)
 
 - The learner reran `npm.cmd run check` after the previous vocabulary-key fix: 115/116 tests passed. The only failure was in the application-prompt ambiguity regression test for Lesson 5, where the authored prompt correctly ends the quoted sentence with a period (`“You are thirsty.”`) but the test expected the closing quote immediately after `thirsty`.
