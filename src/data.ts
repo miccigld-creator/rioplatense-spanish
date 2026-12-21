@@ -1132,8 +1132,8 @@ function applyExerciseProgression(
 
   const mode = exercise.mode ?? (exercise.choices?.length ? 'recognize' : 'apply')
   const guidedApplication = mode === 'apply' && (
-    sequenceNumber <= 40 ||
-    (sequenceNumber <= 60 && phase === 'practice')
+    sequenceNumber <= 60 ||
+    (sequenceNumber <= 80 && phase === 'practice')
   )
   const longEarlyRecall = mode === 'recall' && sequenceNumber <= 20 && answerTokens(exercise.answers[0] ?? '').length > 2
 
