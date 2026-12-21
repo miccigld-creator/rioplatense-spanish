@@ -817,8 +817,8 @@ const objectiveScenarios: Record<number, [string, string]> = {
     "The visitor asks about public transport nearby. Describe the neighbourhood and locate the station.",
   ],
   80: [
-    "You are at a busy station and did not understand the announcement. Ask the person beside you to repeat it.",
-    "A shopkeeper is speaking too quickly while explaining a product. Ask them to speak more slowly.",
+    "You hear an unfamiliar word during a conversation and need the speaker to explain what it means.",
+    "At a language class, you know what you want to say but need the Spanish expression, or you did not hear the teacher clearly. Ask how to say it or ask for a repetition.",
   ],
   81: [
     "A friend suggests an idea during a discussion. Agree politely with their opinion.",
@@ -970,7 +970,7 @@ const applicationScenarios: Record<number, string> = {
   77: "You are comparing two options before deciding which one to choose.",
   78: "You are talking with someone about the weather before making plans.",
   79: "You are helping a visitor decide what your neighbourhood is like and what is nearby.",
-  80: "You are trying to understand someone in a busy place and need them to clarify what they said.",
+  80: "You are in a conversation and need someone to explain a word, repeat it or help you say something in Spanish.",
   81: "You are discussing an idea with a friend or colleague and giving your opinion politely.",
   82: "You are answering a new neighbour's questions about where you are and where you come from.",
   83: "You are talking with a visitor or friend about the character and location of neighbourhood places.",
