@@ -54,12 +54,16 @@ The course order is grouped below by its published units. The lesson IDs are sta
 - **Lesson 69 — physical appearance:** changed the model sentence to the common `tener el pelo largo` form. The answer key accepts both `mi hermana tiene el pelo largo` and `mi hermana tiene pelo largo`; omitting the article is grammatical too.
 - **Lesson 71 — qué / cuál:** added a complete model question for plural `cuáles` (`¿Cuáles son tus libros?`) before asking learners to recall that form.
 - **Lesson 74 and Lesson 87 — frequency and negation:** made both “I never work” tasks explicitly require `nunca` before the verb. This tests the taught pattern without silently marking the also-grammatical `no trabajo nunca` order wrong.
-- **Lesson 85 — sentence building:** replaced the incomplete definition of a verb as an “action word” with a plain definition that also covers states; updated the vocabulary gloss to match.
+- **Lesson 53 — numbers:** clarified the range for `cien` (exactly 100), `ciento` (101–199), and hundreds from 200 such as `doscientos`.
+- **Lesson 65 — shopping conversation:** reduced the final independent task from a three-part purchase/payment exchange to one natural price question about half a kilo of cheese. The card-payment question remains practised in the lesson.
+- **Lesson 84 — time expressions:** replaced the recognition distractor `ayer` because “yesterday” had not been introduced. The replacement, `todos los días`, is taught in the same lesson.
+- **Lesson 87 — frequency:** clarified the subtitle and explicitly required `normalmente` before `estudio` in the independent task.
+- **Lesson 85 — sentence building:** replaced the incomplete definition of a verb as an “action word” with a plain definition that also covers states; updated the vocabulary gloss to match. The recognition task now asks learners to identify the verb, not an “action word”.
 - **Lesson 08 / source ID 17 — separate targeted fix:** explicitly required `ella + es` in the Brazilian-woman task. The intended sentence is `ella es brasileña`, not `soy brasileña`.
 
 ## Regression coverage
 
-Twelve new regression tests cover the corrected QUERER/PODER rule, singular-only demonstratives, azul/verde plural spelling, plural possessives, the full plural cuál example, speaker-gender agreement in encantado/encantada, story/task alignment, both valid hair-description variants, the taught nunca word order, the full meaning of su/sus and the definition of a verb. The existing nationality regression test now also checks that the Lesson 08 prompt explicitly requires `ella + es`.
+Fifteen new regression tests cover the corrected QUERER/PODER rule, singular-only demonstratives, azul/verde plural spelling, plural possessives, the full plural cuál example, speaker-gender agreement in encantado/encantada, story/task alignment, both valid hair-description variants, the taught nunca word order, the full meaning of su/sus, the definition of a verb, Lesson 84's taught time vocabulary, Lesson 87's explicit frequency word order, precise cien/ciento ranges and the Lesson 65 output length. The existing nationality regression test also checks that the Lesson 08 prompt explicitly requires `ella + es`.
 
 The global teaching standards now require authors to state the exact form scope, conjugate finite verbs correctly before infinitives, distinguish spelling patterns rather than overgeneralizing, model less frequent forms before isolated recall, and identify whose gender controls an adjective ending.
 
