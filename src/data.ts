@@ -933,6 +933,108 @@ const initialLessons: Lesson[] = [
 ]
 
 
+const foundationObjectiveScenarios: Record<number, string[]> = {
+  1: [
+    "At a Spanish class, you tell the teacher whether you mean yourself or the friend you are talking to.",
+    "You are introducing two new classmates. Use the right word for a man, a woman or someone you address respectfully.",
+    "You are speaking to your own group and then addressing another group of students. Choose the words for we, you all and they.",
+  ],
+  2: [
+    "At a first meeting, you introduce yourself and say who another person is. Choose the form that matches each person.",
+    "You are introducing your study group to a visitor. Say who the group is and who the other students are.",
+    "A new colleague asks what you do and what your teammate does. State each profession with SER.",
+  ],
+  3: [
+    "A friend asks how you are and whether you are at home. Choose the ESTAR form for each person.",
+    "You are telling a visitor where your group is staying and where another group is waiting.",
+    "A new neighbour asks where you are and how you feel. Use ESTAR for your location or current state, not your origin.",
+  ],
+  4: [
+    "A friend asks where you are going after class. Choose the IR form that matches the person.",
+    "Your group is leaving together and another group is going to a different place. Choose the correct IR forms.",
+    "A visitor asks how to get to a destination. Use IR + a, and learn why a + el becomes al.",
+  ],
+  5: [
+    "A friend asks what you have and how you feel before you leave home. Choose the correct TENER form.",
+    "You are talking about what your group has and what another group needs. Match TENER to each group.",
+    "At a café, you explain that you are hungry, thirsty or sleepy. Spanish uses TENER in these everyday expressions.",
+  ],
+  6: [
+    "You are adding labels to objects in a room. Choose el or la for each specific item.",
+    "You are preparing a stock list for a shop. Change each item name to mean more than one.",
+    "At a café, you order one item or ask for several. Choose un, una, unos or unas before the noun.",
+  ],
+  7: [
+    "A friend asks you to describe a book and a table. Make the describing word match each noun.",
+    "You are labelling several items in a shop window. Make the describing word match the number of items.",
+    "You are describing a book and a film to a classmate. Use describing words that keep the same form for men and women.",
+    "A server brings water to your table. Describe the water correctly, even though the Spanish phrase uses el agua.",
+  ],
+  8: [
+    "You are checking plans with a friend. Ask questions that can be answered yes or no.",
+    "You are asking a visitor for information about a person, place, time or reason. Choose the question word that fits.",
+    "Your friend asks whether you are going out. Say clearly that you are not going.",
+  ],
+  9: [
+    "A colleague asks what you do at work. Use the right form of a regular -AR verb to answer.",
+    "You are describing what your group does and what other people do. Choose the matching -AR endings.",
+    "At a language exchange, tell someone that you work, study or buy something. Use a complete sentence with a regular -AR verb.",
+  ],
+  10: [
+    "A friend asks what you eat at home and where you live. Choose the right -ER form.",
+    "You are talking about where you and your friends live. Choose the right -IR form.",
+    "You are describing a normal day to a neighbour. Combine a familiar action with a place or time.",
+  ],
+  11: [
+    "You are looking at a list of common actions and need to recognize the forms of HACER, QUERER and PODER.",
+    "A colleague asks what you are doing today. Tell them what you make or do using HACER.",
+    "You are ordering at a café and deciding what you want. Use QUERER and keep the next action in its base form.",
+    "A friend asks whether you can work tomorrow. Use PODER to say whether you are able to do it.",
+  ],
+};
+
+const foundationExerciseSituations: Record<number, string> = {
+  1: "At a language class, you are talking about yourself, one classmate and the whole group.",
+  2: "At a gallery opening, a guide asks you to introduce a group of artists.",
+  3: "A friend asks where you and your housemates are and how everyone is feeling.",
+  4: "A friend asks where you and your classmates are heading after class.",
+  5: "You are chatting with a new friend about everyday needs, work and plans.",
+  6: "You are labelling items and ordering at places around Buenos Aires.",
+  7: "A friend asks you to describe several objects in a room.",
+  8: "You are asking a friend questions and answering questions about your plans.",
+  9: "A colleague asks about your work and study activities.",
+  10: "A new neighbour asks what you eat, drink and where you live.",
+  11: "You are discussing everyday tasks and plans with a colleague in Buenos Aires.",
+};
+
+for (const lesson of initialLessons) {
+  const situations = foundationObjectiveScenarios[lesson.id] ?? [];
+  lesson.objectives = lesson.objectives.map((objective, index) => ({
+    ...objective,
+    explanation: [
+      ...(situations[index] ? [situations[index]] : []),
+      ...objective.explanation,
+    ],
+  }));
+
+  const exerciseScene = foundationExerciseSituations[lesson.id];
+  if (exerciseScene) {
+    const addScene = (items: Exercise[]) => {
+      let applyIndex = 0;
+      return items.map((item) => {
+        if (item.mode !== 'apply') return item;
+        const needsScene = !/^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your )/iu.test(item.prompt);
+        const scene = needsScene ? exerciseScene + ' ' : '';
+        const task = item.prompt.replace(/^Translate:\\s*/iu, 'Say: ');
+        applyIndex += 1;
+        return { ...item, prompt: scene + task };
+      });
+    };
+    lesson.exercises = addScene(lesson.exercises);
+    lesson.testExercises = addScene(lesson.testExercises);
+  }
+}
+
 export const lessons: Lesson[] = [...initialLessons, ...expandedA1Lessons].map((lesson) => ({
   ...lesson,
   vocabulary: lesson.vocabulary.map((word) => ({
