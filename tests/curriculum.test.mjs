@@ -647,12 +647,21 @@ test('every guided word bank contains the full answer plus a small number of dis
 
 test('the first 60 lessons do not ask beginners to translate full English sentences', () => {
   const sequenceById = new Map(getOrderedLessonIds().map((id, index) => [id, index + 1]))
-  const sentenceTranslationPrompt = /\btranslate\b|write the spanish version|write (?:this|the following) (?:sentence|text|paragraph) in spanish/iu
+  const sentenceTranslationPrompt = /write the spanish version|write (?:this|the following) (?:sentence|text|paragraph) in spanish/iu
 
   for (const lesson of lessons) {
     if ((sequenceById.get(lesson.id) ?? 999) > 60) continue
     for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
       assert.doesNotMatch(exercise.prompt, sentenceTranslationPrompt, `${lesson.title}: full-sentence translation prompt is too early`)
+    }
+  }
+})
+
+test('no lesson frames its Spanish production task as translation from English', () => {
+  const translationInstruction = /\btranslate\b|write the spanish version/iu
+  for (const lesson of lessons) {
+    for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
+      assert.doesNotMatch(exercise.prompt, translationInstruction, `${lesson.title}: replace translation framing with a communicative task`)
     }
   }
 })
