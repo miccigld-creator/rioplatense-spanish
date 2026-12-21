@@ -154,7 +154,7 @@ test('every lesson gives objectives and application tasks a concrete situation',
       if (exercise.mode !== 'apply') continue
       assert.match(
         exercise.prompt,
-        /^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your |Imagine )/iu,
+        /^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your |Imagine |Ask (?:a |an |the |someone|your )|Tell (?:a |an |the |someone|your )|Invite (?:a |an |the |someone|your ))/iu,
         `Lesson ${lesson.id}: application prompt is context-free: ${exercise.prompt}`,
       )
       assert.doesNotMatch(
