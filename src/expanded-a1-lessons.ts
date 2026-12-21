@@ -185,16 +185,16 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Distinguish local transport words", "Choose colectivo or subte when describing common city travel in Buenos Aires; use tren for train and bicicleta for bicycle.", "Include the article when naming a transport option as a noun."),
   ],
 39: [
-    O("Describe how you travel", "Use en before the vehicle name: en colectivo, en tren and en subte. Use a pie for walking.", "Learn each whole phrase as a way to say how you travel."),
-    O("Say how a group gets around", "Combine IR with the transport phrase: voy en colectivo; vamos a pie.", "Choose voy for yo and vamos for nosotros/nosotras."),
+    O("Describe how you travel", "Use [[en colectivo]], [[en tren]] or [[en subte]] to say how you travel. In these transport phrases, en means “by”. For walking, use [[a pie]], the complete expression meaning “on foot”.", "Keep en directly before the vehicle name. Do not add another word between them."),
+    O("Say how a group gets around", "Use voy (“I go”) for yourself and vamos (“we go”) for yourself and other people. Add the transport phrase: voy en colectivo; vamos a pie.", "The IR form changes to match who is travelling; the transport phrase tells how you travel."),
   ],
 40: [
     O("Name a journey’s starting point", "Use the base form phrase salir de + starting point: salir de casa.", "De introduces where the journey begins; keep salir in the base form in this lesson."),
     O("Name a journey’s destination", "Use llegar a + destination: llegar a la estación, llegar al banco.", "A introduces the destination; a + el contracts to al."),
   ],
 41: [
-    O("Tell one person to go straight", "Use seguí derecho to tell one person to continue straight. A command tells someone what to do.", "Use the local Buenos Aires forms seguí and doblá when speaking to one person as vos."),
-    O("Tell someone to turn left or right", "Use doblá a la derecha or doblá a la izquierda, then add a place such as en la esquina.", "Keep doblá in the local command form used with vos."),
+    O("Tell one person to go straight", "Use [[seguí derecho]] to tell one person to continue straight. This is a direction, not a statement about what you do. When you give an instruction to one person as vos, use seguí rather than seguís.", "A command is a direct instruction telling someone what to do. The local Buenos Aires forms in this lesson are seguí and doblá."),
+    O("Tell someone to turn left or right", "Use [[doblá a la derecha]] or [[doblá a la izquierda]] to tell one person which way to turn. A la derecha means “to the right”; a la izquierda means “to the left”.", "Use doblá when giving the instruction to one person as vos. Doblás describes what that person does; doblá tells them what to do."),
   ],
 42: [
     O("Ask how to reach a destination", "Use ¿Cómo llego a...? to ask how to get somewhere: ¿Cómo llego al centro?", "Llego is the yo form of llegar; learn it as part of this common route question."),
@@ -217,8 +217,8 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Ask whether a place is far away", "Use ¿Está lejos de acá? to ask about distance. Respond or confirm with expressions such as exacto or por ahí.", "Keep the route-check question separate from a question about distance."),
   ],
 47: [
-    O("Ask how to reach a landmark", "Use ¿Cómo llego al museo? to ask for a route to a known destination.", "Use al before a masculine singular destination noun such as el museo."),
-    O("Give a route using transport and a landmark", "Use a transport phrase such as en subte, línea B, then locate the entrance: la entrada está enfrente de la plaza.", "El destino is the place you want to reach; el recorrido is the route you take to get there. Combine the travel method with a clear landmark."),
+    O("Ask how to reach a landmark", "Use [[¿Cómo llego al museo?]] to ask how to get to a known destination. Llego means “I get / arrive”; al museo means “to the museum”.", "Use al because a + el join together before a masculine singular place name."),
+    O("Give a route using transport and a landmark", "Say [[en subte]] for “by subway”. Add [[línea B]] to identify which subway line to take. Then locate [[la entrada]] (“the entrance”): está enfrente de la plaza (“it is opposite the square”).", "El destino is the place you want to reach; el recorrido is the route you take to get there. Give the travel method and a landmark so the visitor can follow the route."),
   ],
 48: [
     O("Classify nouns by grammatical gender", "Learn each noun with its article: el libro and la mesa. Many -o nouns are masculine and many -a nouns are feminine, but endings are only clues.", "Use the article to remember gender rather than relying on the final letter alone."),
@@ -285,8 +285,8 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Request a product directly", "Use a quantity phrase + product + por favor: un paquete de arroz, por favor.", "A direct noun-phrase request is different from asking whether the shop has an item."),
   ],
 64: [
-    O("Ask which payment methods a shop accepts", "Use ¿Efectivo o tarjeta? to offer the two options and ¿Aceptan tarjeta? to ask whether card is accepted. Aceptar means “to accept”; aceptan is the form used when speaking to the shop or its staff.", "Pagar means “to pay”. Use pagar for the action of paying, and use aceptan when addressing the business as a group."),
-    O("Choose cash or card", "Use en efectivo for cash and con tarjeta for card payment.", "Answer with the payment phrase: en efectivo, por favor."),
+    O("Ask which payment methods a shop accepts", "Use [[¿Efectivo o tarjeta?]] to offer two payment options. The word o means “or”. Use [[¿Aceptan tarjeta?]] to ask whether the shop accepts cards. Aceptar means “to accept”; aceptan is the form used when asking the business or its staff.", "Pagar means “to pay”. Use pagar for the action of paying, and aceptan when asking what the business accepts."),
+    O("Choose cash or card", "Use [[en efectivo]] for “in cash” and [[con tarjeta]] for “by card”. Learn these as complete payment phrases: en efectivo, por favor; pago con tarjeta.", "Use the phrase that matches how you will pay. Con means “with”, but the complete expression con tarjeta is naturally translated as “by card”."),
   ],
 65: [
     O("Complete a simple product request", "Ask ¿Tenés un kilo de tomates? to check whether the shop has the product and quantity.", "Use tenés for the informal seller question and un kilo de + product for the quantity."),
@@ -337,8 +337,8 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Soften or strengthen a description", "Use un poco for a little and demasiado for too or excessively: un poco difícil, demasiado caro.", "Choose the degree word that matches the strength you want to express."),
   ],
 77: [
-    O("Compare two things with más", "Use más + adjective + que for more ... than: más caro que.", "Keep the adjective in agreement with the noun it describes."),
-    O("Compare two things with menos", "Use menos + adjective + que for less ... than: menos caro que.", "Use que before the second item in the comparison."),
+    O("Compare two things with más", "Use [[más]] + describing word + [[que]] to say “more ... than”: [[más caro que]] means “more expensive than”. Put the second thing after que.", "Keep the describing word in agreement with the noun it describes."),
+    O("Compare two things with menos", "Use [[menos]] + describing word + [[que]] to say “less ... than”: [[menos caro que]] means “less expensive than”. Put the second thing after que.", "Here que means “than” because you are comparing two things."),
   ],
 78: [
     O("Describe cloudy or pleasant weather with ESTAR", "Use está nublado for cloudy weather and está lindo for pleasant weather.", "The weather adjective is part of the expression; lindo can agree with the masculine weather noun in this phrase."),
@@ -349,12 +349,12 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Say what facilities exist and where they are", "Use hay to introduce a facility and estar to locate a specific one: hay un parque; la estación está cerca.", "Choose the verb according to whether you introduce a place or locate a known place."),
   ],
 80: [
-    O("Ask what a word means", "Use ¿Qué significa esta palabra? to ask for the meaning of a word. Significar means “to mean”; it appears as significa in this question.", "Qué carries an accent in the direct question."),
-    O("Ask someone to repeat or speak more slowly", "Use ¿Otra vez, por favor? to ask someone to repeat and más despacio, por favor to ask for slower speech. Repetir means “to repeat”.", "Use ¿Cómo se dice? when you want to know how to say something in Spanish."),
+    O("Ask what a word means", "Use [[¿Qué significa esta palabra?]] to ask for the meaning of a word. Significar means “to mean”; significa is the form used in this question.", "Qué carries a written accent because it introduces a direct question."),
+    O("Ask someone to repeat or speak more slowly", "Use [[¿Otra vez, por favor?]] to ask someone to repeat and [[más despacio, por favor]] to ask them to speak more slowly. Repetir means “to repeat”.", "Use [[¿Cómo se dice?]] when you know what you want to say but do not know the Spanish words. The phrase means “How do you say it?”"),
   ],
 81: [
-    O("Agree with someone politely", "Use sí, claro or estoy de acuerdo to agree with an opinion.", "Add a short response such as sí, estoy de acuerdo."),
-    O("Disagree politely", "Use no estoy de acuerdo to say that you have a different opinion.", "Keep the disagreement direct. Add a reason or another idea only when you can express it clearly."),
+    O("Agree with someone politely", "Use [[sí, claro]] (“yes, of course”) or [[estoy de acuerdo]] (“I agree”) when someone shares an opinion. De acuerdo means “in agreement”; estoy means “I am”.", "Together, estoy de acuerdo is the natural Spanish way to say “I agree”."),
+    O("Disagree politely", "Put no before estoy de acuerdo: [[no estoy de acuerdo]] means “I do not agree”.", "Keep the disagreement direct. Add a reason or another idea only when you can express it clearly."),
   ],
 82: [
     O("Answer where you are now", "Use ¿Dónde estás? — Estoy en Buenos Aires to answer a question about your current location.", "Use ESTAR for where you are now; do not answer with soy de, which gives origin."),
@@ -413,8 +413,8 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Say what you know how to do with SABER", "Use sé + the base form of an action to say what you know how to do: sé cocinar.", "Keep the action after sé in the base form: cocinar."),
   ],
 96: [
-    O("Say what you plan to do soon", "Use voy a estudiar and vas a salir to say what someone is going to do.", "Change ir to match the person, keep a between the verbs and leave the action in its base form."),
-    O("Ask about or state another person’s plan", "Use ¿Vas a trabajar mañana? to ask about a plan and vamos a comer esta noche to state a group plan.", "Use the ir form that matches the person; the action after a stays in its base form."),
+    O("Say what you plan to do soon", "Use [[voy a estudiar]] (“I am going to study”) and [[vas a salir]] (“you are going to go out”) to talk about near-future plans.", "Change voy / vas to match the person. The short word a links IR to the next action here; it does not name a destination. Leave the next action in its base form: estudiar, salir."),
+    O("Ask about or state another person’s plan", "Use [[¿Vas a trabajar mañana?]] to ask one person about tomorrow and [[vamos a comer esta noche]] to state a plan for your group.", "Use the IR form that matches the person: vas for vos, vamos for nosotros/nosotras. Keep a between IR and the next action."),
   ],
 97: [
     O("Invite one person with ¿Querés + the base form of an action?", "Use ¿Querés ir al cine? or ¿Querés tomar un café? for an informal invitation.", "The second action stays in the form you learn on a vocabulary card: ir, tomar."),
