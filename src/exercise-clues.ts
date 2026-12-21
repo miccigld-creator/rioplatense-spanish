@@ -62,9 +62,11 @@ export function getExerciseClues(phase: ExercisePhase, exercise: Exercise): Exer
   const mode = exercise.mode ?? 'apply'
   const text = mode === 'recognize'
     ? 'Look at who or what the sentence is about, then compare each option with the example from this lesson.'
-    : mode === 'recall'
-      ? 'Think about the person or situation in the question, then write the Spanish form that fits.'
-      : 'Decide who is speaking, what they need to say, and which action, place or description belongs in the message.'
+    : mode === 'build'
+      ? 'Choose the word or short phrase chunks from the bank and place them in the order used in Spanish.'
+      : mode === 'recall'
+        ? 'Think of the word or short phrase from this lesson, then write it from memory.'
+        : 'Decide who is speaking, what they need to say, and which action, place or description belongs in the message.'
   return [{ level: 1, kind: 'structure', text, source: 'mode-scaffold' }]
 }
 
