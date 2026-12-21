@@ -3,6 +3,22 @@
 Updated: 2026-12-21
 Application version: 0.1.0
 
+## Full A1 content audit — 2026-12-21
+
+- Completed a manual source-level content review of the 99 active A1 lessons other than source ID 17 (course Lesson 08, “Nationalities”). Coverage is listed by published unit in `docs/CURRICULUM_AUDIT.md`.
+- The review compared the lesson's objectives, grammar explanations, examples, vocabulary, story beat, objective scenarios, Practice and Test prompts, accepted answers, explanations and progressive clues against Buenos Aires Rioplatense usage, learner level and prerequisite sequence.
+- Confirmed corrections include the reversed finite-verb/infinitive instruction in Lesson 11; missing gender guidance for `encantado/encantada`; a not-yet-taught `la pareja` reference in Lesson 20; missing plural `nuestros/nuestras` teaching in Lesson 21; scenario/story mismatches in Lessons 12, 23 and 68; an overbroad singular/plural claim in Lesson 51; an unmodelled `algunas` in Lesson 52; the incorrect plural rule for `azul` in Lesson 66; and missing complete modelling of `cuáles` in Lesson 71.
+- Lesson 69 now models the common `tiene el pelo largo` form and accepts both that form and the grammatical `tiene pelo largo` alternative.
+- Lesson 08 / source ID 17 was checked separately after the Brazilian-nationality report. The task now explicitly instructs `ella + es`; the answer key accepts `ella es brasileña`, not `soy brasileña`.
+- Added nine curriculum regression tests, including answer-key coverage for both Lesson 69 hair forms. Updated `docs/TEACHING_STANDARDS.md` with grammar-scope rules for finite verbs, infinitives, plural forms and gender agreement.
+- Audit document commit: `d2038cf9b176399ccdc33fb8be62a8b1e3bea039` on `main`.
+
+### Verification status after audit
+
+- The learner's last reported local run was 115/116 tests on an earlier revision. The current audit revision and its added regression tests have not yet been run locally.
+- The production build therefore has not been verified for this revision. Browser QA and deployment have not been performed.
+- Next step: pull the latest `main` and run `npm.cmd run check`. Resolve every failing test before deploying.
+
 ## Lesson 08 nationality perspective check — 2026-12-21
 
 - Reviewed the current Lesson 08 source (lesson ID 17, “Nationalities”) after the learner questioned the task about a Brazilian woman.
