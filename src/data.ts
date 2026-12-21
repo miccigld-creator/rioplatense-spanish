@@ -187,7 +187,8 @@ const initialLessons: Lesson[] = [
     vocabulary: [
       { spanish: 'el diseñador / la diseñadora', english: 'the designer', symbol: '✏️', color: 'gold' },
       { spanish: 'el artista / la artista', english: 'the artist', symbol: '🎨', color: 'clay' },
-                  { spanish: 'argentino / argentina', english: 'Argentine', symbol: '🇦🇷', color: 'blue' },
+                  { spanish: 'argentino', english: 'Argentine man', symbol: '🇦🇷', color: 'blue' },
+      { spanish: 'argentina', english: 'Argentine woman', symbol: '🇦🇷', color: 'blue' },
       { spanish: 'el amigo / la amiga', english: 'the friend', symbol: '👥', color: 'sage' },
     ],
     exercises: [
