@@ -13,6 +13,7 @@ export type ExerciseMode = 'recognize' | 'recall' | 'apply'
 
 export type LessonObjective = {
   title: string
+  scenario?: string
   explanation: string[]
   examples?: { spanish: string; english: string }[]
   tableRows?: number[]
@@ -1011,10 +1012,7 @@ for (const lesson of initialLessons) {
   const situations = foundationObjectiveScenarios[lesson.id] ?? [];
   lesson.objectives = lesson.objectives.map((objective, index) => ({
     ...objective,
-    explanation: [
-      ...(situations[index] ? [situations[index]] : []),
-      ...objective.explanation,
-    ],
+    scenario: situations[index],
   }));
 
   const exerciseScene = foundationExerciseSituations[lesson.id];
