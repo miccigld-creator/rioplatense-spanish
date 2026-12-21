@@ -389,7 +389,7 @@ test('nationality vocabulary specifies gender when Spanish forms change', () => 
     assert.ok(hasCard(nationalities, spanish, english), nationalities.title + ': missing ' + english)
   }
 
-  assert.ok(!nationalities.vocabulary.some((word) => /\\//u.test(word.spanish)),
+  assert.ok(!nationalities.vocabulary.some((word) => word.spanish.includes('/')),
     'Do not combine masculine and feminine forms behind one gender-neutral English prompt.')
 })
 
