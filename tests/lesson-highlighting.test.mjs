@@ -158,7 +158,7 @@ test('new multi-part lesson phrases are highlighted in their active objectives',
   }
 })
 
-test('exercise highlighting uses only vocabulary present in its prompt, explanation or revealed clues', () => {
+test('exercise highlighting uses only vocabulary present in its prompt, explanation, clues or word bank', () => {
   const alphabet = lessons.find((lesson) => lesson.id === 15)
   assert.ok(alphabet)
   const question = alphabet.exercises[0]
@@ -171,6 +171,27 @@ test('exercise highlighting uses only vocabulary present in its prompt, explanat
   const answerTerms = getExerciseAnswerTargetTerms(alphabet, question)
   assert.ok(answerTerms.includes('m'))
   assert.ok(!answerTerms.includes('j'))
+})
+
+test('guided word-bank options highlight known lesson vocabulary', () => {
+  let match
+
+  for (const lesson of lessons) {
+    const knownTerms = getLessonTargetTerms(lesson)
+    for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
+      if (exercise.mode !== 'build') continue
+      const option = exercise.wordBank?.find((word) => knownTerms.includes(word.toLocaleLowerCase()))
+      if (!option) continue
+      match = { lesson, exercise, option }
+      break
+    }
+    if (match) break
+  }
+
+  assert.ok(match, 'the course should have a guided bank item that is current lesson vocabulary')
+  const terms = getExerciseTargetTerms(match.lesson, match.exercise)
+  const parts = splitLessonCopy(match.option, terms)
+  assert.ok(parts.some((part) => part.highlighted && part.text.toLocaleLowerCase() === match.option.toLocaleLowerCase()))
 })
 
 test('single-letter answer vocabulary variants are available only for Spanish answers', () => {
