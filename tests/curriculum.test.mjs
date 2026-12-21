@@ -711,6 +711,11 @@ test('adjective agreement explicitly keeps el agua feminine', () => {
     objective.examples?.some((example) => example.spanish === 'las aguas frías'),
   ))
   assert.ok(adjectives.exercises.some((exercise) => exercise.prompt.includes('El agua está') && exercise.answers.includes('fría')))
+
+  const tableDescription = adjectives.testExercises.find((exercise) => exercise.id === 'l07-test-03')
+  assert.ok(tableDescription)
+  assert.match(tableDescription.prompt, /small/iu, 'The task must state the adjective the learner is expected to produce.')
+  assert.ok(tableDescription.answers.includes('las mesas son pequeñas'))
 })
 
 test('regular -ER lesson models the tested nosotros form of beber before practice', () => {
