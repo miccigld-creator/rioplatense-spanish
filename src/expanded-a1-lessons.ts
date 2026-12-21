@@ -77,7 +77,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
         "Answer with [[se escribe]] (“It is spelled...”). Then say the letters in order. Use the same phrase for a first name or a surname.",
       ],
       examples: [
-        ["Martina: ¿Cómo se escribe el apellido?", "Martina: How is the surname spelled?"],
+        ["Martina: ¿Cómo se escribe el apellido de Ana?", "Martina: How is Ana’s surname spelled?"],
         ["Se escribe el apellido Massa: M-A-S-S-A.", "The surname Massa is spelled M-A-S-S-A."],
       ],
     },
