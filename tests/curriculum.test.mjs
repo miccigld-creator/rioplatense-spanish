@@ -636,7 +636,7 @@ test('every guided word bank contains the full answer plus a small number of dis
       assert.ok(bank.some((item) => !isAnswerChunk(item)), `${lesson.title}: word bank needs at least one plausible alternative`)
       for (const token of answer) {
         const tokenCount = answer.filter((candidate) => candidate.toLocaleLowerCase() === token.toLocaleLowerCase()).length
-        assert.ok((bankCounts.get(token.toLocaleLowerCase()) ?? 0) >= tokenCount, \`\${lesson.title}: word bank is missing answer token \${token}\`)
+        assert.ok((bankCounts.get(token.toLocaleLowerCase()) ?? 0) >= tokenCount, `${lesson.title}: word bank is missing answer token ${token}`)
       }
       if (sequence <= 40) {
         assert.ok(bank.length <= 8, `${lesson.title}: early word bank should not overwhelm a beginner`)
@@ -652,7 +652,7 @@ test('the first 60 lessons do not ask beginners to translate full English senten
   for (const lesson of lessons) {
     if ((sequenceById.get(lesson.id) ?? 999) > 60) continue
     for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
-      assert.doesNotMatch(exercise.prompt, sentenceTranslationPrompt, \`\${lesson.title}: full-sentence translation prompt is too early\`)
+      assert.doesNotMatch(exercise.prompt, sentenceTranslationPrompt, `${lesson.title}: full-sentence translation prompt is too early`)
     }
   }
 })
