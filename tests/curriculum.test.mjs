@@ -429,8 +429,8 @@ test('application prompts remove ambiguity about perspective, gender and require
   assert.match(exercise(42, 'l42-test-02', 'testExercises').prompt, /Use ¿Cómo llego a/iu)
   assert.match(exercise(43, 'l43-practice-03').prompt, /local word acá/iu)
   assert.match(exercise(43, 'l43-test-02', 'testExercises').prompt, /Use allá/iu)
-  assert.match(exercise(75, 'l75-practice-03').prompt, /Include yo/iu)
-  assert.match(exercise(75, 'l75-test-02', 'testExercises').prompt, /Include yo/iu)
+  assert.ok(exercise(75, 'l75-practice-03').prompt.includes('Include [[yo]]'))
+  assert.ok(exercise(75, 'l75-test-02', 'testExercises').prompt.includes('Include [[yo]]'))
   assert.match(exercise(78, 'l78-practice-03').prompt, /Use hay sol/iu)
 
   assert.match(exercise(22, 'l22-practice-03').prompt, /grandfather and grandmother/iu)
