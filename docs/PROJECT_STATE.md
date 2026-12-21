@@ -1,7 +1,15 @@
 # Project state and new-conversation handoff
 
-Updated: 2026-12-20
+Updated: 2026-12-21
 Application version: 0.1.0
+
+## Latest vocabulary filter and remix correction — 2026-12-21
+
+- The Vocabulary Cards sidebar count now uses the standalone library's actual distinct-card count, not the sum of repeated lesson vocabulary entries.
+- Theme, topic, and deck-size selections now update the active vocabulary deck automatically; there is no separate apply step.
+- Remix now reshuffles only the cards already in the active deck. It does not sample replacements or change deck membership.
+- Added regression coverage that a remixed filtered deck keeps the same card IDs while changing their order.
+- Verification status: the source changes are committed on main, but npm.cmd run check and browser QA have not yet been run locally for this revision. Pull the latest commit and run the full check before deployment.
 
 ## Latest progressive beginner-exercise revision — 2026-12-20
 
