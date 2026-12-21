@@ -175,10 +175,14 @@ test('high-risk lesson scenarios match the objective and its application answer'
   const applyAnswer = (lesson) => lesson.testExercises.find((exercise) => exercise.mode === 'apply')?.answers[0]
 
   const cases = [
+    { id: 12, objective: 1, scenario: /greet them when you arrive|say goodbye when you leave/iu, answer: 'hola' },
+    { id: 13, objective: 1, scenario: /tell them your name with soy|first meet/iu, answer: 'soy ana' },
     { id: 21, objective: 1, scenario: /shared book collection|our book/iu, answer: 'nuestro libro' },
     { id: 25, objective: 1, scenario: /thank the server|attention/iu, answer: 'disculpá' },
     { id: 42, objective: 0, scenario: /reach the station|passerby/iu, answer: '¿cómo llego a la farmacia?' },
     { id: 46, objective: 0, scenario: /junction|which path/iu, answer: '¿es por acá?' },
+    { id: 47, objective: 1, scenario: /subway line|entrance is in relation to the square/iu, answer: 'seguí derecho y doblá a la izquierda' },
+    { id: 50, objective: 1, scenario: /pencils|plural form of lápiz/iu, answer: 'dos lápices' },
     { id: 53, objective: 1, scenario: /exactly 100 pesos/iu, answer: 'cien' },
     { id: 57, objective: 1, scenario: /finished your coffee|bill/iu, answer: 'la cuenta por favor' },
     { id: 69, objective: 1, scenario: /sister's hair|long hair/iu, answer: 'mi hermana tiene pelo largo' },
@@ -188,6 +192,7 @@ test('high-risk lesson scenarios match the objective and its application answer'
     { id: 81, objective: 1, scenario: /do not support|disagree/iu, answer: 'no estoy de acuerdo' },
     { id: 83, objective: 1, scenario: /cannot find the square|where it is/iu, answer: '¿dónde está la plaza?' },
     { id: 97, objective: 1, scenario: /invited you|accept/iu, answer: 'dale' },
+    { id: 65, objective: 1, scenario: /half a kilo of cheese|price|pay by card/iu, answer: 'medio kilo de queso ¿cuánto cuesta? ¿aceptan tarjeta?' },
   ]
 
   for (const item of cases) {
@@ -273,6 +278,7 @@ test('vocabulary cards match phrases actually taught in their lesson', () => {
   const get = (id) => lessons.find((lesson) => lesson.id === id)
   assert.ok(!get(2)?.vocabulary.some((word) => /modelador|ruso/iu.test(word.spanish)))
   assert.ok(get(7)?.examples.some((example) => example.spanish === 'La mesa es alta.'))
+  assert.ok(get(50)?.vocabulary.some((word) => word.spanish === 'el lápiz / los lápices'))
   assert.ok(!get(9)?.vocabulary.some((word) => word.spanish === 'caminar'))
   assert.ok(get(16)?.vocabulary.some((word) => word.spanish === '¿cómo se escribe el nombre?'))
   assert.ok(get(18)?.vocabulary.some((word) => word.spanish === '¿de dónde sos?'))
