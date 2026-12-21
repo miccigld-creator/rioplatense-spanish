@@ -16,17 +16,11 @@ Application version: 0.1.0
 
 ## Latest post-pull regression fixes — 2026-12-20
 
-- The learner's local `npm.cmd run check` after the Lesson 15/16 alignment changes reported 105/108 passing tests. The three remaining failures all pointed to Lesson 16 wording: one application prompt lacked a scene-setting opening, one example used the possessive `tu` before the possessive lesson, and the repeated-letter objective did not include `se escribe` in its highlighted target set.
-- Lesson 16's remaining test application now begins with the language-school front-desk scene.
-- Removed `tu` from the Lesson 16 example; the course now asks how “the surname” is spelled without introducing a possessive before Lesson 21.
-- The repeated-letter objective explicitly teaches and marks `se escribe`, alongside `con doble ese` and `con doble erre`, so all three phrases are highlighted in that objective.
-- Earlier Lesson 15 fixes remain: the first objective teaches letter names without `doble`; practice recognizes `eme`/M; the mixed test uses a distinct `ve corta` prompt.
-- Latest source fix commit: `fdf5f5e` on `main`.
-- Verification status: the 105/108 result belongs to the commit before `fdf5f5e`. The full test suite and production build have **not yet been rerun** after the latest source change. Pull the latest `main` and run `npm.cmd run check`; do not deploy until it passes. No browser QA or deployment is claimed.
-
-Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
-Canonical branch: main (single-branch policy)
-Current implementation: latest canonical `main`; local test/build verification and browser QA still required.
+- The learner's local `npm.cmd run check` after the prior Lesson 16 corrections reported 107/108 passing tests. The only remaining failure was an objective example repeating the lesson-level example word for word.
+- Changed the first Lesson 16 objective example to ask how Ana's surname is spelled. This retains the intended question pattern, gives the learner a concrete person and avoids introducing possessive forms before Lesson 21.
+- The prior three corrections remain: the Herrera test task has a scene-setting opening; the Lesson 16 example avoids early `tu`; and the repeated-letter objective explicitly highlights `se escribe`.
+- Latest source fix commit: `aba9d9d` on `main`.
+- Verification status: the 107/108 result belongs to the commit before `aba9d9d`. The test suite and production build have **not yet been rerun** after this source change. Pull the latest `main` and run `npm.cmd run check`; do not deploy until it passes. The build did not execute during the 107/108 run because the test step failed. No browser QA or deployment is claimed.
 
 ## Latest lesson readability and reflexive-grammar pass — 2026-12-20
 
