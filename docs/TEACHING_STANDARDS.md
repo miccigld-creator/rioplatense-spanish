@@ -40,6 +40,9 @@ Every lesson must have at least two individually authored objectives. Objectives
 - When a form changes with the subject, show the relationship explicitly (for example, `yo → me`, `vos → te`) and explain what the matching form refers to.
 - Vocabulary glosses for short function words must explain their role in the current lesson, not rely on a technical label alone.
 - Keep one idea per paragraph. Use a separate paragraph for a definition, the form or word order, and an important contrast or reason. Use commas, colons, semicolons and arrows to show relationships; do not put several unrelated rules into one long sentence.
+- Anchor every speaking or writing task in a specific, plausible situation. State who is speaking, who is listening or reading, what the speaker needs, and what response would solve that need. A short hypothetical scene (for example, checking into a hotel, ordering food or asking for directions) is preferable to a context-free instruction such as “give a spelling”.
+- When teaching a multi-part expression, explain each new part in plain English before asking the learner to use it. Then show the complete expression in a realistic line of dialogue and explain what the listener should understand or do.
+- Do not assume that bold Markdown will be visible in lesson copy. Mark target words and phrases with the app's explicit `[[target phrase]]` highlighting syntax, and check that the published screen actually highlights them.
 - Put punctuation inside examples where it teaches the learner how to read a sequence, a question or a list. Use a comma after an opening sequence word when it introduces a sentence (for example, `Primero, me levanto.`).
 
 
