@@ -562,18 +562,92 @@ test('reflexive lessons explain the meaning, subject match and sentence order', 
   }
 })
 
-test('practice includes recognition, typed recall, and contextual application in every lesson', () => {
+const answerTokens = (value) => value
+  .normalize('NFC')
+  .replace(/[¿?¡!.,;:()[\]]/gu, ' ')
+  .split(/\s+/u)
+  .filter(Boolean)
+
+test('practice and tests follow the staged beginner progression across all 100 lessons', () => {
+  const sequenceById = new Map(getOrderedLessonIds().map((id, index) => [id, index + 1]))
+
   for (const lesson of lessons) {
-    // The app treats an omitted mode as contextual application.
-    const modes = new Set(lesson.exercises.map((exercise) => exercise.mode ?? 'apply'))
-    assert.ok(modes.has('recognize'), `${lesson.title}: missing recognition practice`)
-    assert.ok(modes.has('recall'), `${lesson.title}: missing typed recall practice`)
-    assert.ok(modes.has('apply'), `${lesson.title}: missing contextual application practice`)
-    for (const mode of ['recall', 'apply']) {
-      assert.ok(lesson.exercises.filter((exercise) => exercise.mode === mode).every((exercise) => !exercise.choices?.length), `${lesson.title}: ${mode} should use typed input, not recognition choices`)
-    }
+    const sequence = sequenceById.get(lesson.id)
+    assert.ok(sequence, `${lesson.title}: missing course sequence number`)
+
+    const practiceModes = new Set(lesson.exercises.map((exercise) => exercise.mode ?? 'apply'))
     const testModes = new Set(lesson.testExercises.map((exercise) => exercise.mode ?? 'apply'))
-    assert.ok(['recognize', 'recall', 'apply'].every((mode) => testModes.has(mode)), `${lesson.title}: mixed test must cover all three retrieval modes`)
+
+    assert.ok(practiceModes.has('recognize'), `${lesson.title}: missing recognition practice`)
+    assert.ok(practiceModes.has('recall'), `${lesson.title}: missing typed vocabulary recall`)
+    assert.ok(testModes.has('recognize'), `${lesson.title}: mixed test is missing recognition`)
+    assert.ok(testModes.has('recall'), `${lesson.title}: mixed test is missing short recall`)
+
+    if (sequence <= 60) {
+      assert.ok(practiceModes.has('build'), `${lesson.title}: early practice must include word-bank construction`)
+      assert.ok(testModes.has('build'), `${lesson.title}: early mixed test must use guided word-bank construction`)
+      assert.ok(!practiceModes.has('apply'), `${lesson.title}: independent sentence production is too early in practice`)
+      assert.ok(!testModes.has('apply'), `${lesson.title}: independent sentence production is too early in the mixed test`)
+    } else if (sequence <= 80) {
+      assert.ok(practiceModes.has('build'), `${lesson.title}: guided practice should remain available in the consolidation phase`)
+      assert.ok(testModes.has('apply'), `${lesson.title}: test should begin checking independent production`)
+    } else {
+      assert.ok(practiceModes.has('apply'), `${lesson.title}: final A1 phase should include independent production`)
+      assert.ok(testModes.has('apply'), `${lesson.title}: final A1 test should include independent production`)
+    }
+
+    for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
+      if (exercise.mode === 'build') {
+        assert.ok(Array.isArray(exercise.wordBank) && exercise.wordBank.length >= 3, `${lesson.title}: build exercise needs a word bank with useful alternatives`)
+        assert.ok(!exercise.choices?.length, `${lesson.title}: build exercise should not also use recognition choices`)
+      }
+      if (sequence <= 60 && exercise.mode === 'recall') {
+        assert.ok(answerTokens(exercise.answers[0]).length <= 2, `${lesson.title}: early recall must ask for a word or short phrase, not a sentence`)
+      }
+    }
+  }
+})
+
+test('every guided word bank contains the full answer plus a small number of distractors', () => {
+  const sequenceById = new Map(getOrderedLessonIds().map((id, index) => [id, index + 1]))
+  const counts = (items) => items.reduce((result, item) => {
+    const key = item.toLocaleLowerCase()
+    result.set(key, (result.get(key) ?? 0) + 1)
+    return result
+  }, new Map())
+
+  for (const lesson of lessons) {
+    const sequence = sequenceById.get(lesson.id)
+    for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
+      if (exercise.mode !== 'build') continue
+      const answer = answerTokens(exercise.answers[0])
+      const bank = exercise.wordBank ?? []
+      const bankWords = bank.flatMap(answerTokens)
+      const bankCounts = counts(bankWords)
+
+      assert.ok(bank.length >= 3, \`\${lesson.title}: word bank needs distractors\`)
+      assert.ok(bank.length <= 8, \`\${lesson.title}: word bank is too large for a beginner\`)
+      assert.ok(bank.some((item) => !answer.includes(item)), \`\${lesson.title}: word bank needs at least one plausible alternative\`)
+      for (const token of answer) {
+        const tokenCount = answer.filter((candidate) => candidate.toLocaleLowerCase() === token.toLocaleLowerCase()).length
+        assert.ok((bankCounts.get(token.toLocaleLowerCase()) ?? 0) >= tokenCount, \`\${lesson.title}: word bank is missing answer token \${token}\`)
+      }
+      if (sequence <= 40) {
+        assert.ok(bank.length <= 7, \`\${lesson.title}: early word bank should not overwhelm a beginner\`)
+      }
+    }
+  }
+})
+
+test('the first 60 lessons do not ask beginners to translate full English sentences', () => {
+  const sequenceById = new Map(getOrderedLessonIds().map((id, index) => [id, index + 1]))
+  const sentenceTranslationPrompt = /write the spanish version|translate\s*:/iu
+
+  for (const lesson of lessons) {
+    if ((sequenceById.get(lesson.id) ?? 999) > 60) continue
+    for (const exercise of [...lesson.exercises, ...lesson.testExercises]) {
+      assert.doesNotMatch(exercise.prompt, sentenceTranslationPrompt, \`\${lesson.title}: full-sentence translation prompt is too early\`)
+    }
   }
 })
 
@@ -682,12 +756,12 @@ test('practice and mixed-test prompts do not repeat the same question', () => {
   }
 })
 
-test('every lesson includes contextual application rather than only isolated translation drills', () => {
+test('every lesson includes a contextual production task, guided or independent according to its stage', () => {
   const context = /\b(?:at|in|on|during|before|after|when|as you|someone|a friend|your friend|a coworker|a colleague|a classmate|a receptionist|a cashier|a guest|a visitor|a tourist|a delivery driver|a shop assistant|a property agent|a neighbour|you are|you get|you see|you show|you enter|you point|asks?|ask|tell|reply|answer|introducing|server|station|café|shop|bookshop|gym)\b/iu
   for (const lesson of lessons) {
-    const applications = lesson.exercises.filter((exercise) => (exercise.mode ?? 'apply') === 'apply')
-    assert.ok(applications.length > 0, lesson.title + ': missing application')
-    assert.ok(applications.some((exercise) => context.test(exercise.prompt)), lesson.title + ': no contextual application prompt')
+    const applications = lesson.exercises.filter((exercise) => ['build', 'apply'].includes(exercise.mode ?? 'apply'))
+    assert.ok(applications.length > 0, lesson.title + ': missing contextual production')
+    assert.ok(applications.some((exercise) => context.test(exercise.prompt)), lesson.title + ': no contextual production prompt')
   }
 })
 
