@@ -7,10 +7,10 @@ Application version: 0.1.0
 
 - Completed a manual source-level content review of the 99 active A1 lessons other than source ID 17 (course Lesson 08, “Nationalities”). Coverage is listed by published unit in `docs/CURRICULUM_AUDIT.md`.
 - The review compared the lesson's objectives, grammar explanations, examples, vocabulary, story beat, objective scenarios, Practice and Test prompts, accepted answers, explanations and progressive clues against Buenos Aires Rioplatense usage, learner level and prerequisite sequence.
-- Confirmed corrections include the reversed finite-verb/infinitive instruction in Lesson 11; missing gender guidance for `encantado/encantada`; a not-yet-taught `la pareja` reference in Lesson 20; missing plural `nuestros/nuestras` teaching in Lesson 21; scenario/story mismatches in Lessons 12, 23 and 68; an overbroad singular/plural claim in Lesson 51; an unmodelled `algunas` in Lesson 52; the incorrect plural rule for `azul` in Lesson 66; and missing complete modelling of `cuáles` in Lesson 71.
+- Confirmed corrections include the reversed finite-verb/infinitive instruction in Lesson 11; missing gender guidance for `encantado/encantada`; a not-yet-taught `la pareja` reference in Lesson 20; missing plural `nuestros/nuestras` teaching and the omitted “their” meaning of `su/sus` in Lesson 21; scenario/story mismatches in Lessons 12, 23 and 68; an overbroad singular/plural claim in Lesson 51; an unmodelled `algunas` in Lesson 52; the incorrect plural rule for `azul` in Lesson 66; missing complete modelling of `cuáles` in Lesson 71; the ambiguous `nunca` word order in Lessons 74 and 87; and the incomplete “action word” definition of a verb in Lesson 85.
 - Lesson 69 now models the common `tiene el pelo largo` form and accepts both that form and the grammatical `tiene pelo largo` alternative.
 - Lesson 08 / source ID 17 was checked separately after the Brazilian-nationality report. The task now explicitly instructs `ella + es`; the answer key accepts `ella es brasileña`, not `soy brasileña`.
-- Added nine curriculum regression tests, including answer-key coverage for both Lesson 69 hair forms. Updated `docs/TEACHING_STANDARDS.md` with grammar-scope rules for finite verbs, infinitives, plural forms and gender agreement.
+- Added twelve curriculum regression tests, including answer-key coverage for both Lesson 69 hair forms. Updated `docs/TEACHING_STANDARDS.md` with grammar-scope rules for finite verbs, infinitives, plural forms and gender agreement.
 - Audit document commit: `d2038cf9b176399ccdc33fb8be62a8b1e3bea039` on `main`.
 
 ### Verification status after audit
@@ -19,10 +19,19 @@ Application version: 0.1.0
 - The production build therefore has not been verified for this revision. Browser QA and deployment have not been performed.
 - Next step: pull the latest `main` and run `npm.cmd run check`. Resolve every failing test before deploying.
 
+## Final content-audit regression pass — 2026-12-21
+
+- Added explicit `nunca)-before-the-verb wording in Lessons 74 and 87 so those exercises test the taught order rather than silently rejecting a different grammatical order.
+- Added “their” to the full meaning of `su/sus` in Lesson 21.
+- Replaced the incomplete “action word” definition in Lesson 85 with a definition covering actions and states.
+- Extended the expanded-lesson Test draft helper to accept more than one correct answer, used in Lesson 69 to accept both `mi hermana tiene el pelo largo` and `mi hermana tiene pelo largo`.
+- The Lesson 08 regression check now accounts for the UI's `[[ella]]) highlighting in its prompt and explanation.
+- These latest source/test changes are committed on `main), but still await the learner's local `npm.cmd run check).
+
 ## Lesson 08 nationality perspective check — 2026-12-21
 
 - Reviewed the current Lesson 08 source (lesson ID 17, “Nationalities”) after the learner questioned the task about a Brazilian woman.
-- The authored mixed-test task is already “Say ‘She is Brazilian.’” and its sole accepted answer is `ella es brasileña`. The objective also contrasts `soy ruso` (I am Russian) with `ella es argentina` and warns learners not to use the speaker form when describing another person.
+- The authored mixed-test task now says “Use ella + es to say ‘She is Brazilian.’” and its sole accepted answer is `ella es brasileña`. The objective also contrasts `soy ruso` (I am Russian) with `ella es argentina` and warns learners not to use the speaker form when describing another person.
 - Confirmed the correct Spanish distinctions: `soy brasileña` = “I am Brazilian” (a female speaker); `ella es brasileña` = “She is Brazilian”. The correct spelling is `brasileña`, with s, not `brazileña`.
 - Added regression coverage requiring Lesson 08's Brazilian-woman application task to accept only `ella es brasileña`, with an explanation that shows `ella + es + brasileña`.
 - Test-only commit: `abeb139304d4088181a2be2aa2282f07eed27b6d`.
