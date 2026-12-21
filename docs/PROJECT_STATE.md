@@ -21,12 +21,12 @@ Application version: 0.1.0
 
 ## Final content-audit regression pass — 2026-12-21
 
-- Added explicit `nunca)-before-the-verb wording in Lessons 74 and 87 so those exercises test the taught order rather than silently rejecting a different grammatical order.
+- Added explicit **nunca before the verb** wording in Lessons 74 and 87 so those exercises test the taught order rather than silently rejecting a different grammatical order.
 - Added “their” to the full meaning of `su/sus` in Lesson 21.
 - Replaced the incomplete “action word” definition in Lesson 85 with a definition covering actions and states.
 - Extended the expanded-lesson Test draft helper to accept more than one correct answer, used in Lesson 69 to accept both `mi hermana tiene el pelo largo` and `mi hermana tiene pelo largo`.
-- The Lesson 08 regression check now accounts for the UI's `[[ella]]) highlighting in its prompt and explanation.
-- These latest source/test changes are committed on `main), but still await the learner's local `npm.cmd run check).
+- The Lesson 08 regression check now accounts for the UI's [[ella]] highlighting in its prompt and explanation.
+- These latest source/test changes are committed on main, but still await the learner's local `npm.cmd run check`.
 
 ## Lesson 08 nationality perspective check — 2026-12-21
 
