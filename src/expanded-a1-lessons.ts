@@ -89,7 +89,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
       ],
       examples: [
         ["Massa: M-A-S-S-A, con doble ese.", "Massa: M-A-S-S-A, with a double S."],
-        ["Herrera: H-E-R-R-E-R-A, con doble erre.", "Herrera: H-E-R-R-E-R-A, with a double R."],
+        ["El apellido Herrera: H-E-R-R-E-R-A, con doble erre.", "The surname Herrera: H-E-R-R-E-R-A, with a double R."],
       ],
     },
   ],
