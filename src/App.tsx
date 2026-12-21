@@ -11,6 +11,8 @@ import { getExerciseClues } from './exercise-clues'
 import { getLessonSequenceNumber, getNextAvailableLessonId, getOrderedLessonIds, isLessonUnlocked } from './curriculum'
 import { filterVocabularyCards, getAllVocabularyCards, getVocabularyFolders, sampleVocabularyCards, shuffleVocabularyCards, type VocabularyCard } from './vocabulary-library'
 
+const vocabularyCardCount = getAllVocabularyCards().length
+
 type Page = 'home' | 'lesson' | 'vocabulary' | 'progress' | 'review'
 type Feedback = { correct: boolean; explanation: string; expected: string }
 
@@ -178,7 +180,7 @@ function App() {
         <div className="nav-label">LEARN</div>
         <nav className="primary-nav" aria-label="Main navigation">
           <button className={`nav-item ${page === 'home' ? 'active' : ''}`} onClick={() => navigate('home')}><Home size={17} /><span>Overview</span></button>
-          <button className={`nav-item ${page === 'vocabulary' ? 'active' : ''}`} onClick={() => navigate('vocabulary')}><Layers3 size={17} /><span>Vocabulary cards</span><span className="nav-count">{getAllVocabularyCards().length}</span></button>
+          <button className={`nav-item ${page === 'vocabulary' ? 'active' : ''}`} onClick={() => navigate('vocabulary')}><Layers3 size={17} /><span>Vocabulary cards</span><span className="nav-count">{vocabularyCardCount}</span></button>
           <button className={`nav-item ${page === 'review' ? 'active' : ''}`} onClick={() => navigate('review')}><RotateCcw size={17} /><span>Review due</span><span className="nav-count">{dueReviewCount}</span></button>
           <button className={`nav-item ${page === 'progress' ? 'active' : ''}`} onClick={() => navigate('progress')}><Target size={17} /><span>Your progress</span></button>
         </nav>
@@ -1078,10 +1080,10 @@ function VocabularyPage() {
 
   const remixDeck = () => {
     if (activeDeck.vocabulary.length < 2) return
-    setActiveDeck((currentDeck) => ({
-      ...currentDeck,
-      vocabulary: remixVocabularyOrder(currentDeck.vocabulary),
-    }))
+    setActiveDeck({
+      ...activeDeck,
+      vocabulary: remixVocabularyOrder(activeDeck.vocabulary),
+    })
     setDeckVersion((version) => version + 1)
   }
 
