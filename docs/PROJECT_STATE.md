@@ -3,6 +3,15 @@
 Updated: 2026-12-21
 Application version: 0.1.0
 
+## Lesson 08 nationality perspective check — 2026-12-21
+
+- Reviewed the current Lesson 08 source (lesson ID 17, “Nationalities”) after the learner questioned the task about a Brazilian woman.
+- The authored mixed-test task is already “Say ‘She is Brazilian.’” and its sole accepted answer is `ella es brasileña`. The objective also contrasts `soy ruso` (I am Russian) with `ella es argentina` and warns learners not to use the speaker form when describing another person.
+- Confirmed the correct Spanish distinctions: `soy brasileña` = “I am Brazilian” (a female speaker); `ella es brasileña` = “She is Brazilian”. The correct spelling is `brasileña`, with s, not `brazileña`.
+- Added regression coverage requiring Lesson 08's Brazilian-woman application task to accept only `ella es brasileña`, with an explanation that shows `ella + es + brasileña`.
+- Test-only commit: `abeb139304d4088181a2be2aa2282f07eed27b6d`.
+- Verification status: the existing lesson source was fetched and inspected; the new regression test has not yet been run locally. No test pass, build pass, browser QA or deployment is claimed.
+
 ## Local verification follow-up — 2026-12-21 (Lesson 75 pronoun marker assertions)
 
 - The learner reran `npm.cmd run check`: 115/116 tests passed. The Lesson 13 task correction and earlier punctuation assertions now pass.
