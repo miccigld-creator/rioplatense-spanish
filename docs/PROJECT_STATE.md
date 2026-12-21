@@ -2,6 +2,18 @@
 
 Updated: 2026-12-20
 Application version: 0.1.0
+
+## Latest connected-story and Buenos Aires language revision — 2026-12-20
+
+- Added an authored story beat to all 100 A1 lessons. The learner now moves through one Buenos Aires life: joining a language school, meeting Ana and Martina, finding a room, learning the neighbourhood, shopping, working and making plans with recurring characters.
+- The Learn screen renders the continuing story separately from the current objective's `YOUR TASK` block. The story and task use different visual treatments.
+- Rewrote Lesson 15 to teach Buenos Aires letter names: `ve corta` for V, `be larga` when distinguishing B from V, `doble ve` for W and `i griega` for Y. `Uve` and `ye` are no longer presented as the course's local target names.
+- Rewrote Lesson 16 around Martina correcting the learner's surname on the language-school class list. It models the exchange, shows the letters in order, and explicitly distinguishes written S/R from the spoken names `ese` and `erre`.
+- Added regression tests for one unique story scene per lesson, recurring characters, local alphabet names, and the absence of `tú` conjugations from accepted target answers. Non-local forms may remain as clearly incorrect recognition contrasts.
+- Updated the teaching standards, curriculum architecture and schema to require story continuity and a Buenos Aires dialect audit.
+- Source-level audit: all 100 lesson story entries are present and unique; Ana, Martina and Tomás recur. The accepted answers inspected contain no `tú` present-tense forms.
+- Verification status: this revision has **not** been run locally. The previous local check (106/106 tests plus a successful TypeScript/Vite build) was performed before this revision. Run `npm.cmd run check` after pulling the latest commit. Do not deploy this revision until it passes. No browser QA or deployment of this revision is claimed.
+
 Canonical repository: https://github.com/miccigld-creator/rioplatense-spanish
 Canonical branch: main (single-branch policy)
 Current implementation: latest canonical `main`; local test/build verification and browser QA still required.
