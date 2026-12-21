@@ -1,0 +1,69 @@
+# A1 curriculum content audit
+
+Updated: 2026-12-21
+
+## Scope and result
+
+A manual source-level content review was completed for the 99 A1 lessons other than course Lesson 08 (source lesson ID 17, “Nationalities”). The review covered the learner-facing title and outcomes, lesson objectives, grammar explanations, examples, vocabulary, story beat, objective scenarios, Practice and Test prompts, accepted answers, explanations and progressive clues. It also checked that the task and answer use the Buenos Aires Rioplatense model and do not require a form or meaning that the learner has not yet been taught.
+
+Lesson 08 / source ID 17 was reviewed separately after the report of a wrong Brazilian-nationality answer. Its task is now explicit: “Use ella + es to say ‘She is Brazilian.’” Its accepted answer is `ella es brasileña`; `soy brasileña` is not accepted for that third-person task.
+
+This is a content audit, not a claim that every possible Spanish sentence has been independently validated by multiple native-speaker reviewers. Automated curriculum validation and tests check structure and known regressions, but they do not prove that every example is the most natural possible expression in every context. Browser QA, the local production build and deployment have not been performed as part of this audit.
+
+## Coverage
+
+The course order is grouped below by its published units. The lesson IDs are stable source IDs, not display numbers. Source ID 17 is intentionally excluded from the 99 count because it received the separate targeted check described above.
+
+| Published unit | Source lesson IDs reviewed | Count |
+|---|---|---:|
+| First introductions | 1, 2, 12, 13, 14 | 5 |
+| Names and background | 15, 16, 18, 19 | 4 |
+| Family and personal details | 20–24 | 5 |
+| Social conversation | 25–29 | 5 |
+| City places and existence | 3, 4, 30–32 | 5 |
+| Relative location | 33–37 | 5 |
+| Transport and routes | 38–42 | 5 |
+| Navigating the city | 43–47 | 5 |
+| Nouns and articles | 5, 6, 48–50 | 5 |
+| Quantities and prices | 51–55 | 5 |
+| Food and cafés | 56–60 | 5 |
+| Shopping and payment | 61–65 | 5 |
+| Describing things | 7, 66–68 | 4 |
+| Describing people and asking questions | 69–73 | 5 |
+| Questions and responses | 74–78 | 5 |
+| Clarification and description lab | 79–83 | 5 |
+| Present-tense foundations | 9–11, 84–85 | 5 |
+| Daily routines | 86–90 | 5 |
+| Common verbs and skills | 91–95 | 5 |
+| Plans and schedules | 96–100 | 5 |
+| **Total reviewed** | **All active A1 IDs except 17** | **99** |
+
+## Confirmed corrections
+
+- **Lesson 11 — QUERER and PODER:** corrected a false instruction that said not to change the first verb to match the person. The finite verb must be conjugated (`quiero`, `querés`, `puedo`, `podés`); only the following verb remains in its infinitive form. Reworded the stem-vowel explanations for clarity.
+- **Lesson 12 — greetings:** narrowed the application description to greetings. Farewells are taught later and should not be implied as part of this lesson.
+- **Lesson 13 — introductions:** removed translation-method boilerplate from the objective. Clarified that `encantado` agrees with a male speaker and `encantada` with a female speaker.
+- **Lesson 20 — immediate family:** removed `la pareja` from the objective because the term is introduced in a later family lesson, not in this lesson's vocabulary.
+- **Lesson 21 — possessives:** added the plural forms `nuestros / nuestras`, examples for both masculine and feminine plural nouns, and a recognition task for `nuestros libros`. The objective already described these plural forms, but the vocabulary and model had not taught them.
+- **Lesson 23 — personal details:** aligned the scenarios and application tasks with the continuing class group-chat story. The contact-detail tasks now describe exchanging numbers for that group chat rather than switching to an unrelated clinic registration.
+- **Lesson 24 — countries, cities and languages:** narrowed the scenario to the actual names and language vocabulary used in the lesson.
+- **Lesson 51 — demonstratives:** restricted the rule to the four singular forms actually taught (`este`, `esta`, `ese`, `esa`). Removed the inaccurate statement that those forms also match plural nouns.
+- **Lesson 52 — quantity words:** added a complete example for `algunas` (“some”), which appeared in the rule and objective but had not been modelled in the examples.
+- **Lesson 66 — colors:** corrected the plural rule. `Verde` forms `verdes` with `-s`; `azul` forms `azules` with `-es`.
+- **Lesson 68 — object descriptions:** aligned the application task with the photo-based story; the task no longer moves unexpectedly to a bookshop.
+- **Lesson 69 — physical appearance:** changed the model sentence to the common `tener el pelo largo` form. The answer key accepts both `mi hermana tiene el pelo largo` and `mi hermana tiene pelo largo`; omitting the article is grammatical too.
+- **Lesson 71 — qué / cuál:** added a complete model question for plural `cuáles` (`¿Cuáles son tus libros?`) before asking learners to recall that form.
+- **Lesson 08 / source ID 17 — separate targeted fix:** explicitly required `ella + es` in the Brazilian-woman task. The intended sentence is `ella es brasileña`, not `soy brasileña`.
+
+## Regression coverage
+
+New regression tests cover the corrected QUERER/PODER rule, the singular-only demonstrative scope, the different plural endings of azul and verde, the plural possessive vocabulary and examples, the full plural cuál example, speaker-gender agreement in encantado/encantada, the group-chat and photo-story alignment, and both valid hair-description variants. The existing nationality regression test now also checks that the Lesson 08 prompt explicitly requires `ella + es`.
+
+The global teaching standards now require authors to state the exact form scope, conjugate finite verbs correctly before infinitives, distinguish spelling patterns rather than overgeneralizing, model less frequent forms before isolated recall, and identify whose gender controls an adjective ending.
+
+## Verification status
+
+- All 99 in-scope lesson records were reviewed in the GitHub source and the correction set was committed to `main`.
+- Regression tests were added and source changes were fetched back for static inspection.
+- The learner's last reported local run before this audit was 115/116 tests; later fixes were not yet run locally when this document was written. The production build did not run during that failing test run.
+- Run `npm.cmd run check` after pulling the latest `main`. Do not deploy until that command passes and the browser has been checked.
