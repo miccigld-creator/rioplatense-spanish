@@ -488,7 +488,7 @@ p { color: var(--muted); }
 .practice-stage-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
 .practice-stage-track { height: 7px; margin: 11px 0 34px; }
 .practice-stage-card .lesson-stage-kicker { margin-bottom: 17px; }
-.practice-question { max-width: 660px; margin: 0 0 27px !important; color: var(--ink) !important; font-size: clamp(2rem, 4vw, 2.85rem) !important; font-weight: 700 !important; line-height: 1.18 !important; letter-spacing: -.045em !important; }
+.practice-question { margin: 0 0 27px !important; color: var(--ink) !important; font-size: clamp(2rem, 4vw, 2.85rem) !important; font-weight: 700 !important; line-height: 1.18 !important; letter-spacing: -.045em !important; }
 .practice-hint-wrap { margin: -7px 0 17px; }
 .hint-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 7px 0; border: 0; background: transparent; color: #456d51; font-size: 14px; font-weight: 700; }
 .hint-toggle:hover { color: var(--green-dark); }
