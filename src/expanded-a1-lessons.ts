@@ -911,7 +911,7 @@ function buildLesson(draft: Draft): Lesson {
     choices: item.choices,
     prompt: markVisiblePronouns(
       item.mode === 'apply'
-        && !/^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your )/iu.test(item.prompt)
+        && !/^(?:At |You |A |An |Someone |Several |The |When |During |As |On |In |After |Your |Ask (?:a |an |the |someone|your )|Tell (?:a |an |the |someone|your )|Invite (?:a |an |the |someone|your ))/iu.test(item.prompt)
         && objectiveScenarios[draft.id]
         ? objectiveScenarios[draft.id][index % 2] + ' ' + item.prompt
         : item.prompt,
