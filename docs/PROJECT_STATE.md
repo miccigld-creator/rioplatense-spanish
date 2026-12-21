@@ -3,6 +3,15 @@
 Updated: 2026-12-21
 Application version: 0.1.0
 
+## Local verification follow-up — 2026-12-21
+
+- The learner pulled the full-course ambiguity audit and ran `npm.cmd run check`: 114/116 tests passed. The build stage did not run because the test stage failed.
+- Failure 1 exposed a real vocabulary-key collision: normalization lowercased both `Argentina` (country) and `argentina` (feminine nationality adjective), and the canonical glossary assigned the country gloss to both. The normalizer now gives the capitalized country a distinct internal key; the canonical glosses now distinguish `Argentine man`, `Argentine woman` and `Argentina`. The vocabulary-library regression test checks both cards remain distinct.
+- Failure 2 was an over-strict regular expression that did not allow the period inside the quoted phrase “You are happy today.” The regression test now checks the exact displayed phrase including its punctuation.
+- Vite reported an existing dev process on port 5173 (PID 13904). The existing server should be reused at `http://localhost:5173/`; stop that process only if a clean restart is required.
+- Verification status: the fixes and regression tests are committed on `main` and fetched back for static inspection. The learner must rerun `npm.cmd run check` after pulling. No passing test suite or production build is claimed for the follow-up revision.
+
+
 ## Full-course exercise ambiguity correction — 2026-12-21
 
 - Audited all 537 authored Practice and Test exercises across the 100 A1 lessons, comparing prompts with accepted answers, choices, explanations and hints.
