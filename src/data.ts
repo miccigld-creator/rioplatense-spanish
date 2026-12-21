@@ -1,5 +1,6 @@
 import { expandedA1Lessons } from './expanded-a1-lessons.ts'
 import { standardizeVocabularyGloss } from './vocabulary-glossary.ts'
+import { getOrderedLessonIds } from './curriculum.ts'
 
 export type Vocab = {
   spanish: string
@@ -9,7 +10,7 @@ export type Vocab = {
   color: 'sage' | 'clay' | 'gold' | 'blue'
 }
 
-export type ExerciseMode = 'recognize' | 'recall' | 'apply'
+export type ExerciseMode = 'recognize' | 'recall' | 'build' | 'apply'
 
 export type LessonObjective = {
   title: string
@@ -23,6 +24,7 @@ export type Exercise = {
   id: string
   mode?: ExerciseMode
   choices?: string[]
+  wordBank?: string[]
   prompt: string
   hint?: string
   answers: string[]
@@ -1050,8 +1052,104 @@ for (const lesson of initialLessons) {
   }
 }
 
-export const lessons: Lesson[] = [...initialLessons, ...expandedA1Lessons].map((lesson) => ({
+const lessonSources = [...initialLessons, ...expandedA1Lessons]
+const orderedLessonIds = getOrderedLessonIds()
+const lessonSequenceById = new Map(orderedLessonIds.map((id, index) => [id, index + 1]))
+const lessonSourceById = new Map(lessonSources.map((lesson) => [lesson.id, lesson]))
+
+function answerTokens(value: string): string[] {
+  return value
+    .normalize('NFC')
+    .replace(/[¿?¡!.,;:()[\]]/gu, ' ')
+    .split(/\s+/u)
+    .filter(Boolean)
+}
+
+function stableWordBankRank(value: string): number {
+  let hash = 2166136261
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index)
+    hash = Math.imul(hash, 16777619)
+  }
+  return hash >>> 0
+}
+
+function createWordBank(lesson: Lesson, exercise: Exercise, sequenceNumber: number): string[] {
+  const target = answerTokens(exercise.answers[0] ?? '')
+  if (target.length === 0) throw new Error('Cannot build a word bank for an empty answer: ' + exercise.id)
+
+  // Keep very short answers as individual words. From six words onward, group
+  // adjacent words into small chunks so a beginner is not facing a wall of tiles.
+  const chunkSize = target.length >= 6 ? 2 : 1
+  const answerChunks: string[] = []
+  for (let index = 0; index < target.length; index += chunkSize) {
+    answerChunks.push(target.slice(index, index + chunkSize).join(' '))
+  }
+
+  const targetWords = new Set(target.map((word) => word.toLocaleLowerCase()))
+  const priorAndCurrentLessons = orderedLessonIds
+    .slice(0, sequenceNumber)
+    .map((id) => lessonSourceById.get(id))
+    .filter((item): item is Lesson => Boolean(item))
+
+  const candidateTexts = [
+    ...priorAndCurrentLessons.flatMap((item) => item.vocabulary.map((word) => word.spanish)),
+    ...priorAndCurrentLessons.flatMap((item) => item.examples.map((example) => example.spanish)),
+    ...(exercise.choices ?? []),
+  ]
+  const candidateWords = [...new Set(candidateTexts.flatMap((value) =>
+    value.split(/\s*\/\s*/u).flatMap(answerTokens),
+  ))]
+    .filter((word) =>
+      word.length > 1 &&
+      /^[\p{L}\p{N}-]+$/u.test(word) &&
+      !targetWords.has(word.toLocaleLowerCase()),
+    )
+
+  const distractorCount = answerChunks.length <= 4 ? 2 : 1
+  const distractors = candidateWords
+    .sort((left, right) =>
+      stableWordBankRank(exercise.id + ':' + left) - stableWordBankRank(exercise.id + ':' + right),
+    )
+    .slice(0, distractorCount)
+
+  return [...answerChunks, ...distractors]
+    .map((word, index) => ({
+      word,
+      rank: stableWordBankRank(exercise.id + ':' + index + ':' + word),
+    }))
+    .sort((left, right) => left.rank - right.rank)
+    .map((item) => item.word)
+}
+
+function applyExerciseProgression(
+  lesson: Lesson,
+  exercise: Exercise,
+  phase: 'practice' | 'test',
+): Exercise {
+  const sequenceNumber = lessonSequenceById.get(lesson.id)
+  if (!sequenceNumber) throw new Error('Missing course sequence number for lesson ' + lesson.id)
+
+  const mode = exercise.mode ?? (exercise.choices?.length ? 'recognize' : 'apply')
+  const guidedApplication = mode === 'apply' && (
+    sequenceNumber <= 40 ||
+    (sequenceNumber <= 60 && phase === 'practice')
+  )
+  const longEarlyRecall = mode === 'recall' && sequenceNumber <= 20 && answerTokens(exercise.answers[0] ?? '').length > 2
+
+  if (!guidedApplication && !longEarlyRecall) return exercise
+
+  return {
+    ...exercise,
+    mode: 'build',
+    wordBank: createWordBank(lesson, exercise, sequenceNumber),
+  }
+}
+
+export const lessons: Lesson[] = lessonSources.map((lesson) => ({
   ...lesson,
+  exercises: lesson.exercises.map((exercise) => applyExerciseProgression(lesson, exercise, 'practice')),
+  testExercises: lesson.testExercises.map((exercise) => applyExerciseProgression(lesson, exercise, 'test')),
   vocabulary: lesson.vocabulary.map((word) => ({
     ...word,
     english: standardizeVocabularyGloss(word.spanish, word.english),
