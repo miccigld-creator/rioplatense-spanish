@@ -286,8 +286,8 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Ask whether the customer will pay in cash or by card", "Use [[en efectivo]] for “in cash” and [[con tarjeta]] for “by card”. Learn these as complete payment phrases: en efectivo, por favor; con tarjeta, por favor.", "Use the phrase that matches how you will pay. Con means “with”, but the complete expression con tarjeta is naturally translated as “by card”."),
   ],
 65: [
-    O("Complete a simple product request", "Ask ¿Tenés un kilo de tomates? to check whether the shop has the product and quantity.", "Use tenés for the informal seller question and un kilo de + product for the quantity."),
-    O("Ask the price and payment method", "Use ¿Cuánto cuesta? for one item and ¿Aceptan tarjeta? to ask about card payment.", "Keep the exchange in order: request, price, then payment."),
+    O("Request a product and ask about card payment", "Ask ¿Tenés un kilo de tomates? to check whether the shop has the product and quantity.", "Use ¿Aceptan tarjeta? to ask whether the shop accepts cards; this question was introduced in the previous lesson."),
+    O("Ask the price of a quantity", "Use ¿Cuánto cuesta? for one item or quantity.", "Name the quantity and product in the same question: ¿Cuánto cuesta medio kilo de queso?"),
   ],
 66: [
     O("Choose a color that agrees with a noun", "Use rojo/roja, negro/negra and blanco/blanca according to the noun’s gender.", "Azul and verde keep the same masculine and feminine singular form."),
@@ -759,7 +759,7 @@ const objectiveScenarios: Record<number, [string, string]> = {
   ],
   65: [
     "You are buying groceries at a verdulería. Ask for a kilo of tomatoes and check whether the shop accepts cards.",
-    "You are at a cheese counter. Ask for half a kilo of cheese, ask its price, and check whether you can pay by card.",
+    "At a cheese counter, you want to know how much half a kilo of cheese costs.",
   ],
   66: [
     "A customer at a car showroom asks you to identify a car's colour. Describe a red car.",
@@ -770,7 +770,7 @@ const objectiveScenarios: Record<number, [string, string]> = {
     "You are helping a furniture buyer choose a table. Describe its round shape.",
   ],
   68: [
-    "Ana shares a photo of a room. A friend cannot see it clearly, so describe the book as small and blue.",
+    "When Ana cannot see a photo clearly, describe the book as small and blue.",
     "You are describing the same room in the photograph. Say that the house is large and green.",
   ],
   69: [
