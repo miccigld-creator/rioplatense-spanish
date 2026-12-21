@@ -31,7 +31,7 @@ Exercise modes are `recognize`, `recall`, `build` and `apply`:
 - `build` requires a `wordBank` array. The learner selects the available words or phrase chunks in Spanish order; the bank contains every answer token plus a small number of learned distractors.
 - `apply` requires an independent typed answer in a concrete context.
 
-The exercise mode is assigned according to the lesson's position in `getOrderedLessonIds()`, not its numeric ID. Sequence 1–60 uses guided construction for contextual production; 61–80 retains guided construction in practice and introduces independent test answers; 81–100 requires independent short production in both practice and tests. Early recall is limited to a word or short phrase. The first 60 lessons must not contain prompts asking learners to translate a full English sentence into Spanish.
+The exercise mode is assigned according to the lesson's position in `getOrderedLessonIds()`, not its numeric ID. Sequence 1–60 uses guided construction for contextual production; 61–80 retains guided construction in practice and introduces independent test answers; 81–100 requires independent short production in both practice and tests. Early recall is limited to a word or short phrase. Do not frame a Spanish production task as translating from English at any level; independent production must be prompted by a short, meaningful situation. Spaced-review records must retain an exercise's mode and word bank so review does not remove the scaffolding the learner had during the original lesson.
 
 
 ## Lesson story requirements
