@@ -1110,11 +1110,11 @@ function createWordBank(lesson: Lesson, exercise: Exercise, sequenceNumber: numb
 
   for (const candidateText of candidateGroups) {
     const candidates = [...new Set(candidateText.flatMap((value) =>
-      value.split(/\\s*\\/\\s*/u).flatMap(answerTokens),
+      value.split(/\s*\/\s*/u).flatMap(answerTokens),
     ))]
       .filter((word) =>
         word.length > 1 &&
-        /^[\\p{L}\\p{N}-]+$/u.test(word) &&
+        /^[\p{L}\p{N}-]+$/u.test(word) &&
         !targetWords.has(word.toLocaleLowerCase()) &&
         !seenCandidates.has(word.toLocaleLowerCase()),
       )
