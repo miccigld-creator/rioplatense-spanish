@@ -131,6 +131,8 @@ Recognition questions need one unambiguous correct choice and plausible distract
 
 Accepted answers must contain only genuinely acceptable variants. The deterministic checker ignores case, accents and basic punctuation, so do not add alternatives that become identical after normalization.
 
+When an answer changes with gender, number, group composition or formal/informal address, either state the relevant detail in the prompt or accept every genuinely correct form. Never assume the learner's gender. If the task uses `vos` to address another person, make that speaker/listener relationship explicit (prefer a short direct quotation); distinguish it from a task in which the learner speaks about themself. Give every fact needed to produce the accepted answer, including the destination, quality, number or person being described. Clues must refer to the current task and must not carry over stale details from a previous version of the prompt.
+
 ## 6. Assessment
 
 - Each lesson ends with a mixed test that samples the new concepts and selected earlier concepts.
