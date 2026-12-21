@@ -396,9 +396,9 @@ test('nationality vocabulary specifies gender when Spanish forms change', () => 
     exercise.mode === 'apply' && exercise.prompt.includes('Brazilian'),
   )
   assert.ok(brazilianWoman, 'Lesson 08 must include the Brazilian-woman sentence task.')
-  assert.match(brazilianWoman.prompt, /Use ella \+ es/u)
+  assert.match(brazilianWoman.prompt, /Use \[\[ella\]\] \+ es/u)
   assert.deepEqual(brazilianWoman.answers, ['ella es brasileña'])
-  assert.match(brazilianWoman.explanation, /ella \+ es \+ brasileña/u)
+  assert.match(brazilianWoman.explanation, /\[\[ella\]\] \+ es \+ brasileña/u)
   assert.ok(!brazilianWoman.answers.includes('soy brasileña'),
     'Soy brasileña means “I am Brazilian”, not “She is Brazilian”.')
 })
