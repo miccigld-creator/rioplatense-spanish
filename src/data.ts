@@ -1087,31 +1087,52 @@ function createWordBank(lesson: Lesson, exercise: Exercise, sequenceNumber: numb
   }
 
   const targetWords = new Set(target.map((word) => word.toLocaleLowerCase()))
-  const priorAndCurrentLessons = orderedLessonIds
-    .slice(0, sequenceNumber)
+  const recentPriorLessons = orderedLessonIds
+    .slice(Math.max(0, sequenceNumber - 5), sequenceNumber - 1)
     .map((id) => lessonSourceById.get(id))
     .filter((item): item is Lesson => Boolean(item))
 
-  const candidateTexts = [
-    ...priorAndCurrentLessons.flatMap((item) => item.vocabulary.map((word) => word.spanish)),
-    ...priorAndCurrentLessons.flatMap((item) => item.examples.map((example) => example.spanish)),
-    ...(exercise.choices ?? []),
+  const candidateGroups = [
+    exercise.choices ?? [],
+    [
+      ...lesson.vocabulary.map((word) => word.spanish),
+      ...lesson.examples.map((example) => example.spanish),
+    ],
+    recentPriorLessons.flatMap((item) => [
+      ...item.vocabulary.map((word) => word.spanish),
+      ...item.examples.map((example) => example.spanish),
+    ]),
   ]
-  const candidateWords = [...new Set(candidateTexts.flatMap((value) =>
-    value.split(/\s*\/\s*/u).flatMap(answerTokens),
-  ))]
-    .filter((word) =>
-      word.length > 1 &&
-      /^[\p{L}\p{N}-]+$/u.test(word) &&
-      !targetWords.has(word.toLocaleLowerCase()),
-    )
 
+  const candidateWords: string[] = []
+  const seenCandidates = new Set<string>()
   const distractorCount = answerChunks.length <= 4 ? 2 : 1
+
+  for (const candidateText of candidateGroups) {
+    const candidates = [...new Set(candidateText.flatMap((value) =>
+      value.split(/\\s*\\/\\s*/u).flatMap(answerTokens),
+    ))]
+      .filter((word) =>
+        word.length > 1 &&
+        /^[\\p{L}\\p{N}-]+$/u.test(word) &&
+        !targetWords.has(word.toLocaleLowerCase()) &&
+        !seenCandidates.has(word.toLocaleLowerCase()),
+      )
+      .sort((left, right) =>
+        stableWordBankRank(exercise.id + ':' + left) - stableWordBankRank(exercise.id + ':' + right),
+      )
+
+    for (const candidate of candidates) {
+      const normalized = candidate.toLocaleLowerCase()
+      if (seenCandidates.has(normalized)) continue
+      seenCandidates.add(normalized)
+      candidateWords.push(candidate)
+      if (candidateWords.length >= distractorCount) break
+    }
+    if (candidateWords.length >= distractorCount) break
+  }
+
   const distractors = candidateWords
-    .sort((left, right) =>
-      stableWordBankRank(exercise.id + ':' + left) - stableWordBankRank(exercise.id + ':' + right),
-    )
-    .slice(0, distractorCount)
 
   return [...answerChunks, ...distractors]
     .map((word, index) => ({
