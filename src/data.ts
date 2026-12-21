@@ -158,7 +158,7 @@ const initialLessons: Lesson[] = [
       },
     ],
     testExercises: [
-      { id: 'l02-test-01', mode: 'recognize', prompt: 'Which sentence correctly introduces two friends?', choices: ['Son amigos.', 'Sos amigos.', 'Es amigos.', 'Somos amigo.'], answers: ['son amigos'], explanation: 'Use son with ellos or ellas. Amigos is the masculine or mixed-group plural of amigo.' },
+      { id: 'l02-test-01', mode: 'recognize', prompt: 'Which sentence correctly introduces two male friends?', choices: ['Son amigos.', 'Sos amigos.', 'Es amigos.', 'Somos amigo.'], answers: ['son amigos'], explanation: 'Use son with ellos to introduce two male friends. Amigos is the masculine plural of amigo.' },
       { id: 'l02-test-02', mode: 'recall', prompt: 'Write the nosotros form of SER.', answers: ['somos'], explanation: 'Nosotros / nosotras takes somos.' },
       { id: 'l02-test-03', mode: 'apply', prompt: 'At the gallery, introduce a mixed group of artists.', answers: ['son artistas', 'ellos son artistas'], explanation: 'For a mixed group, use ellos; son is the plural form of SER. Artista has the same form for men and women.' },
     ],
