@@ -1078,12 +1078,43 @@ function createWordBank(lesson: Lesson, exercise: Exercise, sequenceNumber: numb
   const target = answerTokens(exercise.answers[0] ?? '')
   if (target.length === 0) throw new Error('Cannot build a word bank for an empty answer: ' + exercise.id)
 
-  // Keep very short answers as individual words. From six words onward, group
-  // adjacent words into small chunks so a beginner is not facing a wall of tiles.
-  const chunkSize = target.length >= 6 ? 2 : 1
+  // Make a tile a real phrase only when that two-word chunk has already
+  // appeared in the current or an earlier lesson. Otherwise keep words separate.
+  const priorAndCurrentLessons = orderedLessonIds
+    .slice(0, sequenceNumber)
+    .map((id) => lessonSourceById.get(id))
+    .filter((item): item is Lesson => Boolean(item))
+  const knownPhrases = new Set<string>()
+
+  for (const item of priorAndCurrentLessons) {
+    for (const word of item.vocabulary) {
+      for (const variant of word.spanish.split(/\s*\/\s*/u)) {
+        const tokens = answerTokens(variant).map((token) => token.toLocaleLowerCase())
+        if (tokens.length >= 2 && tokens.length <= 3) knownPhrases.add(tokens.join(' '))
+      }
+    }
+    for (const example of item.examples) {
+      const tokens = answerTokens(example.spanish).map((token) => token.toLocaleLowerCase())
+      for (let index = 0; index < tokens.length - 1; index += 1) {
+        knownPhrases.add(tokens.slice(index, index + 2).join(' '))
+      }
+    }
+  }
+
   const answerChunks: string[] = []
-  for (let index = 0; index < target.length; index += chunkSize) {
-    answerChunks.push(target.slice(index, index + chunkSize).join(' '))
+  for (let index = 0; index < target.length;) {
+    const triple = target.slice(index, index + 3).join(' ').toLocaleLowerCase()
+    const pair = target.slice(index, index + 2).join(' ').toLocaleLowerCase()
+    if (index + 2 < target.length && knownPhrases.has(triple)) {
+      answerChunks.push(target.slice(index, index + 3).join(' '))
+      index += 3
+    } else if (index + 1 < target.length && knownPhrases.has(pair)) {
+      answerChunks.push(target.slice(index, index + 2).join(' '))
+      index += 2
+    } else {
+      answerChunks.push(target[index])
+      index += 1
+    }
   }
 
   const targetWords = new Set(target.map((word) => word.toLocaleLowerCase()))
