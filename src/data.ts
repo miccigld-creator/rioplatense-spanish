@@ -1078,8 +1078,8 @@ function createWordBank(lesson: Lesson, exercise: Exercise, sequenceNumber: numb
   const target = answerTokens(exercise.answers[0] ?? '')
   if (target.length === 0) throw new Error('Cannot build a word bank for an empty answer: ' + exercise.id)
 
-  // Make a tile a real phrase only when that two-word chunk has already
-  // appeared in the current or an earlier lesson. Otherwise keep words separate.
+  // Make a tile a two- or three-word phrase only when that exact phrase has
+  // appeared in current or earlier lesson material. Otherwise keep words separate.
   const priorAndCurrentLessons = orderedLessonIds
     .slice(0, sequenceNumber)
     .map((id) => lessonSourceById.get(id))
