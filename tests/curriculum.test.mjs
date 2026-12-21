@@ -312,10 +312,11 @@ test('pronoun lesson marks only explicit vocabulary terms and does not repeat it
   assert.ok(pronouns)
 
   const firstObjective = pronouns.objectives[0]
-  assert.ok(firstObjective.explanation[0].includes('[[yo]]'))
-  assert.ok(firstObjective.explanation[0].includes('[[I]]'))
-  assert.ok(firstObjective.explanation[0].includes('when you speak'))
-  assert.ok(!firstObjective.explanation[0].includes('[[you]]'), 'generic instructional “you” must remain ordinary text')
+  const firstObjectiveCopy = firstObjective.explanation.join(' ')
+  assert.ok(firstObjectiveCopy.includes('[[yo]]'))
+  assert.ok(firstObjectiveCopy.includes('[[I]]'))
+  assert.ok(firstObjectiveCopy.includes('when you speak'))
+  assert.ok(!firstObjectiveCopy.includes('[[you]]'), 'generic instructional “you” must remain ordinary text')
 
   assert.deepEqual(firstObjective.examples, undefined)
   assert.ok(pronouns.objectives.every((objective) => !objective.examples), 'pronoun objectives must not repeat the table as examples')
@@ -325,8 +326,9 @@ test('pronoun lesson marks only explicit vocabulary terms and does not repeat it
   ])
 
   const secondObjective = pronouns.objectives[1]
-  assert.ok(secondObjective.explanation[0].includes('[[él]]'))
-  assert.ok(secondObjective.explanation[0].includes('[[ella]]'))
+  const secondObjectiveCopy = secondObjective.explanation.join(' ')
+  assert.ok(secondObjectiveCopy.includes('[[él]]'))
+  assert.ok(secondObjectiveCopy.includes('[[ella]]'))
   assert.ok(pronouns.table?.some((row) => row.person === '[[he]]' && row.form === '[[él]]'))
   assert.ok(pronouns.table?.some((row) => row.person === '[[she]]' && row.form === '[[ella]]'))
 })
@@ -385,8 +387,9 @@ test('target pronouns are marked in visible curriculum copy, not in checker data
   }
 
   const firstObjective = lessons[0].objectives[0]
-  assert.ok(firstObjective.explanation[0].includes('when you speak'), 'ordinary instructional “you” stays plain')
-  assert.ok(!firstObjective.explanation[0].includes('[[you]]'), 'do not style ordinary instructional “you” as vocabulary')
+  const firstObjectiveCopy = firstObjective.explanation.join(' ')
+  assert.ok(firstObjectiveCopy.includes('when you speak'), 'ordinary instructional “you” stays plain')
+  assert.ok(!firstObjectiveCopy.includes('[[you]]'), 'do not style ordinary instructional “you” as vocabulary')
 })
 
 
