@@ -24,6 +24,16 @@ The typed contracts and current manifest live in `src/curriculum.ts`. Existing l
 
 Exercise IDs use readable stable identifiers such as `l06-test-02`. Do not use array positions as the identity of a question. Reordering an exercise must not silently attach its clues to a different question.
 
+Exercise modes are `recognize`, `recall`, `build` and `apply`:
+
+- `recognize` presents a small set of selectable answers.
+- `recall` asks for one vocabulary item or short phrase without showing the answer choices.
+- `build` requires a `wordBank` array. The learner selects the available words or phrase chunks in Spanish order; the bank contains every answer token plus a small number of learned distractors.
+- `apply` requires an independent typed answer in a concrete context.
+
+The exercise mode is assigned according to the lesson's position in `getOrderedLessonIds()`, not its numeric ID. Sequence 1–60 uses guided construction for contextual production; 61–80 retains guided construction in practice and introduces independent test answers; 81–100 requires independent short production in both practice and tests. Early recall is limited to a word or short phrase. The first 60 lessons must not contain prompts asking learners to translate a full English sentence into Spanish.
+
+
 ## Lesson story requirements
 
 Every lesson has a required learner-facing `story` string. It is separate from the objective-specific `scenario`:
