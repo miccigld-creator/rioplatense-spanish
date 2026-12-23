@@ -370,6 +370,6 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Corrected the older Rulo description in `WORLD_BIBLE.md`, which incorrectly described a quadruped with green-blue eyes and violet/pink ear accents. The dedicated Rulo sheet now takes precedence over conflicting Rulo sketches on the general visual-style board.
 - Added the Rulo bible to the README index and made it a required reference in `AGENTS.md` for future Rulo illustrations and story work.
 - The character bible distinguishes the master `Rulo.png` from the compressed `Rulo-preview.jpg`, provides a reusable image-generation prompt, non-negotiable identity anchors, negative constraints, review checklist and change-management rules.
-- GitHub commits: character bible `207ff732a31db68da21bb9ca85489c1064080702`; world bible, AGENTS and README updates are recorded in the subsequent commits.
+- GitHub commits: character bible `207ff732a31db68da21bb9ca85489c1064080702`; world bible `97184ee88900853f35068c11a3579a71e6724af2`; AGENTS `8b7e2dec6a7f4a032029e0efcc93fa5b5707b972`; README `7f166f3891940c376580e99e64ea5003301dd081`; project-state handoff `e90ac4619f54b80c21130b2f767ea979e5723d48`.
 - Documentation-only work. No lesson runtime, application code or automated tests were changed or run. Local `npm.cmd run check`, build and browser QA have not been run. No deployment was performed.
 - Next: fetch the latest `main` locally, inspect the diff, and use the character bible plus master PNG as the mandatory reference when generating Rulo in future scenes.
