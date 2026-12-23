@@ -143,8 +143,6 @@ Review `docs/DEPLOYMENT.md` before deployment. Do not add a custom domain, DNS r
 
 - [`AGENTS.md`](./AGENTS.md) — rules for future AI coding sessions.
 - [`docs/PROJECT_STATE.md`](./docs/PROJECT_STATE.md) — canonical new-conversation handoff and verified status.
-- [`docs/art-direction/WORLD_BIBLE.md`](./docs/art-direction/WORLD_BIBLE.md) — canonical story-world rules, characters, locations, magic limits and visual continuity.
-- [`docs/art-direction/characters/rulo/CHARACTER_BIBLE.md`](./docs/art-direction/characters/rulo/CHARACTER_BIBLE.md) — Rulo's canonical anatomy, colors, identity anchors, generation prompt and review checklist.
 - [`docs/GITHUB_BOOTSTRAP.md`](./docs/GITHUB_BOOTSTRAP.md) — create the empty remote and push the prepared single-branch history.
 - [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — application structure and offline/data flow.
 - [`docs/DESIGN_SYSTEM.md`](./docs/DESIGN_SYSTEM.md) — semantic tokens, visual rules, and copy rendering conventions.

@@ -25,12 +25,7 @@
 - Keep recognition choices and accepted answers unmarked; display renderers style them without changing answer-check values.
 - Do not duplicate a table mapping in an examples section. Examples must add new contextual information.
 
-## Story and art-direction continuity
 
-- Before creating or revising story beats, character content, map labels, world locations, magical objects, or generated illustrations for El Mapa del Reverso, read `docs/art-direction/WORLD_BIBLE.md` and inspect the committed reference images it names.
-- For Rulo, also read `docs/art-direction/characters/rulo/CHARACTER_BIBLE.md` and use `reference/Rulo.png` as the primary image reference; `Rulo-preview.jpg` is a compressed review copy. The dedicated character sheet overrides conflicting Rulo sketches or descriptions on the general style board.
-- Treat the world bible and character bibles as continuity authorities for the hidden-world layer. Preserve its distinction from the existing everyday Buenos Aires lesson story and do not invent unrecorded canon.
-- Update the relevant bible when the owner approves a new character, location, visual rule, or world mechanic.
 
 ## Engineering rules
 

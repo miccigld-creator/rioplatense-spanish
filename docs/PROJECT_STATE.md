@@ -1,6 +1,6 @@
 # Project state and new-conversation handoff
 
-Updated: 2026-12-21
+Updated: 2026-12-22
 Application version: 0.1.0
 
 ## Full A1 content audit — 2026-12-21
@@ -350,26 +350,3 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Rewrote the foundation Test clues in plain English and added regression checks against those grammar labels. Added targeted tests for scenario/objective/application alignment, phrase-card coverage, and lesson-specific corrections.
 - Source-level renderer inspection confirms the situation block is placed before the explanation and uses the same highlighting renderer. The phrase-chip CSS permits wrapping. **A live browser review with screenshots has NOT been performed**: no running preview URL or browser connection was available in this session. Visual spacing, contrast, keyboard/focus behavior, mobile breakpoints and real rendered vocabulary/feedback states still require browser QA.
 - The latest GitHub source was fetched back after writes. The local `npm.cmd run check`, TypeScript build, production build and deployment have **not** been executed for this revision. No passing test/build or deployment is claimed.
-
-
-## El Mapa del Reverso world bible — 2026-12-22
-
-- Added `docs/art-direction/WORLD_BIBLE.md` as the canonical production reference for the fantasy layer of the course.
-- Recorded the current map's established location names and their Buenos Aires anchors: Palermo / El Parque de los Susurros; Recoleta / El Laberinto de Piedra; Retiro / El Tren del Reverso; Plaza de Mayo / Casa Rosada Oculta; Puerto Madero / El Puente Reverso; San Telmo / La Biblioteca Oculta and el Jardín Flotante; La Boca / El Río de los Reflejos; El Reverso; and the Río de la Plata.
-- Defined the learner as the explorer and documented Rulo, Nico and Inés from the committed visual style board. Preserved the existing A1 everyday-story continuity and its characters (including Ana, Martina, Leo and Tomás) as a separate but compatible layer.
-- Added conservative rules for portals, routes, reflections, magic, geography, tone, visual rendering, Rioplatense Spanish and the approval of new canon. Unestablished origin stories, mechanics and character biographies are explicitly left open rather than invented.
-- Updated the README documentation index and AGENTS.md so future story and art-generation work is directed to the world bible.
-- Reference images inspected from GitHub `main`: `docs/art-direction/visual-style-board.jpeg` (blob `52ae1119a1a57332aa2683b539fb72cc50ed491c`) and `docs/art-direction/map.jpeg` (blob `e5b4be7ccf475c909b88f1465550034fbd3fe447`).
-- Documentation-only change. No application code or automated tests were changed or run.
-
-
-## Rulo character reference integration — 2026-12-22
-
-- Added `docs/art-direction/characters/rulo/CHARACTER_BIBLE.md` as the canonical character-specific visual and generation reference.
-- Inspected the committed `Rulo-preview.jpg` directly. It depicts an upright bipedal creature with teal-blue outer fur, cream face/underside, amber-golden eyes, orange/copper inner ears and crown tuft, and a long fluffy orange-tipped tail.
-- Corrected the older Rulo description in `WORLD_BIBLE.md`, which incorrectly described a quadruped with green-blue eyes and violet/pink ear accents. The dedicated Rulo sheet now takes precedence over conflicting Rulo sketches on the general visual-style board.
-- Added the Rulo bible to the README index and made it a required reference in `AGENTS.md` for future Rulo illustrations and story work.
-- The character bible distinguishes the master `Rulo.png` from the compressed `Rulo-preview.jpg`, provides a reusable image-generation prompt, non-negotiable identity anchors, negative constraints, review checklist and change-management rules.
-- GitHub commits: character bible `207ff732a31db68da21bb9ca85489c1064080702`; world bible `97184ee88900853f35068c11a3579a71e6724af2`; AGENTS `8b7e2dec6a7f4a032029e0efcc93fa5b5707b972`; README `7f166f3891940c376580e99e64ea5003301dd081`; project-state handoff `e90ac4619f54b80c21130b2f767ea979e5723d48`.
-- Documentation-only work. No lesson runtime, application code or automated tests were changed or run. Local `npm.cmd run check`, build and browser QA have not been run. No deployment was performed.
-- Next: fetch the latest `main` locally, inspect the diff, and use the character bible plus master PNG as the mandatory reference when generating Rulo in future scenes.
