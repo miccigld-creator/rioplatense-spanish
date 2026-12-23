@@ -107,7 +107,9 @@ The character-design section of `visual-style-board.jpeg` is the primary visual 
 
 **Role:** A mysterious creature and recurring companion.
 
-**Visual anchors:** Small, four-legged, soft turquoise/teal body; large expressive green-blue eyes; prominent pointed ears with cool violet/pink inner accents; a fluffy tail that curls upward. Rulo is visibly much smaller than the human characters. Keep the design soft, curious and distinctive rather than turning it into a generic cat, fox, dragon or mascot.
+**Canonical visual reference:** `docs/art-direction/characters/rulo/reference/Rulo.png` is the master character sheet; `Rulo-preview.jpg` is its compressed review copy. The dedicated Rulo sheet overrides any conflicting Rulo sketch or description on the general visual-style board. See `docs/art-direction/characters/rulo/CHARACTER_BIBLE.md` for the complete visual specification and generation checklist.
+
+**Visual anchors:** Small, upright bipedal body with two arms and two legs; large head; very large pointed ears; muted teal-blue outer fur; cream/ivory face, muzzle, throat, chest and abdomen; large amber/golden-brown eyes; orange/copper inner ears and crown tuft; long fluffy tail with an orange tip. Rulo is visibly much smaller than the human characters. Preserve the same silhouette, color placement and anatomy across views and scenes. Do not depict Rulo as quadrupedal or redesign Rulo as a generic cat, fox, dragon or mascot.
 
 **Behaviour and writing:** Rulo notices details, reacts to hidden clues and draws attention to things the human characters might overlook. Use posture, gaze, ears and tail to communicate curiosity or caution. Whether Rulo speaks human language is **not established**; do not write spoken dialogue for Rulo or define a species, origin or family until that is deliberately decided.
 
