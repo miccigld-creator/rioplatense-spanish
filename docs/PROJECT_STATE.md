@@ -361,3 +361,15 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Updated the README documentation index and AGENTS.md so future story and art-generation work is directed to the world bible.
 - Reference images inspected from GitHub `main`: `docs/art-direction/visual-style-board.jpeg` (blob `52ae1119a1a57332aa2683b539fb72cc50ed491c`) and `docs/art-direction/map.jpeg` (blob `e5b4be7ccf475c909b88f1465550034fbd3fe447`).
 - Documentation-only change. No application code or automated tests were changed or run.
+
+
+## Rulo character reference integration — 2026-12-22
+
+- Added `docs/art-direction/characters/rulo/CHARACTER_BIBLE.md` as the canonical character-specific visual and generation reference.
+- Inspected the committed `Rulo-preview.jpg` directly. It depicts an upright bipedal creature with teal-blue outer fur, cream face/underside, amber-golden eyes, orange/copper inner ears and crown tuft, and a long fluffy orange-tipped tail.
+- Corrected the older Rulo description in `WORLD_BIBLE.md`, which incorrectly described a quadruped with green-blue eyes and violet/pink ear accents. The dedicated Rulo sheet now takes precedence over conflicting Rulo sketches on the general visual-style board.
+- Added the Rulo bible to the README index and made it a required reference in `AGENTS.md` for future Rulo illustrations and story work.
+- The character bible distinguishes the master `Rulo.png` from the compressed `Rulo-preview.jpg`, provides a reusable image-generation prompt, non-negotiable identity anchors, negative constraints, review checklist and change-management rules.
+- GitHub commits: character bible `207ff732a31db68da21bb9ca85489c1064080702`; world bible, AGENTS and README updates are recorded in the subsequent commits.
+- Documentation-only work. No lesson runtime, application code or automated tests were changed or run. Local `npm.cmd run check`, build and browser QA have not been run. No deployment was performed.
+- Next: fetch the latest `main` locally, inspect the diff, and use the character bible plus master PNG as the mandatory reference when generating Rulo in future scenes.
