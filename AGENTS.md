@@ -25,6 +25,12 @@
 - Keep recognition choices and accepted answers unmarked; display renderers style them without changing answer-check values.
 - Do not duplicate a table mapping in an examples section. Examples must add new contextual information.
 
+## Story and art-direction continuity
+
+- Before creating or revising story beats, character content, map labels, world locations, magical objects, or generated illustrations for El Mapa del Reverso, read `docs/art-direction/WORLD_BIBLE.md` and inspect the committed reference images it names.
+- Treat the world bible as the continuity authority for the hidden-world layer. Preserve its distinction from the existing everyday Buenos Aires lesson story and do not invent unrecorded canon.
+- Update the world bible when the owner approves a new character, location, visual rule, or world mechanic.
+
 ## Engineering rules
 
 - Keep the app client-side and offline-first unless the owner approves a backend.
