@@ -3,6 +3,14 @@
 Updated: 2026-12-22
 Application version: 0.1.0
 
+## Vocabulary article consistency — 2026-12-25
+
+- Standardized English glosses for the full vocabulary-card set. Spanish noun cards beginning with `el/la/los/las` now include the natural English definite article where required, for example `el estudiante` → “the student”, `la madre` → “the mother” and `los padres` → “the parents”.
+- Preserved natural English exceptions where a direct “the” would be wrong or misleading: language names, cash, hair, dinner and weekday expressions such as `el lunes` → “on Monday”.
+- Lesson 19 now explicitly distinguishes the vocabulary phrase `el estudiante` (“the student”) from the profession statement `él es estudiante` (“he is a student”). Lesson 20's family-member prompts now ask for the full article-bearing phrase.
+- Added a regression test for article-bearing vocabulary glosses and the student/profession distinction. A static source scan inspected 492 vocabulary entries and found no remaining article-gloss failures.
+- The local `npm.cmd run check` has not been run in this environment. The learner must pull the latest `main` and run the full check before treating tests/build as verified. No browser QA or deployment was performed.
+
 ## Full A1 content audit — 2026-12-21
 
 - Completed a manual source-level content review of the 99 active A1 lessons other than source ID 17 (course Lesson 08, “Nationalities”). Coverage is listed by published unit in `docs/CURRICULUM_AUDIT.md`.
