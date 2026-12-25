@@ -22,6 +22,7 @@ const canonicalGlosses: Record<string, string> = {
   // Pronouns, articles and short function words.
   'él': 'he (subject pronoun)',
   'el / la': 'the (masculine / feminine singular article)',
+  'los / las': 'the (masculine / feminine plural article)',
   'un / una': 'a / an (masculine / feminine)',
   'qué': 'what (question word)',
   'que': 'than / that (connector)',
@@ -111,6 +112,16 @@ const canonicalGlosses: Record<string, string> = {
   'el encuentro': 'the encounter / the meeting',
   'la reunión': 'the meeting / gathering',
 
+  // Weekday articles are expressed with an English preposition, not 'the'.
+  'el lunes': 'on Monday',
+  'el martes': 'on Tuesday',
+  'el miércoles': 'on Wednesday',
+  'el viernes': 'on Friday',
+  'el domingo': 'on Sunday',
+  'los lunes': 'on Mondays',
+  'los martes': 'on Tuesdays',
+  'los sábados': 'on Saturdays',
+
   // Keep the morning meaning separate from the standalone word mañana.
   'por la mañana': 'in the morning',
 }
@@ -126,6 +137,9 @@ const zeroArticleGlosses = new Set([
 ])
 
 function addEnglishDefiniteArticle(gloss: string): string {
+  if (/^(?:the|a|an|on|in|at|to|from|by|with|without|my|your|his|her|its|our|their|this|that|these|those)\\b/iu.test(gloss.trim())) {
+    return gloss
+  }
   return gloss.split(/\\s+\\/\\s+/u).map((alternative) => {
     const trimmed = alternative.trim()
     if (/^(?:the|a|an|on|in|at|to|from|by|with|without|my|your|his|her|its|our|their|this|that|these|those)\\b/iu.test(trimmed)) {
