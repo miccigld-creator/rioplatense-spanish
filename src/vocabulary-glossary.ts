@@ -50,11 +50,11 @@ const canonicalGlosses: Record<string, string> = {
   'argentina': 'Argentine woman',
 
   // Shared everyday vocabulary: one consistent gloss across lessons.
-  'el diseñador / la diseñadora': 'designer',
+  'el diseñador / la diseñadora': 'the designer',
   'ruso / rusa': 'Russian',
   'argentino': 'Argentine man',
   'argentino / argentina': 'Argentine',
-  'la ciudad': 'city',
+  'la ciudad': 'the city',
   'por favor': 'please',
   'nuevo / nueva': 'new',
   'pequeño / pequeña': 'small',
@@ -75,13 +75,13 @@ const canonicalGlosses: Record<string, string> = {
   'hago': 'I do / make',
   'querer': 'to want',
   'poder': 'can / to be able to',
-  'el número': 'number',
-  'la dirección': 'address / direction',
-  'el supermercado': 'supermarket',
-  'la entrada': 'entrance',
-  'el centro': 'city centre / downtown',
+  'el número': 'the number',
+  'la dirección': 'the address / the direction',
+  'el supermercado': 'the supermarket',
+  'la entrada': 'the entrance',
+  'el centro': 'the city centre / downtown',
   'el efectivo': 'cash',
-  'la cuenta': 'bill',
+  'la cuenta': 'the bill',
   'pagar': 'to pay',
   'nunca': 'never',
   'salir': 'to leave / go out',
@@ -89,32 +89,56 @@ const canonicalGlosses: Record<string, string> = {
   'querés...': 'do you want to...',
 
   // Shared nouns and verbs with more than one useful English rendering.
-  'el trabajo': 'work / job',
-  'la familia': 'family',
-  'el libro': 'book',
-  'el peso': 'Argentine peso',
-  'la mesa': 'table',
-  'el café': 'coffee',
+  'el trabajo': 'the job / work',
+  'la familia': 'the family',
+  'el libro': 'the book',
+  'el peso': 'the Argentine peso',
+  'la mesa': 'the table',
+  'el café': 'the coffee',
   'el cortado': 'espresso with a little milk',
-  'la estación': 'station',
-  'el agua': 'water',
+  'la estación': 'the station',
+  'el agua': 'the water',
   'hablar': 'to speak',
   'el español': 'Spanish (the language)',
-  'la oficina': 'office',
-  'la comida': 'food / meal',
-  'el barrio': 'neighbourhood',
-  'la plaza': 'public square',
+  'la oficina': 'the office',
+  'la comida': 'the food / the meal',
+  'el barrio': 'the neighbourhood',
+  'la plaza': 'the public square',
   'cerca': 'near / nearby',
   'cerca de': 'near / close to (before a place)',
   'acá': 'here (common in Buenos Aires)',
   'aquí': 'here (also used; acá is more common in Buenos Aires)',
-  'el encuentro': 'encounter / meeting',
-  'la reunión': 'meeting / gathering',
+  'el encuentro': 'the encounter / the meeting',
+  'la reunión': 'the meeting / gathering',
 
   // Keep the morning meaning separate from the standalone word mañana.
   'por la mañana': 'in the morning',
 }
 
+// Spanish vocabulary cards keep the definite article so learners can see noun gender.
+// In English, use "the" for the corresponding noun phrase when natural. A few
+// lexical items use zero articles in English, and weekdays use "on" instead.
+const zeroArticleGlosses = new Set([
+  'el español', // Language names normally have no article in English.
+  'el efectivo', // Cash is an uncountable payment category in English.
+  'el pelo', // Hair is normally uncountable in English.
+  'la cena', // Meal names normally have no article in English.
+])
+
+function addEnglishDefiniteArticle(gloss: string): string {
+  return gloss.split(/\\s+\\/\\s+/u).map((alternative) => {
+    const trimmed = alternative.trim()
+    if (/^(?:the|a|an|on|in|at|to|from|by|with|without|my|your|his|her|its|our|their|this|that|these|those)\\b/iu.test(trimmed)) {
+      return trimmed
+    }
+    return 'the ' + trimmed
+  }).join(' / ')
+}
+
 export function standardizeVocabularyGloss(spanish: string, fallback: string): string {
-  return canonicalGlosses[normalizeVocabularyLabel(spanish)] ?? fallback
+  const label = normalizeVocabularyLabel(spanish)
+  const canonical = canonicalGlosses[label]
+  if (canonical) return canonical
+  if (!/^(?:el|la|los|las)\\s+/u.test(label) || zeroArticleGlosses.has(label)) return fallback
+  return addEnglishDefiniteArticle(fallback)
 }
