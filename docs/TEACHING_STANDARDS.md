@@ -94,6 +94,13 @@ The learner follows one everyday life in Buenos Aires rather than visiting unrel
 - Model a new plural, irregular or less frequent form in a complete phrase or sentence before asking the learner to recall it in isolation.
 - When a word changes according to the speaker's gender or another unstated personal feature, explain whose feature controls the form (for example, `encantado/encantada` agrees with the speaker).
 
+## 2e. Vocabulary articles and English glosses
+
+- Keep Spanish definite articles on noun vocabulary cards so learners can see grammatical gender: `el estudiante`, `la madre`, `los padres`.
+- Include the corresponding English definite article when it is natural and needed for the noun phrase: `el estudiante` = “the student”; `la madre` = “the mother”.
+- Do not force “the” into English where English normally uses no article or a different construction. Examples include `el español` = “Spanish”, `el pelo` = “hair”, `el efectivo` = “cash”, `la cena` = “dinner”, and `el lunes` = “on Monday”.
+- Keep a vocabulary headword distinct from its use in a sentence. `El estudiante` means “the student”, but `Él es estudiante` means “He is a student”. After `ser`, omit an article before a general profession or role; use an article when identifying a particular person or thing.
+
 ## 3. Cumulative learning
 
 Learning is cumulative, not a sequence of isolated topics.
