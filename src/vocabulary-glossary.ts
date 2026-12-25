@@ -137,12 +137,12 @@ const zeroArticleGlosses = new Set([
 ])
 
 function addEnglishDefiniteArticle(gloss: string): string {
-  if (/^(?:the|a|an|on|in|at|to|from|by|with|without|my|your|his|her|its|our|their|this|that|these|those)\\b/iu.test(gloss.trim())) {
+  if (/^(?:the|a|an|on|in|at|to|from|by|with|without|my|your|his|her|its|our|their|this|that|these|those)\b/iu.test(gloss.trim())) {
     return gloss
   }
-  return gloss.split(/\\s+\\/\\s+/u).map((alternative) => {
+  return gloss.split(/\s+\/\s+/u).map((alternative) => {
     const trimmed = alternative.trim()
-    if (/^(?:the|a|an|on|in|at|to|from|by|with|without|my|your|his|her|its|our|their|this|that|these|those)\\b/iu.test(trimmed)) {
+    if (/^(?:the|a|an|on|in|at|to|from|by|with|without|my|your|his|her|its|our|their|this|that|these|those)\b/iu.test(trimmed)) {
       return trimmed
     }
     return 'the ' + trimmed
@@ -153,6 +153,6 @@ export function standardizeVocabularyGloss(spanish: string, fallback: string): s
   const label = normalizeVocabularyLabel(spanish)
   const canonical = canonicalGlosses[label]
   if (canonical) return canonical
-  if (!/^(?:el|la|los|las)\\s+/u.test(label) || zeroArticleGlosses.has(label)) return fallback
+  if (!/^(?:el|la|los|las)\s+/u.test(label) || zeroArticleGlosses.has(label)) return fallback
   return addEnglishDefiniteArticle(fallback)
 }
