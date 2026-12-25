@@ -83,10 +83,10 @@ test('definite-article vocabulary cards use the natural English determiner', () 
   for (const lesson of lessons) {
     for (const word of lesson.vocabulary) {
       const spanish = word.spanish.normalize('NFC').trim().toLocaleLowerCase()
-      if (!/^(?:el|la|los|las)\\s+/u.test(spanish) || zeroArticleGlosses.has(spanish)) continue
+      if (!/^(?:el|la|los|las)\s+/u.test(spanish) || zeroArticleGlosses.has(spanish)) continue
       assert.match(
         word.english,
-        /^(?:the|on)\\b/iu,
+        /^(?:the|on)\b/iu,
         lesson.title + ': add the English determiner where the Spanish vocabulary phrase includes a definite article: ' + word.spanish,
       )
     }
@@ -99,7 +99,7 @@ test('definite-article vocabulary cards use the natural English determiner', () 
   const professionCopy = [
     professions?.rule ?? '',
     ...(professions?.objectives.flatMap((objective) => objective.explanation) ?? []),
-  ].join(' ').replace(/\\[\\[([^\\]]+)\\]\\]/gu, '$1')
+  ].join(' ').replace(/\[\[([^\]]+)\]\]/gu, '$1')
   assert.match(professionCopy, /el estudiante means “the student”/iu)
   assert.match(professionCopy, /él es estudiante means “he is a student”/iu)
 
