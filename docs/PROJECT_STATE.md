@@ -3,13 +3,19 @@
 Updated: 2026-12-22
 Application version: 0.1.0
 
+## Vocabulary gloss regression follow-up — 2026-12-25
+
+- The learner ran `npm.cmd run check` after pulling the vocabulary article changes: **131 tests passed, 1 failed**. The failure was in `tests/vocabulary-library.test.mjs`, which still asserted the old glosses `encounter / meeting` and `meeting / gathering` for the Spanish labels `el encuentro` and `la reunión`.
+- The canonical glossary now correctly supplies the English definite article for both noun phrases. Updated the two stale test expectations; this is a test-only correction and does not change lesson data or runtime behavior.
+- Fix committed directly to `main`: `d45adbddc7f5412fb2a5664f5236d9635af10c6d`. The corrected suite has not yet been rerun locally; do not claim the build passed until `npm.cmd run check` completes successfully.
+
 ## Vocabulary article consistency — 2026-12-25
 
 - Standardized English glosses for the full vocabulary-card set. Spanish noun cards beginning with `el/la/los/las` now include the natural English definite article where required, for example `el estudiante` → “the student”, `la madre` → “the mother” and `los padres` → “the parents”.
 - Preserved natural English exceptions where a direct “the” would be wrong or misleading: language names, cash, hair, dinner and weekday expressions such as `el lunes` → “on Monday”.
 - Lesson 19 now explicitly distinguishes the vocabulary phrase `el estudiante` (“the student”) from the profession statement `él es estudiante` (“he is a student”). Lesson 20's family-member prompts now ask for the full article-bearing phrase.
 - Added a regression test for article-bearing vocabulary glosses and the student/profession distinction. A static source scan inspected 492 vocabulary entries and found no remaining article-gloss failures.
-- The local `npm.cmd run check` has not been run in this environment. The learner must pull the latest `main` and run the full check before treating tests/build as verified. No browser QA or deployment was performed.
+- The learner's first local `npm.cmd run check` after this change reported **131/132 tests passing**. The only failure was a stale vocabulary-library assertion that still expected the old article-free glosses for `el encuentro` and `la reunión`; the production build did not start because the test stage failed. Updated both expected values to `the encounter / the meeting` and `the meeting / gathering` in commit `d45adbddc7f5412fb2a5664f5236d9635af10c6d`. The corrected test suite and production build still need a fresh local run. No browser QA or deployment was performed.
 
 ## Full A1 content audit — 2026-12-21
 
