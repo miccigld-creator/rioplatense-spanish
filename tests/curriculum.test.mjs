@@ -77,6 +77,38 @@ test('article lesson teaches the feminine el agua exception explicitly', () => {
   ))
 })
 
+test('definite-article vocabulary cards use the natural English determiner', () => {
+  const zeroArticleGlosses = new Set(['el español', 'el efectivo', 'el pelo', 'la cena'])
+
+  for (const lesson of lessons) {
+    for (const word of lesson.vocabulary) {
+      const spanish = word.spanish.normalize('NFC').trim().toLocaleLowerCase()
+      if (!/^(?:el|la|los|las)\\s+/u.test(spanish) || zeroArticleGlosses.has(spanish)) continue
+      assert.match(
+        word.english,
+        /^(?:the|on)\\b/iu,
+        lesson.title + ': add the English determiner where the Spanish vocabulary phrase includes a definite article: ' + word.spanish,
+      )
+    }
+  }
+
+  const professions = lessons.find((lesson) => lesson.id === 19)
+  const student = professions?.vocabulary.find((word) => word.spanish === 'el estudiante / la estudiante')
+  assert.equal(student?.english, 'the student')
+
+  const professionCopy = [
+    professions?.rule ?? '',
+    ...(professions?.objectives.flatMap((objective) => objective.explanation) ?? []),
+  ].join(' ').replace(/\\[\\[([^\\]]+)\\]\\]/gu, '$1')
+  assert.match(professionCopy, /el estudiante means “the student”/iu)
+  assert.match(professionCopy, /él es estudiante means “he is a student”/iu)
+
+  const family = lessons.find((lesson) => lesson.id === 20)
+  assert.ok(family?.examples.some((example) =>
+    example.spanish === 'El hermano es estudiante.' && example.english === 'The brother is a student.',
+  ))
+})
+
 test('every lesson teaches vocabulary and examples before practice', () => {
   for (const lesson of lessons) {
     assert.ok(lesson.vocabulary.length > 0, `${lesson.title} must have vocabulary`)
