@@ -156,7 +156,7 @@ export const lessonSupplementalExamples: Record<number, { spanish: string; engli
   ],
   13: [
     { spanish: 'Me llamo Ana.', english: 'My name is Ana.' },
-    { spanish: 'Me llamo Leo. Soy de Brasil.', english: 'My name is Leo. I am from Brazil.' },
+    { spanish: 'Me llamo Ana. Mucho gusto.', english: 'My name is Ana. Nice to meet you.' },
   ],
   14: [
     { spanish: '¿Cómo te llamás?', english: 'What is your name? (informal)' },
@@ -167,7 +167,7 @@ export const lessonSupplementalExamples: Record<number, { spanish: string; engli
     { spanish: '¿Vos sos de Rusia?', english: 'Are you from Russia?' },
   ],
   21: [
-    { spanish: 'Mis padres viven acá.', english: 'My parents live here.' },
+    { spanish: 'Mis padres son argentinos.', english: 'My parents are Argentine.' },
     { spanish: 'Su apellido es Gómez.', english: 'His, her or your formal surname is Gómez.' },
   ],
   31: [
@@ -207,12 +207,12 @@ export const lessonSupplementalExamples: Record<number, { spanish: string; engli
     { spanish: '¿Cuál es tu teléfono?', english: 'Which one is your phone?' },
   ],
   74: [
-    { spanish: 'No trabajo los domingos.', english: 'I do not work on Sundays.' },
-    { spanish: 'Nunca tomo café de noche.', english: 'I never drink coffee at night.' },
+    { spanish: 'No trabajo hoy.', english: 'I do not work today.' },
+    { spanish: 'Nunca tengo café.', english: 'I never have coffee.' },
   ],
   75: [
-    { spanish: 'Yo también estudio español.', english: 'I study Spanish too.' },
-    { spanish: 'Yo tampoco trabajo hoy.', english: 'I am not working today either.' },
+    { spanish: 'Yo también soy estudiante.', english: 'I am a student too.' },
+    { spanish: 'Yo tampoco tengo tiempo.', english: 'I do not have time either.' },
   ],
   77: [
     { spanish: 'El subte es más rápido que el colectivo.', english: 'The subway is faster than the bus.' },
@@ -235,7 +235,7 @@ export const lessonSupplementalExamples: Record<number, { spanish: string; engli
     { spanish: 'Te duchás por la mañana.', english: 'You shower in the morning.' },
   ],
   89: [
-    { spanish: 'Ella se ducha rápido.', english: 'She showers quickly.' },
+    { spanish: 'Ella se ducha por la mañana.', english: 'She showers in the morning.' },
     { spanish: 'Nos levantamos temprano.', english: 'We get up early.' },
   ],
   92: [
