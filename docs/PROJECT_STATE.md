@@ -387,3 +387,14 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Verification: GitHub source files were fetched back after updates and checked for all 100 pedagogy notes, 89 expanded lessons, 34 lessons with supplemental translated examples (69 example pairs), the objective/example wiring, glossary additions, and the new regression test source. These are source-level checks only. **`npm.cmd run check` has not been run; TypeScript, the test suite, the production build, and browser rendering remain unverified.** A container-side Git clone was blocked by unavailable DNS to GitHub.
 - Next: pull `main` locally, run `npm.cmd run check`, fix any failures, and inspect all Learn / Words / Practice / Test screens in the browser before deployment.
 
+## Regression fixes after first local test run — 2026-12-29
+
+- The first local `npm.cmd run check` run reported 8 failing tests. The failures were traced to the previous change placing broad lesson-level examples inside objective-specific examples.
+- Changed the model: objective-specific examples stay in `LessonObjective.examples`; broader translated lesson models now use a separate `LessonObjective.referenceExamples` field and are rendered separately in the Learn screen. This preserves objective-scoped highlighting and the existing no-table-duplication rules.
+- For lessons with conjugation tables, supplemental examples are placed with the lesson-level reference examples rather than inside table objectives.
+- Corrected the lesson-17 nationality note so it does not introduce the term “adjective” before that concept is taught. Removed the technical word “article” from the early explanations in Lessons 20 and 30.
+- Pronoun marking is now applied to lesson pedagogy notes and supplemental/reference examples. Restored the expected `yo` reference in the `me` glossary entry, and removed the extra `y` card from the personal-pronoun deck.
+- Kept the objective-specific example regression tests strict; updated the translated-example coverage test to recognize both visible example types.
+- GitHub source has been fetched back and statically inspected. Latest local `npm.cmd run check` output supplied by the user: 128 passed, 8 failed before these corrections. The corrected code has **not yet been run locally**. The container cannot resolve `github.com`, so no local TypeScript/test/build result is claimed.
+- Next: pull the latest `main` and rerun `npm.cmd run check`; if any failures remain, use the new output to correct them before browser QA.
+
