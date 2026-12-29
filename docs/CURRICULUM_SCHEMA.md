@@ -9,6 +9,7 @@ The typed contracts and current manifest live in `src/curriculum.ts`. Existing l
 - `curriculum.ts` owns course structure and pedagogical relationships.
 - `exercise-clues.ts` owns question-specific progressive clue content.
 - `curriculum-validation.ts` checks that these sources agree.
+- `lesson-pedagogy.ts` owns the authored first-use grammar explanations and additional translated model examples for all 100 A1 lessons. `data.ts` attaches these notes and examples to the relevant Learn objectives.
 
 ## Required hierarchy fields
 
@@ -52,6 +53,14 @@ Every lesson has a required learner-facing `story` string. It is separate from t
 - Each explanation uses the lesson's actual grammar, vocabulary or communication situation to describe what the learner will do.
 - Objectives are authored for each lesson. Do not derive them automatically from the lesson title, subtitle or example order.
 - Generic objective fallbacks are prohibited; the test suite checks action-led titles and rejects the retired boilerplate.
+
+## First-use teaching explanations and visible examples
+
+Every published A1 lesson has a lesson-specific teaching note keyed by stable lesson ID in `src/lesson-pedagogy.ts`. The note supplements the objective explanation with a plain-English account of the relevant structure, its parts, and a useful contrast. Do not use generic notes that could be copied unchanged between unrelated lessons.
+
+Every objective shown in the Learn stage must display at least one Spanish model with a complete English translation. Grammar-heavy lessons should normally show multiple examples that contrast the new pattern. Lesson-level examples must be distributed across their objective screens; translated examples must not remain stored in the data without appearing in the learner experience. Supplemental examples belong beside the objective that teaches the relevant pattern.
+
+Explain a short function word at its first practical use. State what it connects or marks, show its place in the sentence, and translate a complete example. A later grammar lesson can expand its meanings and compare it with related forms. Vocabulary glosses for function words should identify their grammatical job as well as provide an English meaning.
 
 ## Concept relationships
 
