@@ -133,7 +133,7 @@ test('preposition and article explanations are introduced at first practical use
   assert.match(lessonPedagogyNotes[18].explanation, /from|of|possession|material|quantity/iu)
   assert.match(lessonPedagogyNotes[20].explanation, /article/i)
   assert.match(lessonPedagogyNotes[31].explanation, /un and una mean/i)
-  assert.match(lessonPedagogyNotes[33].explanation, /de \\+ el contracts to del/i)
+  assert.match(lessonPedagogyNotes[33].explanation, /de \+ el contracts to del/i)
   assert.match(lessonPedagogyNotes[37].explanation, /delante de.*enfrente de/iu)
   assert.ok(locate(18))
 })
