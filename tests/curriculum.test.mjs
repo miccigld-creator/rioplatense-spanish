@@ -301,6 +301,14 @@ test('high-risk lesson scenarios match the objective and its application answer'
   }
 })
 
+test('lesson 39 transport tasks stay in the classmate-to-school story', () => {
+  const lesson = lessons.find((item) => item.id === 39)
+  assert.ok(lesson)
+  assert.match(lesson.story, /classmate.*school/iu)
+  assert.match(lesson.objectives[0].scenario, /classmate.*get to school/iu)
+  assert.match(lesson.objectives[1].scenario, /classmate.*friend.*travel to school together/iu)
+})
+
 test('fixed phrases used in explanations are available in the vocabulary deck', () => {
   const get = (id) => lessons.find((lesson) => lesson.id === id)
   for (const [id, phrases] of [
