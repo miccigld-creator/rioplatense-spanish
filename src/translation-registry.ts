@@ -424,4 +424,3 @@ export function splitCopyWithTranslations(
     }
   })
 }
-\n
