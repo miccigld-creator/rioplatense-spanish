@@ -540,7 +540,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
           )}
           {objective.examples && objective.examples.length > 0 && (
             <div className="lesson-examples">
-              <div className="lesson-examples-title">EXAMPLES</div>
+              <div className="lesson-examples-title">EXAMPLES FOR THIS OBJECTIVE</div>
               {objective.examples.map((example, index) => (
                 <div className="lesson-example" key={example.spanish + index}>
                   <div className="lesson-term-pronunciation">
@@ -548,6 +548,21 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                     {renderPronunciation(example.spanish)}
                   </div>
                   <span>{renderLessonCopy(example.english, lesson, objectiveTargetTerms)}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {objective.referenceExamples && objective.referenceExamples.length > 0 && (
+            <div className="lesson-examples lesson-reference-examples">
+              <div className="lesson-examples-title">LESSON EXAMPLES</div>
+              {objective.referenceExamples.map((example, index) => (
+                <div className="lesson-example" key={example.spanish + index}>
+                  <div className="lesson-term-pronunciation">
+                    <strong>{renderLessonCopy(example.spanish, lesson)}</strong>
+                    {renderPronunciation(example.spanish)}
+                  </div>
+                  <span>{renderLessonCopy(example.english, lesson)}</span>
+                  {example.note && <small>{renderLessonCopy(example.note, lesson)}</small>}
                 </div>
               ))}
             </div>
