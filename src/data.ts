@@ -1219,7 +1219,14 @@ export const lessons: Lesson[] = lessonSources.map((lesson) => {
     const distributedExamples = allExamples
       .filter((_, exampleIndex) => exampleIndex % objectiveCount === index)
       .map(({ spanish, english }) => ({ spanish, english }))
-    const examples = objective.examples?.length ? objective.examples : distributedExamples
+    const examples = [
+      ...(objective.examples ?? []),
+      ...distributedExamples.filter((example) =>
+        !(objective.examples ?? []).some((existing) =>
+          existing.spanish === example.spanish && existing.english === example.english,
+        ),
+      ),
+    ]
     const explanation = index === noteObjectiveIndex
       ? [...objective.explanation, note!.explanation]
       : objective.explanation
