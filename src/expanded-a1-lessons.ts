@@ -654,8 +654,8 @@ const objectiveScenarios: Record<number, [string, string]> = {
     "You are explaining local transport to someone who has just arrived in the city. Distinguish the bus, underground railway, train and bicycle.",
   ],
   39: [
-    "A visitor asks how you usually travel across Buenos Aires. Tell them which transport you use.",
-    "You are describing how you and a friend travel together. Say how the two of you get around.",
+    "Your classmate asks how you usually get to school. Tell them whether you go by colectivo, subte or train.",
+    "Your classmate asks how you and a friend travel to school together. Tell them how the two of you get there.",
   ],
   40: [
     "You are completing the first part of a route plan. Name the starting point using the phrase “to leave home”.",
@@ -1022,7 +1022,7 @@ const lessonStoryBeats: Record<number, string> = {
   36: "Tomás asks what facilities are near your new apartment. You describe the neighbourhood and locate the pharmacy.",
   37: "Ana gives you a walking route to the bus stop. She uses the corner and traffic light as landmarks.",
   38: "You need to cross Buenos Aires. Ana explains the local options: colectivo, subte, train and bicycle.",
-  39: "A classmate asks how you travel to school. You explain whether you go by colectivo, subte or train.",
+  39: "On the way to school, a classmate asks how you usually get there. You explain whether you travel by colectivo, subte or train, then compare how you and a friend travel together.",
   40: "You plan a trip from your apartment to Retiro. You say where you leave from and where you want to arrive.",
   41: "Ana sends you directions to the station. You read simple instructions for going straight and turning at the corner.",
   42: "You are not sure which street leads to the station. You stop someone and ask how to get there.",
