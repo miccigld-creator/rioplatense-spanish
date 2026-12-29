@@ -93,11 +93,12 @@ test('every A1 lesson has a lesson-specific teaching explanation and translated 
     assert.ok(lessonPedagogyNotes[lesson.id], `Lesson ${lesson.id} needs its own teaching note.`)
     assert.ok(lesson.objectives.length >= 2, `Lesson ${lesson.id} needs at least two objectives.`)
     for (const [index, objective] of lesson.objectives.entries()) {
+      const visibleExamples = [...(objective.examples ?? []), ...(objective.referenceExamples ?? [])]
       assert.ok(
-        objective.examples?.length,
+        visibleExamples.length,
         `Lesson ${lesson.id}, objective ${index + 1} needs a translated model example on the Learn screen.`,
       )
-      for (const example of objective.examples) {
+      for (const example of visibleExamples) {
         assert.ok(example.spanish.trim(), `Lesson ${lesson.id} has an empty Spanish example.`)
         assert.ok(example.english.trim(), `Lesson ${lesson.id} has an example without an English translation.`)
       }
