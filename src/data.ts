@@ -1,7 +1,7 @@
 import { expandedA1Lessons } from './expanded-a1-lessons.ts'
 import { standardizeVocabularyGloss } from './vocabulary-glossary.ts'
 import { getOrderedLessonIds } from './curriculum.ts'
-import { lessonPedagogyNotes } from './lesson-pedagogy.ts'
+import { lessonPedagogyNotes, lessonSupplementalExamples } from './lesson-pedagogy.ts'
 
 export type Vocab = {
   spanish: string
@@ -1212,7 +1212,11 @@ export const lessons: Lesson[] = lessonSources.map((lesson) => {
   // them to the objective screens so learners actually see them in Learn.
   // Existing hand-authored objective examples take precedence.
   const objectives = lesson.objectives.map((objective, index) => {
-    const distributedExamples = lesson.examples
+    const allExamples = [
+      ...lesson.examples,
+      ...(lessonSupplementalExamples[lesson.id] ?? []),
+    ]
+    const distributedExamples = allExamples
       .filter((_, exampleIndex) => exampleIndex % objectiveCount === index)
       .map(({ spanish, english }) => ({ spanish, english }))
     const examples = objective.examples?.length ? objective.examples : distributedExamples
