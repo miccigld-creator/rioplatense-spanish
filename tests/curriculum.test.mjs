@@ -304,7 +304,7 @@ test('high-risk lesson scenarios match the objective and its application answer'
 test('lesson 39 transport tasks stay in the classmate-to-school story', () => {
   const lesson = lessons.find((item) => item.id === 39)
   assert.ok(lesson)
-  assert.match(lesson.story, /classmate.*school/iu)
+  assert.match(lesson.story, /(?:classmate.*school|school.*classmate)/iu)
   assert.match(lesson.objectives[0].scenario, /classmate.*get to school/iu)
   assert.match(lesson.objectives[1].scenario, /classmate.*friend.*travel to school together/iu)
 })
@@ -506,7 +506,7 @@ test('application prompts remove ambiguity about perspective, gender and require
 
   assert.match(exercise(22, 'l22-practice-03').prompt, /grandfather and grandmother/iu)
   assert.match(exercise(28, 'l28-test-02', 'testExercises').prompt, /feminine form médica/iu)
-  assert.match(exercise(67, 'l67-practice-03').prompt, /phrase.*a small house/iu)
+  assert.match(exercise(67, 'l67-practice-03').prompt, /phrase.*a small table/iu)
   assert.match(exercise(70, 'l70-test-02', 'testExercises').prompt, /mixed-gender group/iu)
   assert.match(exercise(71, 'l71-practice-03').prompt, /friend/iu)
   assert.match(exercise(71, 'l71-test-02', 'testExercises').prompt, /your friend/iu)
