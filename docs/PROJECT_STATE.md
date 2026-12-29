@@ -398,3 +398,10 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - GitHub source has been fetched back and statically inspected. Latest local `npm.cmd run check` output supplied by the user: 128 passed, 8 failed before these corrections. The corrected code has **not yet been run locally**. The container cannot resolve `github.com`, so no local TypeScript/test/build result is claimed.
 - Next: pull the latest `main` and rerun `npm.cmd run check`; if any failures remain, use the new output to correct them before browser QA.
 
+## Final source correction — 2026-12-29
+
+- Extended target-pronoun markup to optional notes attached to lesson-level reference examples, not only their Spanish and English text.
+- Verified on GitHub that `objective.examples` and `objective.referenceExamples` are kept separate; lesson reference examples are excluded from objective-target discovery, while objective-specific examples remain part of it.
+- Confirmed the eight original failure causes have corresponding source corrections: early terminology, pronoun markup, `me` glossary mapping, objective-example duplication, table-example placement, extra pronoun vocabulary card, and cross-objective highlight contamination.
+- The latest corrected source still requires the user’s local `npm.cmd run check` to confirm TypeScript and all tests. A local run has not been possible from this container because GitHub DNS resolution fails.
+
