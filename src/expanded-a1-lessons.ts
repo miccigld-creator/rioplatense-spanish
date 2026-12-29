@@ -763,7 +763,7 @@ const objectiveScenarios: Record<number, [string, string]> = {
     "At a cheese counter, you want to know how much half a kilo of cheese costs.",
   ],
   66: [
-    "Ana asks you to describe the curtain in your room. Say that it is red.",
+    "You are in your room with Ana, looking at the curtain. Describe it as red.",
     "The shop assistant asks you to name the colour of a table. Say that it is green.",
   ],
   67: [
