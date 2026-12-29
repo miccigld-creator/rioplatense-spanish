@@ -338,6 +338,7 @@ const initialLessons: Lesson[] = [
       { spanish: 'la casa', english: 'the house', symbol: '🏠', color: 'sage' },
       { spanish: 'a casa', english: 'home (destination; without an article)', symbol: '🏡', color: 'sage' },
       { spanish: 'el trabajo', english: 'work / the workplace', symbol: '💼', color: 'clay' },
+      { spanish: 'al', english: 'to the (contraction of a + el)', symbol: '➡️', color: 'gold' },
       { spanish: 'Buenos Aires', english: 'Buenos Aires', symbol: '🏙️', color: 'blue' },
       { spanish: 'Argentina', english: 'Argentina', symbol: '🇦🇷', color: 'sage' },
     ],
