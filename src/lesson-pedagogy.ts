@@ -112,3 +112,147 @@ export const lessonPedagogyNotes: Record<number, LessonPedagogyNote> = {
   99: { objectiveIndex: 1, explanation: 'A routine can combine a present-tense verb, a frequency word and a repeated day: a veces estudio los sábados (“sometimes I study on Saturdays”). Each part answers a different question: what happens, how often it happens and when it happens.' },
   100: { objectiveIndex: 1, explanation: 'A useful short conversation combines patterns you have already learned: ¿Qué hacés mañana? (“What are you doing tomorrow?”), voy a trabajar (“I am going to work”), ¿Querés tomar un café? (“Do you want to have a coffee?”). The aim is to choose the construction that matches the meaning, not to translate each English word separately.' },
 }
+
+/**
+ * Extra translated models for grammar-heavy lessons. These are deliberately
+ * short and reuse vocabulary already introduced in the relevant unit.
+ */
+export const lessonSupplementalExamples: Record<number, { spanish: string; english: string }[]> = {
+  3: [
+    { spanish: 'Estamos en casa.', english: 'We are at home.' },
+    { spanish: 'Ana está cansada.', english: 'Ana is tired.' },
+  ],
+  4: [
+    { spanish: 'Voy al trabajo.', english: 'I am going to work.' },
+    { spanish: '¿Vas a casa?', english: 'Are you going home?' },
+  ],
+  5: [
+    { spanish: 'Tengo sueño.', english: 'I am sleepy.' },
+    { spanish: '¿Tenés hambre?', english: 'Are you hungry?' },
+  ],
+  6: [
+    { spanish: 'Los libros son nuevos.', english: 'The books are new.' },
+    { spanish: 'Unas mesas son pequeñas.', english: 'Some tables are small.' },
+  ],
+  7: [
+    { spanish: 'El libro es nuevo.', english: 'The book is new.' },
+    { spanish: 'Las mesas son grandes.', english: 'The tables are big.' },
+  ],
+  8: [
+    { spanish: '¿Estás en casa?', english: 'Are you at home?' },
+    { spanish: 'No tengo tiempo.', english: 'I do not have time.' },
+  ],
+  9: [
+    { spanish: 'Trabajo en el centro.', english: 'I work downtown.' },
+    { spanish: '¿Estudiás español?', english: 'Do you study Spanish?' },
+  ],
+  10: [
+    { spanish: 'Comemos en casa.', english: 'We eat at home.' },
+    { spanish: 'Vivís en Buenos Aires.', english: 'You live in Buenos Aires.' },
+  ],
+  11: [
+    { spanish: 'Hago ejercicio.', english: 'I exercise.' },
+    { spanish: '¿Podés venir?', english: 'Can you come?' },
+  ],
+  13: [
+    { spanish: 'Me llamo Ana.', english: 'My name is Ana.' },
+    { spanish: 'Me llamo Leo. Soy de Brasil.', english: 'My name is Leo. I am from Brazil.' },
+  ],
+  14: [
+    { spanish: '¿Cómo te llamás?', english: 'What is your name? (informal)' },
+    { spanish: '¿Cómo se llama usted?', english: 'What is your name? (formal or respectful)' },
+  ],
+  18: [
+    { spanish: 'Soy de Buenos Aires.', english: 'I am from Buenos Aires.' },
+    { spanish: '¿Vos sos de Rusia?', english: 'Are you from Russia?' },
+  ],
+  21: [
+    { spanish: 'Mis padres viven acá.', english: 'My parents live here.' },
+    { spanish: 'Su apellido es Gómez.', english: 'His, her or your formal surname is Gómez.' },
+  ],
+  31: [
+    { spanish: 'Hay un banco cerca.', english: 'There is a bank nearby.' },
+    { spanish: 'Hay tres farmacias en el barrio.', english: 'There are three pharmacies in the neighbourhood.' },
+  ],
+  32: [
+    { spanish: 'Hay una plaza en el barrio.', english: 'There is a square in the neighbourhood.' },
+    { spanish: 'La plaza está cerca del banco.', english: 'The square is near the bank.' },
+  ],
+  33: [
+    { spanish: 'El banco está detrás de la plaza.', english: 'The bank is behind the square.' },
+    { spanish: 'La farmacia está delante de la estación.', english: 'The pharmacy is in front of the station.' },
+  ],
+  35: [
+    { spanish: 'La estación está lejos del centro.', english: 'The station is far from the city centre.' },
+    { spanish: 'El banco está entre la plaza y la farmacia.', english: 'The bank is between the square and the pharmacy.' },
+  ],
+  40: [
+    { spanish: 'Salir de casa.', english: 'To leave home.' },
+    { spanish: 'Llegar al trabajo.', english: 'To arrive at work.' },
+  ],
+  48: [
+    { spanish: 'El libro es nuevo.', english: 'The book is new.' },
+    { spanish: 'La mesa es grande.', english: 'The table is big.' },
+  ],
+  49: [
+    { spanish: 'Un libro está acá.', english: 'A book is here.' },
+    { spanish: 'Una mesa está acá.', english: 'A table is here.' },
+  ],
+  59: [
+    { spanish: 'Me gusta el café.', english: 'I like coffee.' },
+    { spanish: 'Me gustan las medialunas.', english: 'I like croissants.' },
+  ],
+  71: [
+    { spanish: '¿Qué es esto?', english: 'What is this?' },
+    { spanish: '¿Cuál es tu teléfono?', english: 'Which one is your phone?' },
+  ],
+  74: [
+    { spanish: 'No trabajo los domingos.', english: 'I do not work on Sundays.' },
+    { spanish: 'Nunca tomo café de noche.', english: 'I never drink coffee at night.' },
+  ],
+  75: [
+    { spanish: 'Yo también estudio español.', english: 'I study Spanish too.' },
+    { spanish: 'Yo tampoco trabajo hoy.', english: 'I am not working today either.' },
+  ],
+  77: [
+    { spanish: 'El subte es más rápido que el colectivo.', english: 'The subway is faster than the bus.' },
+    { spanish: 'Esta mesa es menos grande que esa mesa.', english: 'This table is less big than that table.' },
+  ],
+  81: [
+    { spanish: 'Estoy de acuerdo.', english: 'I agree.' },
+    { spanish: 'No estoy de acuerdo.', english: 'I do not agree.' },
+  ],
+  82: [
+    { spanish: '¿Dónde estás? Estoy en Buenos Aires.', english: 'Where are you? I am in Buenos Aires.' },
+    { spanish: '¿De dónde sos? Soy de Rusia.', english: 'Where are you from? I am from Russia.' },
+  ],
+  85: [
+    { spanish: 'Trabajo en casa por la mañana.', english: 'I work at home in the morning.' },
+    { spanish: 'Estudiamos español todos los días.', english: 'We study Spanish every day.' },
+  ],
+  88: [
+    { spanish: 'Me levanto temprano.', english: 'I get up early.' },
+    { spanish: 'Te duchás por la mañana.', english: 'You shower in the morning.' },
+  ],
+  89: [
+    { spanish: 'Ella se ducha rápido.', english: 'She showers quickly.' },
+    { spanish: 'Nos levantamos temprano.', english: 'We get up early.' },
+  ],
+  92: [
+    { spanish: 'Quiero estudiar español.', english: 'I want to study Spanish.' },
+    { spanish: '¿Querés tomar un café?', english: 'Do you want to have a coffee?' },
+  ],
+  93: [
+    { spanish: 'Puedo hablar español.', english: 'I can speak Spanish.' },
+    { spanish: 'No podés venir hoy.', english: 'You cannot come today.' },
+  ],
+  96: [
+    { spanish: 'Voy a trabajar mañana.', english: 'I am going to work tomorrow.' },
+    { spanish: 'Vamos a estudiar esta noche.', english: 'We are going to study tonight.' },
+  ],
+  98: [
+    { spanish: 'Trabajo los lunes.', english: 'I work on Mondays.' },
+    { spanish: 'La reunión es el viernes.', english: 'The meeting is on Friday.' },
+  ],
+}
+
