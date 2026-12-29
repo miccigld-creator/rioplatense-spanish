@@ -1217,14 +1217,24 @@ export const lessons: Lesson[] = lessonSources.map((lesson) => {
     // Objective examples belong to the exact teaching point. Keep the
     // lesson's broader model sentences separate to protect concept-scoped
     // highlighting and avoid repeating conjugation tables.
+    const objectiveSupplementalExamples = lesson.table ? [] : supplementalExamples
+    const referenceSourceExamples = [
+      ...lesson.examples,
+      ...(lesson.table ? supplementalExamples : []),
+    ]
     const examples = [
       ...(objective.examples ?? []),
-      ...supplementalExamples.filter((_, exampleIndex) => exampleIndex % objectiveCount === index)
+      ...objectiveSupplementalExamples.filter((_, exampleIndex) => exampleIndex % objectiveCount === index)
         .filter((example) => !(objective.examples ?? []).some((existing) =>
           existing.spanish.trim().toLocaleLowerCase() === example.spanish.trim().toLocaleLowerCase(),
-        )),
+        ))
+        .map((example) => ({
+          ...example,
+          spanish: markVisiblePronouns(example.spanish),
+          english: markVisiblePronouns(example.english),
+        })),
     ]
-    const referenceExamples = lesson.examples
+    const referenceExamples = referenceSourceExamples
       .filter((_, exampleIndex) => exampleIndex % objectiveCount === index)
       .map((example) => ({
         ...example,
