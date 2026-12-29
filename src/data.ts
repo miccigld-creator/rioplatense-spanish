@@ -1223,7 +1223,7 @@ export const lessons: Lesson[] = lessonSources.map((lesson) => {
     // lesson's broader model sentences separate to protect concept-scoped
     // highlighting and avoid repeating conjugation tables.
     const objectiveSupplementalExamples = lesson.table ? [] : supplementalExamples
-    const referenceSourceExamples = [
+    const referenceSourceExamples: { spanish: string; english: string; note?: string }[] = [
       ...lesson.examples,
       ...(lesson.table ? supplementalExamples : []),
     ]
