@@ -51,7 +51,7 @@ const canonicalGlosses: Record<string, string> = {
   'porque': 'because (introduces a reason)',
   'después': 'afterwards / later',
   'luego': 'then / afterwards',
-  'primero': 'first
+  'primero': 'first',
   'no': 'no / not',
   'sí': 'yes',
   'también': 'also / too',
