@@ -56,7 +56,7 @@ const canonicalGlosses: Record<string, string> = {
   'sí': 'yes',
   'también': 'also / too',
   'tampoco': 'neither / not either',
-  'me': 'me / to me (short pronoun; in reflexive verbs it refers back to the speaker)',
+  'me': 'me / to me (with yo; in reflexive verbs it refers back to the speaker)',
   'te': 'you / yourself (with vos; points back to the person addressed)',
   'se': 'himself / herself / yourself formal (with él, ella or usted; refers back to that person)',
   'nos': 'us / ourselves (with nosotros or nosotras; refers back to the group)',
