@@ -538,7 +538,7 @@ const drafts: Draft[] = [
 
 // Mark target pronouns only in learner-visible instructional copy.
 // Answers, choices and vocabulary remain plain so answer checking is unaffected.
-const markVisiblePronouns = (value: string): string =>
+export const markVisiblePronouns = (value: string): string =>
   value.replace(
     /(?<![\p{L}\p{N}_\[])(yo|vos|tú|él|ella)(?![\p{L}\p{N}_\]])/giu,
     (term) => '[[' + term + ']]',
