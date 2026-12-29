@@ -122,7 +122,6 @@ const initialLessons: Lesson[] = [
       { spanish: 'nosotros / nosotras', english: 'we (mixed or masculine / all-feminine group)', symbol: '👥', color: 'sage' },
       { spanish: 'ustedes', english: 'you (two or more people)', symbol: '👥', color: 'gold' },
       { spanish: 'ellos / ellas', english: 'they (masculine or mixed / all-feminine group)', symbol: '👥', color: 'clay' },
-      { spanish: 'y', english: 'and (joins words or ideas)', symbol: '🔗', color: 'gold' },
     ],
     exercises: [
       { id: 'l01-practice-01', mode: 'recognize', prompt: 'You are speaking informally to one friend. Which person word do you use?', choices: ['vos', 'tú', 'usted', 'ustedes'], answers: ['vos'], explanation: '[[Vos]] is the everyday informal singular choice in Buenos Aires.' },
