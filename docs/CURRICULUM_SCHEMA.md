@@ -58,6 +58,8 @@ Every lesson has a required learner-facing `story` string. It is separate from t
 
 Every published A1 lesson has a lesson-specific teaching note keyed by stable lesson ID in `src/lesson-pedagogy.ts`. The note supplements the objective explanation with a plain-English account of the relevant structure, its parts, and a useful contrast. Do not use generic notes that could be copied unchanged between unrelated lessons.
 
+Objective-specific models belong in `LessonObjective.examples` and participate in objective-scoped highlighting. Broader lesson examples are exposed separately as `LessonObjective.referenceExamples`; they appear in Learn without being treated as new objective targets. Do not copy lesson-level examples into `examples`, because that blurs objective highlighting and can repeat material already shown in conjugation tables.
+
 Every objective shown in the Learn stage must display at least one Spanish model with a complete English translation. Grammar-heavy lessons should normally show multiple examples that contrast the new pattern. Lesson-level examples must be distributed across their objective screens; translated examples must not remain stored in the data without appearing in the learner experience. Supplemental examples belong beside the objective that teaches the relevant pattern.
 
 Explain a short function word at its first practical use. State what it connects or marks, show its place in the sentence, and translate a complete example. A later grammar lesson can expand its meanings and compare it with related forms. Vocabulary glosses for function words should identify their grammatical job as well as provide an English meaning.
