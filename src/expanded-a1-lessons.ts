@@ -930,7 +930,7 @@ const applicationScenarios: Record<number, string> = {
   36: "You are describing your neighbourhood and locating its facilities.",
   37: "You are giving a tourist directions using familiar landmarks.",
   38: "You are explaining the transport options available around Buenos Aires.",
-  39: "You are telling a visitor how you and other people travel around Buenos Aires.",
+  39: "You are talking with a classmate about how you get to school and how you travel together.",
   40: "You are completing a route plan with its starting point and destination.",
   41: "You are helping a friend navigate the streets and telling them which way to go.",
   42: "You are asking for directions to places around the city.",
