@@ -1240,6 +1240,7 @@ export const lessons: Lesson[] = lessonSources.map((lesson) => {
         ...example,
         spanish: markVisiblePronouns(example.spanish),
         english: markVisiblePronouns(example.english),
+        ...(example.note ? { note: markVisiblePronouns(example.note) } : {}),
       }))
     const explanation = index === noteObjectiveIndex
       ? [...objective.explanation, markVisiblePronouns(note!.explanation)]
