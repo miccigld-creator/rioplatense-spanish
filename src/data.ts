@@ -122,6 +122,7 @@ const initialLessons: Lesson[] = [
       { spanish: 'nosotros / nosotras', english: 'we (mixed or masculine / all-feminine group)', symbol: '👥', color: 'sage' },
       { spanish: 'ustedes', english: 'you (two or more people)', symbol: '👥', color: 'gold' },
       { spanish: 'ellos / ellas', english: 'they (masculine or mixed / all-feminine group)', symbol: '👥', color: 'clay' },
+      { spanish: 'y', english: 'and (joins words or ideas)', symbol: '🔗', color: 'gold' },
     ],
     exercises: [
       { id: 'l01-practice-01', mode: 'recognize', prompt: 'You are speaking informally to one friend. Which person word do you use?', choices: ['vos', 'tú', 'usted', 'ustedes'], answers: ['vos'], explanation: '[[Vos]] is the everyday informal singular choice in Buenos Aires.' },
@@ -191,6 +192,7 @@ const initialLessons: Lesson[] = [
                   { spanish: 'argentino', english: 'Argentine man', symbol: '🇦🇷', color: 'blue' },
       { spanish: 'argentina', english: 'Argentine woman', symbol: '🇦🇷', color: 'blue' },
       { spanish: 'el amigo / la amiga', english: 'the friend', symbol: '👥', color: 'sage' },
+      { spanish: 'el / la', english: 'the (article before a masculine / feminine singular noun)', symbol: '🔤', color: 'blue' },
     ],
     exercises: [
 { id: 'l02-practice-01', mode: 'recognize', prompt: 'Complete: “[[Vos]] ___ argentino.”', choices: ['sos', 'soy', 'es', 'son'], answers: ['sos'], explanation: 'The [[vos]] form of SER is sos.' },
@@ -262,6 +264,7 @@ const initialLessons: Lesson[] = [
       { spanish: 'feliz', english: 'happy', symbol: '🙂', color: 'gold' },
       { spanish: 'en casa', english: 'at home', symbol: '🏠', color: 'sage' },
       { spanish: 'en Buenos Aires', english: 'in Buenos Aires', symbol: '📍', color: 'clay' },
+      { spanish: 'en', english: 'in / at (preposition marking a location)', symbol: '📍', color: 'gold' },
       { spanish: 'ocupado / ocupada', english: 'busy', symbol: '🗓️', color: 'blue' },
     ],
     exercises: [
