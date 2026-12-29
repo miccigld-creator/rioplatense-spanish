@@ -768,7 +768,7 @@ const objectiveScenarios: Record<number, [string, string]> = {
   ],
   67: [
     "A furniture seller asks you to describe the size of a table. Say that it is small.",
-    "Ana asks you to describe the shape of the same table. Say that it is round.",
+    "You are comparing the same table with Ana. She asks you to describe its shape. Say that it is round.",
   ],
   68: [
     "When Ana cannot see a photo clearly, describe the book as small and blue.",
@@ -799,15 +799,15 @@ const objectiveScenarios: Record<number, [string, string]> = {
     "A friend asks whether you work every day. Tell them that you never work.",
   ],
   75: [
-    "Ana says she is a student. Tell her that you are one too.",
-    "Tomás says he does not have coffee. Tell him you do not have any either.",
+    "At the language school, Ana says she is a student. Tell her that you are one too.",
+    "You are talking with Tomás after class. He says he does not have coffee. Tell him you do not have any either.",
   ],
   76: [
     "You are commenting on a coffee at a café. Say that it is quite hot, but not extremely hot.",
     "A friend asks about a room in an apartment. Say that it is a little small.",
   ],
   77: [
-    "Ana asks which of the two apartments is bigger. Tell her that one is bigger than the other.",
+    "You are comparing two apartments with Ana. She asks which is bigger. Tell her one is bigger than the other.",
     "At the café after viewing the apartments, compare the prices of tea and coffee.",
   ],
   78: [
