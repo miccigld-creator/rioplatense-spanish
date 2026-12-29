@@ -1060,6 +1060,11 @@ for (const lesson of initialLessons) {
 
 const lessonSources = [...initialLessons, ...expandedA1Lessons]
 const orderedLessonIds = getOrderedLessonIds()
+
+// Strip visual target markers before comparing authored and supplemental examples.
+function comparableExampleText(value: string): string {
+  return value.replace(/\[\[|\]\]/gu, '').trim().toLocaleLowerCase()
+}
 const lessonSequenceById = new Map(orderedLessonIds.map((id, index) => [id, index + 1]))
 const lessonSourceById = new Map(lessonSources.map((lesson) => [lesson.id, lesson]))
 
@@ -1210,7 +1215,7 @@ export const lessons: Lesson[] = lessonSources.map((lesson) => {
   const noteObjectiveIndex = note ? Math.min(note.objectiveIndex, objectiveCount - 1) : -1
   const supplementalExamples = (lessonSupplementalExamples[lesson.id] ?? [])
     .filter((example) => !lesson.examples.some((existing) =>
-      existing.spanish.trim().toLocaleLowerCase() === example.spanish.trim().toLocaleLowerCase(),
+      comparableExampleText(existing.spanish) === comparableExampleText(example.spanish),
     ))
 
   const objectives = lesson.objectives.map((objective, index) => {
@@ -1226,7 +1231,7 @@ export const lessons: Lesson[] = lessonSources.map((lesson) => {
       ...(objective.examples ?? []),
       ...objectiveSupplementalExamples.filter((_, exampleIndex) => exampleIndex % objectiveCount === index)
         .filter((example) => !(objective.examples ?? []).some((existing) =>
-          existing.spanish.trim().toLocaleLowerCase() === example.spanish.trim().toLocaleLowerCase(),
+          comparableExampleText(existing.spanish) === comparableExampleText(example.spanish),
         ))
         .map((example) => ({
           ...example,
