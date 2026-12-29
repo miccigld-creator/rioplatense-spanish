@@ -89,7 +89,7 @@ test('personal pronoun table displays the Spanish target before the English mean
 })
 
 test('lesson highlighting is driven by lesson vocabulary and conjugation targets', () => {
-  assert.match(appSource, /splitLessonCopy/)
+  assert.match(appSource, /splitCopyWithTranslations/)
   assert.match(appSource, /getLessonTargetTerms/)
   assert.match(appSource, /getLessonAnswerTargetTerms/)
   assert.match(highlighting, /item\.spanish/)
