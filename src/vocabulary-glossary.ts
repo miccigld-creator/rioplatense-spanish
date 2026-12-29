@@ -41,7 +41,7 @@ const canonicalGlosses: Record<string, string> = {
   'delante de': 'in front of / ahead of (location phrase)',
   'detrás de': 'behind (location phrase)',
   'al lado de': 'next to / beside (location phrase)',
-  'cerca de': 'near / close to (before a reference place)',
+  'cerca de': 'near / close to (before a place)',
   'lejos de': 'far from (before a reference place)',
   'frente a': 'opposite / facing (location phrase)',
   'entre': 'between (preposition; usually followed by two reference points)',
