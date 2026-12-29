@@ -1,4 +1,4 @@
-import { expandedA1Lessons } from './expanded-a1-lessons.ts'
+import { expandedA1Lessons, markVisiblePronouns } from './expanded-a1-lessons.ts'
 import { standardizeVocabularyGloss } from './vocabulary-glossary.ts'
 import { getOrderedLessonIds } from './curriculum.ts'
 import { lessonPedagogyNotes, lessonSupplementalExamples } from './lesson-pedagogy.ts'
@@ -18,6 +18,7 @@ export type LessonObjective = {
   scenario?: string
   explanation: string[]
   examples?: { spanish: string; english: string }[]
+  referenceExamples?: { spanish: string; english: string; note?: string }[]
   tableRows?: number[]
 }
 
@@ -1207,6 +1208,52 @@ export const lessons: Lesson[] = lessonSources.map((lesson) => {
   const objectiveCount = Math.max(lesson.objectives.length, 1)
   const note = lessonPedagogyNotes[lesson.id]
   const noteObjectiveIndex = note ? Math.min(note.objectiveIndex, objectiveCount - 1) : -1
+  const supplementalExamples = (lessonSupplementalExamples[lesson.id] ?? [])
+    .filter((example) => !lesson.examples.some((existing) =>
+      existing.spanish.trim().toLocaleLowerCase() === example.spanish.trim().toLocaleLowerCase(),
+    ))
+
+  const objectives = lesson.objectives.map((objective, index) => {
+    // Objective examples belong to the exact teaching point. Keep the
+    // lesson's broader model sentences separate to protect concept-scoped
+    // highlighting and avoid repeating conjugation tables.
+    const examples = [
+      ...(objective.examples ?? []),
+      ...supplementalExamples.filter((_, exampleIndex) => exampleIndex % objectiveCount === index)
+        .filter((example) => !(objective.examples ?? []).some((existing) =>
+          existing.spanish.trim().toLocaleLowerCase() === example.spanish.trim().toLocaleLowerCase(),
+        )),
+    ]
+    const referenceExamples = lesson.examples
+      .filter((_, exampleIndex) => exampleIndex % objectiveCount === index)
+      .map((example) => ({
+        ...example,
+        spanish: markVisiblePronouns(example.spanish),
+        english: markVisiblePronouns(example.english),
+      }))
+    const explanation = index === noteObjectiveIndex
+      ? [...objective.explanation, markVisiblePronouns(note!.explanation)]
+      : objective.explanation
+
+    return {
+      ...objective,
+      explanation,
+      ...(examples.length ? { examples } : {}),
+      ...(referenceExamples.length ? { referenceExamples } : {}),
+    }
+  })
+
+  return {
+    ...lesson,
+    objectives,
+    exercises: lesson.exercises.map((exercise) => applyExerciseProgression(lesson, exercise, 'practice')),
+    testExercises: lesson.testExercises.map((exercise) => applyExerciseProgression(lesson, exercise, 'test')),
+    vocabulary: lesson.vocabulary.map((word) => ({
+      ...word,
+      english: standardizeVocabularyGloss(word.spanish, word.english),
+    })),
+  }
+})
 
   // Lesson-level model sentences already carry English translations. Attach
   // them to the objective screens so learners actually see them in Learn.
