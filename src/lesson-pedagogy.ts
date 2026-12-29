@@ -195,8 +195,8 @@ export const lessonSupplementalExamples: Record<number, { spanish: string; engli
     { spanish: 'La mesa es grande.', english: 'The table is big.' },
   ],
   49: [
-    { spanish: 'Un libro está acá.', english: 'A book is here.' },
-    { spanish: 'Una mesa está acá.', english: 'A table is here.' },
+    { spanish: 'Tengo un libro.', english: 'I have a book.' },
+    { spanish: 'Tengo una mesa.', english: 'I have a table.' },
   ],
   59: [
     { spanish: 'Me gusta el café.', english: 'I like coffee.' },
@@ -216,7 +216,7 @@ export const lessonSupplementalExamples: Record<number, { spanish: string; engli
   ],
   77: [
     { spanish: 'El subte es más rápido que el colectivo.', english: 'The subway is faster than the bus.' },
-    { spanish: 'Esta mesa es menos grande que esa mesa.', english: 'This table is less big than that table.' },
+    { spanish: 'Este libro es menos caro que ese libro.', english: 'This book is less expensive than that book.' },
   ],
   81: [
     { spanish: 'Estoy de acuerdo.', english: 'I agree.' },
