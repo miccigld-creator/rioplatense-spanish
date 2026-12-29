@@ -377,3 +377,13 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Verification status: changed GitHub files were fetched back and statically inspected. The local `npm.cmd run check`, TypeScript build, production build, and browser QA have **not** been executed. A local `git clone` attempt could not resolve GitHub from the container, so no passing test/build claim is made.
 - Next: fetch the latest `main`, run `npm.cmd run check`, fix any failures, then inspect the Learn/Words/Practice/Test flow in the browser, especially example visibility and vocabulary first-use order.
 
+## A1 lesson-by-lesson teaching depth pass — follow-up — 2026-12-29
+
+- Refined first-use notes for Lessons 2–20 so terms such as verb, noun, article, adjective, preposition, base form and contraction are defined before or as they are used. Moved the explanations of `de` and `del` onto the first objective where the learner needs them.
+- Added translated contrast examples to grammar-heavy lessons, including SER/ESTAR, HAY/ESTAR, location phrases, articles, `me gusta/me gustan`, questions, comparisons, reflexive verbs, verb + infinitive and near-future plans.
+- Replaced several supplemental examples that accidentally depended on later vocabulary or were repetitive. Early Lesson 13 and 14 recognition distractors no longer depend on unintroduced name-question or origin forms; a regression test now guards this.
+- Improved the glossary entry for `me` to reflect “me / to me” and its role in reflexive constructions.
+- Latest GitHub `main` commit at this update: `db33d2ee93eaee1ad0f43b352c572b450b330817`.
+- Verification: GitHub source files were fetched back after updates and checked for all 100 pedagogy notes, 89 expanded lessons, 34 lessons with supplemental translated examples (69 example pairs), the objective/example wiring, glossary additions, and the new regression test source. These are source-level checks only. **`npm.cmd run check` has not been run; TypeScript, the test suite, the production build, and browser rendering remain unverified.** A container-side Git clone was blocked by unavailable DNS to GitHub.
+- Next: pull `main` locally, run `npm.cmd run check`, fix any failures, and inspect all Learn / Words / Practice / Test screens in the browser before deployment.
+
