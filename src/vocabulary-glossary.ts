@@ -128,7 +128,6 @@ const canonicalGlosses: Record<string, string> = {
   'el barrio': 'the neighbourhood',
   'la plaza': 'the public square',
   'cerca': 'near / nearby',
-  'cerca de': 'near / close to (before a place)',
   'acá': 'here (common in Buenos Aires)',
   'aquí': 'here (also used; acá is more common in Buenos Aires)',
   'el encuentro': 'the encounter / the meeting',
