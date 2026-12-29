@@ -4,6 +4,8 @@ import { lessons } from '../src/data.ts'
 import { curriculumDefinition, curriculumConcepts, curriculumChapters, curriculumLevels, curriculumUnits, getLessonSequenceNumber, getNextLessonId, getOrderedLessonIds, lessonPlans } from '../src/curriculum.ts'
 import { getAuthoredTestClueKeys, getExerciseClues } from '../src/exercise-clues.ts'
 import { validateCurriculum } from '../src/curriculum-validation.ts'
+import { lessonPedagogyNotes } from '../src/lesson-pedagogy.ts'
+import { standardizeVocabularyGloss } from '../src/vocabulary-glossary.ts'
 import { emptyProgress, normalizeProgress } from '../src/storage.ts'
 
 function containsCompleteAnswer(text, answer) {
@@ -82,6 +84,58 @@ test('every exercise has a unique stable ID and every test clue is attached to a
   assert.equal(new Set(ids).size, ids.length)
   const testIds = new Set(lessons.flatMap((lesson) => lesson.testExercises.map((exercise) => exercise.id)))
   assert.deepEqual(new Set(getAuthoredTestClueKeys()), testIds)
+})
+
+
+test('every A1 lesson has a lesson-specific teaching explanation and translated model examples', () => {
+  assert.equal(Object.keys(lessonPedagogyNotes).length, 100)
+  for (const lesson of lessons) {
+    assert.ok(lessonPedagogyNotes[lesson.id], `Lesson ${lesson.id} needs its own teaching note.`)
+    assert.ok(lesson.objectives.length >= 2, `Lesson ${lesson.id} needs at least two objectives.`)
+    for (const [index, objective] of lesson.objectives.entries()) {
+      assert.ok(
+        objective.examples?.length,
+        `Lesson ${lesson.id}, objective ${index + 1} needs a translated model example on the Learn screen.`,
+      )
+      for (const example of objective.examples) {
+        assert.ok(example.spanish.trim(), `Lesson ${lesson.id} has an empty Spanish example.`)
+        assert.ok(example.english.trim(), `Lesson ${lesson.id} has an example without an English translation.`)
+      }
+    }
+    assert.ok(
+      lessonPedagogyNotes[lesson.id].explanation.length > 40,
+      `Lesson ${lesson.id} teaching note is too short to explain its structure.`,
+    )
+  }
+})
+
+test('function-word glossary entries explain their grammatical job, not translation alone', () => {
+  const cases = [
+    ['de', /preposition/i],
+    ['a', /preposition/i],
+    ['en', /preposition/i],
+    ['al', /contraction/i],
+    ['del', /contraction/i],
+    ['enfrente de', /location phrase/i],
+    ['delante de', /location phrase/i],
+    ['entre', /preposition/i],
+  ]
+  for (const [term, pattern] of cases) {
+    const gloss = standardizeVocabularyGloss(term, term)
+    assert.match(gloss, pattern, `Gloss for ${term} should explain its grammatical role.`)
+  }
+})
+
+test('preposition and article explanations are introduced at first practical use', () => {
+  const locate = (id) => lessons.find((lesson) => lesson.id === id)
+  assert.match(lessonPedagogyNotes[3].explanation, /preposition/i)
+  assert.match(lessonPedagogyNotes[4].explanation, /preposition/i)
+  assert.match(lessonPedagogyNotes[18].explanation, /from|of|possession|material|quantity/iu)
+  assert.match(lessonPedagogyNotes[20].explanation, /article/i)
+  assert.match(lessonPedagogyNotes[31].explanation, /un and una mean/i)
+  assert.match(lessonPedagogyNotes[33].explanation, /de \\+ el contracts to del/i)
+  assert.match(lessonPedagogyNotes[37].explanation, /delante de.*enfrente de/iu)
+  assert.ok(locate(18))
 })
 
 test('legacy saved progress defaults new clue metrics to zero', () => {
