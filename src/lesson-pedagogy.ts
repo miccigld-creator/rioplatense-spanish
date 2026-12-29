@@ -156,7 +156,7 @@ export const lessonSupplementalExamples: Record<number, { spanish: string; engli
   ],
   13: [
     { spanish: 'Me llamo Ana.', english: 'My name is Ana.' },
-    { spanish: 'Me llamo Ana. Mucho gusto.', english: 'My name is Ana. Nice to meet you.' },
+    { spanish: 'Soy Ana. Mucho gusto.', english: 'I am Ana. Nice to meet you.' },
   ],
   14: [
     { spanish: '¿Cómo te llamás?', english: 'What is your name? (informal)' },
