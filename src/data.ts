@@ -2,6 +2,7 @@ import { expandedA1Lessons, markVisiblePronouns } from './expanded-a1-lessons.ts
 import { standardizeVocabularyGloss } from './vocabulary-glossary.ts'
 import { getOrderedLessonIds } from './curriculum.ts'
 import { lessonPedagogyNotes, lessonSupplementalExamples } from './lesson-pedagogy.ts'
+import { getCourseStoryEvent } from './course-story.ts'
 
 export type Vocab = {
   spanish: string
@@ -14,8 +15,16 @@ export type Vocab = {
 export type ExerciseMode = 'recognize' | 'recall' | 'build' | 'apply'
 
 export type LessonObjective = {
+  objectiveId?: string
   title: string
   scenario?: string
+  storyEventId?: string
+  participantIds?: string[]
+  settingId?: string
+  newLanguageIds?: string[]
+  guidedPracticeExerciseIds?: string[]
+  applicationExerciseIds?: string[]
+  cumulativeReviewExerciseIds?: string[]
   explanation: string[]
   examples?: { spanish: string; english: string }[]
   referenceExamples?: { spanish: string; english: string; note?: string }[]
@@ -34,9 +43,17 @@ export type Exercise = {
   clues?: { level: number; kind: 'context' | 'rule' | 'structure'; text: string }[]
 }
 
+export type LessonTranslation = {
+  term: string
+  translation: string
+  context?: string
+}
+
 export type Lesson = {
   id: number
+  translations?: LessonTranslation[]
   story?: string
+  storyEventId?: string
   title: string
   subtitle: string
   category: string
@@ -1017,28 +1034,17 @@ const foundationExerciseSituations: Record<number, string> = {
   11: "You are discussing everyday tasks and plans with a colleague in Buenos Aires.",
 };
 
-const foundationStoryBeats: Record<number, string> = {
-  1: "It is your first morning at a language school in Buenos Aires. The teacher introduces you to the people in the room.",
-  2: "After class, you and Ana introduce yourselves. You learn how to say who someone is and what they do.",
-  3: "Ana looks for the teacher after class. You tell her where the teacher and the other students are.",
-  4: "Class is over, and Ana suggests going to a café nearby. You say where you are going.",
-  5: "You and Ana visit a room you may rent. She asks what you have and what you need.",
-  6: "You get the keys to the room. You unpack and label the things in the kitchen.",
-  7: "Ana helps you look at another room before you decide. You describe the furniture and the things inside.",
-  8: "You speak with the landlord about the flat. You ask questions and explain what is not there.",
-  9: "You get a trial shift at a café. The manager asks what you do during a normal workday.",
-  10: "During the shift, Ana asks what you eat, drink, read and do at home. You describe your usual day.",
-  11: "The manager asks which tasks you want to learn and which ones you can already do.",
-};
+
 
 for (const lesson of initialLessons) {
-  const story = foundationStoryBeats[lesson.id]
-  if (!story) throw new Error('Missing story beat for foundation lesson ' + lesson.id)
-  lesson.story = story
+  const storyEvent = getCourseStoryEvent(lesson.id)
+  lesson.story = storyEvent.narrative
+  lesson.storyEventId = storyEvent.id
   const situations = foundationObjectiveScenarios[lesson.id] ?? [];
   lesson.objectives = lesson.objectives.map((objective, index) => ({
     ...objective,
     scenario: situations[index],
+    storyEventId: storyEvent.id,
   }));
 
   const exerciseScene = foundationExerciseSituations[lesson.id];

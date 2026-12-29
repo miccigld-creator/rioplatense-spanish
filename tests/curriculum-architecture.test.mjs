@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { lessons } from '../src/data.ts'
-import { curriculumDefinition, curriculumConcepts, curriculumChapters, curriculumLevels, curriculumUnits, getLessonSequenceNumber, getNextLessonId, getOrderedLessonIds, lessonPlans } from '../src/curriculum.ts'
+import { curriculumDefinition, curriculumConcepts, curriculumChapters, curriculumLevels, curriculumUnits, getLessonSequenceNumber, getNextLessonId, getExpandedLessonTeachingPattern, getOrderedLessonIds, lessonPlans } from '../src/curriculum.ts'
 import { getAuthoredTestClueKeys, getExerciseClues } from '../src/exercise-clues.ts'
 import { validateCurriculum } from '../src/curriculum-validation.ts'
 import { lessonPedagogyNotes } from '../src/lesson-pedagogy.ts'
@@ -127,6 +127,11 @@ test('function-word glossary entries explain their grammatical job, not translat
   }
 })
 
+test('new expanded lessons default to the standard staged teaching contract', () => {
+  assert.equal(getExpandedLessonTeachingPattern(100), 'legacy-staged')
+  assert.equal(getExpandedLessonTeachingPattern(101), 'standard-staged')
+})
+
 test('preposition and short-word explanations are introduced at first practical use', () => {
   const locate = (id) => lessons.find((lesson) => lesson.id === id)
   assert.match(lessonPedagogyNotes[3].explanation, /preposition/i)
@@ -153,7 +158,7 @@ test('the complete current curriculum passes the shared validator', () => {
 test('the validator requires authored practice clues when a lesson adopts the teacher cycle', () => {
   const alteredDefinition = {
     ...curriculumDefinition,
-    plans: curriculumDefinition.plans.map((plan) => plan.lessonId === 1 ? { ...plan, teachingPattern: 'teacher-cycle' } : plan),
+    plans: curriculumDefinition.plans.map((plan) => plan.lessonId === 1 ? { ...plan, teachingPattern: 'standard-staged' } : plan),
   }
   assert.ok(validateCurriculum(lessons, alteredDefinition).some((issue) => issue.code === 'unauthored-practice-clue'))
 })

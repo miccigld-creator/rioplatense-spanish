@@ -16,18 +16,17 @@ These standards apply to every lesson in the Buenos Aires Spanish course. Lesson
 - Do not present pan-Hispanic forms as Buenos Aires targets. A form such as `tienes`, `quieres`, `puedes`, `autobús` or `vosotros` may appear only when the lesson clearly labels it as a contrast or a deliberately incorrect recognition choice.
 - Use the Argentine letter names taught locally: `ve corta` for V, `be` or `be larga` when distinguishing B from V, `doble ve` for W, and `i griega` for Y. Label alternatives such as `uve` or `ye` as names used in other regions, not as the Buenos Aires model.
 
-## 2. Teach in small cycles
+## 2. One consistent lesson system
 
-The target pattern for new lessons is:
+Every lesson uses the same application sequence: **Learn → Words → Practice → Test**. Do not create a second teaching pattern or let new lessons bypass this flow.
 
-1. **Explain one concept:** a short explanation, not a chapter-sized lecture.
-2. **Model it:** one or more natural examples that demonstrate the new concept.
-3. **Practise immediately:** a short puzzle using the concept just taught.
-4. **Retrieve earlier learning:** reuse selected concepts from previous chapters in a new context.
-5. Repeat for the next concept.
-6. Finish with a mixed lesson test covering new and previously taught material.
+- **Learn:** present focused objectives in order. Each objective has its own situation, plain-English explanation, Spanish models and complete English sentence translations. Display the new words and phrases with their meanings at first use.
+- **Words:** teach the lesson's vocabulary sequentially. The learner attempts or reveals each card before advancing.
+- **Practice:** use the linked guided-practice and application exercises. Each exercise has a stable ID and an authored explanation.
+- **Test:** present a mixed checkpoint covering new material and previously introduced concepts, with progressive clues available where specified.
+- **Review:** completed lesson items enter the existing local spaced-review queue.
 
-Do not make the learner wait until the end of a long lesson to use the concept just explained.
+Objectives should remain small and focused even though the UI has one staged flow. The content model links an objective to its vocabulary, models and exercises so the whole lesson can be validated as one unit. Do not describe the current UI as interleaving each objective with an immediate exercise; it does not do that yet.
 
 ## 2a. Progressive exercise difficulty across A1
 
@@ -72,7 +71,7 @@ Every lesson must have at least two individually authored objectives. Objectives
 - Put punctuation inside examples where it teaches the learner how to read a sequence, a question or a list. Use a comma after an opening sequence word when it introduces a sentence (for example, `Primero, me levanto.`).
 
 
-All 100 published A1 lessons currently retain the Learn → Words → Practice → Test runtime flow. They are marked `legacy-staged` in the manifest. The `teacher-cycle` pattern remains the authoring target; converting lesson screens to interleaved explanation → guided practice segments is a separate implementation task and must not be described as already complete.
+The application has one standard lesson flow: **Learn → Words → Practice → Test**. The existing 100 published A1 lessons remain marked `legacy-staged` while they are migrated to the stricter content contract. New lesson IDs default to `standard-staged`; they cannot use a second teaching pattern or silently inherit legacy validation. Standard objectives link their new language, models, guided-practice exercises, application exercises and cumulative-review exercises by stable IDs. This is a content/validation contract; it does not claim that the current UI interleaves each objective with its exercise.
 
 ## 2c. One continuing story across the course
 
@@ -85,6 +84,11 @@ The learner follows one everyday life in Buenos Aires rather than visiting unrel
 - The objective task must belong inside the story scene. Do not introduce a hotel, clinic, showroom or unrelated tourist unless that person or place is already part of the story or the lesson explains why it appears.
 - Reuse earlier language in the story and tasks. A later lesson should feel like the next step in the same life, not a fresh textbook chapter with new strangers.
 - Keep story copy in simple English. Keep target Spanish in the examples, vocabulary and tasks, and introduce every new Spanish word before requiring it.
+- `src/course-story.ts` is the single story source: one event per lesson in curriculum order, each with a stable ID, previous-event link, registered participants and narrative.
+- Register recurring characters once and set their first-introduction sequence. The learner must be present in every story event; a character cannot appear before their introduction.
+- For new standard lessons, give the story event a registered setting. Each objective must list its participants and setting; all participants must belong to the canonical event and the setting must match.
+- Objectives may advance the same event, but they may not silently create a different scene. A new location or participant must be explicitly introduced in the story.
+- Deterministic checks can verify these references, not story causality, realism or natural dialogue. A human reviewer must still read all 100 events in sequence.
 
 ## 2d. Form scope and grammar accuracy
 
@@ -102,7 +106,7 @@ The learner follows one everyday life in Buenos Aires rather than visiting unrel
 - Keep a vocabulary headword distinct from its use in a sentence. `El estudiante` means “the student”, but `Él es estudiante` means “He is a student”. After `ser`, omit an article before a general profession or role; use an article when identifying a particular person or thing.
 
 
-## 2c. First-use grammar, function words and translation coverage
+## 2f. First-use grammar and function words
 
 - Explain a grammatical structure when the learner first needs it. Later lessons may deepen or compare it, but must not be the first place the learner is told what an already-used structure does.
 - Define technical labels in plain English at first use. For example, a preposition is “a short connecting word that shows a relationship between parts of a sentence”; an article is “a small word before a noun”; an infinitive is “the unchanged dictionary form of a verb”.
@@ -115,6 +119,20 @@ The learner follows one everyday life in Buenos Aires rather than visiting unrel
 - Compare expressions that English translates similarly when their Spanish use differs. Examples include `delante de` versus `enfrente de`, `ser de` versus `estar en`, `hay` versus `estar`, and `qué` versus `cuál`.
 - Do not introduce extra Spanish vocabulary inside a grammar explanation without an English meaning. When a new short function word becomes a learning target, include it in the lesson vocabulary or explicitly explain it in the Learn copy.
 - Use lesson-specific teaching notes to explain why the structure exists, what each component contributes, and what changes when the learner chooses a different form. Avoid generic repeated advice that could be pasted into any lesson.
+
+## 2g. Complete English meanings for every Spanish word and phrase
+
+- Maintain one translation registry with stable IDs. Preserve accents and distinguish homographs such as `el/él`, `esta/está` and `que/qué`.
+- A word and a multiword phrase are separate learning items. For example, `colectivo` and `en colectivo` each need their own contextual English meaning.
+- At first use, display the new word or phrase with its English meaning alongside the objective. Keep a full English translation beneath every Spanish model sentence.
+- When a previously taught term appears later and is not translated inline, show its English meaning in an accessible tooltip above the Spanish term. It must work with mouse hover, keyboard focus, Enter/Space and touch/click.
+- In mixed English instruction, annotate embedded Spanish with `[[term]]` markers. The markers tell the renderer which text is Spanish; they prevent English words such as “a”, “me” or “no” from being misidentified.
+- Never rely on colour highlighting alone to teach meaning. Highlighting identifies the current target; the English translation supplies its meaning.
+- Use a phrase-specific contextual gloss where literal word-by-word translations are misleading. Explain the component structure separately when it matters.
+- Do not add ad-hoc React tooltip text. Add or correct the registry entry and reference it from the lesson content.
+- A word or phrase that is not part of the vocabulary deck or conjugation tables must be added to `Lesson.translations` with its own contextual English meaning.
+
+The existing 100 lessons are not yet fully migrated to this contract. Their vocabulary-card terms seed the registry, but a vocabulary-card index cannot prove coverage of every Spanish word hidden in older story text, explanations, prompts, clues and feedback. Do not claim full-course translation coverage until the legacy migration and complete audit pass.
 
 ## 3. Cumulative learning
 

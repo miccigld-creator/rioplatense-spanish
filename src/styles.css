@@ -1546,6 +1546,135 @@ button:focus-visible, textarea:focus-visible { outline-color: rgba(126, 162, 223
   .vocab-active-heading { align-items: flex-start; }
 }
 
+/* Previously taught Spanish terms reveal their contextual English meaning. */
+.lesson-translation-trigger {
+  position: relative;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted var(--ds-accent-border);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  vertical-align: baseline;
+  cursor: help;
+}
+.lesson-translation-trigger:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+  border-radius: var(--ds-radius-sm);
+}
+.lesson-translation-popup {
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  bottom: calc(100% + var(--ds-space-2));
+  display: none;
+  width: max-content;
+  max-width: min(220px, 72vw);
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface-3);
+  color: var(--ds-text-primary);
+  box-shadow: var(--ds-shadow-raised);
+  font-size: var(--ds-text-sm);
+  font-weight: 600;
+  line-height: var(--ds-leading-normal);
+  text-align: center;
+  white-space: normal;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.lesson-translation-popup::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-top-color: var(--ds-surface-3);
+  content: '';
+  transform: translateX(-50%);
+}
+.lesson-translation-trigger:hover .lesson-translation-popup,
+.lesson-translation-trigger:focus .lesson-translation-popup,
+.lesson-translation-trigger.is-open .lesson-translation-popup {
+  display: block;
+}
+
+/* Translation hints inside selectable controls are passive: the outer
+   button remains the only interactive element. Hover/focus reveals them;
+   selected answers keep the meaning visible on touch devices. */
+.word-build-option:hover .lesson-translation-trigger.is-parent-controlled .lesson-translation-popup,
+.word-build-option:focus-visible .lesson-translation-trigger.is-parent-controlled .lesson-translation-popup,
+.word-build-selected-token:hover .lesson-translation-trigger.is-parent-controlled .lesson-translation-popup,
+.word-build-selected-token:focus-visible .lesson-translation-trigger.is-parent-controlled .lesson-translation-popup,
+.exercise-choice:hover .lesson-translation-trigger.is-parent-controlled .lesson-translation-popup,
+.exercise-choice:focus-visible .lesson-translation-trigger.is-parent-controlled .lesson-translation-popup {
+  display: block;
+}
+.word-build-selected-token .lesson-translation-popup,
+.exercise-choice.is-selected .lesson-translation-popup {
+  position: static;
+  display: inline-block;
+  width: auto;
+  max-width: none;
+  margin-left: var(--ds-space-1);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ds-text-secondary);
+  font-size: var(--ds-text-xs);
+  font-weight: 600;
+  text-align: left;
+  transform: none;
+}
+.word-build-selected-token .lesson-translation-popup::after,
+.exercise-choice.is-selected .lesson-translation-popup::after {
+  display: none;
+}
+
+.lesson-new-language {
+  display: grid;
+  gap: var(--ds-space-2);
+  margin: var(--ds-space-4) 0;
+  padding: var(--ds-space-3);
+  border: 1px solid var(--ds-border-subtle);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-2);
+}
+.lesson-new-language-title {
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-xs);
+  font-weight: 750;
+  letter-spacing: .06em;
+}
+.lesson-new-language-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: var(--ds-space-2) var(--ds-space-3);
+}
+.lesson-new-language-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ds-space-1) var(--ds-space-2);
+  min-width: 0;
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-normal);
+}
+.lesson-new-language-item strong {
+  color: var(--ds-text-primary);
+}
+.lesson-new-language-item span {
+  color: var(--ds-text-secondary);
+}
+
 /* Broad Rioplatense IPA appears directly beneath its Spanish target. */
 .lesson-term-pronunciation {
   display: grid;
