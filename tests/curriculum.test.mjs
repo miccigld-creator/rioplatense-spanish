@@ -35,6 +35,27 @@ test('every A1 lesson advances one visible story with recurring people and place
   assert.match(finalLesson.story, /Ana.*work|work.*Ana/iu)
 })
 
+test('early introduction distractors do not introduce later grammar or vocabulary', () => {
+  const byId = (id) => lessons.find((lesson) => lesson.id === id)
+  const introductions = byId(13)
+  const nameQuestions = byId(14)
+  assert.ok(introductions && nameQuestions)
+
+  const earlyChoiceText = introductions.exercises
+    .concat(introductions.testExercises)
+    .flatMap((exercise) => exercise.choices ?? [])
+    .join(' ')
+  assert.doesNotMatch(earlyChoiceText, /te llamás|se llama|nos llamamos|de dónde/iu)
+
+  const nameChoiceText = nameQuestions.exercises
+    .concat(nameQuestions.testExercises)
+    .flatMap((exercise) => exercise.choices ?? [])
+    .join(' ')
+  assert.doesNotMatch(nameChoiceText, /se llaman|de dónde|cuál|dirección/iu)
+  assert.match(nameChoiceText, /¿Cómo me llamo\?/u)
+  assert.match(nameChoiceText, /¿Cómo soy\?/u)
+})
+
 test('accepted answers use Buenos Aires voseo rather than tú conjugations', () => {
   const nonLocalPresentForms = /\b(?:tienes|quieres|puedes|eres|haces|vienes|dices|sabes|hablas|comes|vives|escribes|trabajas|estudias)\b/iu
   for (const lesson of lessons) {
