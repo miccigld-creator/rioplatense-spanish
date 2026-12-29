@@ -1,6 +1,7 @@
 import { expandedA1Lessons } from './expanded-a1-lessons.ts'
 import { standardizeVocabularyGloss } from './vocabulary-glossary.ts'
 import { getOrderedLessonIds } from './curriculum.ts'
+import { lessonPedagogyNotes } from './lesson-pedagogy.ts'
 
 export type Vocab = {
   spanish: string
@@ -1199,12 +1200,38 @@ function applyExerciseProgression(
   }
 }
 
-export const lessons: Lesson[] = lessonSources.map((lesson) => ({
-  ...lesson,
-  exercises: lesson.exercises.map((exercise) => applyExerciseProgression(lesson, exercise, 'practice')),
-  testExercises: lesson.testExercises.map((exercise) => applyExerciseProgression(lesson, exercise, 'test')),
-  vocabulary: lesson.vocabulary.map((word) => ({
-    ...word,
-    english: standardizeVocabularyGloss(word.spanish, word.english),
-  })),
-}))
+export const lessons: Lesson[] = lessonSources.map((lesson) => {
+  const objectiveCount = Math.max(lesson.objectives.length, 1)
+  const note = lessonPedagogyNotes[lesson.id]
+  const noteObjectiveIndex = note ? Math.min(note.objectiveIndex, objectiveCount - 1) : -1
+
+  // Lesson-level model sentences already carry English translations. Attach
+  // them to the objective screens so learners actually see them in Learn.
+  // Existing hand-authored objective examples take precedence.
+  const objectives = lesson.objectives.map((objective, index) => {
+    const distributedExamples = lesson.examples
+      .filter((_, exampleIndex) => exampleIndex % objectiveCount === index)
+      .map(({ spanish, english }) => ({ spanish, english }))
+    const examples = objective.examples?.length ? objective.examples : distributedExamples
+    const explanation = index === noteObjectiveIndex
+      ? [...objective.explanation, note!.explanation]
+      : objective.explanation
+
+    return {
+      ...objective,
+      explanation,
+      ...(examples.length ? { examples } : {}),
+    }
+  })
+
+  return {
+    ...lesson,
+    objectives,
+    exercises: lesson.exercises.map((exercise) => applyExerciseProgression(lesson, exercise, 'practice')),
+    testExercises: lesson.testExercises.map((exercise) => applyExerciseProgression(lesson, exercise, 'test')),
+    vocabulary: lesson.vocabulary.map((word) => ({
+      ...word,
+      english: standardizeVocabularyGloss(word.spanish, word.english),
+    })),
+  }
+})
