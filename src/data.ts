@@ -137,7 +137,7 @@ const initialLessons: Lesson[] = [
       {
         title: 'Use SER when speaking about one person',
         explanation: [
-          'The form of SER changes to match the person.',
+          'SER is a verb: a word that says what someone is, does or experiences. Its form changes to match the person.',
           'Learn these singular forms together: [[yo]] soy, [[vos]] sos, and [[él]] / [[ella]] / usted es.',
         ],
         tableRows: [0, 1, 2],
