@@ -20,7 +20,7 @@ export type CourseStoryEvent = {
   sequence: number
   previousEventId: string | null
   participantIds: string[]
-  settingId?: string
+  settingId?: CourseStorySettingId
   narrative: string
 }
 
