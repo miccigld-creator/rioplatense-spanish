@@ -127,12 +127,12 @@ test('function-word glossary entries explain their grammatical job, not translat
   }
 })
 
-test('preposition and article explanations are introduced at first practical use', () => {
+test('preposition and short-word explanations are introduced at first practical use', () => {
   const locate = (id) => lessons.find((lesson) => lesson.id === id)
   assert.match(lessonPedagogyNotes[3].explanation, /preposition/i)
   assert.match(lessonPedagogyNotes[4].explanation, /preposition/i)
   assert.match(lessonPedagogyNotes[18].explanation, /from|of|possession|material|quantity/iu)
-  assert.match(lessonPedagogyNotes[20].explanation, /article/i)
+  assert.match(lessonPedagogyNotes[20].explanation, /short words el and la mean “the” and appear immediately before a noun/iu)
   assert.match(lessonPedagogyNotes[31].explanation, /un and una mean/i)
   assert.match(lessonPedagogyNotes[33].explanation, /de \+ el contracts to del/i)
   assert.match(lessonPedagogyNotes[37].explanation, /delante de.*enfrente de/iu)
