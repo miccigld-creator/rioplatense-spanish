@@ -1211,7 +1211,7 @@ export const lessons: Lesson[] = lessonSources.map((lesson) => {
 
   // Lesson-level model sentences already carry English translations. Attach
   // them to the objective screens so learners actually see them in Learn.
-  // Existing hand-authored objective examples take precedence.
+  // Keep hand-authored objective examples, then add deduplicated lesson-level models.
   const objectives = lesson.objectives.map((objective, index) => {
     const allExamples = [
       ...lesson.examples,
