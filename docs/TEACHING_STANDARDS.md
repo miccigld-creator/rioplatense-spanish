@@ -101,6 +101,21 @@ The learner follows one everyday life in Buenos Aires rather than visiting unrel
 - Do not force “the” into English where English normally uses no article or a different construction. Examples include `el español` = “Spanish”, `el pelo` = “hair”, `el efectivo` = “cash”, `la cena` = “dinner”, and `el lunes` = “on Monday”.
 - Keep a vocabulary headword distinct from its use in a sentence. `El estudiante` means “the student”, but `Él es estudiante` means “He is a student”. After `ser`, omit an article before a general profession or role; use an article when identifying a particular person or thing.
 
+
+## 2c. First-use grammar, function words and translation coverage
+
+- Explain a grammatical structure when the learner first needs it. Later lessons may deepen or compare it, but must not be the first place the learner is told what an already-used structure does.
+- Define technical labels in plain English at first use. For example, a preposition is “a short connecting word that shows a relationship between parts of a sentence”; an article is “a small word before a noun”; an infinitive is “the unchanged dictionary form of a verb”.
+- Give short function words a role-specific explanation, not only a one-word English gloss. For example, explain that `de` marks origin in `soy de Rusia`, introduces a reference place in `delante de la casa`, and links a quantity to its product in `un kilo de tomates`.
+- When a construction has several parts, explain each part and then show the natural phrase. Do not imply that a phrase is an indivisible mystery merely because it is useful to memorize as a chunk.
+- Introduce a simple first-use explanation immediately, even when a fuller grammar module appears later. Label useful early phrases as fixed expressions only when necessary; do not postpone every explanation until the formal grammar lesson.
+- Every objective in the Learn stage must show at least one Spanish model with a complete English translation. Grammar-heavy objectives should normally show two or more contrasting examples.
+- When examples are authored at lesson level, distribute them across the objective screens so they are visible where the related explanation appears. Do not leave translated examples unused in the runtime.
+- Show both a natural English translation and a component explanation when the Spanish structure differs significantly from English, including `me llamo`, `me gusta`, `tener hambre`, and verb + infinitive combinations.
+- Compare expressions that English translates similarly when their Spanish use differs. Examples include `delante de` versus `enfrente de`, `ser de` versus `estar en`, `hay` versus `estar`, and `qué` versus `cuál`.
+- Do not introduce extra Spanish vocabulary inside a grammar explanation without an English meaning. When a new short function word becomes a learning target, include it in the lesson vocabulary or explicitly explain it in the Learn copy.
+- Use lesson-specific teaching notes to explain why the structure exists, what each component contributes, and what changes when the learner chooses a different form. Avoid generic repeated advice that could be pasted into any lesson.
+
 ## 3. Cumulative learning
 
 Learning is cumulative, not a sequence of isolated topics.
