@@ -364,3 +364,16 @@ Treat GitHub main as the sole source of truth. Read this file, AGENTS.md, README
 - Rewrote the foundation Test clues in plain English and added regression checks against those grammar labels. Added targeted tests for scenario/objective/application alignment, phrase-card coverage, and lesson-specific corrections.
 - Source-level renderer inspection confirms the situation block is placed before the explanation and uses the same highlighting renderer. The phrase-chip CSS permits wrapping. **A live browser review with screenshots has NOT been performed**: no running preview URL or browser connection was available in this session. Visual spacing, contrast, keyboard/focus behavior, mobile breakpoints and real rendered vocabulary/feedback states still require browser QA.
 - The latest GitHub source was fetched back after writes. The local `npm.cmd run check`, TypeScript build, production build and deployment have **not** been executed for this revision. No passing test/build or deployment is claimed.
+
+## A1 lesson-by-lesson teaching depth pass — 2026-12-29
+
+- Added `src/lesson-pedagogy.ts` with one lesson-specific teaching explanation for each of the 100 A1 lessons. The explanations address first-use grammar, short function words, construction breakdowns, and contrasts such as `de`, `a`, `en`, `al`, `del`, `hay/estar`, `delante de/enfrente de`, `ser de/estar en`, `me gusta/me gustan`, `qué/cuál`, and reflexive structures.
+- Added 69 supplemental translated model examples across 34 grammar-heavy lessons.
+- Fixed the Learn-stage data assembly: lesson-level examples were previously stored in the lesson object but not attached to objective screens in the expanded-lesson path. Examples are now merged into the relevant objectives so the learner sees Spanish and English together.
+- Added first-use vocabulary cards for `y`, `el/la`, `en`, `me`, `al`, and `del`; expanded canonical glossary explanations for prepositions, contractions, connectors, and location phrases.
+- Added regression tests requiring all 100 lesson-specific teaching notes, translated examples in every objective, explanatory function-word glosses, and explicit first-use grammar explanations.
+- Updated `docs/TEACHING_STANDARDS.md`, `docs/CURRICULUM_SCHEMA.md`, and `docs/ARCHITECTURE.md` to make first-use explanations and visible translations mandatory.
+- GitHub commits include `82679fb` (new pedagogy source), `c7eeb93` (render examples and notes), `2750625` / `b503251` (function-word glossary), `23d4b03` / `4da7e6c` (regression tests), `73b83a2` / `5b34977` / `d2522a1` (first-use vocabulary and example distribution), and `5e5023b` (teaching standards).
+- Verification status: changed GitHub files were fetched back and statically inspected. The local `npm.cmd run check`, TypeScript build, production build, and browser QA have **not** been executed. A local `git clone` attempt could not resolve GitHub from the container, so no passing test/build claim is made.
+- Next: fetch the latest `main`, run `npm.cmd run check`, fix any failures, then inspect the Learn/Words/Practice/Test flow in the browser, especially example visibility and vocabulary first-use order.
+
