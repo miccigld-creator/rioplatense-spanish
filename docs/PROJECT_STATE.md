@@ -175,7 +175,9 @@ Current direction: the course has no overarching story or fixed fictional cast. 
 - Verification status: source and regression tests have been fetched back from GitHub and statically audited. The new local test suite, TypeScript check and production build have **not yet been run**. No passing test/build, browser QA or deployment is claimed.
 
 
-## Latest connected-story and Buenos Aires language revision — 2026-12-20
+## Historical: connected-story experiment (retired 2026-12-29) — 2026-12-20
+
+The following notes record a previous experiment that has since been removed. They describe historical commits, not current curriculum requirements or runtime behaviour.
 
 - Added an authored story beat to all 100 A1 lessons. The learner now moves through one Buenos Aires life: joining a language school, meeting Ana and Martina, finding a room, learning the neighbourhood, shopping, working and making plans with recurring characters.
 - The Learn screen renders the continuing story separately from the current objective's `YOUR TASK` block. The story and task use different visual treatments.
