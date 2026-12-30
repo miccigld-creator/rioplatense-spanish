@@ -1912,3 +1912,19 @@ button:focus-visible, textarea:focus-visible { outline-color: rgba(126, 162, 223
   }
   .lesson-teaching-section .lesson-example > span { padding-top: 0; }
 }
+
+/* The learning card and its internal content frames use the full available lesson width. */
+.lesson-stage-card.lesson-learning-card {
+  width: 100%;
+  max-width: none;
+}
+.lesson-learning-card .lesson-learning-heading,
+.lesson-learning-card .lesson-learning-heading h1,
+.lesson-learning-card .lesson-situation,
+.lesson-learning-card .lesson-new-language,
+.lesson-learning-card .lesson-teaching-section,
+.lesson-learning-card .lesson-rule-copy,
+.lesson-learning-card .lesson-conjugation {
+  max-width: none;
+  width: 100%;
+}
