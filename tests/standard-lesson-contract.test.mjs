@@ -21,12 +21,10 @@ test('future standard-staged lessons must declare the complete objective teachin
   assert.ok(codes.has('missing-application-practice'))
   assert.ok(codes.has('missing-cumulative-review'))
   assert.ok(codes.has('unmarked-spanish-term'))
-  assert.ok(codes.has('missing-story-setting'))
-  assert.ok(codes.has('missing-objective-setting'))
-  assert.ok(codes.has('missing-objective-participants'))
+  assert.ok(codes.has('missing-objective-scene'))
 })
 
-test('a standard lesson cannot add a task participant outside its story scene', () => {
+test('a standard lesson must give each objective a standalone practical situation', () => {
   const definition = {
     ...curriculumDefinition,
     plans: curriculumDefinition.plans.map((plan) =>
@@ -38,18 +36,15 @@ test('a standard lesson cannot add a task participant outside its story scene', 
       ? {
           ...lesson,
           objectives: lesson.objectives.map((objective, index) =>
-            index === 0
-              ? { ...objective, settingId: 'cafe', participantIds: ['learner', 'visitor'] }
-              : objective,
+            index === 0 ? { ...objective, scenario: '   ' } : objective,
           ),
         }
       : lesson,
   )
   const issues = validateCurriculum(altered, definition)
-  const codes = new Set(issues.map((issue) => issue.code))
-  assert.ok(codes.has('objective-participant-outside-scene'))
-  assert.ok(codes.has('missing-story-setting'))
-  assert.ok(codes.has('objective-setting-mismatch'))
+  assert.ok(issues.some((issue) =>
+    issue.code === 'missing-objective-scene' && issue.path === 'lessons.39.objectives[0]',
+  ))
 })
 
 test('standard lessons cannot hide untranslated words in examples or marked Spanish copy', () => {
@@ -79,16 +74,14 @@ test('standard lessons cannot hide untranslated words in examples or marked Span
   assert.ok(codes.has('missing-marked-term-translation'))
 })
 
-test('new lesson authoring cannot bypass the canonical story reference', () => {
-  const altered = lessons.map((lesson) =>
-    lesson.id === 39
-      ? { ...lesson, objectives: lesson.objectives.map((objective, index) =>
-          index === 0 ? { ...objective, storyEventId: 'story-038' } : objective,
-        ) }
-      : lesson,
-  )
-  const issues = validateCurriculum(altered)
-  assert.ok(issues.some((issue) =>
-    issue.code === 'objective-story-reference' && issue.path === 'lessons.39.objectives[0]',
+test('published lesson objects have no course-story metadata', () => {
+  assert.ok(lessons.every((lesson) => !Object.hasOwn(lesson, 'story')))
+  assert.ok(lessons.every((lesson) => !Object.hasOwn(lesson, 'storyEventId')))
+  assert.ok(lessons.every((lesson) =>
+    lesson.objectives.every((objective) =>
+      !Object.hasOwn(objective, 'storyEventId')
+      && !Object.hasOwn(objective, 'participantIds')
+      && !Object.hasOwn(objective, 'settingId'),
+    ),
   ))
 })
