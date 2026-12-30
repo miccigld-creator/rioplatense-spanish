@@ -9,7 +9,6 @@ The typed contracts and current manifest live in `src/curriculum.ts`. Existing l
 - `curriculum.ts` owns course structure and pedagogical relationships.
 - `exercise-clues.ts` owns question-specific progressive clue content.
 - `curriculum-validation.ts` checks that these sources agree.
-- `course-story.ts` is the one authoritative 100-event timeline, with a stable event ID, curriculum sequence, previous-event link, recurring-character registry and future setting registry.
 - `translation-registry.ts` builds accent-preserving word and phrase translation entries from vocabulary cards, conjugation tables and explicit lesson-authored translations, then provides the renderer's contextual translation matching.
 - `lesson-pedagogy.ts` owns the authored first-use grammar explanations and additional translated model examples for all 100 A1 lessons. `data.ts` attaches these notes and examples to the relevant Learn objectives.
 
@@ -37,19 +36,17 @@ Exercise modes are `recognize`, `recall`, `build` and `apply`:
 The exercise mode is assigned according to the lesson's position in `getOrderedLessonIds()`, not its numeric ID. Sequence 1–60 uses guided construction for contextual production; 61–80 retains guided construction in practice and introduces independent test answers; 81–100 requires independent short production in both practice and tests. Early recall is limited to a word or short phrase. Do not frame a Spanish production task as translating from English at any level; independent production must be prompted by a short, meaningful situation. Spaced-review records must retain an exercise's mode and word bank so review does not remove the scaffolding the learner had during the original lesson.
 
 
-## Canonical story and scene requirements
+## Standalone objective situations
 
-`src/course-story.ts` is the only source of learner-facing story beats. It contains one event for every published lesson in `getOrderedLessonIds()` order. Each event has a stable ID, sequence number, previous-event ID, narrative text and registered participant IDs.
+Each objective has one self-contained practical situation. Situations are local to the objective; they do not form a continuing plot across lessons.
 
-- Lesson records and objectives reference the event ID; they do not author duplicate story strings.
-- The learner is a participant in every event. Recurring characters are registered once and have a defined first-introduction sequence.
-- The validator rejects missing/duplicate event IDs, broken previous-event links, incorrect sequence order, unregistered characters and a named character appearing before their declared introduction.
-- The story event owns the setting. New `standard-staged` lessons must choose a registered setting ID.
-- Every `standard-staged` objective declares its setting and participant IDs. The setting must match the event, and every task participant must be present in that event. An objective cannot add a visitor, customer or stranger who is absent from its story scene.
-- The objective scenario describes the action the learner performs in that event. It must not start a parallel scene.
-- Story narrative remains simple English. Any Spanish used in the story is subject to the same translation rules as other mixed-language copy.
+- State only the context needed to understand the immediate speaking or writing task.
+- Use a clear role when another person matters (for example, a cashier, friend, receptionist or colleague). A recurring fictional cast is not required.
+- Do not rely on events, relationships, locations or decisions from earlier lessons.
+- Do not introduce unnecessary characters or background details. The situation must make the required speaker, listener and information clear.
+- Keep the situation separate from the grammar explanation. The explanation teaches the language; the situation tells the learner why and where to use it.
+- The validator requires a non-empty standalone situation for every objective in a new `standard-staged` lesson.
 
-The validator proves references and ordering, not plot quality. A human reviewer must still read the timeline in sequence and verify cause, time, relationships and natural continuity.
 ## Lesson objective requirements
 
 - Every lesson must contain at least two objectives.
@@ -91,7 +88,7 @@ The translation registry uses stable IDs and preserves Spanish accents and homog
 - In mixed English instruction, Spanish words/phrases are explicitly wrapped in `[[double brackets]]` so their language identity and tooltip are unambiguous. Do not mark ordinary English words that happen to look like Spanish (`a`, `me`, `no`).
 - The registry is the source of translations. Do not write one-off tooltip text in React components.
 
-Current legacy content still needs a full first-use and marker migration. The runtime registry can derive entries from existing vocabulary cards, but that does not prove every Spanish token in every story, explanation, task, clue or feedback message has a complete contextual translation. New `standard-staged` content is held to the strict authoring gate below.
+Current legacy content still needs a full first-use and marker migration. The runtime registry can derive entries from existing vocabulary cards, but that does not prove every Spanish token in any explanation, task, clue or feedback message has a complete contextual translation. New `standard-staged` content is held to the strict authoring gate below.
 
 ## Standard lesson authoring contract
 
@@ -100,13 +97,13 @@ All new lessons must use the existing staged application flow: **Learn → Words
 The current published lessons are grandfathered as `legacy-staged` while they are migrated. New lesson IDs beyond the published set default to `standard-staged`. Every objective in a standard lesson must declare:
 
 - A stable `objectiveId`.
-- Its canonical `storyEventId`, `settingId`, and `participantIds`.
+- Its own self-contained practical `scenario`.
 - One or more `newLanguageIds` that resolve to translation-registry entries introduced in this lesson.
 - At least two non-empty explanation paragraphs and at least one Spanish model with a complete English sentence translation.
 - Linked `guidedPracticeExerciseIds`, `applicationExerciseIds`, and `cumulativeReviewExerciseIds`; each ID must resolve to the correct exercise and mode.
 - Any Spanish embedded in English explanations, scenarios, prompts, clues, examples or feedback must be marked so the renderer can translate it.
 
-The validator rejects missing fields, duplicate IDs, unknown translation IDs, concepts introduced in the wrong lesson, exercises that do not exist, wrong exercise modes, participants outside the scene, setting mismatches, unmarked previously taught Spanish terms and Spanish-only words without individual translation entries. It scans model sentences, conjugation-table forms, vocabulary, practice/test answers, recognition choices, word banks and marked Spanish embedded in English teaching copy. The app renderer reads the same registry; it must not guess translations from English text.
+The validator rejects missing fields, duplicate IDs, unknown translation IDs, concepts introduced in the wrong lesson, exercises that do not exist, wrong exercise modes, unmarked previously taught Spanish terms and Spanish-only words without individual translation entries. It scans model sentences, conjugation-table forms, vocabulary, practice/test answers, recognition choices, word banks and marked Spanish embedded in English teaching copy. The app renderer reads the same registry; it must not guess translations from English text.
 
 ## Clue schema
 
