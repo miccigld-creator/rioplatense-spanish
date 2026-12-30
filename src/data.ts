@@ -1245,8 +1245,6 @@ export const lessons: Lesson[] = lessonSources.map((lesson) => {
   const orderedExamples = examplePool.map((example, exampleIndex) => ({
     example,
     exampleIndex,
-    bestObjective: exampleScores[exampleIndex].reduce((best, score, index, scores) =>
-      score > scores[best] ? index : best, 0),
     bestScore: Math.max(...exampleScores[exampleIndex]),
   })).sort((a, b) => b.bestScore - a.bestScore)
   const unassignedObjectives = new Set(availableObjectives)
