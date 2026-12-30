@@ -546,8 +546,8 @@ export const markVisiblePronouns = (value: string): string =>
 
 const objectiveScenarios: Record<number, [string, string]> = {
   16: [
-    "You are at the language school's front desk. the receptionist asks how to write your surname for the class list.",
-    "At the language school's front desk, the receptionist has written one S in Massa. Tell her that the surname has two S letters side by side.",
+    "You are registering for a Spanish class. The receptionist asks how to write your surname.",
+    "The receptionist has written one S in Massa. Correct the spelling by specifying double S.",
   ],
   12: [
     "You enter a Buenos Aires café in the morning. The person behind the counter is waiting for your greeting.",
