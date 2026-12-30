@@ -73,11 +73,11 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     {
       title: "Ask how a surname is spelled",
       explanation: [
-        "At a language-school registration desk, the receptionist asks: ¿Cómo [[se escribe]] el apellido? This means “How do you spell the surname?”",
+        "At a language school registration desk, the receptionist asks: ¿Cómo [[se escribe]] el apellido? This means “How do you spell the surname?”",
         "Answer with [[se escribe]] (“It is spelled...”). Then say the letters in order. Use the same phrase for a first name or a surname.",
       ],
       examples: [
-        ["Receptionist: ¿Cómo se escribe tu apellido?", "Receptionist: How is your surname spelled?"],
+        ["Receptionist: ¿Cómo se escribe el apellido?", "Receptionist: How is the surname spelled?"],
         ["Se escribe el apellido Massa: M-A-S-S-A.", "The surname Massa is spelled M-A-S-S-A."],
       ],
     },
@@ -546,7 +546,7 @@ export const markVisiblePronouns = (value: string): string =>
 
 const objectiveScenarios: Record<number, [string, string]> = {
   16: [
-    "You are registering for a Spanish class. The receptionist asks how to write your surname.",
+    "You are registering at a language school. The receptionist asks how to write your surname.",
     "The receptionist has written one S in Massa. Correct the spelling by specifying double S.",
   ],
   12: [
