@@ -565,12 +565,10 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
             <p className="lesson-learning-subtitle">{renderLessonCopy(lesson.subtitle, lesson, objectiveTargetTerms, false, true)}</p>
           </header>
 
-          {objective.scenario && (
-            <section className="lesson-situation" aria-label="Practical situation">
-              <div className="lesson-section-label">THE SITUATION</div>
-              <p>{renderLessonCopy(objective.scenario, lesson, objectiveTargetTerms, false, true)}</p>
-            </section>
-          )}
+          <section className="lesson-situation" aria-label={objective.scenario ? 'Practical situation' : 'Lesson focus'}>
+            <div className="lesson-section-label">{objective.scenario ? 'THE SITUATION' : 'LESSON FOCUS'}</div>
+            <p>{renderLessonCopy(objective.scenario ?? lesson.intro, lesson, objectiveTargetTerms, false, true)}</p>
+          </section>
 
           {newLanguageEntries.length > 0 && (
             <section className="lesson-new-language" aria-label="New words and phrases">
