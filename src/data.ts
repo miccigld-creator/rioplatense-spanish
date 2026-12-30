@@ -1215,34 +1215,19 @@ export const lessons: Lesson[] = lessonSources.map((lesson) => {
     ))
 
   const objectives = lesson.objectives.map((objective, index) => {
-    // Objective examples belong to the exact teaching point. Keep the
-    // lesson's broader model sentences separate to protect concept-scoped
-    // highlighting and avoid repeating conjugation tables.
-    const objectiveSupplementalExamples = lesson.table ? [] : supplementalExamples
-    const referenceSourceExamples: { spanish: string; english: string; note?: string }[] = [
-      ...lesson.examples,
-      ...(lesson.table ? supplementalExamples : []),
-    ]
-    const examples = [
-      ...(objective.examples ?? []),
-      ...objectiveSupplementalExamples.filter((_, exampleIndex) => exampleIndex % objectiveCount === index)
-        .filter((example) => !(objective.examples ?? []).some((existing) =>
-          comparableExampleText(existing.spanish) === comparableExampleText(example.spanish),
-        ))
-        .map((example) => ({
-          ...example,
-          spanish: markVisiblePronouns(example.spanish),
-          english: markVisiblePronouns(example.english),
-        })),
-    ]
-    const referenceExamples = referenceSourceExamples
-      .filter((_, exampleIndex) => exampleIndex % objectiveCount === index)
-      .map((example) => ({
-        ...example,
-        spanish: markVisiblePronouns(example.spanish),
-        english: markVisiblePronouns(example.english),
-        ...(example.note ? { note: markVisiblePronouns(example.note) } : {}),
-      }))
+    // Objective examples stay attached only to the teaching point that authored them.
+    // General lesson examples are shown once, after the final objective, rather than
+    // being distributed by array position across unrelated teaching points.
+    const isFinalObjective = index === objectiveCount - 1
+    const referenceSourceExamples = isFinalObjective
+      ? [...lesson.examples, ...supplementalExamples]
+      : []
+    const referenceExamples = referenceSourceExamples.map((example) => ({
+      ...example,
+      spanish: markVisiblePronouns(example.spanish),
+      english: markVisiblePronouns(example.english),
+      ...(example.note ? { note: markVisiblePronouns(example.note) } : {}),
+    }))
     const explanation = index === noteObjectiveIndex
       ? [...objective.explanation, markVisiblePronouns(note!.explanation)]
       : objective.explanation
@@ -1250,7 +1235,13 @@ export const lessons: Lesson[] = lessonSources.map((lesson) => {
     return {
       ...objective,
       explanation,
-      ...(examples.length ? { examples } : {}),
+      ...(objective.examples?.length ? {
+        examples: objective.examples.map((example) => ({
+          ...example,
+          spanish: markVisiblePronouns(example.spanish),
+          english: markVisiblePronouns(example.english),
+        })),
+      } : {}),
       ...(referenceExamples.length ? { referenceExamples } : {}),
     }
   })
