@@ -13,7 +13,6 @@ The MVP is a client-side React single-page application built with Vite and TypeS
 - `src/answer-check.ts` — deterministic normalization and exact matching against authored acceptable answers.
 - `src/vocabulary-glossary.ts` — accent-preserving Spanish term keys and canonical English glosses shared across lesson vocabulary records.
 - `src/lesson-pedagogy.ts` — lesson-specific first-use grammar explanations and supplemental translated model examples for the A1 course.
-- `src/course-story.ts` — the single ordered story timeline, registered recurring characters, participant references and settings.
 - `src/translation-registry.ts` — stable word/phrase translation IDs, contextual English meanings, first-use sequence and renderer matching.
 - `src/storage.ts` — IndexedDB persistence with localStorage fallback, per-objective lesson checkpoints, and spaced-review items.
 - `src/review.ts` — deterministic review scheduling and interval progression.
@@ -80,20 +79,19 @@ The recovery mirror in localStorage uses the same `progress` key and is written 
 - Layout changes must preserve focus visibility, touch target sizes, reduced-motion preferences, and readable foreground/background contrast.
 
 
-## Curriculum architecture, story and validation
+## Curriculum architecture and validation
 
 - `src/curriculum.ts` defines the CEFR levels, chapters, units, concept inventory, lesson outcomes, prerequisites, introduced concepts and deliberate cumulative reuse.
-- `src/course-story.ts` owns the single 100-event A1 timeline. Lesson and objective records reference canonical story event IDs; objectives cannot create participants or settings outside that scene.
 - `src/translation-registry.ts` owns stable contextual English meanings for vocabulary cards, conjugated table forms and `Lesson.translations` entries. The same registry supplies first-use language panels, later-appearance tooltips and token-level validation.
 - `src/data.ts` and `src/expanded-a1-lessons.ts` hold lesson bodies and stable exercise IDs.
 - `src/exercise-clues.ts` provides progressive test clues and practice clue scaffolds. Clues reveal one at a time; the full answer is never shown as a clue.
-- `src/curriculum-validation.ts` validates hierarchy placement, concept ordering, cumulative reuse, explicit story participant links, cast introductions, objective scene references, translation IDs, Spanish token translation coverage, new-lesson teaching contracts, stable exercise IDs and clue coverage across the full curriculum.
+- `src/curriculum-validation.ts` validates hierarchy placement, concept ordering, cumulative reuse, standalone objective situations, translation IDs, Spanish token translation coverage, new-lesson teaching contracts, stable exercise IDs and clue coverage across the full curriculum.
 - `src/CourseOutline.tsx` displays levels, collapsible chapters, collapsible units and the selected unit's lessons. It never expands the entire lesson catalogue at once.
 - Progress records both clue-assisted attempts and clue-assisted correct answers. The progress screen reports unaided accuracy separately from overall accuracy.
 
 The application has one lesson flow: Learn → Words → Practice → Test. All 100 existing lessons are currently marked `legacy-staged` while their content is migrated. New lesson IDs default to `standard-staged` and must satisfy the stricter objective-level contract. The contract links models and exercises but does not claim the UI currently interleaves an exercise immediately after every objective. Chapter examinations and concept-driven remediation remain future capabilities.
 
-Validation is deterministic and offline. It can prove IDs, links, ordering, declared translations and structural completeness. It cannot prove that a story is causally coherent, a translation is the right meaning in context, a Spanish phrase is natural, or a lesson is understandable to a beginner. Those require human editorial review.
+Validation is deterministic and offline. It can prove IDs, links, ordering, declared translations and structural completeness. It cannot prove that an objective situation is realistic or clear, a translation is right in context, a Spanish phrase is natural, or a lesson is understandable to a beginner. Those require human editorial review.
 ## Phonetic transcription conventions
 
 - The engine stores curated lexical forms and spelling-to-sound output as a phoneme-level base, then applies predictable phonetic rules before display.
