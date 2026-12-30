@@ -1206,24 +1206,63 @@ function applyExerciseProgression(
 }
 
 export const lessons: Lesson[] = lessonSources.map((lesson) => {
-  const objectiveCount = Math.max(lesson.objectives.length, 1)
   const note = lessonPedagogyNotes[lesson.id]
+  const objectiveCount = Math.max(lesson.objectives.length, 1)
   const noteObjectiveIndex = note ? Math.min(note.objectiveIndex, objectiveCount - 1) : -1
   const supplementalExamples = (lessonSupplementalExamples[lesson.id] ?? [])
     .filter((example) => !lesson.examples.some((existing) =>
       comparableExampleText(existing.spanish) === comparableExampleText(example.spanish),
     ))
 
+  // Keep lesson-wide examples as reference material, but attach each one to the
+  // objective whose wording is most relevant. This avoids arbitrary index cycling.
+  const words = (value: string) => value.toLocaleLowerCase('en').match(/[a-zÀ-ÿ]+/gu) ?? []
+  const stopWords = new Set(['the', 'and', 'for', 'with', 'when', 'what', 'which', 'that', 'this', 'from', 'your', 'you', 'one', 'use', 'are', 'who', 'how', 'into', 'their', 'them', 'about'])
+  const objectiveText = lesson.objectives.map((objective) =>
+    words([objective.title, objective.scenario ?? '', ...objective.explanation].join(' '))
+      .filter((word) => word.length > 2 && !stopWords.has(word)),
+  )
+  const examplePool: { spanish: string; english: string; note?: string }[] = [
+    ...lesson.examples,
+    ...supplementalExamples,
+  ]
+  const exampleScores = examplePool.map((example) => {
+    const exampleWords = new Set(words(example.english + ' ' + (example.note ?? '')).filter((word) => word.length > 2 && !stopWords.has(word)))
+    return objectiveText.map((targetWords) => targetWords.reduce((score, word) => score + (exampleWords.has(word) ? 1 : 0), 0))
+  })
+  const assignedExamples = lesson.objectives.map(() => [] as typeof examplePool)
+  const objectiveHasOwnExamples = lesson.objectives.map((objective) => Boolean(objective.examples?.length))
+  const availableObjectives = lesson.objectives.map((_, index) => index).filter((index) => !objectiveHasOwnExamples[index])
+  const orderedExamples = examplePool.map((example, exampleIndex) => ({
+    example,
+    exampleIndex,
+    bestObjective: exampleScores[exampleIndex].reduce((best, score, index, scores) =>
+      score > scores[best] ? index : best, 0),
+    bestScore: Math.max(...exampleScores[exampleIndex]),
+  })).sort((a, b) => b.bestScore - a.bestScore)
+  const unassignedObjectives = new Set(availableObjectives)
+  for (const item of orderedExamples) {
+    if (!unassignedObjectives.size) break
+    const ranked = [...unassignedObjectives].sort((a, b) =>
+      exampleScores[item.exampleIndex][b] - exampleScores[item.exampleIndex][a],
+    )
+    const target = ranked[0]
+    if (target !== undefined && exampleScores[item.exampleIndex][target] > 0) {
+      assignedExamples[target].push(item.example)
+      unassignedObjectives.delete(target)
+    }
+  }
+  // Sparse legacy lessons may have fewer general examples than objectives.
+  // Reuse a lesson-level reference only as a last resort; never fabricate a translation.
+  for (const index of unassignedObjectives) {
+    const best = orderedExamples
+      .map((item) => ({ ...item, score: exampleScores[item.exampleIndex][index] }))
+      .sort((a, b) => b.score - a.score)[0]
+    if (best) assignedExamples[index].push(best.example)
+  }
+
   const objectives = lesson.objectives.map((objective, index) => {
-    // Objective examples stay attached only to the teaching point that authored them.
-    // General lesson examples are shown once, after the final objective, rather than
-    // being distributed by array position across unrelated teaching points.
-    const isFinalObjective = index === objectiveCount - 1
-    const referenceSourceExamples = isFinalObjective
-      ? [...lesson.examples, ...supplementalExamples]
-      : []
-    const referenceExamples = referenceSourceExamples.map((example) => ({
-      ...example,
+    const referenceExamples = assignedExamples[index].map((example) => ({
       spanish: markVisiblePronouns(example.spanish),
       english: markVisiblePronouns(example.english),
       ...(example.note ? { note: markVisiblePronouns(example.note) } : {}),
