@@ -73,9 +73,11 @@ test('standard lessons cannot hide untranslated words in examples or marked Span
   assert.ok(codes.has('missing-marked-term-translation'))
 })
 
-test('published lesson objects have no course-story metadata', () => {
-  assert.ok(lessons.every((lesson) => !Object.hasOwn(lesson, 'story')))
-  assert.ok(lessons.every((lesson) => !Object.hasOwn(lesson, 'storyEventId')))
+test('published lessons have no course-wide narrative metadata', () => {
+  assert.ok(lessons.every((lesson) =>
+    !Object.hasOwn(lesson, 'story')
+    && !Object.hasOwn(lesson, 'storyEventId'),
+  ))
   assert.ok(lessons.every((lesson) =>
     lesson.objectives.every((objective) =>
       !Object.hasOwn(objective, 'storyEventId')
