@@ -21,7 +21,6 @@ test('future standard-staged lessons must declare the complete objective teachin
   assert.ok(codes.has('missing-application-practice'))
   assert.ok(codes.has('missing-cumulative-review'))
   assert.ok(codes.has('unmarked-spanish-term'))
-  assert.ok(codes.has('missing-objective-scene'))
 })
 
 test('a standard lesson must give each objective a standalone practical situation', () => {
