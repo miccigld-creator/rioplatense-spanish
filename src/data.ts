@@ -1218,10 +1218,19 @@ export const lessons: Lesson[] = lessonSources.map((lesson) => {
   // objective whose wording is most relevant. This avoids arbitrary index cycling.
   const words = (value: string) => value.toLocaleLowerCase('en').match(/[a-zÀ-ÿ]+/gu) ?? []
   const stopWords = new Set(['the', 'and', 'for', 'with', 'when', 'what', 'which', 'that', 'this', 'from', 'your', 'you', 'one', 'use', 'are', 'who', 'how', 'into', 'their', 'them', 'about'])
-  const objectiveText = lesson.objectives.map((objective) =>
-    words([objective.title, objective.scenario ?? '', ...objective.explanation].join(' '))
-      .filter((word) => word.length > 2 && !stopWords.has(word)),
-  )
+  const conceptSynonyms: Record<string, string[]> = {
+    group: ['people', 'all', 'plural', 'together', 'ustedes', 'we', 'they'],
+    person: ['someone', 'somebody', 'he', 'she', 'you', 'i'],
+    yourself: ['i', 'me', 'myself'],
+    another: ['someone', 'somebody', 'he', 'she'],
+    formal: ['respectful', 'usted'],
+    informal: ['vos', 'friend', 'casual'],
+  }
+  const objectiveText = lesson.objectives.map((objective) => {
+    const baseWords = words([objective.title, objective.scenario ?? '', ...objective.explanation].join(' '))
+      .filter((word) => word.length > 2 && !stopWords.has(word))
+    return [...new Set([...baseWords, ...baseWords.flatMap((word) => conceptSynonyms[word] ?? [])])]
+  })
   const examplePool: { spanish: string; english: string; note?: string }[] = [
     ...lesson.examples,
     ...supplementalExamples,
