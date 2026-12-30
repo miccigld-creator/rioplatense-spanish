@@ -1928,3 +1928,47 @@ button:focus-visible, textarea:focus-visible { outline-color: rgba(126, 162, 223
   max-width: none;
   width: 100%;
 }
+
+/* Every lesson exposes its complete new vocabulary with meaning and pronunciation. */
+.lesson-glossary-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0 24px;
+  margin: 0;
+}
+.lesson-glossary-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(110px, 0.85fr);
+  align-items: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--ds-border-subtle);
+}
+.lesson-glossary-term {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.lesson-glossary-term strong {
+  color: var(--ds-text-primary);
+  overflow-wrap: anywhere;
+}
+.lesson-glossary-term .pronunciation-ipa {
+  color: var(--ds-text-muted);
+}
+.lesson-glossary-item dd {
+  margin: 0;
+  color: var(--ds-text-secondary);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-normal);
+}
+@media (max-width: 640px) {
+  .lesson-glossary-list {
+    grid-template-columns: 1fr;
+  }
+  .lesson-glossary-item {
+    grid-template-columns: minmax(0, 1fr) minmax(105px, 0.85fr);
+    gap: 10px;
+  }
+}
