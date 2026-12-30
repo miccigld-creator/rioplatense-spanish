@@ -35,7 +35,7 @@ Difficulty must follow the learner-facing course order, not numeric lesson IDs. 
 - **Early A1 (course sequence 1–20):** begin with recognition, choosing a single word, and recalling one word or a short phrase. Use a small word bank to build short expressions. Do not ask learners to translate or independently write complete English sentences in Spanish.
 - **Guided construction (sequence 21–60):** continue building contextual answers from a small bank of words or natural word chunks. Both practice and mixed tests use this support for sentence-level tasks. Keep banks focused: normally 3–8 options, with every correct word available and a small number of plausible distractors drawn from current or earlier material.
 - **Consolidation (sequence 61–80):** keep guided word-bank construction in practice, but begin requiring short independent answers in mixed tests. The independent task must use vocabulary and patterns already taught.
-- **Independent A1 production (sequence 81–100):** practise and test short independent answers in familiar contexts. Reuse the same Buenos Aires vocabulary, voseo and story; do not turn the task into an unrelated long translation exercise.
+- **Independent A1 production (sequence 81–100):** practise and test short independent answers in familiar contexts. Use familiar Buenos Aires vocabulary and voseo in short, realistic situations; do not turn the task into an unrelated long translation exercise.
 - Every phase keeps a mix of recognition, short recall and contextual production. Multiple-choice recognition alone is insufficient; learners must progressively retrieve and arrange words themselves.
 - Generated recall questions ask for one vocabulary item or a short phrase, never a full example sentence. A full-sentence translation prompt is not an acceptable substitute for a lesson-specific communicative task.
 - The English instruction may describe a situation, but it must be short and direct. The amount of Spanish the learner must produce must match what has already been taught.
@@ -73,22 +73,17 @@ Every lesson must have at least two individually authored objectives. Objectives
 
 The application has one standard lesson flow: **Learn → Words → Practice → Test**. The existing 100 published A1 lessons remain marked `legacy-staged` while they are migrated to the stricter content contract. New lesson IDs default to `standard-staged`; they cannot use a second teaching pattern or silently inherit legacy validation. Standard objectives link their new language, models, guided-practice exercises, application exercises and cumulative-review exercises by stable IDs. This is a content/validation contract; it does not claim that the current UI interleaves each objective with its exercise.
 
-## 2c. One continuing story across the course
+## 2c. Standalone practical situations
 
-The learner follows one everyday life in Buenos Aires rather than visiting unrelated textbook scenes.
+Every objective uses a brief, self-contained situation that explains the immediate communication task. The course does not have a continuing plot or fixed fictional cast.
 
-- Every published lesson has a short, visible story beat. The story follows the learner from a first day at a language school through meeting classmates, finding a home, using local services, shopping, working and making plans.
-- Reuse a small cast consistently. Keep names, relationships, locations and objects stable unless the story explicitly explains a change.
-- A new lesson must move the story forward: a person arrives, a new need appears, a decision is made, or an earlier problem is resolved. Do not use a generic scene that could be copied into any lesson.
-- Show the continuing story separately from the immediate objective task. The story explains what is happening in the learner's life; the task says what the learner must say or do in that moment.
-- The objective task must belong inside the story scene. Do not introduce a hotel, clinic, showroom or unrelated tourist unless that person or place is already part of the story or the lesson explains why it appears.
-- Reuse earlier language in the story and tasks. A later lesson should feel like the next step in the same life, not a fresh textbook chapter with new strangers.
-- Keep story copy in simple English. Keep target Spanish in the examples, vocabulary and tasks, and introduce every new Spanish word before requiring it.
-- `src/course-story.ts` is the single story source: one event per lesson in curriculum order, each with a stable ID, previous-event link, registered participants and narrative.
-- Register recurring characters once and set their first-introduction sequence. The learner must be present in every story event; a character cannot appear before their introduction.
-- For new standard lessons, give the story event a registered setting. Each objective must list its participants and setting; all participants must belong to the canonical event and the setting must match.
-- Objectives may advance the same event, but they may not silently create a different scene. A new location or participant must be explicitly introduced in the story.
-- Deterministic checks can verify these references, not story causality, realism or natural dialogue. A human reviewer must still read all 100 events in sequence.
+- Make the context understandable without reading earlier lessons.
+- Use everyday roles such as a friend, cashier, receptionist, neighbour or colleague when another speaker matters.
+- Name the required speaker and listener clearly. Do not leave the learner guessing whose perspective, gender or information is required.
+- Include only details that affect the language choice or the answer. Remove decorative plot details.
+- Do not force the same characters, locations or relationships into unrelated grammar topics.
+- Keep the situation separate from the explanation. The situation supplies the context; the explanation teaches the form and why it is used.
+- A later lesson may use a similar real-world context, but it must still stand on its own.
 
 ## 2d. Form scope and grammar accuracy
 
@@ -132,7 +127,7 @@ The learner follows one everyday life in Buenos Aires rather than visiting unrel
 - Do not add ad-hoc React tooltip text. Add or correct the registry entry and reference it from the lesson content.
 - A word or phrase that is not part of the vocabulary deck or conjugation tables must be added to `Lesson.translations` with its own contextual English meaning.
 
-The existing 100 lessons are not yet fully migrated to this contract. Their vocabulary-card terms seed the registry, but a vocabulary-card index cannot prove coverage of every Spanish word hidden in older story text, explanations, prompts, clues and feedback. Do not claim full-course translation coverage until the legacy migration and complete audit pass.
+The existing 100 lessons are not yet fully migrated to this contract. Their vocabulary-card terms seed the registry, but a vocabulary-card index cannot prove coverage of every Spanish word hidden in older explanations, prompts, clues and feedback. Do not claim full-course translation coverage until the legacy migration and complete audit pass.
 
 ## 3. Cumulative learning
 
