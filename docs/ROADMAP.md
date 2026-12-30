@@ -44,11 +44,9 @@ This roadmap is intentionally staged. Do not start AI, accounts, or backend work
 - [x] Define global standards for objectives, translated models, guided practice, cumulative retrieval, clues and assessment.
 - [x] Add stable IDs to the existing practice and test questions.
 - [x] Add a whole-curriculum validator and regression tests for hierarchy, sequencing, reuse and clue coverage.
-- [x] Consolidate all 100 story beats into one canonical ordered timeline with previous-event links and a recurring-character registry.
-- [x] Bind lesson and objective records to canonical story event IDs.
+- [x] Remove the course-wide narrative and recurring-character requirements; retain self-contained practical situations for each objective.
 - [x] Add a cumulative word/phrase translation registry and accessible inline translation popovers.
 - [x] Define a strict objective-level content contract for new lessons and reject missing or dangling references.
-- [x] Enforce that new objective participants and settings belong to the canonical story scene.
 - [ ] Migrate all 100 published lessons to the standard content contract and audit every Spanish token for contextual English meaning.
 - [ ] Run `npm.cmd run check` on the working branch and complete desktop/tablet/mobile tooltip QA.
 - [x] Replace flat lesson navigation with collapsible level/chapter/unit navigation.
