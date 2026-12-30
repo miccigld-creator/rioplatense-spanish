@@ -48,7 +48,6 @@ export type LessonTranslation = {
 export type Lesson = {
   id: number
   translations?: LessonTranslation[]
-  storyEventId?: string
   title: string
   subtitle: string
   category: string
