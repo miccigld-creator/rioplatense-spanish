@@ -1,5 +1,4 @@
 import type { Lesson, Exercise, ExerciseMode, Vocab } from './data'
-import { getCourseStoryEvent } from './course-story.ts'
 
 type PracticeDraft = {
   mode: ExerciseMode
@@ -998,8 +997,6 @@ const applicationScenarios: Record<number, string> = {
 
 
 function buildLesson(draft: Draft): Lesson {
-  const storyEvent = getCourseStoryEvent(draft.id)
-  const story = storyEvent.narrative
   const prefix = 'l' + String(draft.id).padStart(2, '0')
 
   const exercise = (phase: 'practice' | 'test', item: PracticeDraft | TestDraft, index: number): Exercise => ({
@@ -1051,8 +1048,6 @@ function buildLesson(draft: Draft): Lesson {
 
   return {
     id: draft.id,
-    story,
-    storyEventId: storyEvent.id,
     title: markVisiblePronouns(draft.title),
     subtitle: markVisiblePronouns(draft.subtitle),
     category: draft.unitId,
@@ -1061,7 +1056,6 @@ function buildLesson(draft: Draft): Lesson {
     objectives: objectiveDrafts.map((objective, index) => ({
       title: markVisiblePronouns(objective.title),
       scenario: objectiveScenarios[draft.id]?.[index],
-      storyEventId: storyEvent.id,
       explanation: objective.explanation.map(markVisiblePronouns),
       ...(objective.examples ? {
         examples: objective.examples.map(([spanish, english]) => ({
