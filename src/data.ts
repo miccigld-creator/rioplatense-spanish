@@ -2,7 +2,6 @@ import { expandedA1Lessons, markVisiblePronouns } from './expanded-a1-lessons.ts
 import { standardizeVocabularyGloss } from './vocabulary-glossary.ts'
 import { getOrderedLessonIds } from './curriculum.ts'
 import { lessonPedagogyNotes, lessonSupplementalExamples } from './lesson-pedagogy.ts'
-import { getCourseStoryEvent } from './course-story.ts'
 
 export type Vocab = {
   spanish: string
@@ -18,9 +17,6 @@ export type LessonObjective = {
   objectiveId?: string
   title: string
   scenario?: string
-  storyEventId?: string
-  participantIds?: string[]
-  settingId?: string
   newLanguageIds?: string[]
   guidedPracticeExerciseIds?: string[]
   applicationExerciseIds?: string[]
@@ -52,7 +48,6 @@ export type LessonTranslation = {
 export type Lesson = {
   id: number
   translations?: LessonTranslation[]
-  story?: string
   storyEventId?: string
   title: string
   subtitle: string
@@ -1037,14 +1032,10 @@ const foundationExerciseSituations: Record<number, string> = {
 
 
 for (const lesson of initialLessons) {
-  const storyEvent = getCourseStoryEvent(lesson.id)
-  lesson.story = storyEvent.narrative
-  lesson.storyEventId = storyEvent.id
   const situations = foundationObjectiveScenarios[lesson.id] ?? [];
   lesson.objectives = lesson.objectives.map((objective, index) => ({
     ...objective,
     scenario: situations[index],
-    storyEventId: storyEvent.id,
   }));
 
   const exerciseScene = foundationExerciseSituations[lesson.id];
