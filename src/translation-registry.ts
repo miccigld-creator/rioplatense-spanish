@@ -3,7 +3,6 @@ import { lessons } from './data.ts'
 import { getLessonSequenceNumber } from './curriculum.ts'
 import { standardizeVocabularyGloss } from './vocabulary-glossary.ts'
 import { splitLessonCopy } from './lesson-highlighting.ts'
-import { courseCharacters } from './course-story.ts'
 
 export type TranslationEntry = {
   id: string
@@ -254,9 +253,10 @@ const identityTranslationTokens = new Set(
     .flatMap((entry) => entry.term.split(/\s+/u))
     .map(normalizeTerm),
 )
+// Proper names used in examples are allowed in Spanish-only copy, but they
+// are not a recurring character registry or a course narrative dependency.
 const properNameTokens = new Set(
-  courseCharacters.flatMap((character) => character.displayName.split(/\s+/u))
-    .map(normalizeTerm),
+  ['ana', 'pablo', 'paula', 'elena', 'miki', 'martín', 'massa', 'herrera'].map(normalizeTerm),
 )
 
 /**
