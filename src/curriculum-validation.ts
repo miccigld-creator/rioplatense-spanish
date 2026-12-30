@@ -117,7 +117,6 @@ export function validateCurriculum(
           add('missing-objective-scene', objectivePath, 'Every standard-staged objective needs a self-contained practical situation that makes the task clear.')
         }
         if (!objective.objectiveId?.trim()) add('missing-objective-id', objectivePath, 'Standard-staged objectives need stable IDs.')
-          if (!objective.scenario?.trim()) add('missing-objective-scene', objectivePath, 'Every standard-staged objective needs a situation inside the lesson story.')
           if (objective.explanation.length < 2 || objective.explanation.some((paragraph) => !paragraph.trim())) {
             add('incomplete-teaching-explanation', objectivePath, 'Standard-staged objectives need at least two non-empty teaching paragraphs.')
           }
@@ -207,7 +206,7 @@ export function validateCurriculum(
             lessonPath,
           )
           validateMarkedSpanishCopy(
-            [lesson.title, lesson.subtitle, lesson.story ?? '', lesson.intro, lesson.rule, lesson.takeaway].join(' '),
+            [lesson.title, lesson.subtitle, lesson.intro, lesson.rule, lesson.takeaway].join(' '),
             lessonPath,
           )
           for (const [exampleIndex, example] of lesson.examples.entries()) {
