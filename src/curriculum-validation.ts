@@ -110,73 +110,75 @@ export function validateCurriculum(
   const plans = new Map(definition.plans.map((item) => [item.lessonId, item]))
   for (const lesson of sourceLessons) {
     const lessonPath = `lessons.${lesson.id}`
+
     for (const [index, objective] of lesson.objectives.entries()) {
-      if (plans.get(lesson.id)?.teachingPattern === 'standard-staged') {
-        const objectivePath = `${lessonPath}.objectives[${index}]`
-        if (!objective.scenario?.trim()) {
-          add('missing-objective-scene', objectivePath, 'Every standard-staged objective needs a self-contained practical situation that makes the task clear.')
+      if (plans.get(lesson.id)?.teachingPattern !== 'standard-staged') continue
+
+      const objectivePath = `${lessonPath}.objectives[${index}]`
+      if (!objective.scenario?.trim()) {
+        add('missing-objective-scene', objectivePath, 'Every standard-staged objective needs a self-contained practical situation that makes the task clear.')
+      }
+      if (!objective.objectiveId?.trim()) {
+        add('missing-objective-id', objectivePath, 'Standard-staged objectives need stable IDs.')
+      }
+      if (objective.explanation.length < 2 || objective.explanation.some((paragraph) => !paragraph.trim())) {
+        add('incomplete-teaching-explanation', objectivePath, 'Standard-staged objectives need at least two non-empty teaching paragraphs.')
+      }
+      if (!objective.examples?.length || objective.examples.some((example) => !example.spanish.trim() || !example.english.trim())) {
+        add('missing-translated-model', objectivePath, 'Every standard-staged objective needs at least one Spanish model with a complete English translation.')
+      }
+
+      const languageIds = objective.newLanguageIds
+      if (!Array.isArray(languageIds)) {
+        add('missing-new-language-registry', objectivePath, 'Standard-staged objectives must explicitly reference their new word and phrase translation entries.')
+      } else {
+        if (duplicates(languageIds).length) add('duplicate-new-language-id', objectivePath, 'New language IDs must be unique within an objective.')
+        for (const translationId of languageIds) {
+          const translation = translationById.get(translationId)
+          if (!translation) add('unknown-translation-id', objectivePath, `Unknown translation entry ${translationId}.`)
+          else if (translation.lessonId !== lesson.id) add('new-language-order', objectivePath, `Translation ${translationId} was not introduced in this lesson.`)
         }
-        if (!objective.objectiveId?.trim()) add('missing-objective-id', objectivePath, 'Standard-staged objectives need stable IDs.')
-          if (objective.explanation.length < 2 || objective.explanation.some((paragraph) => !paragraph.trim())) {
-            add('incomplete-teaching-explanation', objectivePath, 'Standard-staged objectives need at least two non-empty teaching paragraphs.')
-          }
-          if (!objective.examples?.length || objective.examples.some((example) => !example.spanish.trim() || !example.english.trim())) {
-            add('missing-translated-model', objectivePath, 'Every standard-staged objective needs at least one Spanish model with a complete English translation.')
-          }
+      }
 
-          const languageIds = objective.newLanguageIds
-          if (!Array.isArray(languageIds)) {
-            add('missing-new-language-registry', objectivePath, 'Standard-staged objectives must explicitly reference their new word and phrase translation entries.')
-          } else {
-            if (duplicates(languageIds).length) add('duplicate-new-language-id', objectivePath, 'New language IDs must be unique within an objective.')
-            for (const translationId of languageIds) {
-              const translation = translationById.get(translationId)
-              if (!translation) add('unknown-translation-id', objectivePath, `Unknown translation entry ${translationId}.`)
-              else if (translation.lessonId !== lesson.id) add('new-language-order', objectivePath, `Translation ${translationId} was not introduced in this lesson.`)
-            }
-          }
-
-          const guidedIds = objective.guidedPracticeExerciseIds
-          const applicationIds = objective.applicationExerciseIds
-          const reviewIds = objective.cumulativeReviewExerciseIds
-          if (!Array.isArray(guidedIds) || guidedIds.length === 0) {
-            add('missing-guided-practice', objectivePath, 'Every standard-staged objective needs at least one linked guided-practice exercise.')
-          } else {
-            if (duplicates(guidedIds).length) add('duplicate-guided-practice-id', objectivePath, 'Guided-practice exercise IDs must be unique.')
-            for (const exerciseId of guidedIds) {
-              const exercise = lesson.exercises.find((item) => item.id === exerciseId)
-              if (!exercise) add('unknown-guided-practice', objectivePath, `Guided-practice exercise ${exerciseId} does not exist in this lesson's practice set.`)
-              else if (!['recognize', 'recall', 'build'].includes(exercise.mode ?? (exercise.choices?.length ? 'recognize' : 'apply'))) {
-                add('invalid-guided-practice-mode', objectivePath, `Guided-practice exercise ${exerciseId} must use recognition, recall or guided construction.`)
-              }
-            }
-          }
-
-          if (!Array.isArray(applicationIds) || applicationIds.length === 0) {
-            add('missing-application-practice', objectivePath, 'Every standard-staged objective needs at least one linked contextual application exercise.')
-          } else {
-            if (duplicates(applicationIds).length) add('duplicate-application-id', objectivePath, 'Application exercise IDs must be unique.')
-            for (const exerciseId of applicationIds) {
-              const exercise = [...lesson.exercises, ...lesson.testExercises].find((item) => item.id === exerciseId)
-              if (!exercise) add('unknown-application-exercise', objectivePath, `Application exercise ${exerciseId} does not exist in this lesson.`)
-              else if (!['apply', 'build'].includes(exercise.mode ?? (exercise.choices?.length ? 'recognize' : 'apply'))) {
-                add('invalid-application-mode', objectivePath, `Application exercise ${exerciseId} must use contextual production or guided construction.`)
-              }
-            }
-          }
-
-          if (!Array.isArray(reviewIds) || reviewIds.length === 0) {
-            add('missing-cumulative-review', objectivePath, 'Every standard-staged objective needs at least one linked cumulative-review exercise.')
-          } else {
-            if (duplicates(reviewIds).length) add('duplicate-cumulative-review-id', objectivePath, 'Cumulative-review exercise IDs must be unique.')
-            for (const exerciseId of reviewIds) {
-              const exists = [...lesson.exercises, ...lesson.testExercises].some((item) => item.id === exerciseId)
-              if (!exists) add('unknown-cumulative-review', objectivePath, `Cumulative-review exercise ${exerciseId} does not exist in this lesson.`)
-            }
+      const guidedIds = objective.guidedPracticeExerciseIds
+      const applicationIds = objective.applicationExerciseIds
+      const reviewIds = objective.cumulativeReviewExerciseIds
+      if (!Array.isArray(guidedIds) || guidedIds.length === 0) {
+        add('missing-guided-practice', objectivePath, 'Every standard-staged objective needs at least one linked guided-practice exercise.')
+      } else {
+        if (duplicates(guidedIds).length) add('duplicate-guided-practice-id', objectivePath, 'Guided-practice exercise IDs must be unique.')
+        for (const exerciseId of guidedIds) {
+          const exercise = lesson.exercises.find((item) => item.id === exerciseId)
+          if (!exercise) add('unknown-guided-practice', objectivePath, `Guided-practice exercise ${exerciseId} does not exist in this lesson's practice set.`)
+          else if (!['recognize', 'recall', 'build'].includes(exercise.mode ?? (exercise.choices?.length ? 'recognize' : 'apply'))) {
+            add('invalid-guided-practice-mode', objectivePath, `Guided-practice exercise ${exerciseId} must use recognition, recall or guided construction.`)
           }
         }
       }
 
+      if (!Array.isArray(applicationIds) || applicationIds.length === 0) {
+        add('missing-application-practice', objectivePath, 'Every standard-staged objective needs at least one linked contextual application exercise.')
+      } else {
+        if (duplicates(applicationIds).length) add('duplicate-application-id', objectivePath, 'Application exercise IDs must be unique.')
+        for (const exerciseId of applicationIds) {
+          const exercise = [...lesson.exercises, ...lesson.testExercises].find((item) => item.id === exerciseId)
+          if (!exercise) add('unknown-application-exercise', objectivePath, `Application exercise ${exerciseId} does not exist in this lesson.`)
+          else if (!['apply', 'build'].includes(exercise.mode ?? (exercise.choices?.length ? 'recognize' : 'apply'))) {
+            add('invalid-application-mode', objectivePath, `Application exercise ${exerciseId} must use contextual production or guided construction.`)
+          }
+        }
+      }
+
+      if (!Array.isArray(reviewIds) || reviewIds.length === 0) {
+        add('missing-cumulative-review', objectivePath, 'Every standard-staged objective needs at least one linked cumulative-review exercise.')
+      } else {
+        if (duplicates(reviewIds).length) add('duplicate-cumulative-review-id', objectivePath, 'Cumulative-review exercise IDs must be unique.')
+        for (const exerciseId of reviewIds) {
+          const exists = [...lesson.exercises, ...lesson.testExercises].some((item) => item.id === exerciseId)
+          if (!exists) add('unknown-cumulative-review', objectivePath, `Cumulative-review exercise ${exerciseId} does not exist in this lesson.`)
+        }
+      }
+    }
       if (plans.get(lesson.id)?.teachingPattern === 'standard-staged') {
         const sequence = getLessonSequenceNumber(lesson.id)
         if (sequence !== null) {
