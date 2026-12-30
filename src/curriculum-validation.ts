@@ -179,102 +179,102 @@ export function validateCurriculum(
         }
       }
     }
-      if (plans.get(lesson.id)?.teachingPattern === 'standard-staged') {
-        const sequence = getLessonSequenceNumber(lesson.id)
-        if (sequence !== null) {
-          const validateMixedCopy = (copy: string, path: string) => {
-            for (const term of getUnmarkedSpanishTerms(copy, sequence)) {
-              add('unmarked-spanish-term', path, `Previously taught Spanish term “${term}” must be marked as [[${term}]] in mixed English copy so its tooltip can appear.`)
+    if (plans.get(lesson.id)?.teachingPattern === 'standard-staged') {
+      const sequence = getLessonSequenceNumber(lesson.id)
+      if (sequence !== null) {
+        const validateMixedCopy = (copy: string, path: string) => {
+          for (const term of getUnmarkedSpanishTerms(copy, sequence)) {
+            add('unmarked-spanish-term', path, `Previously taught Spanish term “${term}” must be marked as [[${term}]] in mixed English copy so its tooltip can appear.`)
+          }
+        }
+
+        const validateSpanishOnlyCopy = (copy: string, path: string) => {
+          for (const term of getUnregisteredSpanishTerms(copy)) {
+            add('missing-spanish-translation', path, `Spanish term “${term}” has no individual English translation entry. Add it to the lesson vocabulary or translations registry.`)
+          }
+        }
+
+        const validateMarkedSpanishCopy = (copy: string, path: string) => {
+          for (const match of copy.matchAll(/\[\[([^\]]+)\]\]/gu)) {
+            const markedTerm = match[1] ?? ''
+            for (const term of getUnregisteredSpanishTerms(markedTerm)) {
+              add('missing-marked-term-translation', path, `Marked Spanish term “${term}” has no individual English translation entry.`)
             }
           }
+        }
 
-          const validateSpanishOnlyCopy = (copy: string, path: string) => {
-            for (const term of getUnregisteredSpanishTerms(copy)) {
-              add('missing-spanish-translation', path, `Spanish term “${term}” has no individual English translation entry. Add it to the lesson vocabulary or translations registry.`)
-            }
-          }
-
-          const validateMarkedSpanishCopy = (copy: string, path: string) => {
-            for (const match of copy.matchAll(/\[\[([^\]]+)\]\]/gu)) {
-              const markedTerm = match[1] ?? ''
-              for (const term of getUnregisteredSpanishTerms(markedTerm)) {
-                add('missing-marked-term-translation', path, `Marked Spanish term “${term}” has no individual English translation entry.`)
-              }
-            }
-          }
-
+        validateMixedCopy(
+          [lesson.title, lesson.subtitle, lesson.intro, lesson.rule, lesson.takeaway].join(' '),
+          lessonPath,
+        )
+        validateMarkedSpanishCopy(
+          [lesson.title, lesson.subtitle, lesson.intro, lesson.rule, lesson.takeaway].join(' '),
+          lessonPath,
+        )
+        for (const [exampleIndex, example] of lesson.examples.entries()) {
+          validateSpanishOnlyCopy(example.spanish, `${lessonPath}.examples[${exampleIndex}].spanish`)
+        }
+        for (const [rowIndex, row] of (lesson.table ?? []).entries()) {
+          validateSpanishOnlyCopy(row.form, `${lessonPath}.table[${rowIndex}].form`)
+        }
+        for (const [vocabularyIndex, word] of lesson.vocabulary.entries()) {
+          validateSpanishOnlyCopy(word.spanish, `${lessonPath}.vocabulary[${vocabularyIndex}].spanish`)
+        }
+        for (const [objectiveIndex, objective] of lesson.objectives.entries()) {
+          const objectivePath = `${lessonPath}.objectives[${objectiveIndex}]`
           validateMixedCopy(
-            [lesson.title, lesson.subtitle, lesson.intro, lesson.rule, lesson.takeaway].join(' '),
-            lessonPath,
+            [
+              objective.title,
+              objective.scenario ?? '',
+              ...objective.explanation,
+              ...(objective.examples ?? []).map((example) => example.english),
+              ...(objective.referenceExamples ?? []).flatMap((example) => [example.english, example.note ?? '']),
+            ].join(' '),
+            objectivePath,
           )
           validateMarkedSpanishCopy(
-            [lesson.title, lesson.subtitle, lesson.intro, lesson.rule, lesson.takeaway].join(' '),
-            lessonPath,
+            [objective.title, objective.scenario ?? '', ...objective.explanation].join(' '),
+            objectivePath,
           )
-          for (const [exampleIndex, example] of lesson.examples.entries()) {
-            validateSpanishOnlyCopy(example.spanish, `${lessonPath}.examples[${exampleIndex}].spanish`)
+          for (const [exampleIndex, example] of (objective.examples ?? []).entries()) {
+            validateSpanishOnlyCopy(example.spanish, `${objectivePath}.examples[${exampleIndex}].spanish`)
           }
-          for (const [rowIndex, row] of (lesson.table ?? []).entries()) {
-            validateSpanishOnlyCopy(row.form, `${lessonPath}.table[${rowIndex}].form`)
+          for (const [exampleIndex, example] of (objective.referenceExamples ?? []).entries()) {
+            validateSpanishOnlyCopy(example.spanish, `${objectivePath}.referenceExamples[${exampleIndex}].spanish`)
           }
-          for (const [vocabularyIndex, word] of lesson.vocabulary.entries()) {
-            validateSpanishOnlyCopy(word.spanish, `${lessonPath}.vocabulary[${vocabularyIndex}].spanish`)
-          }
-          for (const [objectiveIndex, objective] of lesson.objectives.entries()) {
-            const objectivePath = `${lessonPath}.objectives[${objectiveIndex}]`
+        }
+        for (const [phase, exercises] of [['practice', lesson.exercises], ['test', lesson.testExercises]] as const) {
+          for (const [exerciseIndex, exercise] of exercises.entries()) {
+            const exercisePath = `${lessonPath}.${phase}[${exerciseIndex}]`
             validateMixedCopy(
-              [
-                objective.title,
-                objective.scenario ?? '',
-                ...objective.explanation,
-                ...(objective.examples ?? []).map((example) => example.english),
-                ...(objective.referenceExamples ?? []).flatMap((example) => [example.english, example.note ?? '']),
-              ].join(' '),
-              objectivePath,
+              [exercise.prompt, exercise.hint ?? '', exercise.explanation, ...(exercise.clues ?? []).map((clue) => clue.text)].join(' '),
+              exercisePath,
             )
             validateMarkedSpanishCopy(
-              [objective.title, objective.scenario ?? '', ...objective.explanation].join(' '),
-              objectivePath,
+              [exercise.prompt, exercise.hint ?? '', exercise.explanation, ...(exercise.clues ?? []).map((clue) => clue.text)].join(' '),
+              exercisePath,
             )
-            for (const [exampleIndex, example] of (objective.examples ?? []).entries()) {
-              validateSpanishOnlyCopy(example.spanish, `${objectivePath}.examples[${exampleIndex}].spanish`)
+            for (const [answerIndex, answer] of exercise.answers.entries()) {
+              validateSpanishOnlyCopy(answer, `${exercisePath}.answers[${answerIndex}]`)
             }
-            for (const [exampleIndex, example] of (objective.referenceExamples ?? []).entries()) {
-              validateSpanishOnlyCopy(example.spanish, `${objectivePath}.referenceExamples[${exampleIndex}].spanish`)
+            for (const [choiceIndex, choice] of (exercise.choices ?? []).entries()) {
+              validateSpanishOnlyCopy(choice, `${exercisePath}.choices[${choiceIndex}]`)
             }
-          }
-          for (const [phase, exercises] of [['practice', lesson.exercises], ['test', lesson.testExercises]] as const) {
-            for (const [exerciseIndex, exercise] of exercises.entries()) {
-              const exercisePath = `${lessonPath}.${phase}[${exerciseIndex}]`
-              validateMixedCopy(
-                [exercise.prompt, exercise.hint ?? '', exercise.explanation, ...(exercise.clues ?? []).map((clue) => clue.text)].join(' '),
-                exercisePath,
-              )
-              validateMarkedSpanishCopy(
-                [exercise.prompt, exercise.hint ?? '', exercise.explanation, ...(exercise.clues ?? []).map((clue) => clue.text)].join(' '),
-                exercisePath,
-              )
-              for (const [answerIndex, answer] of exercise.answers.entries()) {
-                validateSpanishOnlyCopy(answer, `${exercisePath}.answers[${answerIndex}]`)
-              }
-              for (const [choiceIndex, choice] of (exercise.choices ?? []).entries()) {
-                validateSpanishOnlyCopy(choice, `${exercisePath}.choices[${choiceIndex}]`)
-              }
-              for (const [wordIndex, word] of (exercise.wordBank ?? []).entries()) {
-                validateSpanishOnlyCopy(word, `${exercisePath}.wordBank[${wordIndex}]`)
-              }
+            for (const [wordIndex, word] of (exercise.wordBank ?? []).entries()) {
+              validateSpanishOnlyCopy(word, `${exercisePath}.wordBank[${wordIndex}]`)
             }
           }
-        }
-
-        const objectiveIds = lesson.objectives.map((objective) => objective.objectiveId ?? '').filter(Boolean)
-        if (duplicates(objectiveIds).length) add('duplicate-objective-id', lessonPath, 'Standard-staged objective IDs must be unique within a lesson.')
-        const declaredNewLanguageIds = lesson.objectives.flatMap((objective) => objective.newLanguageIds ?? [])
-        const declaredSet = new Set(declaredNewLanguageIds)
-        for (const entry of translationEntries.filter((item) => item.lessonId === lesson.id)) {
-          if (!declaredSet.has(entry.id)) add('unassigned-new-language', lessonPath, `New language entry ${entry.term} must be assigned to an objective.`)
         }
       }
+
+      const objectiveIds = lesson.objectives.map((objective) => objective.objectiveId ?? '').filter(Boolean)
+      if (duplicates(objectiveIds).length) add('duplicate-objective-id', lessonPath, 'Standard-staged objective IDs must be unique within a lesson.')
+      const declaredNewLanguageIds = lesson.objectives.flatMap((objective) => objective.newLanguageIds ?? [])
+      const declaredSet = new Set(declaredNewLanguageIds)
+      for (const entry of translationEntries.filter((item) => item.lessonId === lesson.id)) {
+        if (!declaredSet.has(entry.id)) add('unassigned-new-language', lessonPath, `New language entry ${entry.term} must be assigned to an objective.`)
+      }
+    }
 
     const plan = plans.get(lesson.id)
     if (!plan) {
