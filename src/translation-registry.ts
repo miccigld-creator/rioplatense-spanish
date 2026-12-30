@@ -247,6 +247,13 @@ export function getTranslationEntry(term: string): TranslationEntry | undefined 
   return translationByTerm.get(normalizeTerm(term))
 }
 
+/** All words, phrases and conjugated forms first introduced in this lesson. */
+export function getLessonGlossary(lesson: Lesson): TranslationEntry[] {
+  return translationEntries
+    .filter((entry) => entry.lessonId === lesson.id)
+    .sort((left, right) => left.term.localeCompare(right.term, 'es'))
+}
+
 const identityTranslationTokens = new Set(
   translationEntries
     .filter((entry) => normalizeTerm(entry.term) === normalizeTerm(entry.translation))
