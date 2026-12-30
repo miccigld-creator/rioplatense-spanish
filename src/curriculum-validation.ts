@@ -1,7 +1,6 @@
 import { lessons, type Lesson } from './data.ts'
 import { curriculumDefinition, getLessonSequenceNumber, type CurriculumDefinition } from './curriculum.ts'
 import { getAuthoredTestClueKeys, getExerciseClues } from './exercise-clues.ts'
-import { courseCharacters, courseStoryEvents, courseStoryLessonOrder, courseStorySettings } from './course-story.ts'
 import { getUnmarkedSpanishTerms, getUnregisteredSpanishTerms, translationEntries } from './translation-registry.ts'
 
 export type CurriculumIssue = { code: string; path: string; message: string }
@@ -14,14 +13,6 @@ const containsCompleteAnswer = (text: string, answer: string) => {
   if (!answerWords.length || answerWords.length > textWords.length) return false
   return textWords.some((_, index) =>
     answerWords.every((word, offset) => textWords[index + offset] === word),
-  )
-}
-
-function storyMentionsCharacter(narrative: string, displayName: string): boolean {
-  const words = narrative.normalize('NFC').toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
-  const target = displayName.normalize('NFC').toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
-  return target.length > 0 && words.some((_, index) =>
-    target.every((word, offset) => words[index + offset] === word),
   )
 }
 
@@ -52,60 +43,6 @@ export function validateCurriculum(
   unique('unit', definition.units.map((item) => item.id))
   unique('concept', definition.concepts.map((item) => item.id))
   unique('lesson-plan', definition.plans.map((item) => String(item.lessonId)))
-  unique('story-event', courseStoryEvents.map((item) => item.id))
-  unique('story-event-lesson', courseStoryEvents.map((item) => String(item.lessonId)))
-  unique('story-character', courseCharacters.map((item) => item.id))
-
-  const storyEventByLessonId = new Map(courseStoryEvents.map((event) => [event.lessonId, event]))
-  const characterById = new Map(courseCharacters.map((character) => [character.id, character]))
-  const storySettingIds = new Set(courseStorySettings.map((setting) => setting.id))
-  const translationById = new Map(translationEntries.map((entry) => [entry.id, entry]))
-  const sequenceOrder = courseStoryLessonOrder
-  if (sequenceOrder.length !== orderedLessonIdsForDefinition(definition).length ||
-      sequenceOrder.some((lessonId, index) => lessonId !== orderedLessonIdsForDefinition(definition)[index])) {
-    add('story-course-order', 'courseStoryLessonOrder', 'The canonical story timeline must follow the curriculum manifest order exactly.')
-  }
-  const firstCharacterMention = new Map<string, number>()
-  courseStoryEvents.forEach((event, index) => {
-    const eventPath = `courseStoryEvents.${event.id}`
-    const expectedPreviousId = index === 0
-      ? null
-      : courseStoryEvents[index - 1].id
-    if (event.sequence !== index + 1) add('story-sequence', eventPath, 'Story event sequence numbers must be continuous and start at one.')
-    if (event.previousEventId !== expectedPreviousId) add('story-link', eventPath, 'Every story event must link to the immediately preceding event.')
-    if (!event.narrative.trim()) add('empty-story-event', eventPath, 'A story event needs learner-facing narrative text.')
-    if (event.settingId && !storySettingIds.has(event.settingId)) add('unknown-story-setting', eventPath, `Unknown story setting ${event.settingId}.`)
-    if (!event.participantIds.includes('learner')) add('missing-story-protagonist', eventPath, 'Every story event must include the learner as its protagonist.')
-    if (duplicates(event.participantIds).length) add('duplicate-story-participant', eventPath, 'Story participant IDs must be unique within an event.')
-
-    for (const participantId of event.participantIds) {
-      const character = characterById.get(participantId)
-      if (!character) add('unknown-story-character', eventPath, `Unknown story character ${participantId}.`)
-      else if (character.introducedAtSequence > event.sequence) {
-        add('story-character-before-introduction', eventPath, `${character.displayName} appears before their introduction in the story.`)
-      } else if (character.id !== 'learner' && !storyMentionsCharacter(event.narrative, character.displayName)) {
-        add('story-participant-not-mentioned', eventPath, `${character.displayName} is listed as a participant but is not named in the story narrative.`)
-      }
-    }
-
-    for (const character of courseCharacters) {
-      if (character.id === 'learner' || !storyMentionsCharacter(event.narrative, character.displayName)) continue
-      if (!event.participantIds.includes(character.id)) {
-        add('unregistered-story-participant', eventPath, `${character.displayName} is named in the story but missing from participantIds.`)
-      }
-      if (!firstCharacterMention.has(character.id)) firstCharacterMention.set(character.id, event.sequence)
-    }
-  })
-
-  for (const character of courseCharacters) {
-    if (character.id === 'learner') continue
-    const firstMention = firstCharacterMention.get(character.id)
-    if (firstMention === undefined) add('unused-story-character', `courseCharacters.${character.id}`, 'A registered recurring character is never introduced in the story.')
-    else if (firstMention !== character.introducedAtSequence) {
-      add('story-character-introduction-order', `courseCharacters.${character.id}`, `Expected first introduction at sequence ${character.introducedAtSequence}, found ${firstMention}.`)
-    }
-  }
-
   const levels = new Map(definition.levels.map((item) => [item.id, item]))
   const chapters = new Map(definition.chapters.map((item) => [item.id, item]))
   const units = new Map(definition.units.map((item) => [item.id, item]))
@@ -172,38 +109,14 @@ export function validateCurriculum(
 
   const plans = new Map(definition.plans.map((item) => [item.lessonId, item]))
   for (const lesson of sourceLessons) {
-    const storyEvent = storyEventByLessonId.get(lesson.id)
     const lessonPath = `lessons.${lesson.id}`
-    if (!storyEvent) {
-      add('missing-story-event', lessonPath, 'Every lesson must reference an event in the canonical course story.')
-    } else {
-      if (lesson.storyEventId !== storyEvent.id) add('story-event-reference', lessonPath, 'Lesson storyEventId must point to its canonical story event.')
-      if (lesson.story !== storyEvent.narrative) add('story-source-mismatch', lessonPath, 'Lesson.story must be sourced from the canonical story event, not separately authored.')
-      for (const [index, objective] of lesson.objectives.entries()) {
-        if (objective.storyEventId !== storyEvent.id) {
-          add('objective-story-reference', `${lessonPath}.objectives[${index}]`, 'Every objective must belong to the same canonical story event as its lesson.')
+    for (const [index, objective] of lesson.objectives.entries()) {
+      if (plans.get(lesson.id)?.teachingPattern === 'standard-staged') {
+        const objectivePath = `${lessonPath}.objectives[${index}]`
+        if (!objective.scenario?.trim()) {
+          add('missing-objective-scene', objectivePath, 'Every standard-staged objective needs a self-contained practical situation that makes the task clear.')
         }
-        if (plans.get(lesson.id)?.teachingPattern === 'standard-staged') {
-          const objectivePath = `${lessonPath}.objectives[${index}]`
-          if (!storyEvent.settingId || !storySettingIds.has(storyEvent.settingId)) {
-            add('missing-story-setting', lessonPath, 'Every standard-staged lesson must declare a registered setting for its canonical story event.')
-          }
-          if (!objective.settingId?.trim()) {
-            add('missing-objective-setting', objectivePath, 'Every objective must declare the setting in which its task happens.')
-          } else if (objective.settingId !== storyEvent.settingId) {
-            add('objective-setting-mismatch', objectivePath, 'The objective setting must match its canonical story event.')
-          }
-          if (!Array.isArray(objective.participantIds) || !objective.participantIds.includes('learner')) {
-            add('missing-objective-participants', objectivePath, 'Every objective must list the learner and all other task participants.')
-          } else {
-            if (duplicates(objective.participantIds).length) add('duplicate-objective-participant', objectivePath, 'Objective participant IDs must be unique.')
-            for (const participantId of objective.participantIds) {
-              if (!storyEvent.participantIds.includes(participantId)) {
-                add('objective-participant-outside-scene', objectivePath, `Participant ${participantId} is not present in the canonical story event.`)
-              }
-            }
-          }
-          if (!objective.objectiveId?.trim()) add('missing-objective-id', objectivePath, 'Standard-staged objectives need stable IDs.')
+        if (!objective.objectiveId?.trim()) add('missing-objective-id', objectivePath, 'Standard-staged objectives need stable IDs.')
           if (!objective.scenario?.trim()) add('missing-objective-scene', objectivePath, 'Every standard-staged objective needs a situation inside the lesson story.')
           if (objective.explanation.length < 2 || objective.explanation.some((paragraph) => !paragraph.trim())) {
             add('incomplete-teaching-explanation', objectivePath, 'Standard-staged objectives need at least two non-empty teaching paragraphs.')
@@ -290,7 +203,7 @@ export function validateCurriculum(
           }
 
           validateMixedCopy(
-            [lesson.title, lesson.subtitle, lesson.story ?? '', lesson.intro, lesson.rule, lesson.takeaway].join(' '),
+            [lesson.title, lesson.subtitle, lesson.intro, lesson.rule, lesson.takeaway].join(' '),
             lessonPath,
           )
           validateMarkedSpanishCopy(
@@ -361,7 +274,6 @@ export function validateCurriculum(
           if (!declaredSet.has(entry.id)) add('unassigned-new-language', lessonPath, `New language entry ${entry.term} must be assigned to an objective.`)
         }
       }
-    }
 
     const plan = plans.get(lesson.id)
     if (!plan) {
