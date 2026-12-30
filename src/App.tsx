@@ -556,9 +556,22 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
       </nav>
 
       {stage === 'learn' && objective && (
-        <section className="lesson-stage-card">
+        <section className="lesson-stage-card lesson-learning-card">
           <div className="lesson-stage-kicker"><BookOpen size={17} /> OBJECTIVE {String(objectiveIndex + 1).padStart(2, '0')} / {String(lesson.objectives.length).padStart(2, '0')}</div>
-          <h1>{renderLessonCopy(lesson.title, lesson, objectiveTargetTerms, false, true)}</h1>
+
+          <header className="lesson-learning-heading">
+            <p className="lesson-learning-course-title">{renderLessonCopy(lesson.title, lesson, objectiveTargetTerms, false, true)}</p>
+            <h1>{renderLessonCopy(objective.title, lesson, objectiveTargetTerms, false, true)}</h1>
+            <p className="lesson-learning-subtitle">{renderLessonCopy(lesson.subtitle, lesson, objectiveTargetTerms, false, true)}</p>
+          </header>
+
+          {objective.scenario && (
+            <section className="lesson-situation" aria-label="Practical situation">
+              <div className="lesson-section-label">THE SITUATION</div>
+              <p>{renderLessonCopy(objective.scenario, lesson, objectiveTargetTerms, false, true)}</p>
+            </section>
+          )}
+
           {newLanguageEntries.length > 0 && (
             <section className="lesson-new-language" aria-label="New words and phrases">
               <div className="lesson-new-language-title">NEW WORDS &amp; PHRASES</div>
@@ -572,76 +585,84 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               </div>
             </section>
           )}
-          <h2>{renderLessonCopy(objective.title, lesson, objectiveTargetTerms, false, true)}</h2>
-          {objective.scenario && (
-            <aside className="lesson-situation" aria-label="Task">
-              <span>YOUR TASK</span>
-              <p>{renderLessonCopy(objective.scenario, lesson, objectiveTargetTerms, false, true)}</p>
-            </aside>
-          )}
-          <div className="lesson-rule-copy">
-            {objective.explanation.map((paragraph, index) => (
-              <p key={index}>{renderLessonCopy(paragraph, lesson, objectiveTargetTerms, false, true)}</p>
-            ))}
-          </div>
+
+          <section className="lesson-teaching-section">
+            <h2 className="lesson-section-heading">How it works</h2>
+            <div className="lesson-rule-copy">
+              {objective.explanation.map((paragraph, index) => (
+                <p key={index}>{renderLessonCopy(paragraph, lesson, objectiveTargetTerms, false, true)}</p>
+              ))}
+            </div>
+          </section>
+
           {objective.tableRows && lesson.table && (
-            <div className="lesson-conjugation">
-              <div className="lesson-table-heading"><span>{lesson.tableHeaders?.left ?? 'SUBJECT PRONOUN'}</span><span>{lesson.tableHeaders?.right ?? lesson.title + ' FORM'}</span></div>
-              {lesson.table.filter((_, index) => objective.tableRows?.includes(index)).map((row) => (
-                <div className="lesson-table-row" key={row.person + row.form}>
-                  {lesson.title === 'Personal pronouns' ? (
-                    <>
-                      <div className="lesson-term-pronunciation">
-                        <strong>{renderLessonCopy(row.form, lesson, objectiveTargetTerms, true, true)}</strong>
-                        {renderPronunciation(row.form)}
-                      </div>
-                      <span>{renderLessonCopy(row.person, lesson, objectiveTargetTerms, true, true)}</span>
-                    </>
-                  ) : (
-                    <>
-                      <div className="lesson-term-pronunciation">
+            <section className="lesson-teaching-section">
+              <h2 className="lesson-section-heading">{lesson.ruleTitle}</h2>
+              <div className="lesson-conjugation">
+                <div className="lesson-table-heading"><span>{lesson.tableHeaders?.left ?? 'SUBJECT PRONOUN'}</span><span>{lesson.tableHeaders?.right ?? lesson.title + ' FORM'}</span></div>
+                {lesson.table.filter((_, index) => objective.tableRows?.includes(index)).map((row) => (
+                  <div className="lesson-table-row" key={row.person + row.form}>
+                    {lesson.title === 'Personal pronouns' ? (
+                      <>
+                        <div className="lesson-term-pronunciation">
+                          <strong>{renderLessonCopy(row.form, lesson, objectiveTargetTerms, true, true)}</strong>
+                          {renderPronunciation(row.form)}
+                        </div>
                         <span>{renderLessonCopy(row.person, lesson, objectiveTargetTerms, true, true)}</span>
-                        {renderPronunciation(row.person)}
-                      </div>
-                      <div className="lesson-term-pronunciation">
-                        <strong>{renderLessonCopy(row.form, lesson, objectiveTargetTerms, true, true)}</strong>
-                        {renderPronunciation(row.form)}
-                      </div>
-                    </>
-                  )}
-                </div>
-              ))}
-            </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="lesson-term-pronunciation">
+                          <span>{renderLessonCopy(row.person, lesson, objectiveTargetTerms, true, true)}</span>
+                          {renderPronunciation(row.person)}
+                        </div>
+                        <div className="lesson-term-pronunciation">
+                          <strong>{renderLessonCopy(row.form, lesson, objectiveTargetTerms, true, true)}</strong>
+                          {renderPronunciation(row.form)}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
           )}
+
           {objective.examples && objective.examples.length > 0 && (
-            <div className="lesson-examples">
-              <div className="lesson-examples-title">EXAMPLES FOR THIS OBJECTIVE</div>
-              {objective.examples.map((example, index) => (
-                <div className="lesson-example" key={example.spanish + index}>
-                  <div className="lesson-term-pronunciation">
-                    <strong>{renderLessonCopy(example.spanish, lesson, objectiveTargetTerms, true, true)}</strong>
-                    {renderPronunciation(example.spanish)}
+            <section className="lesson-teaching-section">
+              <h2 className="lesson-section-heading">Examples</h2>
+              <div className="lesson-examples">
+                {objective.examples.map((example, index) => (
+                  <div className="lesson-example" key={example.spanish + index}>
+                    <div className="lesson-term-pronunciation">
+                      <strong>{renderLessonCopy(example.spanish, lesson, objectiveTargetTerms, true, true)}</strong>
+                      {renderPronunciation(example.spanish)}
+                    </div>
+                    <span>{renderLessonCopy(example.english, lesson, objectiveTargetTerms, false, true)}</span>
                   </div>
-                  <span>{renderLessonCopy(example.english, lesson, objectiveTargetTerms, false, true)}</span>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            </section>
           )}
+
           {objective.referenceExamples && objective.referenceExamples.length > 0 && (
-            <div className="lesson-examples lesson-reference-examples">
-              <div className="lesson-examples-title">LESSON EXAMPLES</div>
-              {objective.referenceExamples.map((example, index) => (
-                <div className="lesson-example" key={example.spanish + index}>
-                  <div className="lesson-term-pronunciation">
-                    <strong>{renderLessonCopy(example.spanish, lesson, undefined, true, true)}</strong>
-                    {renderPronunciation(example.spanish)}
+            <section className="lesson-teaching-section">
+              <h2 className="lesson-section-heading">More examples from this lesson</h2>
+              <div className="lesson-examples lesson-reference-examples">
+                {objective.referenceExamples.map((example, index) => (
+                  <div className="lesson-example" key={example.spanish + index}>
+                    <div className="lesson-term-pronunciation">
+                      <strong>{renderLessonCopy(example.spanish, lesson, undefined, true, true)}</strong>
+                      {renderPronunciation(example.spanish)}
+                    </div>
+                    <span>{renderLessonCopy(example.english, lesson, undefined, false, true)}</span>
+                    {example.note && <small>{renderLessonCopy(example.note, lesson, undefined, false, true)}</small>}
                   </div>
-                  <span>{renderLessonCopy(example.english, lesson, undefined, false, true)}</span>
-                  {example.note && <small>{renderLessonCopy(example.note, lesson, undefined, false, true)}</small>}
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            </section>
           )}
+
           <div className="lesson-stage-actions">
             <button className="secondary-button" onClick={() => setObjectiveIndex((current) => Math.max(0, current - 1))} disabled={objectiveIndex === 0}><ArrowLeft size={16} /> Previous</button>
             <span>Objective {objectiveIndex + 1} of {lesson.objectives.length}</span>
