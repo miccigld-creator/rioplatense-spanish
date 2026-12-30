@@ -98,10 +98,9 @@ Limitations:
 │   ├── answer-check.ts       # Deterministic answer normalization/checking
 │   ├── data.ts               # Lesson content, vocabulary, exercises with stable IDs
 │   ├── curriculum.ts         # CEFR levels, chapters, units, concepts and lesson plans
-│   ├── course-story.ts       # One canonical, ordered A1 story timeline and cast registry
 │   ├── translation-registry.ts # Stable contextual English meanings for Spanish words and phrases
 │   ├── exercise-clues.ts     # Progressive clues and practice clue scaffolds
-│   ├── curriculum-validation.ts # Whole-course story, teaching-contract and sequencing validator
+│   ├── curriculum-validation.ts # Whole-course structure, standalone-situation, teaching-contract and sequencing validator
 │   ├── CourseOutline.tsx     # Hierarchical course navigation
 │   ├── ipa.ts                # Contextual Buenos Aires phonetic IPA engine for taught vocabulary/forms
 │   ├── main.tsx              # Application entry point and SW registration
