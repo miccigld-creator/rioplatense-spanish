@@ -47,6 +47,7 @@ export function validateCurriculum(
   const chapters = new Map(definition.chapters.map((item) => [item.id, item]))
   const units = new Map(definition.units.map((item) => [item.id, item]))
   const concepts = new Set(definition.concepts.map((item) => item.id))
+  const translationById = new Map(translationEntries.map((entry) => [entry.id, entry]))
   const lessonById = new Map(sourceLessons.map((lesson) => [lesson.id, lesson]))
   const chapterOccurrences = new Map<string, number>()
   const unitOccurrences = new Map<string, number>()
