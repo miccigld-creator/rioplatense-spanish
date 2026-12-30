@@ -5,9 +5,10 @@ import { ipaForSpanish } from './ipa.ts'
 import { checkAnswer, checkVocabularyAnswer } from './answer-check'
 import { emptyProgress, loadProgress, saveProgress, type LessonCheckpoint, type Progress, type ReviewItem } from './storage'
 import { getDueReviewItems, recordReviewResult, scheduleLessonReview } from './review'
-import { getExerciseAnswerTargetTerms, getExerciseTargetTerms, getLessonAnswerTargetTerms, getLessonTargetTerms, getObjectiveTargetTerms, splitLessonCopy } from './lesson-highlighting'
+import { getExerciseAnswerTargetTerms, getExerciseTargetTerms, getLessonAnswerTargetTerms, getLessonTargetTerms, getObjectiveTargetTerms } from './lesson-highlighting'
 import { CourseOutline } from './CourseOutline'
 import { getExerciseClues } from './exercise-clues'
+import { getNewTranslationsForObjective, splitCopyWithTranslations } from './translation-registry.ts'
 import { getLessonSequenceNumber, getNextAvailableLessonId, getOrderedLessonIds, isLessonUnlocked } from './curriculum'
 import { filterVocabularyCards, getAllVocabularyCards, getVocabularyFolders, sampleVocabularyCards, shuffleVocabularyCards, type VocabularyCard } from './vocabulary-library'
 
@@ -20,20 +21,86 @@ function bestAnswer(exercise: Exercise) {
   return exercise.answers[0]
 }
 
-function renderCopyWithTerms(copy: string, targetTerms: string[]) {
-  return splitLessonCopy(copy, targetTerms).map((part, index) => (
-    part.highlighted
-      ? <span className="lesson-term-chip" key={index}>{part.text}</span>
-      : part.text
+function TranslationTooltip({ term, translation, highlighted, interactive = true }: {
+  term: string
+  translation: string
+  highlighted: boolean
+  interactive?: boolean
+}) {
+  const [open, setOpen] = useState(false)
+  const content = highlighted ? <span className="lesson-term-chip">{term}</span> : term
+  const popup = <span className="lesson-translation-popup" role="tooltip">{translation}</span>
+
+  if (!interactive) {
+    return (
+      <span className="lesson-translation-trigger is-parent-controlled">
+        {content}
+        {popup}
+      </span>
+    )
+  }
+
+  return (
+    <span
+      className={'lesson-translation-trigger' + (highlighted ? ' is-target' : '') + (open ? ' is-open' : '')}
+      role="button"
+      tabIndex={0}
+      aria-label={term + ': ' + translation}
+      aria-expanded={open}
+      onClick={() => setOpen(true)}
+      onBlur={() => setOpen(false)}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') setOpen(false)
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          setOpen(true)
+        }
+      }}
+    >
+      {content}
+      {popup}
+    </span>
+  )
+}
+
+function renderCopyWithTerms(
+  copy: string,
+  targetTerms: string[],
+  lesson?: Lesson,
+  spanishOnly = false,
+  enableTranslations = true,
+  interactiveTooltips = true,
+) {
+  const sequence = lesson ? (getLessonSequenceNumber(lesson.id) ?? lesson.id) : 0
+  return splitCopyWithTranslations(copy, targetTerms, sequence, spanishOnly).map((part, index) => (
+    enableTranslations && part.translation
+      ? <TranslationTooltip key={index} term={part.text} translation={part.translation} highlighted={part.highlighted} interactive={interactiveTooltips} />
+      : part.highlighted
+        ? <span className="lesson-term-chip" key={index}>{part.text}</span>
+        : part.text
   ))
 }
 
-function renderLessonCopy(copy: string, lesson?: Lesson, targetTerms?: string[]) {
-  return renderCopyWithTerms(copy, targetTerms ?? (lesson ? getLessonTargetTerms(lesson) : []))
+function renderLessonCopy(
+  copy: string,
+  lesson?: Lesson,
+  targetTerms?: string[],
+  spanishOnly = false,
+  enableTranslations = true,
+  interactiveTooltips = true,
+) {
+  return renderCopyWithTerms(
+    copy,
+    targetTerms ?? (lesson ? getLessonTargetTerms(lesson) : []),
+    lesson,
+    spanishOnly,
+    enableTranslations,
+    interactiveTooltips,
+  )
 }
 
 function renderSpanishAnswer(copy: string, lesson?: Lesson, targetTerms?: string[]) {
-  return renderCopyWithTerms(copy, targetTerms ?? (lesson ? getLessonAnswerTargetTerms(lesson) : []))
+  return renderCopyWithTerms(copy, targetTerms ?? (lesson ? getLessonAnswerTargetTerms(lesson) : []), lesson, true, true)
 }
 
 function renderPronunciation(copy: string) {
@@ -362,6 +429,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
     : Boolean(answer.trim())
   const exerciseClues = exercise ? getExerciseClues(isTest ? 'test' : 'practice', exercise) : []
   const objectiveTargetTerms = objective ? getObjectiveTargetTerms(lesson, objective) : []
+  const newLanguageEntries = objective ? getNewTranslationsForObjective(lesson, objective) : []
   const exerciseTargetTerms = exercise ? getExerciseTargetTerms(lesson, exercise, exerciseClues.map((clue) => clue.text)) : []
   const exerciseAnswerTargetTerms = exercise ? getExerciseAnswerTargetTerms(lesson, exercise) : []
 
@@ -490,23 +558,30 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
       {stage === 'learn' && objective && (
         <section className="lesson-stage-card">
           <div className="lesson-stage-kicker"><BookOpen size={17} /> OBJECTIVE {String(objectiveIndex + 1).padStart(2, '0')} / {String(lesson.objectives.length).padStart(2, '0')}</div>
-          <h1>{renderLessonCopy(lesson.title, lesson, objectiveTargetTerms)}</h1>
-          {lesson.story && (
-            <aside className="lesson-situation lesson-story" aria-label="Course story">
-              <span>STORY SO FAR</span>
-              <p>{renderLessonCopy(lesson.story, lesson, objectiveTargetTerms)}</p>
-            </aside>
+          <h1>{renderLessonCopy(lesson.title, lesson, objectiveTargetTerms, false, true)}</h1>
+          {newLanguageEntries.length > 0 && (
+            <section className="lesson-new-language" aria-label="New words and phrases">
+              <div className="lesson-new-language-title">NEW WORDS &amp; PHRASES</div>
+              <div className="lesson-new-language-list">
+                {newLanguageEntries.map((entry) => (
+                  <div className="lesson-new-language-item" key={entry.id}>
+                    <strong>{entry.term}</strong>
+                    <span>{entry.translation}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
           )}
-          <h2>{renderLessonCopy(objective.title, lesson, objectiveTargetTerms)}</h2>
+          <h2>{renderLessonCopy(objective.title, lesson, objectiveTargetTerms, false, true)}</h2>
           {objective.scenario && (
             <aside className="lesson-situation" aria-label="Task">
               <span>YOUR TASK</span>
-              <p>{renderLessonCopy(objective.scenario, lesson, objectiveTargetTerms)}</p>
+              <p>{renderLessonCopy(objective.scenario, lesson, objectiveTargetTerms, false, true)}</p>
             </aside>
           )}
           <div className="lesson-rule-copy">
             {objective.explanation.map((paragraph, index) => (
-              <p key={index}>{renderLessonCopy(paragraph, lesson, objectiveTargetTerms)}</p>
+              <p key={index}>{renderLessonCopy(paragraph, lesson, objectiveTargetTerms, false, true)}</p>
             ))}
           </div>
           {objective.tableRows && lesson.table && (
@@ -517,19 +592,19 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                   {lesson.title === 'Personal pronouns' ? (
                     <>
                       <div className="lesson-term-pronunciation">
-                        <strong>{renderLessonCopy(row.form, lesson, objectiveTargetTerms)}</strong>
+                        <strong>{renderLessonCopy(row.form, lesson, objectiveTargetTerms, true, true)}</strong>
                         {renderPronunciation(row.form)}
                       </div>
-                      <span>{renderLessonCopy(row.person, lesson, objectiveTargetTerms)}</span>
+                      <span>{renderLessonCopy(row.person, lesson, objectiveTargetTerms, true, true)}</span>
                     </>
                   ) : (
                     <>
                       <div className="lesson-term-pronunciation">
-                        <span>{renderLessonCopy(row.person, lesson, objectiveTargetTerms)}</span>
+                        <span>{renderLessonCopy(row.person, lesson, objectiveTargetTerms, true, true)}</span>
                         {renderPronunciation(row.person)}
                       </div>
                       <div className="lesson-term-pronunciation">
-                        <strong>{renderLessonCopy(row.form, lesson, objectiveTargetTerms)}</strong>
+                        <strong>{renderLessonCopy(row.form, lesson, objectiveTargetTerms, true, true)}</strong>
                         {renderPronunciation(row.form)}
                       </div>
                     </>
@@ -544,10 +619,10 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               {objective.examples.map((example, index) => (
                 <div className="lesson-example" key={example.spanish + index}>
                   <div className="lesson-term-pronunciation">
-                    <strong>{renderLessonCopy(example.spanish, lesson, objectiveTargetTerms)}</strong>
+                    <strong>{renderLessonCopy(example.spanish, lesson, objectiveTargetTerms, true, true)}</strong>
                     {renderPronunciation(example.spanish)}
                   </div>
-                  <span>{renderLessonCopy(example.english, lesson, objectiveTargetTerms)}</span>
+                  <span>{renderLessonCopy(example.english, lesson, objectiveTargetTerms, false, true)}</span>
                 </div>
               ))}
             </div>
@@ -558,11 +633,11 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
               {objective.referenceExamples.map((example, index) => (
                 <div className="lesson-example" key={example.spanish + index}>
                   <div className="lesson-term-pronunciation">
-                    <strong>{renderLessonCopy(example.spanish, lesson)}</strong>
+                    <strong>{renderLessonCopy(example.spanish, lesson, undefined, true, true)}</strong>
                     {renderPronunciation(example.spanish)}
                   </div>
-                  <span>{renderLessonCopy(example.english, lesson)}</span>
-                  {example.note && <small>{renderLessonCopy(example.note, lesson)}</small>}
+                  <span>{renderLessonCopy(example.english, lesson, undefined, false, true)}</span>
+                  {example.note && <small>{renderLessonCopy(example.note, lesson, undefined, false, true)}</small>}
                 </div>
               ))}
             </div>
@@ -597,7 +672,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
           </div>
           <div className="practice-stage-track"><span style={{ width: exerciseProgress + '%' }} /></div>
           <div className="lesson-stage-kicker">{isTest ? (exercise.mode === 'build' ? 'MIXED TEST · BUILD FROM THE WORD BANK' : 'MIXED TEST · OPTIONAL CLUES') : exercise.mode === 'recognize' ? 'RECOGNIZE THE CORRECT FORM' : exercise.mode === 'build' ? 'BUILD FROM THE WORD BANK' : exercise.mode === 'recall' ? 'RECALL WITHOUT LOOKING' : 'USE IT IN CONTEXT'}</div>
-          <h1 className="practice-question">{renderLessonCopy(exercise.prompt, lesson, exerciseTargetTerms)}</h1>
+          <h1 className="practice-question">{renderLessonCopy(exercise.prompt, lesson, exerciseTargetTerms, false, true)}</h1>
           {exerciseClues.length > 0 && (
             <div className="practice-hint-wrap practice-clues-wrap">
               <button
@@ -614,7 +689,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                   {exerciseClues.slice(0, revealedClueCount).map((clue) => (
                     <li className="practice-clue" key={clue.level}>
                       <span>CLUE {clue.level}</span>
-                      <p>{renderLessonCopy(clue.text, lesson, exerciseTargetTerms)}</p>
+                      <p>{renderLessonCopy(clue.text, lesson, exerciseTargetTerms, false, true)}</p>
                     </li>
                   ))}
                 </ol>
@@ -640,7 +715,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                           setAnswer(nextIndexes.map((index) => exercise.wordBank?.[index] ?? '').join(' '))
                         }}
                       >
-                        {renderLessonCopy(exercise.wordBank?.[bankIndex] ?? '', lesson, exerciseTargetTerms)} <X size={13} />
+                        {renderLessonCopy(exercise.wordBank?.[bankIndex] ?? '', lesson, exerciseTargetTerms, false, true, false)} <X size={13} />
                       </button>
                     ))}
                   </div>
@@ -657,7 +732,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                           setAnswer(nextIndexes.map((bankIndex) => exercise.wordBank?.[bankIndex] ?? '').join(' '))
                         }}
                       >
-                        {renderLessonCopy(word, lesson, exerciseTargetTerms)}
+                        {renderLessonCopy(word, lesson, exerciseTargetTerms, false, true, false)}
                       </button>
                     ))}
                   </div>
@@ -677,7 +752,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                       aria-pressed={answer === choice}
                       onClick={() => setAnswer(choice)}
                     >
-                      <span>{String.fromCharCode(65 + index)}</span>{choice}
+                      <span>{String.fromCharCode(65 + index)}</span>{renderLessonCopy(choice, lesson, exerciseTargetTerms, false, true, false)}
                     </button>
                   ))}
                 </div>
@@ -715,7 +790,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
                   <strong>{renderSpanishAnswer(feedback.expected, lesson, exerciseAnswerTargetTerms)}</strong>
                 </div>
               )}
-              <p>{renderLessonCopy(feedback.explanation, lesson, exerciseTargetTerms)}</p>
+              <p>{renderLessonCopy(feedback.explanation, lesson, exerciseTargetTerms, false, true)}</p>
               {revealedClueCount > 0 && <p className="clue-use-note">Solved after using {revealedClueCount} clue{revealedClueCount === 1 ? '' : 's'}.</p>}
               <div className="practice-feedback-actions">
                 {!feedback.correct && <button className="secondary-button" onClick={retry}><RotateCcw size={17} /> Try again</button>}
@@ -1352,7 +1427,7 @@ function ReviewPage({ items, onResult }: {
                       setAnswer(nextIndexes.map((index) => reviewWordBank[index] ?? '').join(' '))
                     }}
                   >
-                    {renderLessonCopy(reviewWordBank[bankIndex] ?? '', itemLesson)} <X size={13} />
+                    {renderLessonCopy(reviewWordBank[bankIndex] ?? '', itemLesson, undefined, false, true, false)} <X size={13} />
                   </button>
                 ))}
               </div>
@@ -1369,7 +1444,7 @@ function ReviewPage({ items, onResult }: {
                       setAnswer(nextIndexes.map((bankIndex) => reviewWordBank[bankIndex] ?? '').join(' '))
                     }}
                   >
-                    {renderLessonCopy(word, itemLesson)}
+                    {renderLessonCopy(word, itemLesson, undefined, false, true, false)}
                   </button>
                 ))}
               </div>

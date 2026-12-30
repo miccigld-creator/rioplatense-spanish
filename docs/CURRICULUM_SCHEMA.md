@@ -9,6 +9,7 @@ The typed contracts and current manifest live in `src/curriculum.ts`. Existing l
 - `curriculum.ts` owns course structure and pedagogical relationships.
 - `exercise-clues.ts` owns question-specific progressive clue content.
 - `curriculum-validation.ts` checks that these sources agree.
+- `translation-registry.ts` builds accent-preserving word and phrase translation entries from vocabulary cards, conjugation tables and explicit lesson-authored translations, then provides the renderer's contextual translation matching.
 - `lesson-pedagogy.ts` owns the authored first-use grammar explanations and additional translated model examples for all 100 A1 lessons. `data.ts` attaches these notes and examples to the relevant Learn objectives.
 
 ## Required hierarchy fields
@@ -35,16 +36,16 @@ Exercise modes are `recognize`, `recall`, `build` and `apply`:
 The exercise mode is assigned according to the lesson's position in `getOrderedLessonIds()`, not its numeric ID. Sequence 1–60 uses guided construction for contextual production; 61–80 retains guided construction in practice and introduces independent test answers; 81–100 requires independent short production in both practice and tests. Early recall is limited to a word or short phrase. Do not frame a Spanish production task as translating from English at any level; independent production must be prompted by a short, meaningful situation. Spaced-review records must retain an exercise's mode and word bank so review does not remove the scaffolding the learner had during the original lesson.
 
 
-## Lesson story requirements
+## Standalone objective situations
 
-Every lesson has a required learner-facing `story` string. It is separate from the objective-specific `scenario`:
+Each objective has one self-contained practical situation. Situations are local to the objective; they do not form a continuing plot across lessons.
 
-- `story` advances the same learner's life in Buenos Aires, with recurring people and places across the course.
-- `scenario` gives the immediate speaking or writing task for the current objective.
-- The story appears first; the objective task follows it. They must describe the same moment, not two unrelated situations.
-- Story beats use simple English and do not introduce untaught Spanish words.
-- A new lesson adds a real event, need, decision or result. Repeating a generic setting is not a story beat.
-- Character names, relationships and locations must remain consistent across later lessons.
+- State only the context needed to understand the immediate speaking or writing task.
+- Use a clear role when another person matters (for example, a cashier, friend, receptionist or colleague). A recurring fictional cast is not required.
+- Do not rely on events, relationships, locations or decisions from earlier lessons.
+- Do not introduce unnecessary characters or background details. The situation must make the required speaker, listener and information clear.
+- Keep the situation separate from the grammar explanation. The explanation teaches the language; the situation tells the learner why and where to use it.
+- The validator requires a non-empty standalone situation for every objective in a new `standard-staged` lesson.
 
 ## Lesson objective requirements
 
@@ -74,12 +75,41 @@ Concept IDs are stable machine-readable keys. Titles and prose may be edited wit
 
 The validator checks that required and reused concepts were introduced earlier in lesson order.
 
+## Translation registry and first-use meanings
+
+The translation registry uses stable IDs and preserves Spanish accents and homographs. A word and a phrase are separate entries even when one contains the other (for example, `colectivo` and `en colectivo`).
+
+- Every new Spanish word and every new Spanish phrase needs its own entry with a complete English meaning, type, first-introduction sequence and context. Entries may come from a vocabulary card, a conjugation table, or `Lesson.translations` when the item should not become a flashcard.
+- Include all forms and expressions the learner is expected to understand or produce. Do not assume that a word is known because it is common or because its parts have appeared before.
+- A phrase has its own translation even when every component word has already been taught.
+- Preserve accented distinctions such as `él/el`, `está/esta` and `qué/que`; use context-specific meanings for expressions that cannot be translated word by word.
+- At first use, show the English meaning directly beside the new word or phrase in the objective's new-language panel and keep the complete English sentence translation under each Spanish model.
+- On later appearances, render a translation tooltip above a Spanish term when the full English translation is not shown inline. It must work on hover, keyboard focus and tap/click. Do not translate ordinary English prose by accident.
+- In mixed English instruction, Spanish words/phrases are explicitly wrapped in `[[double brackets]]` so their language identity and tooltip are unambiguous. Do not mark ordinary English words that happen to look like Spanish (`a`, `me`, `no`).
+- The registry is the source of translations. Do not write one-off tooltip text in React components.
+
+Current legacy content still needs a full first-use and marker migration. The runtime registry can derive entries from existing vocabulary cards, but that does not prove every Spanish token in any explanation, task, clue or feedback message has a complete contextual translation. New `standard-staged` content is held to the strict authoring gate below.
+
+## Standard lesson authoring contract
+
+All new lessons must use the existing staged application flow: **Learn → Words → Practice → Test**. Do not create a second teaching pattern or allow new lessons to silently inherit the legacy path.
+
+The current published lessons are grandfathered as `legacy-staged` while they are migrated. New lesson IDs beyond the published set default to `standard-staged`. Every objective in a standard lesson must declare:
+
+- A stable `objectiveId`.
+- Its own self-contained practical `scenario`.
+- One or more `newLanguageIds` that resolve to translation-registry entries introduced in this lesson.
+- At least two non-empty explanation paragraphs and at least one Spanish model with a complete English sentence translation.
+- Linked `guidedPracticeExerciseIds`, `applicationExerciseIds`, and `cumulativeReviewExerciseIds`; each ID must resolve to the correct exercise and mode.
+- Any Spanish embedded in English explanations, scenarios, prompts, clues, examples or feedback must be marked so the renderer can translate it.
+
+The validator rejects missing fields, duplicate IDs, unknown translation IDs, concepts introduced in the wrong lesson, exercises that do not exist, wrong exercise modes, unmarked previously taught Spanish terms and Spanish-only words without individual translation entries. It scans model sentences, conjugation-table forms, vocabulary, practice/test answers, recognition choices, word banks and marked Spanish embedded in English teaching copy. The app renderer reads the same registry; it must not guess translations from English text.
+
 ## Clue schema
 
-Each question uses optional progressive clues. All current test questions have two authored steps. Current legacy practice questions use existing authored hints where available and otherwise receive a mode-based scaffold until their individual clue copy is authored. Once a lesson is marked `teacher-cycle`, every practice clue must be question-specific and authored; the validator rejects fallback scaffolds for those lessons.
+Each question uses optional progressive clues. All current test questions have two authored steps. Current legacy practice questions use existing authored hints where available and otherwise receive a mode-based scaffold until their individual clue copy is authored. Every `standard-staged` lesson must provide question-specific, authored practice clues; the validator rejects fallback scaffolds for those lessons.
 
 The validator requires at least one clue for every question and at least two ordered authored clues for each test question. It also rejects clues containing a complete normalized accepted answer.
-
 ## Validation command
 
 The curriculum architecture tests are part of the ordinary test suite:

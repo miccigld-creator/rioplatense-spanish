@@ -18,21 +18,12 @@ test('A1 contains 100 lessons in curriculum order and preserves stable lesson ID
   assert.ok(lessons.some((lesson) => lesson.id === 100))
 })
 
-test('every A1 lesson advances one visible story with recurring people and places', () => {
-  assert.ok(lessons.every((lesson) => typeof lesson.story === 'string' && lesson.story.trim().length >= 40))
-  assert.equal(new Set(lessons.map((lesson) => lesson.story)).size, lessons.length)
-
-  const countMentions = (name) => lessons.filter((lesson) => lesson.story.includes(name)).length
-  assert.ok(countMentions('Ana') >= 20)
-  assert.ok(countMentions('Martina') >= 2)
-  assert.ok(countMentions('Tomás') >= 3)
-
-  const spelling = lessons.find((lesson) => lesson.id === 16)
-  const directions = lessons.find((lesson) => lesson.id === 42)
-  const finalLesson = lessons.find((lesson) => lesson.id === 100)
-  assert.match(spelling.story, /Martina.*surname|surname.*Martina/iu)
-  assert.match(directions.story, /Ana|station|street/iu)
-  assert.match(finalLesson.story, /Ana.*work|work.*Ana/iu)
+test('lessons use standalone objective situations, not a course-wide narrative', () => {
+  assert.ok(lessons.every((lesson) => !Object.hasOwn(lesson, 'story')))
+  assert.ok(lessons.every((lesson) => lesson.objectives.length > 0))
+  assert.ok(lessons.every((lesson) =>
+    lesson.objectives.every((objective) => typeof objective.scenario === 'string' && objective.scenario.trim().length > 0),
+  ))
 })
 
 test('early introduction distractors do not introduce later grammar or vocabulary', () => {
@@ -301,10 +292,9 @@ test('high-risk lesson scenarios match the objective and its application answer'
   }
 })
 
-test('lesson 39 transport tasks stay in the classmate-to-school story', () => {
+test('lesson 39 transport tasks are standalone classmate-to-school situations', () => {
   const lesson = lessons.find((item) => item.id === 39)
   assert.ok(lesson)
-  assert.match(lesson.story, /classmate.*school/iu)
   assert.match(lesson.objectives[0].scenario, /classmate.*get to school/iu)
   assert.match(lesson.objectives[1].scenario, /classmate.*friend.*travel to school together/iu)
 })
@@ -395,9 +385,9 @@ test('spelling lesson explains who needs the spelling and how repeated letters a
   const objectiveText = JSON.stringify(spelling.objectives)
 
   assert.match(objectiveText, /language school/i)
-  assert.match(objectiveText, /Martina/i)
+  assert.match(objectiveText, /receptionist/i)
   assert.match(objectiveText, /class list/i)
-  assert.doesNotMatch(objectiveText, /hotel|receptionist/i)
+  assert.doesNotMatch(objectiveText, /Martina|Ana's surname/i)
   assert.doesNotMatch(objectiveText, /Give a spelling/)
   assert.ok(spelling.objectives[0].explanation.some((paragraph) => paragraph.includes('¿Cómo [[se escribe]] el apellido?')))
   assert.ok(spelling.objectives[1].explanation.some((paragraph) =>
@@ -506,7 +496,7 @@ test('application prompts remove ambiguity about perspective, gender and require
 
   assert.match(exercise(22, 'l22-practice-03').prompt, /grandfather and grandmother/iu)
   assert.match(exercise(28, 'l28-test-02', 'testExercises').prompt, /feminine form médica/iu)
-  assert.match(exercise(67, 'l67-practice-03').prompt, /phrase.*a small house/iu)
+  assert.match(exercise(67, 'l67-practice-03').prompt, /phrase.*a small table/iu)
   assert.match(exercise(70, 'l70-test-02', 'testExercises').prompt, /mixed-gender group/iu)
   assert.match(exercise(71, 'l71-practice-03').prompt, /friend/iu)
   assert.match(exercise(71, 'l71-test-02', 'testExercises').prompt, /your friend/iu)
@@ -894,7 +884,7 @@ test('TENER practice does not require vocabulary from the later article lesson',
   assert.ok(lesson.vocabulary.some((word) => word.spanish === 'sueño'))
   assert.doesNotMatch(JSON.stringify(lesson.exercises), /una hermana|un hermano/u)
   assert.ok(lesson.exercises.some((exercise) =>
-    /Ana is sleepy/iu.test(exercise.prompt) && exercise.answers.includes('ella tiene sueño'),
+    /a friend is sleepy/iu.test(exercise.prompt) && exercise.answers.includes('ella tiene sueño'),
   ))
 })
 
@@ -1086,18 +1076,16 @@ test('first-meeting greeting explains speaker agreement in encantado and encanta
   assert.match(copy, /encantado if the speaker is male and encantada if the speaker is female/iu)
 })
 
-test('contact-detail exercises stay within the class group-chat story', () => {
+test('contact-detail exercises use a practical group-chat context', () => {
   const lesson = lessons.find((item) => item.id === 23)
   assert.ok(lesson)
-  assert.match(lesson.story, /group chat/iu)
   assert.ok(lesson.exercises.some((exercise) => /group chat/iu.test(exercise.prompt)))
   assert.ok(lesson.testExercises.some((exercise) => /group chat/iu.test(exercise.prompt)))
 })
 
-test('object-description task matches the photo story', () => {
+test('object-description tasks use a standalone photo context', () => {
   const lesson = lessons.find((item) => item.id === 68)
   assert.ok(lesson)
-  assert.match(lesson.story, /photo/iu)
   assert.ok(lesson.exercises.some((exercise) => /photo clearly/iu.test(exercise.prompt)))
 })
 

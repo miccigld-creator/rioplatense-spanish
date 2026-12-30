@@ -48,7 +48,7 @@ export type LessonPlan = {
   requires: string[]
   introduces: string[]
   reuses: string[]
-  teachingPattern: 'legacy-staged' | 'teacher-cycle'
+  teachingPattern: 'legacy-staged' | 'standard-staged'
 }
 
 export type CurriculumDefinition = {
@@ -181,6 +181,14 @@ const chapterConcepts: Record<string, string[]> = {
   'descriptions-questions': ['adjectives.agreement', 'questions.words', 'sentences.negation'],
   'everyday-actions': ['verbs.ar.present', 'verbs.er.present', 'verbs.ir.regular.present', 'verbs.hacer.present', 'verbs.querer.present', 'verbs.poder.present'],
 }
+const legacyPublishedExpandedLessonIds = new Set(
+  Array.from({ length: 89 }, (_, index) => index + 12),
+)
+
+export function getExpandedLessonTeachingPattern(lessonId: number): LessonPlan['teachingPattern'] {
+  return legacyPublishedExpandedLessonIds.has(lessonId) ? 'legacy-staged' : 'standard-staged'
+}
+
 const communicationLessons = new Set([29, 47, 60, 65, 83, 100])
 const vocabularyLessons = new Set([12, 15, 20, 30, 38, 43, 48, 53, 56, 61, 66, 84, 86, 98])
 
@@ -195,7 +203,7 @@ const expandedLessonPlans: LessonPlan[] = expandedA1LessonMeta.map((item) => {
     requires: reusable,
     introduces: [item.conceptId],
     reuses: reusable,
-    teachingPattern: 'legacy-staged',
+    teachingPattern: getExpandedLessonTeachingPattern(item.lessonId),
   }
 })
 

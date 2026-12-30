@@ -53,7 +53,7 @@ To preview the production build locally after `npm.cmd run check`:
 npm.cmd run preview
 ```
 
-`package-lock.json` is committed. Use `npm ci` for clean, reproducible installs. No automated CI workflow is enabled; run tests and the production build locally with `npm run check`.
+`package-lock.json` is committed. Use `npm ci` for clean, reproducible installs. No automated CI workflow is enabled; run tests and the production build locally with `npm run check`. New lessons default to a validated `standard-staged` content contract; the 100 published A1 lessons remain on the legacy contract until migrated. See `docs/CURRICULUM_SCHEMA.md` for the canonical story and translation registry rules.
 
 ## Commands
 
@@ -98,8 +98,9 @@ Limitations:
 │   ├── answer-check.ts       # Deterministic answer normalization/checking
 │   ├── data.ts               # Lesson content, vocabulary, exercises with stable IDs
 │   ├── curriculum.ts         # CEFR levels, chapters, units, concepts and lesson plans
+│   ├── translation-registry.ts # Stable contextual English meanings for Spanish words and phrases
 │   ├── exercise-clues.ts     # Progressive clues and practice clue scaffolds
-│   ├── curriculum-validation.ts # Whole-course structure and sequencing validator
+│   ├── curriculum-validation.ts # Whole-course structure, standalone-situation, teaching-contract and sequencing validator
 │   ├── CourseOutline.tsx     # Hierarchical course navigation
 │   ├── ipa.ts                # Contextual Buenos Aires phonetic IPA engine for taught vocabulary/forms
 │   ├── main.tsx              # Application entry point and SW registration

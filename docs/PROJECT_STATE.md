@@ -1,7 +1,24 @@
 # Project state and new-conversation handoff
 
-Updated: 2026-12-22
+Updated: 2026-12-29
 Application version: 0.1.0
+
+Current direction: the course has no overarching story or fixed fictional cast. Lesson objectives use short, independent practical contexts; grammar sequence, vocabulary, practice, tests and Buenos Aires Rioplatense language remain.
+
+## Course narrative removal and curriculum foundation — 2026-12-29
+
+- Work is on the separate branch `curriculum-system-foundation`. The maintained `main` branch has not been modified or merged.
+- Removed the continuing course plot, recurring-character registry, story panel, story metadata and narrative-specific curriculum validation. Every objective now uses a standalone practical situation.
+- Added `src/translation-registry.ts` for vocabulary-card meanings, contextual phrase meanings, common conjugated table forms, dictionary verb forms and optional lesson-authored translations. Phrase and component-word entries remain separate.
+- Updated the Learn and exercise renderers to show first-use translations and accessible later-appearance tooltips. Tooltip access supports hover, keyboard focus and tap/click; selection controls use non-nested passive tooltip content.
+- Added strict `standard-staged` validation for new lessons: stable objective IDs, standalone situations, explicit translation IDs, translated models, linked guided practice, application and cumulative review, plus Spanish-token translation coverage in models, tables, vocabulary, choices, word banks and accepted answers.
+- New expanded lesson IDs default to `standard-staged`. The 100 published lessons remain `legacy-staged` until their content is migrated; they are not being represented as fully translation-audited.
+- Added regression tests for standalone situations, translation registry coverage, token coverage and the new lesson authoring contract. Retired the course-story tests and module.
+- Updated `README.md`, `docs/ARCHITECTURE.md`, `docs/CURRICULUM_SCHEMA.md`, `docs/TEACHING_STANDARDS.md` and `docs/ROADMAP.md`.
+- Verification: **not run**. This work session used GitHub file operations; the local Windows working tree and Node toolchain were not available, and GitHub DNS resolution from the execution container failed. Do not assume TypeScript compilation or tests pass until `npm.cmd run check` succeeds locally.
+- No GitHub Actions workflow was added because repository policy explicitly prohibits automated CI. No Cloudflare deployment or site configuration was changed.
+- Next steps: pull the branch, run `npm.cmd run check`, fix every reported failure, complete desktop/tablet/mobile tooltip QA, then review and merge only after verification. The published 100 lessons still need a content-quality pass; removing the plot does not itself fix every unclear or unnatural exercise.
+
 
 ## Vocabulary gloss regression follow-up — 2026-12-25
 
@@ -158,7 +175,9 @@ Application version: 0.1.0
 - Verification status: source and regression tests have been fetched back from GitHub and statically audited. The new local test suite, TypeScript check and production build have **not yet been run**. No passing test/build, browser QA or deployment is claimed.
 
 
-## Latest connected-story and Buenos Aires language revision — 2026-12-20
+## Historical: connected-story experiment (retired 2026-12-29) — 2026-12-20
+
+The following notes record a previous experiment that has since been removed. They describe historical commits, not current curriculum requirements or runtime behaviour.
 
 - Added an authored story beat to all 100 A1 lessons. The learner now moves through one Buenos Aires life: joining a language school, meeting Ana and Martina, finding a room, learning the neighbourhood, shopping, working and making plans with recurring characters.
 - The Learn screen renders the continuing story separately from the current objective's `YOUR TASK` block. The story and task use different visual treatments.

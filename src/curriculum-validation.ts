@@ -1,6 +1,7 @@
 import { lessons, type Lesson } from './data.ts'
-import { curriculumDefinition, type CurriculumDefinition } from './curriculum.ts'
+import { curriculumDefinition, getLessonSequenceNumber, type CurriculumDefinition } from './curriculum.ts'
 import { getAuthoredTestClueKeys, getExerciseClues } from './exercise-clues.ts'
+import { getUnmarkedSpanishTerms, getUnregisteredSpanishTerms, translationEntries } from './translation-registry.ts'
 
 export type CurriculumIssue = { code: string; path: string; message: string }
 
@@ -13,6 +14,17 @@ const containsCompleteAnswer = (text: string, answer: string) => {
   return textWords.some((_, index) =>
     answerWords.every((word, offset) => textWords[index + offset] === word),
   )
+}
+
+function orderedLessonIdsForDefinition(definition: CurriculumDefinition): number[] {
+  const chapters = new Map(definition.chapters.map((chapter) => [chapter.id, chapter]))
+  const units = new Map(definition.units.map((unit) => [unit.id, unit]))
+  return definition.levels
+    .filter((level) => level.status === 'active')
+    .flatMap((level) => level.chapterIds.flatMap((chapterId) => {
+      const chapter = chapters.get(chapterId)
+      return chapter ? chapter.unitIds.flatMap((unitId) => units.get(unitId)?.lessonIds ?? []) : []
+    }))
 }
 
 export function validateCurriculum(
@@ -31,11 +43,11 @@ export function validateCurriculum(
   unique('unit', definition.units.map((item) => item.id))
   unique('concept', definition.concepts.map((item) => item.id))
   unique('lesson-plan', definition.plans.map((item) => String(item.lessonId)))
-
   const levels = new Map(definition.levels.map((item) => [item.id, item]))
   const chapters = new Map(definition.chapters.map((item) => [item.id, item]))
   const units = new Map(definition.units.map((item) => [item.id, item]))
   const concepts = new Set(definition.concepts.map((item) => item.id))
+  const translationById = new Map(translationEntries.map((entry) => [entry.id, entry]))
   const lessonById = new Map(sourceLessons.map((lesson) => [lesson.id, lesson]))
   const chapterOccurrences = new Map<string, number>()
   const unitOccurrences = new Map<string, number>()
@@ -98,6 +110,173 @@ export function validateCurriculum(
 
   const plans = new Map(definition.plans.map((item) => [item.lessonId, item]))
   for (const lesson of sourceLessons) {
+    const lessonPath = `lessons.${lesson.id}`
+
+    for (const [index, objective] of lesson.objectives.entries()) {
+      if (plans.get(lesson.id)?.teachingPattern !== 'standard-staged') continue
+
+      const objectivePath = `${lessonPath}.objectives[${index}]`
+      if (!objective.scenario?.trim()) {
+        add('missing-objective-scene', objectivePath, 'Every standard-staged objective needs a self-contained practical situation that makes the task clear.')
+      }
+      if (!objective.objectiveId?.trim()) {
+        add('missing-objective-id', objectivePath, 'Standard-staged objectives need stable IDs.')
+      }
+      if (objective.explanation.length < 2 || objective.explanation.some((paragraph) => !paragraph.trim())) {
+        add('incomplete-teaching-explanation', objectivePath, 'Standard-staged objectives need at least two non-empty teaching paragraphs.')
+      }
+      if (!objective.examples?.length || objective.examples.some((example) => !example.spanish.trim() || !example.english.trim())) {
+        add('missing-translated-model', objectivePath, 'Every standard-staged objective needs at least one Spanish model with a complete English translation.')
+      }
+
+      const languageIds = objective.newLanguageIds
+      if (!Array.isArray(languageIds)) {
+        add('missing-new-language-registry', objectivePath, 'Standard-staged objectives must explicitly reference their new word and phrase translation entries.')
+      } else {
+        if (duplicates(languageIds).length) add('duplicate-new-language-id', objectivePath, 'New language IDs must be unique within an objective.')
+        for (const translationId of languageIds) {
+          const translation = translationById.get(translationId)
+          if (!translation) add('unknown-translation-id', objectivePath, `Unknown translation entry ${translationId}.`)
+          else if (translation.lessonId !== lesson.id) add('new-language-order', objectivePath, `Translation ${translationId} was not introduced in this lesson.`)
+        }
+      }
+
+      const guidedIds = objective.guidedPracticeExerciseIds
+      const applicationIds = objective.applicationExerciseIds
+      const reviewIds = objective.cumulativeReviewExerciseIds
+      if (!Array.isArray(guidedIds) || guidedIds.length === 0) {
+        add('missing-guided-practice', objectivePath, 'Every standard-staged objective needs at least one linked guided-practice exercise.')
+      } else {
+        if (duplicates(guidedIds).length) add('duplicate-guided-practice-id', objectivePath, 'Guided-practice exercise IDs must be unique.')
+        for (const exerciseId of guidedIds) {
+          const exercise = lesson.exercises.find((item) => item.id === exerciseId)
+          if (!exercise) add('unknown-guided-practice', objectivePath, `Guided-practice exercise ${exerciseId} does not exist in this lesson's practice set.`)
+          else if (!['recognize', 'recall', 'build'].includes(exercise.mode ?? (exercise.choices?.length ? 'recognize' : 'apply'))) {
+            add('invalid-guided-practice-mode', objectivePath, `Guided-practice exercise ${exerciseId} must use recognition, recall or guided construction.`)
+          }
+        }
+      }
+
+      if (!Array.isArray(applicationIds) || applicationIds.length === 0) {
+        add('missing-application-practice', objectivePath, 'Every standard-staged objective needs at least one linked contextual application exercise.')
+      } else {
+        if (duplicates(applicationIds).length) add('duplicate-application-id', objectivePath, 'Application exercise IDs must be unique.')
+        for (const exerciseId of applicationIds) {
+          const exercise = [...lesson.exercises, ...lesson.testExercises].find((item) => item.id === exerciseId)
+          if (!exercise) add('unknown-application-exercise', objectivePath, `Application exercise ${exerciseId} does not exist in this lesson.`)
+          else if (!['apply', 'build'].includes(exercise.mode ?? (exercise.choices?.length ? 'recognize' : 'apply'))) {
+            add('invalid-application-mode', objectivePath, `Application exercise ${exerciseId} must use contextual production or guided construction.`)
+          }
+        }
+      }
+
+      if (!Array.isArray(reviewIds) || reviewIds.length === 0) {
+        add('missing-cumulative-review', objectivePath, 'Every standard-staged objective needs at least one linked cumulative-review exercise.')
+      } else {
+        if (duplicates(reviewIds).length) add('duplicate-cumulative-review-id', objectivePath, 'Cumulative-review exercise IDs must be unique.')
+        for (const exerciseId of reviewIds) {
+          const exists = [...lesson.exercises, ...lesson.testExercises].some((item) => item.id === exerciseId)
+          if (!exists) add('unknown-cumulative-review', objectivePath, `Cumulative-review exercise ${exerciseId} does not exist in this lesson.`)
+        }
+      }
+    }
+    if (plans.get(lesson.id)?.teachingPattern === 'standard-staged') {
+      const sequence = getLessonSequenceNumber(lesson.id)
+      if (sequence !== null) {
+        const validateMixedCopy = (copy: string, path: string) => {
+          for (const term of getUnmarkedSpanishTerms(copy, sequence)) {
+            add('unmarked-spanish-term', path, `Previously taught Spanish term “${term}” must be marked as [[${term}]] in mixed English copy so its tooltip can appear.`)
+          }
+        }
+
+        const validateSpanishOnlyCopy = (copy: string, path: string) => {
+          for (const term of getUnregisteredSpanishTerms(copy)) {
+            add('missing-spanish-translation', path, `Spanish term “${term}” has no individual English translation entry. Add it to the lesson vocabulary or translations registry.`)
+          }
+        }
+
+        const validateMarkedSpanishCopy = (copy: string, path: string) => {
+          for (const match of copy.matchAll(/\[\[([^\]]+)\]\]/gu)) {
+            const markedTerm = match[1] ?? ''
+            for (const term of getUnregisteredSpanishTerms(markedTerm)) {
+              add('missing-marked-term-translation', path, `Marked Spanish term “${term}” has no individual English translation entry.`)
+            }
+          }
+        }
+
+        validateMixedCopy(
+          [lesson.title, lesson.subtitle, lesson.intro, lesson.rule, lesson.takeaway].join(' '),
+          lessonPath,
+        )
+        validateMarkedSpanishCopy(
+          [lesson.title, lesson.subtitle, lesson.intro, lesson.rule, lesson.takeaway].join(' '),
+          lessonPath,
+        )
+        for (const [exampleIndex, example] of lesson.examples.entries()) {
+          validateSpanishOnlyCopy(example.spanish, `${lessonPath}.examples[${exampleIndex}].spanish`)
+        }
+        for (const [rowIndex, row] of (lesson.table ?? []).entries()) {
+          validateSpanishOnlyCopy(row.form, `${lessonPath}.table[${rowIndex}].form`)
+        }
+        for (const [vocabularyIndex, word] of lesson.vocabulary.entries()) {
+          validateSpanishOnlyCopy(word.spanish, `${lessonPath}.vocabulary[${vocabularyIndex}].spanish`)
+        }
+        for (const [objectiveIndex, objective] of lesson.objectives.entries()) {
+          const objectivePath = `${lessonPath}.objectives[${objectiveIndex}]`
+          validateMixedCopy(
+            [
+              objective.title,
+              objective.scenario ?? '',
+              ...objective.explanation,
+              ...(objective.examples ?? []).map((example) => example.english),
+              ...(objective.referenceExamples ?? []).flatMap((example) => [example.english, example.note ?? '']),
+            ].join(' '),
+            objectivePath,
+          )
+          validateMarkedSpanishCopy(
+            [objective.title, objective.scenario ?? '', ...objective.explanation].join(' '),
+            objectivePath,
+          )
+          for (const [exampleIndex, example] of (objective.examples ?? []).entries()) {
+            validateSpanishOnlyCopy(example.spanish, `${objectivePath}.examples[${exampleIndex}].spanish`)
+          }
+          for (const [exampleIndex, example] of (objective.referenceExamples ?? []).entries()) {
+            validateSpanishOnlyCopy(example.spanish, `${objectivePath}.referenceExamples[${exampleIndex}].spanish`)
+          }
+        }
+        for (const [phase, exercises] of [['practice', lesson.exercises], ['test', lesson.testExercises]] as const) {
+          for (const [exerciseIndex, exercise] of exercises.entries()) {
+            const exercisePath = `${lessonPath}.${phase}[${exerciseIndex}]`
+            validateMixedCopy(
+              [exercise.prompt, exercise.hint ?? '', exercise.explanation, ...(exercise.clues ?? []).map((clue) => clue.text)].join(' '),
+              exercisePath,
+            )
+            validateMarkedSpanishCopy(
+              [exercise.prompt, exercise.hint ?? '', exercise.explanation, ...(exercise.clues ?? []).map((clue) => clue.text)].join(' '),
+              exercisePath,
+            )
+            for (const [answerIndex, answer] of exercise.answers.entries()) {
+              validateSpanishOnlyCopy(answer, `${exercisePath}.answers[${answerIndex}]`)
+            }
+            for (const [choiceIndex, choice] of (exercise.choices ?? []).entries()) {
+              validateSpanishOnlyCopy(choice, `${exercisePath}.choices[${choiceIndex}]`)
+            }
+            for (const [wordIndex, word] of (exercise.wordBank ?? []).entries()) {
+              validateSpanishOnlyCopy(word, `${exercisePath}.wordBank[${wordIndex}]`)
+            }
+          }
+        }
+      }
+
+      const objectiveIds = lesson.objectives.map((objective) => objective.objectiveId ?? '').filter(Boolean)
+      if (duplicates(objectiveIds).length) add('duplicate-objective-id', lessonPath, 'Standard-staged objective IDs must be unique within a lesson.')
+      const declaredNewLanguageIds = lesson.objectives.flatMap((objective) => objective.newLanguageIds ?? [])
+      const declaredSet = new Set(declaredNewLanguageIds)
+      for (const entry of translationEntries.filter((item) => item.lessonId === lesson.id)) {
+        if (!declaredSet.has(entry.id)) add('unassigned-new-language', lessonPath, `New language entry ${entry.term} must be assigned to an objective.`)
+      }
+    }
+
     const plan = plans.get(lesson.id)
     if (!plan) {
       add('missing-lesson-plan', `lessons.${lesson.id}`, 'Every lesson needs a type, outcomes and concept metadata.')
@@ -114,12 +293,7 @@ export function validateCurriculum(
     if (!lessonById.has(plan.lessonId)) add('orphan-lesson-plan', `lessonPlans.${plan.lessonId}`, 'Lesson plan references a lesson that does not exist.')
   }
 
-  const orderedLessonIds = definition.levels
-    .filter((level) => level.status === 'active')
-    .flatMap((level) => level.chapterIds.flatMap((chapterId) => {
-      const chapter = chapters.get(chapterId)
-      return chapter ? chapter.unitIds.flatMap((unitId) => units.get(unitId)?.lessonIds ?? []) : []
-    }))
+  const orderedLessonIds = orderedLessonIdsForDefinition(definition)
   const courseOrder = new Map(orderedLessonIds.map((lessonId, index) => [lessonId, index]))
   const firstCourseLessonId = orderedLessonIds[0] ?? sourceLessons[0]?.id
   const lessonsInCourseOrder = [...sourceLessons].sort((a, b) =>
@@ -154,8 +328,8 @@ export function validateCurriculum(
         const path = `lessons.${lesson.id}.${phase}[${index}]`
         if (!exercise.id?.trim()) add('missing-exercise-id', path, 'Every exercise needs a stable, unique ID.')
         if (!clues.length) add('missing-clue', path, 'Every puzzle and test question must offer at least one clue.')
-        if (phase === 'practice' && plans.get(lesson.id)?.teachingPattern === 'teacher-cycle' && clues.some((clue) => clue.source !== 'authored')) {
-          add('unauthored-practice-clue', path, 'Teacher-cycle lessons must provide question-specific authored practice clues.')
+        if (phase === 'practice' && plans.get(lesson.id)?.teachingPattern === 'standard-staged' && clues.some((clue) => clue.source !== 'authored')) {
+          add('unauthored-practice-clue', path, 'Standard-staged lessons must provide question-specific authored practice clues.')
         }
         if (clues.some((clue, clueIndex) => clue.level !== clueIndex + 1)) add('clue-order', path, 'Clue levels must be sequential starting at 1.')
         for (const clue of clues) {

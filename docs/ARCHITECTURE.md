@@ -13,6 +13,7 @@ The MVP is a client-side React single-page application built with Vite and TypeS
 - `src/answer-check.ts` — deterministic normalization and exact matching against authored acceptable answers.
 - `src/vocabulary-glossary.ts` — accent-preserving Spanish term keys and canonical English glosses shared across lesson vocabulary records.
 - `src/lesson-pedagogy.ts` — lesson-specific first-use grammar explanations and supplemental translated model examples for the A1 course.
+- `src/translation-registry.ts` — stable word/phrase translation IDs, contextual English meanings, first-use sequence and renderer matching.
 - `src/storage.ts` — IndexedDB persistence with localStorage fallback, per-objective lesson checkpoints, and spaced-review items.
 - `src/review.ts` — deterministic review scheduling and interval progression.
 - `src/main.tsx` — app bootstrap, stylesheet order, and production-only service-worker registration.
@@ -68,7 +69,7 @@ The recovery mirror in localStorage uses the same `progress` key and is written 
 - `src/design-tokens.css` is the source of truth for semantic visual values. It is imported after `src/styles.css` so token-driven component skins override legacy declarations consistently.
 - The theme uses a graphite canvas and surfaces, near-white main text, and cool grey secondary text. Blue is reserved for interactive accents; green indicates success/completion; amber and muted red indicate caution and incorrect states.
 - Tokens cover semantic colors, typography, spacing, radii, shadows, motion, focus, and responsive layout dimensions. New components must use named tokens rather than adding one-off colors or component-specific font stacks.
-- Curriculum copy uses explicit `[[term]]` markers. The renderer never guesses from ordinary words in prose; generic instructional “you” remains plain. Exercise choices and accepted answers stay unmarked so deterministic answer checking receives exact authored values.
+- Mixed English teaching copy uses explicit `[[Spanish term]]` markers. The translation registry preserves accents and distinguishes words from phrases. The Learn renderer shows first-use meanings directly and exposes previously taught meanings in accessible hover/focus/tap tooltips. Exercise choices and accepted answers stay unmarked so deterministic answer checking receives exact authored values.
 - Contrast targets are documented in `docs/UI_RESEARCH.md`; verify the rendered interface, not only individual token pairs.
 - The app uses local system fonts only; the offline-first shell must not depend on a font CDN.
 - Lesson content uses a wider desktop canvas while reading-heavy copy remains line-length constrained.
@@ -78,18 +79,19 @@ The recovery mirror in localStorage uses the same `progress` key and is written 
 - Layout changes must preserve focus visibility, touch target sizes, reduced-motion preferences, and readable foreground/background contrast.
 
 
-## Curriculum architecture and clue support
+## Curriculum architecture and validation
 
 - `src/curriculum.ts` defines the CEFR levels, chapters, units, concept inventory, lesson outcomes, prerequisites, introduced concepts and deliberate cumulative reuse.
-- `src/data.ts` retains the lesson body. Every exercise has a stable ID so support content remains associated with the correct prompt when lists are reordered.
+- `src/translation-registry.ts` owns stable contextual English meanings for vocabulary cards, conjugated table forms and `Lesson.translations` entries. The same registry supplies first-use language panels, later-appearance tooltips and token-level validation.
+- `src/data.ts` and `src/expanded-a1-lessons.ts` hold lesson bodies and stable exercise IDs.
 - `src/exercise-clues.ts` provides progressive test clues and practice clue scaffolds. Clues reveal one at a time; the full answer is never shown as a clue.
-- `src/curriculum-validation.ts` validates hierarchy placement, concept ordering, cumulative reuse, stable exercise IDs and clue coverage across the full curriculum.
+- `src/curriculum-validation.ts` validates hierarchy placement, concept ordering, cumulative reuse, standalone objective situations, translation IDs, Spanish token translation coverage, new-lesson teaching contracts, stable exercise IDs and clue coverage across the full curriculum.
 - `src/CourseOutline.tsx` displays levels, collapsible chapters, collapsible units and the selected unit's lessons. It never expands the entire lesson catalogue at once.
 - Progress records both clue-assisted attempts and clue-assisted correct answers. The progress screen reports unaided accuracy separately from overall accuracy.
 
-The current eleven lessons are mapped to the hierarchy but retain the legacy staged lesson flow. The target for new content is an interleaved teacher cycle: explain one concept, model it, practise it immediately, then retrieve earlier concepts in a new context. The old lessons still need a separate runtime/content migration to that cycle. Chapter examinations and concept-driven remediation are also future capabilities, not current runtime features.
+The application has one lesson flow: Learn → Words → Practice → Test. All 100 existing lessons are currently marked `legacy-staged` while their content is migrated. New lesson IDs default to `standard-staged` and must satisfy the stricter objective-level contract. The contract links models and exercises but does not claim the UI currently interleaves an exercise immediately after every objective. Chapter examinations and concept-driven remediation remain future capabilities.
 
-
+Validation is deterministic and offline. It can prove IDs, links, ordering, declared translations and structural completeness. It cannot prove that an objective situation is realistic or clear, a translation is right in context, a Spanish phrase is natural, or a lesson is understandable to a beginner. Those require human editorial review.
 ## Phonetic transcription conventions
 
 - The engine stores curated lexical forms and spelling-to-sound output as a phoneme-level base, then applies predictable phonetic rules before display.

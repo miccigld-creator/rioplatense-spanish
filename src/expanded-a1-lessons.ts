@@ -73,18 +73,18 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     {
       title: "Ask how a surname is spelled",
       explanation: [
-        "At the language school, Martina asks: ¿Cómo [[se escribe]] el apellido? This means “How do you spell the surname?”",
+        "At a language school registration desk, the receptionist asks: ¿Cómo [[se escribe]] el apellido? This means “How do you spell the surname?”",
         "Answer with [[se escribe]] (“It is spelled...”). Then say the letters in order. Use the same phrase for a first name or a surname.",
       ],
       examples: [
-        ["Martina: ¿Cómo se escribe el apellido de Ana?", "Martina: How is Ana’s surname spelled?"],
-        ["Se escribe el apellido Massa: M-A-S-S-A.", "The surname Massa is spelled M-A-S-S-A."],
+        ["¿Cómo se escribe García?", "How do you spell García?"],
+        ["El apellido se escribe G-A-R-C-Í-A.", "The surname is spelled G-A-R-C-Í-A."],
       ],
     },
     {
       title: "Say when a letter appears twice",
       explanation: [
-        "In M-A-S-S-A, S is the written letter. Its spoken name is [[ese]]. The word [[con]] means “with”; [[doble]] means “double”. Together, [[con doble ese]] tells Martina to write SS. When you state the full spelling, begin with [[se escribe]]; then add [[con doble ese]] for SS.",
+        "In M-A-S-S-A, S is the written letter. Its spoken name is [[ese]]. The word [[con]] means “with”; [[doble]] means “double”. Together, [[con doble ese]] tells the person recording the name to write SS. When you state the full spelling, begin with [[se escribe]]; then add [[con doble ese]] for SS.",
         "Use [[con doble erre]] for RR, as in Herrera. R is the written letter; [[erre]] is its spoken name. The word [[doble]] means writing it twice, side by side.",
       ],
       examples: [
@@ -138,7 +138,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
     O("Ask someone to repeat more slowly", "Use más despacio, por favor to ask for slower speech, or ¿Otra vez, por favor? to request repetition.", "Keep repetir in the base form here; its verb forms that change to match the person are taught later."),
   ],
 28: [
-    O("Introduce yourself with name, origin and role", "Combine me llamo + name, soy de + place and soy + profession or role: me llamo Leo, soy de Brasil y soy estudiante.", "Do not add un or una before a general profession or role."),
+    O("Introduce yourself with name, origin and role", "Combine me llamo + name, soy de + place and soy + profession or role: me llamo Pablo, soy de Brasil y soy estudiante.", "Do not add un or una before a general profession or role."),
     O("Connect details in one introduction", "Use y to add information and pero to contrast it. Keep the name, origin and role in a clear order.", "Produce a short connected introduction rather than three unrelated answers."),
   ],
 29: [
@@ -291,7 +291,7 @@ const objectivePlans: Record<number, ObjectiveDraft[]> = {
   ],
 66: [
     O("Choose a color that agrees with a noun", "Use rojo/roja, negro/negra and blanco/blanca according to the noun’s gender.", "Azul and verde keep the same masculine and feminine singular form."),
-    O("Describe an object by its color", "Match the adjective to the noun: un auto rojo, una casa azul, las casas blancas.", "Add plural -s or -es when the noun is plural."),
+    O("Describe an object by its color", "Match the adjective to the noun: una cortina roja, una casa azul, las casas blancas.", "Add plural -s or -es when the noun is plural."),
   ],
 67: [
     O("Name adjectives for size and shape", "Use grande, pequeño/pequeña, alto/alta, bajo/baja, largo/larga, corto/corta, redondo/redonda and cuadrado/cuadrada.", "Learn the masculine and feminine forms of adjectives that change their ending."),
@@ -437,7 +437,7 @@ const drafts: Draft[] = [
   { id: 13, unitId: 'people-introductions', title: 'Introducing yourself', subtitle: 'Give your name and make a first introduction', rule: 'Use me llamo + name to introduce yourself: Me llamo Ana = “My name is Ana.” Literally, the phrase is closer to “I call myself Ana.” Soy + name is another simple introduction. Mucho gusto means “nice to meet you”.', examples: [['Hola, me llamo Miki.', 'Hi, my name is Miki.'], ['Soy Ana. Mucho gusto.', 'I’m Ana. Nice to meet you.']], vocabulary: [['me llamo','my name is','🗣️','sage'],['me','me / myself (refers back to the speaker)','👤','gold'],['soy','I am','👤','blue'],['mucho gusto','nice to meet you','🤝','gold'],['encantado / encantada','pleased to meet you','🙂','clay']], practice: [P('recognize','Which phrase introduces your name?','me llamo','Me llamo is the standard phrase for introducing your name.','Look for the expression meaning “I call myself”.',['me llamo','soy','mucho gusto','hola']),P('recall','Complete: “Hola, ___ Ana.”','soy','Soy means “I am” and introduces the speaker.','Choose the first-person singular form of SER.'),P('apply','A new classmate asks your name. Introduce yourself as Miki using the phrase “my name is”.','me llamo miki','Me llamo is followed directly by the name.','Start with the two-word name expression.')], tests: [T('recognize','Choose the natural first-meeting exchange.','mucho gusto','Mucho gusto is a conventional response when meeting someone.','The exchange is a first meeting.','Select the phrase that means “nice to meet you”.',['mucho gusto','hola','buen día','buenas tardes']),T('apply','Use soy + name to introduce yourself as Ana.','soy ana','Use the first-person form of SER followed by the name.','You are identifying yourself to someone you have just met.','Choose the first-person singular form of SER, then add the name.')] },
   { id: 14, unitId: 'people-introductions', title: 'Asking someone’s name', subtitle: 'Ask informal and formal name questions', rule: 'For one person you address informally as vos, ask ¿Cómo te llamás? Te matches vos, and llamás is the local voseo form of llamarse. For respectful or formal singular address, use ¿Cómo se llama usted? Se matches usted. In both questions, the pronoun comes before the verb form that matches the person.', examples: [['¿Cómo te llamás?', 'What is your name? (informal)'], ['¿Cómo se llama usted?', 'What is your name? (formal)']], vocabulary: [['cómo','how','❓','blue'],['te','you / yourself (with vos; points back to the person addressed)','👤','sage'],['se','himself / herself / yourself formal (with él, ella or usted; refers back to that person)','👤','gold'],['llamarse','to be called','🏷️','clay']], practice: [P('recognize','You ask a friend their name. Which question is local and informal?','¿cómo te llamás?','The Buenos Aires informal form is te llamás.','Choose the vos question, not the usted question.',['¿Cómo te llamás?','¿Cómo se llama usted?','¿Cómo me llamo?','¿Cómo soy?']),P('recall','Complete the informal question: “¿Cómo te ___?”','llamás','The voseo form of llamarse here is llamás.','Use the stressed vos form ending in -ás.'),P('apply','Ask a new colleague’s name respectfully.','¿cómo se llama usted?','Use se llama with usted in a formal exchange.','Choose the formal pattern with se.')], tests: [T('recognize','Which question uses informal Buenos Aires address?','¿cómo te llamás?','Te llamás is the local informal singular form.','The question is addressed to one friend.','Use te with the voseo form of the verb.',['¿Cómo te llamás?','¿Cómo se llama usted?','¿Cómo me llamo?','¿Cómo soy?']),T('apply','Ask an older person’s name respectfully.','¿cómo se llama usted?','Se llama usted is the respectful singular pattern.','Use the usted construction.','The verb phrase is se llama, not te llamás.')] },
   { id: 15, unitId: 'identity-background', title: 'The Spanish alphabet', subtitle: 'Spell names using Buenos Aires letter names', rule: 'Spanish has 27 letters. Each written letter has a name that you say aloud. In Buenos Aires, V is usually ve corta; B is be, or be larga when you need to tell it apart from V. W is doble ve and Y is i griega. M is eme, J is jota, R is erre, S is ese and Ñ is eñe. The combinations ch, ll and rr use two letters; they are not separate letters of the alphabet.', examples: [['M = eme.', 'The written letter M is named eme.'], ['V = ve corta; B = be larga.', 'These local names help you tell V and B apart.'], ['W = doble ve; Y = i griega.', 'These are familiar letter names in Argentina.'], ['M-M = doble eme.', 'Two M letters in a row are said doble eme.']], vocabulary: [['la letra','the letter','🔤','sage'],['el alfabeto','the alphabet','🔠','blue'],['doble','double','✌️','gold'],['eme / m','letter name and written form M','🔤','sage'],['jota / j','letter name and written form J','🔤','blue'],['ve corta / v','Buenos Aires name for written letter V','🔤','gold'],['ese / s','letter name and written form S','🔤','clay'],['ce / c','letter name and written form C','©️','blue'],['la letra A','letter A','🅰️','gold'],['erre / r','letter name and written form R','®️','clay'],['eñe / ñ','letter name and written form Ñ','🇪🇸','sage'],['be larga / b','Buenos Aires name for written letter B when distinguishing it from V','🔤','blue'],['doble ve / w','Argentine name for written letter W','🔤','sage'],['i griega / y','familiar Argentine name for written letter Y','🔤','clay']], practice: [P('recognize','Which written letter is called “eme”?','m','The written letter M is called eme.','Look for the name that starts with an open vowel sound.',['m','n','s','l']),P('recall','Write the letter named “jota”.','j','Jota is the Spanish name for J.','Its Spanish letter name has two syllables and begins with a breathy sound.'),P('apply','You are spelling the initials M-A over the phone. Say the Spanish letter names in order.','eme, a','The written letter M is named eme; A is named a. Say both names in the same order as the letters.','Say the Spanish name for each written letter.','Keep the two names in the same order as the written initials.')], tests: [T('recognize','A classmate spells a surname and says “ve corta”. Which written letter should you enter?','v','In Buenos Aires, ve corta names the written letter V.','The classmate is naming one letter, not spelling the whole surname.','Write the letter called ve corta.',['b','v','w','y']),T('apply','A colleague asks you to spell the initials M-A aloud. Say the Spanish letter names in order.','eme, a','The written letter M is named eme; A is named a. Say both names in the same order as the letters.','Name each written letter in Spanish.','Pronounce both Spanish letter names in the same order as the initials.')] },
-  { id: 16, unitId: 'identity-background', title: 'Spelling names and surnames', subtitle: 'Spell a surname for the class list', rule: 'You are signing up for a Spanish class. Martina at reception needs your surname for the class list. She asks ¿Cómo se escribe el apellido? (“How is the surname spelled?”). Answer Se escribe... (“It is spelled...”), say the letters in order. If a letter appears twice in a row, say con doble and its Spanish name: con doble ese means SS; con doble erre means RR.', examples: [['Martina: ¿Cómo se escribe el apellido?','Martina: How is the surname spelled?'],['Se escribe M-A-S-S-A.','It is spelled M-A-S-S-A.'],['Se escribe M-A-S-S-A, con doble ese.','It is spelled M-A-S-S-A, with a double S.'],['Herrera: H-E-R-R-E-R-A, con doble erre.','Herrera: H-E-R-R-E-R-A, with a double R.']], vocabulary: [['el nombre','first name / given name','🪪','sage'],['el apellido','surname','🪪','blue'],['deletrear','to say the letters one by one','🔤','gold'],['¿cómo se escribe el nombre?','how is the first name spelled?','✍️','blue'],['¿cómo se escribe el apellido?','how is the surname spelled?','✍️','blue'],['se escribe','it is spelled','✍️','clay'],['con','with','🔗','gold'],['doble','double','✌️','gold'],['con doble ese','with a double S','✍️','blue'],['con doble erre','with a double R','✍️','clay']], practice: [P('recognize','You are signing up for the language class. Martina needs to write your surname. Which question asks how it is spelled?','¿cómo se escribe el apellido?','This asks how the surname is written. ¿De dónde sos? asks where a person is from.','Choose the question about the class list.',['¿Cómo se escribe el apellido?','¿De dónde sos?','¿Cómo te llamás?','¿Quién sos?']),P('recall','The surname has two S letters in a row. Complete the reply: “Se ___ con doble ese.”','escribe','Se escribe means “it is spelled”.','Use the phrase that tells Martina how the name is written.'),P('apply','At the language school, Martina asks how to write the surname Massa. Tell her that it has two S letters.','se escribe con doble ese','Se escribe introduces the spelling. Con doble ese tells Martina to write SS.','Start with Se escribe. Then name the repeated letter.','Use doble + the Spanish name of S.')], tests: [T('recognize','Martina asks whether the surname Massa has one S or two. Which reply clearly says there are two S letters?','se escribe con doble ese','Con doble ese means “with a double S”, so Martina knows to write SS.','Choose the phrase that names the repeated letter S.','Use se escribe followed by con doble and the Spanish name of S.',['se escribe con doble ese','se escribe con doble erre','me llamo ese','soy el apellido']),T('apply',"At the language school's front desk, Martina notices one R in the surname Herrera. Correct the class list: say that it has a double R.",'se escribe con doble erre','Con doble erre tells Martina to write RR.','You are correcting the spelling of Herrera.','Begin with se escribe; then name the repeated R.')] },
+  { id: 16, unitId: 'identity-background', title: 'Spelling names and surnames', subtitle: 'Spell a surname for the class list', rule: 'You are registering for a Spanish class. The receptionist needs your surname for the class list. She asks ¿Cómo se escribe el apellido? (“How is the surname spelled?”). Answer Se escribe... (“It is spelled...”), say the letters in order. If a letter appears twice in a row, say con doble and its Spanish name: con doble ese means SS; con doble erre means RR.', examples: [['Receptionist: ¿Cómo se escribe el apellido?','Receptionist: How is the surname spelled?'],['Se escribe M-A-S-S-A.','It is spelled M-A-S-S-A.'],['Se escribe M-A-S-S-A, con doble ese.','It is spelled M-A-S-S-A, with a double S.'],['Herrera: H-E-R-R-E-R-A, con doble erre.','Herrera: H-E-R-R-E-R-A, with a double R.']], vocabulary: [['el nombre','first name / given name','🪪','sage'],['el apellido','surname','🪪','blue'],['deletrear','to say the letters one by one','🔤','gold'],['¿cómo se escribe el nombre?','how is the first name spelled?','✍️','blue'],['¿cómo se escribe el apellido?','how is the surname spelled?','✍️','blue'],['se escribe','it is spelled','✍️','clay'],['con','with','🔗','gold'],['doble','double','✌️','gold'],['con doble ese','with a double S','✍️','blue'],['con doble erre','with a double R','✍️','clay']], practice: [P('recognize','You are registering for a language class. The receptionist needs to write your surname. Which question asks how it is spelled?','¿cómo se escribe el apellido?','This asks how the surname is written. ¿De dónde sos? asks where a person is from.','Choose the question about the class list.',['¿Cómo se escribe el apellido?','¿De dónde sos?','¿Cómo te llamás?','¿Quién sos?']),P('recall','The surname has two S letters in a row. Complete the reply: “Se ___ con doble ese.”','escribe','Se escribe means “it is spelled”.','Use the phrase that tells the receptionist how the name is written.'),P('apply','At a language-school registration desk, the receptionist asks how to write the surname Massa. Say that it contains two S letters.','se escribe con doble ese','Se escribe introduces the spelling. Con doble ese tells the receptionist to write SS.','Start with Se escribe. Then name the repeated letter.','Use doble + the Spanish name of S.')], tests: [T('recognize','The receptionist asks whether the surname Massa has one S or two. Which reply clearly says there are two S letters?','se escribe con doble ese','Con doble ese means “with a double S”, so the receptionist knows to write SS.','Choose the phrase that names the repeated letter S.','Use se escribe followed by con doble and the Spanish name of S.',['se escribe con doble ese','se escribe con doble erre','me llamo ese','soy el apellido']),T('apply',"At a language-school registration desk, the receptionist notices one R in the surname Herrera. Correct the spelling by specifying double R.",'se escribe con doble erre','Con doble erre tells the receptionist to write RR.','You are correcting the spelling of Herrera.','Begin with se escribe; then name the repeated R.')] },
   { id: 17, unitId: 'identity-background', title: 'Nationalities', subtitle: 'Say which country or place a person comes from', rule: 'Some nationality words change depending on the person you are describing: argentino for a man, argentina for a woman; ruso for a man, rusa for a woman. Canadiense stays the same for a man or a woman.', examples: [['Soy ruso.', 'I am Russian. (man)'], ['Ella es argentina.', 'She is Argentine.']], vocabulary: [['argentino','Argentine man','🇦🇷','blue'],['argentina','Argentine woman','🇦🇷','blue'],['ruso','Russian man','🌍','sage'],['rusa','Russian woman','🌍','sage'],['canadiense','Canadian','🍁','gold'],['brasileño','Brazilian man','🇧🇷','clay'],['brasileña','Brazilian woman','🇧🇷','clay']], practice: [P('recognize','Which word would you use for a woman from Argentina?','argentina','Use argentina when describing a woman from Argentina.','Choose the form used for a woman.',['argentino','argentina','argentinos','argentinas']),P('recall','Write the word for a woman from Russia.','rusa','Use rusa when describing a woman from Russia.','Change the final -o in ruso to -a.'),P('apply','At a first meeting, say “He is Canadian” about a male friend.','él es canadiense','Canadiense has the same form for men and women.','Use es when describing one person as Canadian: él es canadiense or ella es canadiense.')], tests: [T('recognize','Which nationality word stays the same for a man or a woman?','canadiense','Canadiense stays the same when you describe a man or a woman.','Look for the nationality ending in -e.','The same spelling is used for a man or a woman.',['ruso','argentina','canadiense','brasileña']),T('apply','Use ella + es to say “She is Brazilian.”','ella es brasileña','Use ella + es + brasileña to describe a woman from Brazil.','Start with ella + es.','Finish with the word used for a woman from Brazil.')] },
   { id: 18, unitId: 'identity-background', title: 'Where you are from', subtitle: 'Say where someone comes from', rule: 'Use SER + de + place to state origin: Soy de Rusia, Sos de Buenos Aires. Ask ¿De dónde sos? for informal singular address. The short word de stays before a city or country.', examples: [['Soy de Rusia.', 'I am from Russia.'], ['¿Vos sos de Buenos Aires?', 'Are you from Buenos Aires?']], vocabulary: [['de','from / of','📍','blue'],['¿de dónde sos?','where are you from?','❓','gold'],['el país','the country','🗺️','sage'],['la ciudad','the city','🏙️','clay']], practice: [P('recognize','Which phrase asks where a friend is from?','¿de dónde sos?','De dónde asks about origin; sos is the voseo form of SER.','Look for the origin question with vos.',['¿De dónde sos?','¿Dónde estás?','¿Adónde vas?','¿Cómo te llamás?']),P('recall','Complete: “Soy ___ Rusia.”','de','Use de after SER to introduce a place of origin.','The missing preposition expresses origin.'),P('apply','Tell a friend you are from Buenos Aires, using soy de.','soy de buenos aires','Use soy de followed by the place.','Start with the yo form of SER and add de.')], tests: [T('recognize','Choose the correct sentence for “I am from Argentina.”','soy de argentina','Soy de + place expresses origin.','This is about origin, not current location.','Use SER with de, the short word meaning “from”. Put de before the place name.',['Estoy en Argentina.','Soy de Argentina.','Voy a Argentina.','Hay Argentina.']),T('apply','Ask a friend where they are from.','¿de dónde sos?','The informal Buenos Aires question uses sos.','Use the origin question.','Finish with the vos form of SER.')] },
   { id: 19, unitId: 'identity-background', title: 'Professions and occupations', subtitle: 'Identify people and their work', rule: 'Use SER followed by the bare job word to say what someone does: Soy médica, Es ingeniero, Él es estudiante. Do not add an article before a general profession or role. Use el/la when referring to a particular person as a noun: el estudiante means “the student”.', examples: [['Soy diseñador.', 'I am a designer.'], ['Ella es médica.', 'She is a doctor.']], vocabulary: [['el diseñador / la diseñadora','designer','🎨','gold'],['el médico / la médica','doctor','🩺','clay'],['el estudiante / la estudiante','student','📚','sage'],['el ingeniero / la ingeniera','engineer','⚙️','blue']], practice: [P('recognize','A woman introduces herself as a designer. Which sentence is natural?','soy diseñadora','Use soy followed directly by the job word: soy diseñadora.','Choose the sentence with soy + the job word.',['Soy diseñadora.','Estoy diseñadora.','Voy diseñadora.','Soy diseñador.']),P('recall','Complete: “Ella ___ médica.”','es','Ella names one woman, so use es.','Choose the third-person singular form of SER.'),P('apply','A colleague asks your profession. Say that you are an engineer, using the form for a man.','soy ingeniero','Use soy for yourself, followed by ingeniero, the word used for a man.','Start with the yo form of SER.')], tests: [T('recognize','Which sentence means “He is a student”?','él es estudiante','Use él es estudiante to say that one man is a student.','Choose the sentence with él + es.','Use es with él; soy goes with yo and sos goes with vos.',['Él es estudiante.','Él sos estudiante.','Él está estudiante.','Él soy estudiante.']),T('apply','A colleague asks your profession. Say that you are an engineer, using the word for a man.','soy ingeniero','Use soy followed by ingeniero to name your job.','Start with soy.','Finish with ingeniero.')] },
@@ -493,8 +493,8 @@ const drafts: Draft[] = [
   { id: 65, unitId: 'shopping-payments', title: 'Shopping conversation lab', subtitle: 'Ask for a product, quantity and price', rule: 'A simple purchase includes identifying the product, asking whether the shop has it, stating a quantity, asking the price and choosing a payment method. Combine familiar nouns, articles, quantities, numbers and polite expressions.', examples: [['¿Tenés un kilo de tomates?', 'Do you have a kilo of tomatoes?'], ['¿Cuánto cuesta? — Mil pesos. ¿Aceptan tarjeta?', 'How much is it? — One thousand pesos. Do you accept cards?']], vocabulary: [['¿tenés un kilo de tomates?','do you have a kilo of tomatoes? (vos)','❓','blue'],['un kilo de tomates','a kilo of tomatoes','🍅','sage'],['¿cuánto cuesta?','how much does it cost? (singular)','💲','gold'],['¿aceptan tarjeta?','do you accept cards?','💳','clay']], practice: [P('recognize','Which question checks whether a shop has a product?','¿tenés?','Tenés asks whether the informal singular listener has something.','Use the local vos form of tener.',['¿Tenés?','¿Cuesta?','¿Está?','¿Sos?']),P('recall','Write the phrase for “a kilo of tomatoes”.','un kilo de tomates','Un kilo de gives the quantity; de introduces the product.','Use the quantity expression followed by de.'),P('apply','Ask for a kilo of tomatoes and ask whether cards are accepted.','¿tenés un kilo de tomates? ¿aceptan tarjeta?','The request uses tenés; payment uses aceptan tarjeta.','Ask availability first.','Then ask the card-payment question.')], tests: [T('recognize','Which phrase asks for the price of a singular item?','¿cuánto cuesta?','Cuesta is used when the item is singular.','The question concerns one product.','Use the singular price verb.',['¿Cuánto cuestan?','¿Cuánto cuesta?','¿Cuántos cuesta?','¿Cuánta cuestan?']),T('apply','You are at a cheese counter. Ask how much half a kilo of cheese costs.','¿cuánto cuesta medio kilo de queso?','Use ¿cuánto cuesta? to ask the price and medio kilo de queso to name the quantity and product.','Start with the singular price question.','Add the quantity and product after the question.')] },
 
   // A1 · Chapter 4: Descriptions and questions
-  { id: 66, unitId: 'basic-description', title: 'Colors', subtitle: 'Name and agree common colors', rule: 'Many color adjectives agree in gender and number: rojo/roja/rojos/rojas. Azul and verde have the same masculine and feminine singular form. In the plural, verde adds -s (verdes), while azul adds -es (azules).', examples: [['Un auto rojo.', 'A red car.'], ['Una casa azul.', 'A blue house.']], vocabulary: [['el auto','car','🚗','blue'],['rojo / roja','red','🟥','clay'],['azul','blue','🟦','blue'],['verde','green','🟩','sage'],['negro / negra','black','⬛','gold'],['blanco / blanca','white','⬜','sage']], practice: [P('recognize','Which color agrees with casa?','roja','Casa is feminine singular; rojo changes to roja.','Match the color adjective to a feminine noun.',['rojo','roja','rojos','rojas']),P('recall','Write the plural of azul.','azules','Azul forms its plural with -es.','Add -es to the final consonant.'),P('apply','At a car showroom, describe a red car.','un auto rojo','Auto is masculine, so rojo is masculine.','Match the adjective to auto, not to the speaker.')], tests: [T('recognize','Which phrase has correct agreement?','las casas blancas','Casas is feminine plural, so blancas agrees.','Both noun and adjective are feminine plural.','The article is las.',['las casas blanco','las casas blancas','los casas blancos','la casas blanca']),T('apply','Say “a green table” using mesa.','una mesa verde','Verde has the same singular form for masculine and feminine.','Use the feminine article with mesa.','Keep verde in its singular form.')] },
-  { id: 67, unitId: 'basic-description', title: 'Size and shape', subtitle: 'Describe an object’s size and shape', rule: 'Use grande/pequeño, largo/corto, alto/bajo and redondo/cuadrado to describe size and shape. Most adjectives agree in gender and number: una mesa pequeña, un edificio alto, una mesa redonda. Grande usually stays grande after the noun; gran appears before some singular nouns in set expressions.', examples: [['Una mesa pequeña.', 'A small table.'], ['Un edificio alto.', 'A tall building.']], vocabulary: [['el edificio','building','🏢','blue'],['grande','big','📏','blue'],['pequeño / pequeña','small','📐','sage'],['alto / alta','tall / high','🏢','gold'],['bajo / baja','short (height) / low','📉','blue'],['largo / larga','long','↔️','sage'],['corto / corta','short / brief','↔️','gold'],['redondo / redonda','round','⚪','clay'],['cuadrado / cuadrada','square-shaped','◻️','blue']], practice: [P('recognize','Which adjective means “small”?','pequeño','Pequeño means small.','Choose the opposite of grande.',['grande','pequeño','alto','redondo']),P('recall','Write the feminine form of alto.','alta','Alto changes its final -o to -a.','Match the adjective to a feminine noun.'),P('apply','A property agent asks for a short description of the house. Give the Spanish phrase for “a small house.”','una casa pequeña','Casa is feminine, so use pequeña.','Use una before the feminine noun.')], tests: [T('recognize','Which phrase has correct gender agreement?','un edificio alto','Edificio is masculine singular, so alto agrees.','The noun takes el.','Use the masculine adjective form.',['una edificio alta','un edificio alta','un edificio alto','una edificio alto']),T('apply','Say “a round table”.','una mesa redonda','Mesa is feminine; redondo becomes redonda.','Use the feminine noun and adjective.','Change the adjective ending to match.')] },
+  { id: 66, unitId: 'basic-description', title: 'Colors', subtitle: 'Name and agree common colors', rule: 'Many color adjectives agree in gender and number: rojo/roja/rojos/rojas. Azul and verde have the same masculine and feminine singular form. In the plural, verde adds -s (verdes), while azul adds -es (azules).', examples: [['Una cortina roja.', 'A red curtain.'], ['Una mesa azul.', 'A blue table.']], vocabulary: [['la cortina','curtain','🪟','blue'],['rojo / roja','red','🟥','clay'],['azul','blue','🟦','blue'],['verde','green','🟩','sage'],['negro / negra','black','⬛','gold'],['blanco / blanca','white','⬜','sage']], practice: [P('recognize','Which color agrees with casa?','roja','Casa is feminine singular; rojo changes to roja.','Match the color adjective to a feminine noun.',['rojo','roja','rojos','rojas']),P('recall','Write the plural of azul.','azules','Azul forms its plural with -es.','Add -es to the final consonant.'),P('apply','Ana asks you to describe a curtain in your room. Say that it is red.','una cortina roja','Cortina is feminine, so rojo changes to roja.','Match the adjective to cortina.')], tests: [T('recognize','Which phrase has correct agreement?','las casas blancas','Casas is feminine plural, so blancas agrees.','Both noun and adjective are feminine plural.','The article is las.',['las casas blanco','las casas blancas','los casas blancos','la casas blanca']),T('apply','Say “a green table” using mesa.','una mesa verde','Verde has the same singular form for masculine and feminine.','Use the feminine article with mesa.','Keep verde in its singular form.')] },
+  { id: 67, unitId: 'basic-description', title: 'Size and shape', subtitle: 'Describe an object’s size and shape', rule: 'Use grande/pequeño, largo/corto, alto/bajo and redondo/cuadrado to describe size and shape. Most adjectives agree in gender and number: una mesa pequeña, un edificio alto, una mesa redonda. Grande usually stays grande after the noun; gran appears before some singular nouns in set expressions.', examples: [['Una mesa pequeña.', 'A small table.'], ['Un edificio alto.', 'A tall building.']], vocabulary: [['el edificio','building','🏢','blue'],['grande','big','📏','blue'],['pequeño / pequeña','small','📐','sage'],['alto / alta','tall / high','🏢','gold'],['bajo / baja','short (height) / low','📉','blue'],['largo / larga','long','↔️','sage'],['corto / corta','short / brief','↔️','gold'],['redondo / redonda','round','⚪','clay'],['cuadrado / cuadrada','square-shaped','◻️','blue']], practice: [P('recognize','Which adjective means “small”?','pequeño','Pequeño means small.','Choose the opposite of grande.',['grande','pequeño','alto','redondo']),P('recall','Write the feminine form of alto.','alta','Alto changes its final -o to -a.','Match the adjective to a feminine noun.'),P('apply','A furniture seller asks you to describe a small table. Give the Spanish phrase for “a small table.”','una mesa pequeña','Mesa is feminine, so use pequeña.','Use una before the feminine noun.')], tests: [T('recognize','Which phrase has correct gender agreement?','un edificio alto','Edificio is masculine singular, so alto agrees.','The noun takes el.','Use the masculine adjective form.',['una edificio alta','un edificio alta','un edificio alto','una edificio alto']),T('apply','Say “a round table”.','una mesa redonda','Mesa is feminine; redondo becomes redonda.','Use the feminine noun and adjective.','Change the adjective ending to match.')] },
   { id: 68, unitId: 'basic-description', title: 'Describing everyday objects', subtitle: 'Combine color, size and a noun', rule: 'Place common descriptive adjectives after the noun: una mesa grande, un auto rojo. When using more than one adjective, keep agreement clear and avoid overloading a simple description.', examples: [['Tengo una mochila negra.', 'I have a black backpack.'], ['Es un libro pequeño y azul.', 'It is a small blue book.']], vocabulary: [['la mochila','backpack','🎒','blue'],['nuevo / nueva','new','✨','gold']], practice: [P('recognize','Which phrase describes a feminine black backpack?','una mochila negra','Mochila is feminine, so negra agrees.','Match the adjective to mochila.',['un mochila negro','una mochila negra','una mochila negro','el mochila negra']),P('recall','Complete: “un libro ___” = “a new book”.','nuevo','Libro is masculine singular.','Use the masculine form of new.'),P('apply','A friend cannot see a photo clearly. Describe the book as small and blue.','un libro pequeño y azul','Libro is masculine; pequeño agrees, while azul is unchanged.','Put adjectives after the noun.','Only the gender-changing adjective needs a masculine form.')], tests: [T('recognize','Which sentence describes a new black backpack correctly?','una mochila negra y nueva','Mochila is feminine, so both adjectives take feminine forms.','The noun is feminine singular.','Make both adjectives agree with mochila.',['un mochila negro y nuevo','una mochila negra y nueva','una mochila negro y nueva','un mochila negra y nuevo']),T('apply','Describe a large green house.','una casa grande y verde','Casa is feminine; grande and verde have the same singular form for both genders.','Use una with casa.','Both adjectives follow the noun.')] },
   { id: 69, unitId: 'people-description', title: 'Physical appearance', subtitle: 'Describe a person respectfully', rule: 'Use SER + adjective for a general physical description: Es alto, Es baja. Adjectives agree with the person described. Prefer neutral, relevant descriptions and avoid unnecessary judgments.', examples: [['Mi hermano es alto.', 'My brother is tall.'], ['Mi amiga es baja y tiene el pelo largo.', 'My friend is short and has long hair.']], vocabulary: [['alto / alta','tall / high','📏','blue'],['bajo / baja','short (height) / low','📐','sage'],['el pelo','hair','💇','gold'],['largo / larga','long','↕️','clay']], practice: [P('recognize','Which adjective describes a tall woman?','alta','Alta is the feminine singular form of alto.','Match the adjective to a woman.',['alto','alta','altos','altas']),P('recall','Write the Spanish word for “hair”.','el pelo','Pelo is a masculine noun.','Include the article.'),P('apply','You are describing your family to a friend. Say “My brother is tall.”','mi hermano es alto','Hermano is masculine singular, so alto agrees.','Use SER to describe a characteristic.')], tests: [T('recognize','Which phrase correctly describes a short woman?','ella es baja','Ella is feminine singular, so baja agrees.','The sentence describes a woman.','Use the feminine form of the adjective.',['ella es bajo','ella es baja','ella está bajos','ella son baja']),T('apply','Your friend asks about your sister’s hair. Say “My sister has long hair.”',['mi hermana tiene el pelo largo','mi hermana tiene pelo largo'],'Use tiene el pelo largo, a common way to describe hair. The article can also be omitted.','Name your sister and use the word for hair.','Finish with the word for long.')] },
   { id: 70, unitId: 'people-description', title: 'Personality and character', subtitle: 'Describe basic personality traits', rule: 'Use SER + personality adjective for a general characteristic: Es amable, Somos tranquilos. Adjectives agree in gender and number when their form changes; amable has the same masculine and feminine singular form.', examples: [['Mi amigo es amable.', 'My friend is kind.'], ['Mis hermanas son simpáticas.', 'My sisters are friendly.']], vocabulary: [['amable','kind','🙂','sage'],['simpático / simpática','friendly','😊','gold'],['tranquilo / tranquila','calm / quiet','🧘','blue'],['serio / seria','serious','🧍','clay']], practice: [P('recognize','Which adjective can describe a man or woman without changing its singular form?','amable','Amable has the same masculine and feminine form.','Look for the adjective ending in -e.',['simpático','amable','tranquilo','serio']),P('recall','Write the feminine form of simpático.','simpática','The feminine form changes final -o to -a.','Replace the final vowel.'),P('apply','At a family gathering, describe your sisters as friendly.','mis hermanas son simpáticas','Hermanas is feminine plural, so use son and simpáticas.','Use plural SER.','Make the adjective feminine plural.')], tests: [T('recognize','Which phrase has correct agreement?','mis amigos son tranquilos','Amigos is masculine plural, so tranquilos agrees.','The noun and adjective are plural.','Use the masculine or mixed plural form.',['mis amigos son tranquila','mis amigos son tranquilos','mis amigas son tranquilos','mi amigos son tranquilo']),T('apply','Say “My friends are calm,” referring to a mixed-gender group.','mis amigos son tranquilos','Amigos is masculine plural, so use son and tranquilos.','The sentence describes a group of friends.','Use the plural form of the adjective.')] },
@@ -546,8 +546,8 @@ export const markVisiblePronouns = (value: string): string =>
 
 const objectiveScenarios: Record<number, [string, string]> = {
   16: [
-    "You are at the language school's front desk. Martina asks how to write your surname for the class list.",
-    "At the language school's front desk, Martina has written one S in Massa. Tell her that the surname has two S letters side by side.",
+    "You are registering at a language school. The receptionist needs your surname for the class list and asks how to write it.",
+    "The receptionist has written one S in Massa. Correct the spelling by specifying double S.",
   ],
   12: [
     "You enter a Buenos Aires café in the morning. The person behind the counter is waiting for your greeting.",
@@ -587,10 +587,10 @@ const objectiveScenarios: Record<number, [string, string]> = {
   ],
   22: [
     "At a family gathering, you introduce your grandparents, aunt, uncle and cousins to a new friend.",
-    "Your friend asks how Ana is related to you. Explain the relationship in one sentence.",
+    "A friend asks how a woman in your family is related to you. Explain the relationship in one sentence.",
   ],
   23: [
-    "The class is creating a group chat for announcements. Give Ana your phone number and email address so she can add you.",
+    "A class is creating a group chat for announcements. Give a classmate your phone number and email address so they can add you.",
     "A classmate has not joined the group chat. Ask them for their phone number politely but informally.",
   ],
   24: [
@@ -762,15 +762,15 @@ const objectiveScenarios: Record<number, [string, string]> = {
     "At a cheese counter, you want to know how much half a kilo of cheese costs.",
   ],
   66: [
-    "A customer at a car showroom asks you to identify a car's colour. Describe a red car.",
-    "You are describing furniture in a shop to a customer. Name a green table.",
+    "You are choosing curtains for a room. Describe one as red.",
+    "The shop assistant asks you to name the colour of a table. Say that it is green.",
   ],
   67: [
-    "A property agent asks you to describe the size of a house. Say that it is small.",
-    "You are helping a furniture buyer choose a table. Describe its round shape.",
+    "A furniture seller asks you to describe the size of a table. Say that it is small.",
+    "A furniture seller asks you to describe the shape of the table. Say that it is round.",
   ],
   68: [
-    "When Ana cannot see a photo clearly, describe the book as small and blue.",
+    "When someone cannot see a photo clearly, describe the book as small and blue.",
     "You are describing the same room in the photograph. Say that the house is large and green.",
   ],
   69: [
@@ -790,24 +790,24 @@ const objectiveScenarios: Record<number, [string, string]> = {
     "Several new people arrive at a gathering. Ask your host who they are.",
   ],
   73: [
-    "You are filling in a calendar with a new classmate. Ask when their birthday is.",
-    "A colleague needs to find the office for a meeting. Ask where the office is.",
+    "A classmate is adding their birthday to the shared calendar. Ask when it is.",
+    "A colleague is adding the office as a meeting location. Ask where it is.",
   ],
   74: [
     "Someone assumes you are at home, but you are not. Correct them with a negative sentence.",
     "A friend asks whether you work every day. Tell them that you never work.",
   ],
   75: [
-    "A classmate says they are a student. Tell them that the same is true of you.",
-    "A friend says they do not have coffee. Explain that you do not have coffee either.",
+    "At a language class, a classmate says she is a student. Tell her that you are one too.",
+    "You are talking with a neighbour after class. They say they do not have coffee. Tell them you do not have any either.",
   ],
   76: [
     "You are commenting on a coffee at a café. Say that it is quite hot, but not extremely hot.",
     "A friend asks about a room in an apartment. Say that it is a little small.",
   ],
   77: [
-    "You are comparing two houses with a friend before deciding which one to rent. Say that one is bigger than the other.",
-    "You are comparing prices on a café menu. Say that tea is less expensive than coffee.",
+    "You are comparing two apartments with a property agent. They ask which is bigger. Tell them one is bigger than the other.",
+    "At the café after viewing the apartments, compare the prices of tea and coffee.",
   ],
   78: [
     "A colleague asks about the sky outside. Say that it is cloudy.",
@@ -914,7 +914,7 @@ const applicationScenarios: Record<number, string> = {
   20: "You are talking about family members and identifying relatives to a friend.",
   21: "You are showing a neighbour family members and belongings, and explaining who they belong to.",
   22: "You are showing family photographs and explaining who the people are.",
-  23: "You are joining the class group chat by exchanging contact details with Ana.",
+  23: "You are exchanging contact details with a classmate to join a group chat.",
   24: "At a language exchange, you identify places and name the language español before talking about where you are from.",
   25: "You are in a café or public place and need to make a polite request or get someone's attention.",
   26: "You are meeting friends, having a short conversation and then leaving.",
@@ -957,18 +957,18 @@ const applicationScenarios: Record<number, string> = {
   63: "You are shopping at a local store and speaking with the shopkeeper.",
   64: "You are paying at a shop and discussing whether to use cash or a card.",
   65: "You are buying groceries and completing a short exchange with the shopkeeper.",
-  66: "You are describing the colours of objects to a customer in a showroom.",
-  67: "You are describing the size and shape of items in a home or furniture shop.",
+  66: "You are choosing curtains and furniture for a room at a home-furnishing shop.",
+  67: "You are comparing the size and shape of tables before choosing one for a room.",
   68: "You are describing objects in a room photograph to someone who cannot see it clearly.",
   69: "You are describing the appearance of family members to a friend.",
   70: "You are introducing people and describing their character to someone.",
   71: "You are trying to identify objects and distinguish one item from another.",
   72: "You are looking at a photograph or meeting a group of unfamiliar people.",
-  73: "You are filling in a calendar and asking about dates and places.",
+  73: "You are updating a shared calendar with a classmate and a colleague.",
   74: "A friend asks whether you work every day, and you tell them you never work.",
-  75: "You are responding to a friend's positive or negative statement about themselves.",
+  75: "You are talking with classmates at a café after class, agreeing with positive and negative statements.",
   76: "You are describing a drink, room or other item and choosing how strong the description should be.",
-  77: "You are comparing two options before deciding which one to choose.",
+  77: "You are comparing two apartment options, then comparing drink prices at a café.",
   78: "You are talking with someone about the weather before making plans.",
   79: "You are helping a visitor decide what your neighbourhood is like and what is nearby.",
   80: "You are in a conversation and need someone to explain a word, repeat it or help you say something in Spanish.",
@@ -994,101 +994,9 @@ const applicationScenarios: Record<number, string> = {
   100: "You are having an everyday conversation about routines, needs and future plans.",
 };
 
-const lessonStoryBeats: Record<number, string> = {
-  12: "It is your first morning at the language school in Buenos Aires. Martina greets you at reception, and Ana waves from the classroom door.",
-  13: "Ana sits beside you before class starts. You exchange names and begin getting to know each other.",
-  14: "Leo joins your table. You ask his name informally, then use a respectful question when Martina comes over.",
-  15: "Ana helps you complete the class list. You learn the local names of letters so you can spell names aloud.",
-  16: "Martina checks the class list before printing it. She needs you to spell your surname clearly, including the two S letters.",
-  17: "The list is ready. Ana introduces Leo to the class and tells everyone where he is from.",
-  18: "During the break, Ana asks where you are from. You ask her too; she grew up in Buenos Aires.",
-  19: "The class talks about work and study. Ana works in an office, while another student studies engineering.",
-  20: "After class, Ana shows you a family photo on her phone. You ask who the people are.",
-  21: "You show Ana a photo of your family. You tell her who the people are to you.",
-  22: "Ana asks how the people in your photo are related. You explain who is a cousin, aunt or grandparent.",
-  23: "The class makes a group chat for announcements. You and Ana exchange phone numbers and email addresses.",
-  24: "The teacher asks everyone about countries, cities and languages. You learn a little more about the people in your class.",
-  25: "After class, you and Ana stop at a café on the corner. You order a coffee and thank the person at the counter.",
-  26: "You meet Tomás, your neighbour, in the building entrance. You greet him and say goodbye when you leave.",
-  27: "You return to the café with Ana. The coffee machine is loud, so you ask the server to repeat what they said.",
-  28: "At a language-exchange evening, you meet new people. You introduce yourself with your name, where you are from and what you do.",
-  29: "At the end of the first week, Ana asks you questions about yourself. You answer and return the questions to her.",
-  30: "Ana walks with you around the neighbourhood. She points out the bank, pharmacy, supermarket, station and square.",
-  31: "You stop at a neighbourhood map. Ana asks which shops and services are in the area.",
-  32: "You both know the places on the map now. Ana asks where the specific pharmacy is, not whether one exists.",
-  33: "Ana shows you a shorter route to the bank. She explains which places are next to, behind or in front of each other.",
-  34: "You reach a public building but cannot find the bathrooms. You ask someone where they are.",
-  35: "The map shows several places. You explain how close the station and bank are to each other.",
-  36: "Tomás asks what facilities are near your new apartment. You describe the neighbourhood and locate the pharmacy.",
-  37: "Ana gives you a walking route to the bus stop. She uses the corner and traffic light as landmarks.",
-  38: "You need to cross Buenos Aires. Ana explains the local options: colectivo, subte, train and bicycle.",
-  39: "On the way to school, a classmate asks how you usually get there. You explain whether you travel by colectivo, subte or train, then compare how you and a friend travel together.",
-  40: "You plan a trip from your apartment to Retiro. You say where you leave from and where you want to arrive.",
-  41: "Ana sends you directions to the station. You read simple instructions for going straight and turning at the corner.",
-  42: "You are not sure which street leads to the station. You stop someone and ask how to get there.",
-  43: "You meet Ana outside the café. You point out places nearby and one place farther away.",
-  44: "A taxi driver asks where to take you. You give your street name and number.",
-  45: "You arrive at the school building for a meeting. You tell a visitor which floor it is on and where the lift is.",
-  46: "You and Ana check the route on a map. You ask whether the museum is this way and how far it is.",
-  47: "A visitor at the school wants to reach a museum. You explain which subte line to take and where the entrance is.",
-  48: "You find a room to rent and start making a list of what it contains. You learn the Spanish names with el or la.",
-  49: "You and Ana visit a home shop for one missing item. You ask for it with the right short word before the noun.",
-  50: "The shop assistant asks how many items you need. You update your list with the plural names.",
-  51: "The shop has two similar lamps on the counter. You point to this one and that one.",
-  52: "You and Ana count what you still need for the flat. You say how much or how many of each item you want.",
-  53: "At the market, you write prices on a shopping list. You practise amounts from 31 to 100 pesos.",
-  54: "You stop at a café menu and ask how much one coffee costs. Then you ask how much several items cost.",
-  55: "You check how much cash you have. You compare it with the price before deciding what to buy.",
-  56: "Back at home, Ana opens the fridge and asks what food and drinks are there.",
-  57: "On your next café visit, you order a cortado. Ana shows you the short, natural way to order it in Buenos Aires.",
-  58: "You and Ana eat at a restaurant after class. You order something to eat and ask for the bill.",
-  59: "Ana offers you different drinks. You say which ones you like and which ones you do not like.",
-  60: "You go through a full café visit with Ana: order a drink, check the price and ask for the bill.",
-  61: "You need food for dinner. Ana shows you the local shops: supermercado, verdulería, carnicería and librería.",
-  62: "At the verdulería, you ask for tomatoes by the kilo. Then you stop at the cheese counter.",
-  63: "At a local shop, you ask whether they have olive oil and request a packet of rice.",
-  64: "At checkout, the cashier asks how you want to pay. You ask whether the shop accepts a card.",
-  65: "You and Ana finish the week's shopping. You ask for vegetables and cheese, check the prices and pay.",
-  66: "You and Ana look at curtains and furniture for the room. She asks you to name each colour.",
-  67: "The room is small, so you compare the size and shape of the furniture before buying it.",
-  68: "Ana cannot see a photo clearly. You describe the book and the house in the picture.",
-  69: "You meet the people who live in the building. Ana describes her brother and sister to you.",
-  70: "At dinner with the neighbours, you describe what your friends and classmates are like.",
-  71: "Several people leave their phones on the table. You ask which one belongs to Ana.",
-  72: "You see a photo from the building meeting. You ask Ana who each person is.",
-  73: "You are planning another building meeting. You ask when it is and where it will be.",
-  74: "A neighbour thinks you work every day. You correct them and say that you never work on Sundays.",
-  75: "Ana says she likes the new apartment. You agree; when she says she does not like something, you say you do not either.",
-  76: "You try the coffee in your new kitchen. You describe how hot it is without saying it is extremely hot.",
-  77: "You and Ana compare two apartments before signing a rental agreement. One is bigger and cheaper than the other.",
-  78: "You talk with Tomás about the weather before walking to the market.",
-  79: "A friend from out of town asks what your neighbourhood is like. You describe it and say what places are nearby.",
-  80: "At a building meeting, you hear a word you do not know. You ask what it means or how to say your idea in Spanish.",
-  81: "Ana suggests a plan for the weekend. You agree politely or explain why you do not agree.",
-  82: "A new neighbour asks where you are now and where you grew up. You keep your current location and your origin separate.",
-  83: "You show a friend around the neighbourhood. You describe it and answer questions about nearby places.",
-  84: "You start a part-time job near the language school. Ana asks what you are doing today and when you are free tomorrow.",
-  85: "Your teacher asks you to write one sentence about who studies, where and when. You use words from the earlier lessons.",
-  86: "You and Ana talk about what you eat at breakfast and dinner at home.",
-  87: "Your manager asks how often you work. Later, Ana asks how often you study.",
-  88: "Ana asks about your morning routine. You explain when you get up and shower.",
-  89: "You compare routines with Ana. You ask what she does after she gets up.",
-  90: "You tell Tomás about your morning and evening routines. You put the actions in the order they happen.",
-  91: "A colleague at the gym asks what exercise you do and how often you do it.",
-  92: "Ana asks what you want to do after work. You ask what she wants to learn.",
-  93: "Ana invites you to meet tomorrow. You say whether you can come.",
-  94: "At home, you explain what you do in the morning and where you put the book.",
-  95: "At the language exchange, people ask which languages you speak and what you know how to do.",
-  96: "You and Ana make plans for tonight and tomorrow. You say what you are going to do.",
-  97: "You invite Ana to the cinema. She answers with a short local expression.",
-  98: "Your manager prepares next week's work schedule. You say which days you work and when the next meeting is.",
-  99: "At the end of the week, you tell Ana what you normally do on weekdays and Sundays.",
-  100: "On your last day of the course, Ana asks about your work, routine and plans. You have a longer conversation using the Spanish you have learned.",
-};
+
 
 function buildLesson(draft: Draft): Lesson {
-  const story = lessonStoryBeats[draft.id]
-  if (!story) throw new Error('Missing story beat for lesson ' + draft.id)
   const prefix = 'l' + String(draft.id).padStart(2, '0')
 
   const exercise = (phase: 'practice' | 'test', item: PracticeDraft | TestDraft, index: number): Exercise => ({
@@ -1140,7 +1048,6 @@ function buildLesson(draft: Draft): Lesson {
 
   return {
     id: draft.id,
-    story,
     title: markVisiblePronouns(draft.title),
     subtitle: markVisiblePronouns(draft.subtitle),
     category: draft.unitId,
