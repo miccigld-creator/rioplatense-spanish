@@ -8,7 +8,7 @@ import { getDueReviewItems, recordReviewResult, scheduleLessonReview } from './r
 import { getExerciseAnswerTargetTerms, getExerciseTargetTerms, getLessonAnswerTargetTerms, getLessonTargetTerms, getObjectiveTargetTerms } from './lesson-highlighting'
 import { CourseOutline } from './CourseOutline'
 import { getExerciseClues } from './exercise-clues'
-import { getNewTranslationsForObjective, splitCopyWithTranslations } from './translation-registry.ts'
+import { getLessonGlossary, splitCopyWithTranslations } from './translation-registry.ts'
 import { getLessonSequenceNumber, getNextAvailableLessonId, getOrderedLessonIds, isLessonUnlocked } from './curriculum'
 import { filterVocabularyCards, getAllVocabularyCards, getVocabularyFolders, sampleVocabularyCards, shuffleVocabularyCards, type VocabularyCard } from './vocabulary-library'
 
@@ -429,7 +429,7 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
     : Boolean(answer.trim())
   const exerciseClues = exercise ? getExerciseClues(isTest ? 'test' : 'practice', exercise) : []
   const objectiveTargetTerms = objective ? getObjectiveTargetTerms(lesson, objective) : []
-  const newLanguageEntries = objective ? getNewTranslationsForObjective(lesson, objective) : []
+  const lessonGlossaryEntries = getLessonGlossary(lesson)
   const exerciseTargetTerms = exercise ? getExerciseTargetTerms(lesson, exercise, exerciseClues.map((clue) => clue.text)) : []
   const exerciseAnswerTargetTerms = exercise ? getExerciseAnswerTargetTerms(lesson, exercise) : []
 
@@ -570,17 +570,20 @@ function LessonPage({ lesson, completed, checkpoint, onCheckpointChange, onCompl
             <p>{renderLessonCopy(objective.scenario ?? lesson.intro, lesson, objectiveTargetTerms, false, true)}</p>
           </section>
 
-          {newLanguageEntries.length > 0 && (
-            <section className="lesson-new-language" aria-label="New words and phrases">
-              <div className="lesson-new-language-title">NEW WORDS &amp; PHRASES</div>
-              <div className="lesson-new-language-list">
-                {newLanguageEntries.map((entry) => (
-                  <div className="lesson-new-language-item" key={entry.id}>
-                    <strong>{entry.term}</strong>
-                    <span>{entry.translation}</span>
+          {lessonGlossaryEntries.length > 0 && (
+            <section className="lesson-new-language lesson-glossary" aria-label="Lesson glossary">
+              <div className="lesson-new-language-title">LESSON GLOSSARY</div>
+              <dl className="lesson-glossary-list">
+                {lessonGlossaryEntries.map((entry) => (
+                  <div className="lesson-glossary-item" key={entry.id}>
+                    <dt className="lesson-glossary-term">
+                      <strong>{entry.term}</strong>
+                      {renderPronunciation(entry.term)}
+                    </dt>
+                    <dd>{entry.translation}</dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </section>
           )}
 
